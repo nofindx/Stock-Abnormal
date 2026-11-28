@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-11-28T09:24:58.315852+08:00",
+  "source": "direct user report in this conversation; full platform rejection notice not yet provided",
+  "version": "2.0.6",
+  "reviewState": "rejected",
+  "reportedReason": "涉及金融服务，个人开发者主体不支持（按用户概述记录，非平台驳回原文）",
+  "userStatement": "2.0.6 审核失败了，说我涉及金融服务，个体开发者不行。不过我打算提交 2.0.7 了。",
+  "nextVersion": "2.0.7",
+  "nextVersionSubmittedByAssistant": false,
+  "scopeOf207Changes": "homepage branding row and monitor filter UI only; financial subject/category issue not remediated by these changes"
+}

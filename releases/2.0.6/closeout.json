@@ -34,7 +34,7 @@
   "sourceManifest": "verification/source-manifest.json",
   "upload206": "passed_official_devtools",
   "backendDeployment206": "passed_original_pipeline",
-  "wechatReview206": "in_review",
+  "wechatReview206": "rejected_user_reported",
   "publicRelease206": "not_performed",
   "lastUploadedVersion": "2.0.6",
   "lastObservedBackendVersion": "2.0.6",
@@ -94,5 +94,8 @@
   "auditEvidence": "verification/alignment-audit-20261128.json",
   "pendingLocalChanges": [],
   "followupVersion": "2.0.7",
-  "followupScope": "Homepage brand row removed, monitor all tab removed; tracked under releases/2.0.7. Historical 2.0.6 receipts unchanged."
+  "followupScope": "Homepage brand row removed, monitor all tab removed; tracked under releases/2.0.7. Historical 2.0.6 receipts unchanged.",
+  "reviewRejectionRecord": "verification/wechat-rejection-user-report-20261128.json",
+  "reviewRejectionReportedAt": "2026-11-28T09:24:58.315852+08:00",
+  "reviewRejectionSummary": "涉及金融服务，个人开发者主体不支持（按用户概述记录，非平台驳回原文）"
 }

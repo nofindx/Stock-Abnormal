@@ -1,0 +1,62 @@
+{
+  "recordedAt": "2026-11-28T21:41:31.176228+08:00",
+  "freezeTag": "freeze/v2.0.7-20261128",
+  "release": {
+    "releaseId": "20261128.1",
+    "miniProgramVersion": "2.0.7",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "documentationRevision": "20261128.6",
+  "calculationVersion": "v76",
+  "runtimeSourceCommit": "8c0860c8c23134e88854694d0c89aefd409626c9",
+  "runtimeFilesVerified": 127,
+  "runtimeUnchangedSinceUpload": true,
+  "uploadBytes": 372467,
+  "existingValidation": {
+    "frontendTestFiles": 17,
+    "backendVersionConfigTests": 12,
+    "allPassed": true,
+    "source": "existing versioned test reports; no runtime changes in freeze"
+  },
+  "backendHealthAtFreeze": {
+    "release": {
+      "releaseId": "20261128.1",
+      "miniProgramVersion": "2.0.7",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "mysql": {
+      "available": true,
+      "backend": "mysql",
+      "factCount": 1493,
+      "outboxPending": 0
+    },
+    "redisPing": true,
+    "sourcePolicy": "pass"
+  },
+  "documentHashes": {
+    "docs/01-产品需求PRD.md": "3ea21388995b0ca8ffa650248f89d5985e3d6ef26d00aa12904f254f028f1df8",
+    "docs/05-正式上线清单.md": "c6efd2394d670a2e413b43aae50c6553383a386b11839a5bfaf1c071bb58728a",
+    "docs/02-架构与开发设计.md": "f557075eec709d16e74d362af5e9369e9cd8e63e0e49ee1457295b2268cfc5c0",
+    "docs/README.md": "201b1ce7dd0b68329406b34ee552574f56854055c68b514aee8b84df81f3f53c",
+    "docs/03-测试规范与用例.md": "dd0cf806bd455c926d0d502b9e81c6a93d9453ac9854517aed2f69bce6745f6a",
+    "docs/04-生产操作手册.md": "c9ea68f73d1f63f3cde4e951ce87cad4d7c0aabacd73328d4fbf721461d825f7",
+    "README.md": "13be76a793008ac733141e6aeb59646bd67272238f07642865bb0f0c24e23e82",
+    "releases/README.md": "d72f2de752326b6d27cb508ebccc8d5588c6cd8bdfc445b9fc1ea641a98dbd43",
+    "releases/版本发布记录.md": "9d64027acc83f9e65de455748a06db31661fe4ac31fa6dc0c67717d4fa9fd69e",
+    "releases/2.0.7/README.md": "9b4081091868509982f990249a5075bc79df5de37f4ea2a70343a1da05b81785"
+  },
+  "archivedAsset": {
+    "path": "releases/2.0.7/assets/小源的异动阈值助手-logo.png",
+    "sha256": "a48fddd4f45334b50cf60dda1155e14c210ed4def7be4507f45858024b4fe3fe",
+    "formerLocalPath": "docs/小源的异动阈值助手-logo.png",
+    "sameAsPreviouslyExportedPNG": true
+  },
+  "platform": {
+    "review206": "rejected_user_reported",
+    "review207": "user_plans_to_submit_no_submission_receipt",
+    "public207": "not_confirmed_published",
+    "unresolvedIssue": "Financial service category and personal-subject restriction; independent of code freeze"
+  },
+  "scope": "All tracked project files at annotated tag; ignored credentials, caches and private local artifacts excluded",
+  "passed": true
+}

@@ -26,3 +26,7 @@
 [整体核验记录](verification/alignment-audit-20261128.json) · [后端500通过/1跳过](verification/backend-tests-20261128.json) · [前端17文件与2项时间检查](verification/frontend-tests-20261128.json) · [本地5/10用户取价合并](verification/low-resource-20261128.json) · [周末双角色与单股线上复验](verification/production-acceptance-20261128.json)。
 
 补齐本地生产分支与开发分支跟踪关系；修复诊断脚本模拟函数不兼容新增关键字参数的问题，业务代码和上传包未变，无需重传。冻结标签保留11月27日归档快照；后续诊断适配及状态证据保存在当前Git提交，上传/运行基线与辅助工具提交在哈希清单中分别注明。旧版本历史资料继续保留。
+
+## 最新审核结果
+
+用户于11月28日报告2.0.6审核失败，概述原因为涉及金融服务、个人开发者主体不支持；此前“审核中”为较早观察，现由[用户报告](verification/wechat-rejection-user-report-20261128.json)更新。完整平台通知原文尚未补入，代码测试与上传证据保持原样。
