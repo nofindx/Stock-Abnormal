@@ -1,0 +1,196 @@
+{
+  "observedAtUtc": "2026-11-30T23:40:53.406326+00:00",
+  "clientDate": "2026-12-01",
+  "deploymentSourceCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
+  "uploadedRuntimeCommit": "5a227987f2e9cb6592291d8ac8cbef44e9404cd6",
+  "trueDevice": false,
+  "transport": "public HTTPS; normal-user S1/S2 with ephemeral authorized views",
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "release": {
+        "releaseId": "20261130.2",
+        "miniProgramVersion": "3.0.1",
+        "quoteRefreshPolicy": "latest-available-all-hours"
+      },
+      "mysql": true,
+      "redis": true,
+      "sourcePolicy": "pass",
+      "outboxPending": 0
+    },
+    {
+      "name": "stock-600825.SH",
+      "passed": true,
+      "s1Ms": 886.1,
+      "targetTradeDate": "20261130",
+      "crossSecurityRejected": true,
+      "s2Ms": 629.6,
+      "polls": 0,
+      "refreshState": "ready",
+      "resultState": "fresh",
+      "refreshStatus": "applied",
+      "refreshElapsedMs": 629.6,
+      "s1Immutable": true,
+      "verificationTotalMs": 2415.4,
+      "sampledS1S2NetworkMs": 1515.7
+    },
+    {
+      "name": "stock-002771.SZ",
+      "passed": true,
+      "s1Ms": 410.4,
+      "targetTradeDate": "20261130",
+      "truevisS1": {
+        "tradeDate": "20261130",
+        "exactCount": 2,
+        "up": 2,
+        "down": 0,
+        "pendingCount": 0,
+        "events": [
+          {
+            "sourceId": "1dbbfb4efd8268218b2d6da5",
+            "endDate": "20261118",
+            "direction": "up",
+            "directionSource": "announcement",
+            "windowDays": 2
+          },
+          {
+            "sourceId": "f7ac6fd9a78263a395783ef2",
+            "endDate": "20261120",
+            "direction": "up",
+            "directionSource": "announcement",
+            "windowDays": 2
+          }
+        ],
+        "factSnapshot": "2026-12-01 01:17"
+      },
+      "s2Ms": 617.9,
+      "polls": 0,
+      "refreshState": "ready",
+      "resultState": "fresh",
+      "refreshStatus": "applied",
+      "refreshElapsedMs": 618.0,
+      "truevisS2": {
+        "tradeDate": "20261130",
+        "exactCount": 2,
+        "up": 2,
+        "down": 0,
+        "pendingCount": 0,
+        "events": [
+          {
+            "sourceId": "1dbbfb4efd8268218b2d6da5",
+            "endDate": "20261118",
+            "direction": "up",
+            "directionSource": "announcement",
+            "windowDays": 2
+          },
+          {
+            "sourceId": "f7ac6fd9a78263a395783ef2",
+            "endDate": "20261120",
+            "direction": "up",
+            "directionSource": "announcement",
+            "windowDays": 2
+          }
+        ],
+        "factSnapshot": "2026-12-01 01:17"
+      },
+      "s1Immutable": true,
+      "verificationTotalMs": 1632.1,
+      "sampledS1S2NetworkMs": 1028.3
+    },
+    {
+      "name": "prediction-current",
+      "passed": true,
+      "s1Ms": 583.5,
+      "targetTradeDate": "20261130",
+      "cards": 4,
+      "s2Ms": 565.5,
+      "polls": 0,
+      "refreshState": "ready",
+      "resultState": "fresh",
+      "refreshStatus": "applied",
+      "refreshElapsedMs": 565.6,
+      "s1Immutable": true,
+      "verificationTotalMs": 1591.6,
+      "sampledS1S2NetworkMs": 1149.0
+    },
+    {
+      "name": "prediction-next",
+      "passed": true,
+      "s1Ms": 594.6,
+      "targetTradeDate": "20261201",
+      "cards": 6,
+      "s2Ms": 576.3,
+      "polls": 0,
+      "refreshState": "ready",
+      "resultState": "fresh",
+      "refreshStatus": "applied",
+      "refreshElapsedMs": 576.3,
+      "s1Immutable": true,
+      "verificationTotalMs": 1634.8,
+      "sampledS1S2NetworkMs": 1170.9
+    },
+    {
+      "name": "announcement-coverage",
+      "passed": true,
+      "updatedAt": "2026-12-01 01:17",
+      "snapshotId": "20261201011137576857",
+      "count": 34,
+      "coverage": {
+        "endDate": "20261202",
+        "complete": true,
+        "requests": 243,
+        "startDate": "20261020"
+      },
+      "bodyChecked": 666,
+      "bodyUnavailable": 0
+    },
+    {
+      "name": "pdf-proxy",
+      "passed": true,
+      "security": "688613.SH",
+      "signedUrlSaved": false
+    },
+    {
+      "name": "ads-disabled",
+      "passed": true,
+      "featureGates": {
+        "simulation_10d": {
+          "mode": "free"
+        },
+        "prediction_next": {
+          "mode": "free"
+        }
+      }
+    },
+    {
+      "name": "truevis-reparse",
+      "passed": true,
+      "tradeDate": "20261130",
+      "exactCount": 2,
+      "up": 2,
+      "down": 0,
+      "pendingCount": 0,
+      "events": [
+        {
+          "sourceId": "1dbbfb4efd8268218b2d6da5",
+          "endDate": "20261118",
+          "direction": "up",
+          "directionSource": "announcement",
+          "windowDays": 2
+        },
+        {
+          "sourceId": "f7ac6fd9a78263a395783ef2",
+          "endDate": "20261120",
+          "direction": "up",
+          "directionSource": "announcement",
+          "windowDays": 2
+        }
+      ],
+      "factSnapshot": "2026-12-01 01:17"
+    }
+  ],
+  "allCheckedPassed": true,
+  "noProductionFactOrMarketReset": true,
+  "timingNote": "Network samples exclude device/render time; verificationTotalMs includes additional authorization and immutable-read checks."
+}

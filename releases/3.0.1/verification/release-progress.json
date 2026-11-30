@@ -1,5 +1,4 @@
 {
-  "updatedAt": "2026-11-30T07:52:00.657818-08:00",
   "release": {
     "releaseId": "20261130.2",
     "miniProgramVersion": "3.0.1",
@@ -18,9 +17,10 @@
     "developmentBranch": "codex/watchlist-3.0.1",
     "productionBranch": "Stock-Abnormal",
     "releaseCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
-    "developmentRemoteCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
     "productionRemoteCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
-    "transport": "buffered HTTP/1.1 retry succeeded"
+    "transport": "buffered HTTP/1.1 retry succeeded",
+    "lastVerifiedDevelopmentRemoteCommitBeforeReceiptCommit": "866df04707b2cc001a654a0c85fb98fb0314d14a",
+    "receiptCommitPolicy": "Only documentation/acceptance receipts are pushed on development branch; production source remains f4a37d8"
   },
   "wechat": {
     "status": "uploaded",
@@ -34,13 +34,42 @@
     "publicRelease": false
   },
   "cloud": {
-    "status": "pending actual release; production still reports2.0.7; awaiting user console action",
+    "status": "deployed; production contract and v36 Truevis data acceptance passed",
     "service": "flask-9a5y",
     "migrationMode": "reuse existing additive release; no rebuild",
     "sourceCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
     "controlLimitation": "Safari Apple Events JavaScript disabled; no pipeline DOM access",
-    "manualActionRequested": "Run existing prod/flask-9a5y pipeline using production branch Stock-Abnormal commit f4a37d8, preserve build/env"
+    "manualActionRequested": "none; user confirmed f4a37d8 publication",
+    "deployedRelease": {
+      "releaseId": "20261130.2",
+      "miniProgramVersion": "3.0.1"
+    },
+    "acceptanceEvidence": "production-acceptance-20261201.json",
+    "truevisReparse": "passed; up 2/down 0/pending 0; fact dates 20261118 and 20261120; legacy and S1/S2 consistent",
+    "userConfirmation": "user confirmed publication of f4a37d8",
+    "normalContractsPassed": [
+      "stock S1/S2",
+      "today prediction S1/S2",
+      "next prediction S1/S2",
+      "cross-security rejection",
+      "immutable S1",
+      "MySQL/Redis/source gate",
+      "PDF proxy",
+      "ads disabled"
+    ],
+    "truevisEvidence": "truevis-reparse-20261201.json",
+    "dataRepairAcceptanceComplete": true
   },
   "frozen207": "preserved",
-  "productionBusinessDataReset": false
+  "productionBusinessDataReset": false,
+  "dataRepairAcceptanceComplete": true,
+  "remainingDataCheck": null,
+  "updatedAtUtc": "2026-11-30T23:43:08.633973+00:00",
+  "clientDate": "2026-12-01",
+  "runtimeCodeChangedDuringAcceptance": false,
+  "remainingUserActions": [
+    "3.0.1 real-device acceptance",
+    "WeChat review submission and public release"
+  ],
+  "ads": "disabled/free; real activation requires separate existing conditions"
 }
