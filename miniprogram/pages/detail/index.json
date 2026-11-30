@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "单股计算",
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "official-ad": "/components/official-ad/index",
+    "main-navigation": "/custom-tab-bar/index"
+  }
+}

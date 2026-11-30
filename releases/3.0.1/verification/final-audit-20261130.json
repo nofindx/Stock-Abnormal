@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-30",
+  "timezone": "America/Los_Angeles",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "branch": "codex/watchlist-3.0.1",
+  "status": "local-review-passed; device validation and delivery pending",
+  "scope": "All accepted requirements of the day, canonical documents, frontend/backend local source, tests, developer tools and production state separation",
+  "fixedDuringReview": [
+    "page-container leave double-pop: set show=false before one pop/reopen; actual native leave regression passed",
+    "hidden inline detail top ad lacked active guard; preserve existing instance while hidden",
+    "public SDK3.8.8 drifted from local/runtime3.17.3; aligned public config",
+    "clarified list-instance cache versus shared in-process eight-stock detail cache and simulation/grant disposal",
+    "removed obsolete current wording from supplemental reports, consolidated final review and refreshed rules copy date"
+  ],
+  "requirements": [
+    {
+      "id": "HOME/WATCH",
+      "result": "pass",
+      "coverage": "8 local stocks;120rpx cards/10rpx gaps/48rpx info;state pills/4 metrics;three-action touch menu;add/remove sync"
+    },
+    {
+      "id": "GUIDE/FOOTER",
+      "result": "pass",
+      "coverage": "home empty guide/table;only home business links;shared gray branding and larger separators"
+    },
+    {
+      "id": "NAV",
+      "result": "pass",
+      "coverage": "three roots;all secondary zero-duration;exclusive current layer;source inputs/filter/state;native leave one level;main menu close"
+    },
+    {
+      "id": "SEARCH",
+      "result": "pass-in-simulator",
+      "coverage": "Chinese/pinyin/code,15 input/delete cases,empty sync return,missing values,race cancellation,native focus/refocus"
+    },
+    {
+      "id": "RULES/MY/AGREEMENTS",
+      "result": "pass",
+      "coverage": "four rule cards,one-line fraction,user copy,three equal icons,agreement order/deduplication/version/native feedback entry"
+    },
+    {
+      "id": "REFRESH/CACHE",
+      "result": "pass",
+      "coverage": "S1/S2 ordering,boundaries,manual latest inputs,shared same-stage details,no extra automatic S2 on return"
+    },
+    {
+      "id": "SHARE/SAVE",
+      "result": "pass-with-album-mock",
+      "coverage": "default receiver inputs;root timeline share contexts;actual canvas export with current sender input;no real send/album write"
+    },
+    {
+      "id": "ADS",
+      "result": "pass-disabled",
+      "coverage": "default disabled/free;active view guards and one mounted instance preserved"
+    },
+    {
+      "id": "BACKEND",
+      "result": "pass-local",
+      "coverage": "unchanged API/schema/Redis;v36 notice direction/end-date fix pending delivery"
+    }
+  ],
+  "tests": {
+    "frontend": {
+      "files": 23,
+      "failed": 0,
+      "evidence": "final-frontend-tests.txt"
+    },
+    "backend": {
+      "run": 502,
+      "passed": 501,
+      "skipped": 1,
+      "failed": 0,
+      "evidence": "final-backend-tests.txt",
+      "skipReason": "previously cancelled isolated database recovery drill"
+    },
+    "compile": {
+      "jsSyntax": {
+        "files": 62,
+        "exitCode": 0
+      },
+      "wxml": {
+        "files": 18,
+        "exitCode": 0
+      },
+      "wxss": {
+        "files": 16,
+        "exitCode": 0
+      },
+      "json": {
+        "files": 19,
+        "exitCode": 0
+      }
+    },
+    "native": {
+      "navigation": "final-navigation-native.json",
+      "search": "final-search-native.json",
+      "sharingAndLeave": "final-sharing-native.json",
+      "sdk": "3.17.3",
+      "passed": true
+    },
+    "utc": "final-temporal.txt",
+    "lowResource": {
+      "evidence": "final-low-resource.json",
+      "environment": "local simulated sources/cache, no production stress or true-device speed claim"
+    }
+  },
+  "synchronization": {
+    "localDocuments": true,
+    "frontendBackendReleaseIds": true,
+    "devtools": true,
+    "runtimeManifest": "final-runtime-manifest.json",
+    "git": {
+      "candidateCommitted": false,
+      "candidatePushed": false,
+      "evidence": "final-git-state.json"
+    },
+    "cloud": {
+      "release": {
+        "releaseId": "20261128.1",
+        "miniProgramVersion": "2.0.7",
+        "quoteRefreshPolicy": "latest-available-all-hours"
+      },
+      "candidateDeployed": false,
+      "evidence": "final-production-readonly.json"
+    },
+    "miniProgram": {
+      "uploaded": false,
+      "submitted": false,
+      "published": false
+    },
+    "frozen207": "freeze/v2.0.7-20261128 unchanged"
+  },
+  "remaining": [
+    "physical device Chinese IME candidate selection/deletion,hardware/header back,longpress/add-remove,real share and album save",
+    "commit/push candidate and use existing backend deployment/mini-program upload workflow only on delivery authorization",
+    "after backendv36 deployment,complete announcement reparse and verify Truevis unresolved direction/count in production",
+    "platform qualification/review and future advertising enablement remain separate;no cancelled infrastructure drills reinstated"
+  ],
+  "productionWrites": false,
+  "notes": [
+    "No known unaddressed local UI blocker was found;does not prove every mobile/platform scenario",
+    "Existing runtime timing/scale limitations not replaced by local fast tests",
+    "All candidate changes remain uncommitted;remote production branch is frozen baseline"
+  ]
+}

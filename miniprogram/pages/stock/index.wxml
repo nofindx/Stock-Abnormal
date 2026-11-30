@@ -1,36 +1,61 @@
-<view class="page stock-page">
-  <view class="search-wrap">
+<page-meta wx:if="{{!inlineComponent}}" page-style="{{watchMenu || secondaryOpen ? 'overflow: hidden;' : ''}}" />
+<view wx:if="{{!nativeDetail}}" class="stock-navigation" style="padding-top: {{navigationStatusHeight}}px;" bindtap="dismissSearch">
+  <view class="stock-navigation-row" style="height: {{navigationBarHeight}}px;">
+    <view class="stock-navigation-title">单股计算</view>
+  </view>
+</view>
+<view style="height: {{navigationHeight}}px;" bindtap="dismissSearch" />
+<view class="page stock-page {{!detail && !detailError && !detailLoading && !watchlistItems.length ? 'stock-page-guide' : ''}}" style="--stock-navigation-height: {{navigationHeight}}px;" bindtap="dismissSearch">
+  <view class="search-wrap {{!selected ? 'home-search-wrap' : ''}}" catchtap="keepSearchOpen">
     <view class="search-box {{searchFocused ? 'focused' : ''}}">
       <view class="search-icon"></view>
-      <input class="search-input" value="{{query}}" placeholder="输入股票名称、代码或首字母" confirm-type="search" bindfocus="onSearchFocus" bindblur="onSearchBlur" bindinput="onQueryInput" />
+      <input class="search-input" value="{{query}}" focus="{{searchFocused}}" placeholder="输入名称、代码或首字母" confirm-type="search" bindtap="onSearchFocus" bindfocus="onSearchFocus" bindblur="onSearchBlur" bindinput="onQueryInput" />
       <text wx:if="{{query}}" class="clear-icon" hover-class="tap-feedback" hover-stay-time="80" bindtap="clearQuery" aria-role="button" aria-label="清除搜索内容">×</text>
     </view>
     <view wx:if="{{searchError}}" class="inline-error">{{searchError}}</view>
     <view wx:if="{{suggestions.length || suggestionHint}}" class="suggestions card">
-      <view wx:for="{{suggestions}}" wx:key="ts_code" class="suggestion" hover-class="tap-feedback" hover-stay-time="80" bindtap="chooseStock" data-index="{{index}}" aria-role="button" aria-label="选择{{item.name}}">
+      <view wx:for="{{suggestions}}" wx:key="ts_code" class="suggestion" hover-class="tap-feedback" hover-stay-time="80" bindtap="openStockDetail" data-index="{{index}}" aria-role="button" aria-label="选择{{item.name}}">
         <view class="suggestion-identity"><text class="suggestion-name">{{item.name}}</text><text class="suggestion-code">{{item.symbol}}</text><text wx:if="{{item.isST}}" class="st-badge">ST</text></view><text class="suggestion-market">{{item.marketLabel}}</text>
       </view>
       <view wx:if="{{suggestionHint}}" class="suggestion-hint">匹配到 {{suggestionTotal}} 条，仅显示前 5 条，请继续输入</view>
     </view>
   </view>
-  <view class="history-row">
-    <view class="history-title-wrap"><view class="history-clock"><view class="clock-hand clock-hand-hour"></view><view class="clock-hand clock-hand-minute"></view></view><text class="history-label">历史:</text></view>
-    <scroll-view class="history-scroll" scroll-x="true" enable-flex="true" show-scrollbar="false">
-      <view class="history-items"><view wx:if="{{!recentStocks.length}}" class="history-empty">暂无搜索记录</view><view wx:for="{{recentStocks}}" wx:key="ts_code" class="history-chip" hover-class="tap-feedback" data-index="{{index}}" bindtap="chooseRecent" aria-role="button" aria-label="打开{{item.name}}"><text class="history-chip-name">{{item.name}}</text><text class="history-chip-arrow" aria-hidden="true">›</text></view></view>
-    </scroll-view>
-    <view class="history-clear" hover-class="history-clear-pressed" aria-role="button" aria-label="清空搜索历史" bindtap="clearHistory"><image class="history-trash" src="/assets/clear-history.svg" mode="aspectFit" aria-hidden="true"></image></view>
-  </view>
-  <official-ad placement="home_history_below" allowed="{{true}}"></official-ad>
+  <official-ad placement="home_history_below" allowed="{{!secondaryOpen && (!inlineComponent || active)}}"></official-ad>
   <block wx:if="{{!detail && !detailError && !detailLoading}}">
-    <view class="guide-card card">
-      <view class="guide-target" aria-label="异动计算引导图"><view class="guide-ring guide-ring-outer"><view class="guide-ring guide-ring-middle"><view class="guide-ring guide-ring-inner"><view class="guide-pointer"></view></view></view></view></view>
-      <view class="guide-line guide-line-primary">搜索你想查询的股票</view>
+    <block wx:if="{{watchlistItems.length}}">
+      <view class="watchlist-head">
+        <view class="watchlist-title"><text>自选股</text><text class="watchlist-count">{{watchlistItems.length}} / {{watchlistLimit}}</text></view>
+        <view class="snapshot-refresh {{watchlistRefreshing ? 'snapshot-refreshing' : ''}}" hover-class="snapshot-refresh-pressed" bindtap="refreshWatchlist" aria-role="button" aria-label="刷新自选股行情" aria-disabled="{{watchlistRefreshing}}">
+          <image class="snapshot-refresh-icon" src="/assets/refresh.svg" mode="aspectFit" aria-hidden="true" />
+        </view>
+      </view>
+      <view class="watchlist-cards">
+      <view wx:for="{{watchlistItems}}" wx:key="ts_code" class="watch-card {{item.triggered ? 'watch-card-triggered' : ''}} {{watchMenu.code === item.ts_code ? 'watch-card-selected' : ''}}" hover-class="{{watchMenu ? 'none' : 'tap-feedback'}}" bindtap="openWatchlistStock" bindlongpress="openWatchActions" data-code="{{item.ts_code}}" aria-role="button" aria-label="{{item.accessibility}}，长按管理自选">
+        <view class="watch-top">
+          <view class="watch-identity"><text class="watch-state watch-state-{{item.state}}">{{item.label}}</text><text class="watch-name">{{item.name}}</text><text class="watch-code">{{item.symbol}}</text></view>
+          <view class="watch-quote"><text class="watch-quote-label">当前涨跌</text><text class="watch-change {{item.changeClass}}">{{item.change}}</text></view>
+        </view>
+        <view class="watch-metrics">
+          <view wx:for="{{item.metrics}}" wx:for-item="metric" wx:key="label" class="watch-metric watch-tone-{{metric.tone}}">
+            <view class="watch-metric-copy"><text class="watch-metric-label">{{metric.label}}</text><text class="watch-metric-value {{metric.value.length > 7 ? 'watch-metric-long' : ''}}"><text wx:if="{{metric.direction}}" class="watch-metric-direction">{{metric.direction}} </text>{{metric.value}}</text></view>
+            <view wx:if="{{metric.ticks.length}}" class="watch-track watch-track-ticks"><view wx:for="{{metric.ticks}}" wx:for-item="tick" wx:key="id" class="watch-tick {{tick.filled ? 'watch-filled' : ''}}" /></view>
+            <view wx:else class="watch-track"><view wx:if="{{!metric.unavailable}}" class="watch-fill" style="width: {{metric.progress}}%;" /></view>
+          </view>
+        </view>
+      </view>
+      </view>
+    </block>
+    <view wx:else class="guide-card card">
+      <view class="guide-intro">
+      <include src="../../templates/guide-brand.wxml" />
       <view class="guide-lines">
         <view class="guide-line guide-line-secondary">按交易所最新规则计算</view>
-        <view class="guide-line guide-line-item"><text class="guide-bullet">·</text>当前异动状态</view>
-        <view class="guide-line guide-line-item"><text class="guide-bullet">·</text>四项预警阈值</view>
-        <view class="guide-line guide-line-item"><text class="guide-bullet">·</text>未来十日偏离</view>
+        <view class="guide-line guide-line-item">当前异动状态</view>
+        <view class="guide-line guide-line-item">四项预警阈值</view>
+        <view class="guide-line guide-line-item">未来十日偏离</view>
       </view>
+      </view>
+      <view class="guide-rules"><view class="rules-heading">交易所最新异动规则</view><include src="../rules/threshold-table.wxml" /></view>
     </view>
   </block>
 
@@ -40,7 +65,7 @@
   <view hidden="{{!detail}}">
     <view class="status-banner card status-{{detail.statusClass}} stock-export-node stock-export-section" data-export-section="status" data-export-kind="box">
       <view class="status-main stock-export-node" data-export-section="status" data-export-kind="box">
-        <view class="summary-top stock-export-node" data-export-section="status" data-export-kind="box"><view class="stock-identity stock-export-node" data-export-section="status" data-export-kind="box"><text class="status-name stock-export-node" data-export-section="status" data-export-text="{{detail.name}}" data-export-kind="text">{{detail.name}}</text><text class="status-symbol stock-export-node" data-export-section="status" data-export-text="{{detail.symbol}}" data-export-kind="text">{{detail.symbol}}</text></view><view class="quote-line stock-export-node" data-export-section="status" data-export-kind="box"><text class="status-price change {{detail.changeClass}} stock-export-node" data-export-section="status" data-export-text="{{detail.currentPrice}}" data-export-kind="text">{{detail.currentPrice}}</text><text class="change {{detail.changeClass}} stock-export-node" data-export-section="status" data-export-text="{{detail.change}}" data-export-kind="text">{{detail.change}}</text></view></view>
+        <view class="summary-top stock-export-node" data-export-section="status" data-export-kind="box"><view class="stock-identity stock-export-node" data-export-section="status" data-export-kind="box"><text class="status-name stock-export-node" data-export-section="status" data-export-text="{{detail.name}}" data-export-kind="text">{{detail.name}}</text><text class="status-symbol stock-export-node" data-export-section="status" data-export-text="{{detail.symbol}}" data-export-kind="text">{{detail.symbol}}</text><button class="watch-toggle {{selectedIsWatched ? 'watch-toggle-selected' : ''}}" aria-label="{{selectedIsWatched ? '移出自选' : '加入自选'}}" hover-class="watch-toggle-pressed" bindtap="toggleWatchlist"><view class="watch-toggle-mark" aria-hidden="true" /><text>自选</text></button></view><view class="quote-line stock-export-node" data-export-section="status" data-export-kind="box"><text class="status-price change {{detail.changeClass}} stock-export-node" data-export-section="status" data-export-text="{{detail.currentPrice}}" data-export-kind="text">{{detail.currentPrice}}</text><text class="change {{detail.changeClass}} stock-export-node" data-export-section="status" data-export-text="{{detail.change}}" data-export-kind="text">{{detail.change}}</text></view></view>
         <view class="status-label-divider stock-export-node" data-export-section="status" data-export-kind="box"></view>
         <view class="status-stock-line stock-export-node" data-export-section="status" data-export-kind="box">
           <text class="status-pill status-pill-{{detail.summaryTone}} stock-export-node" data-export-section="status" data-export-text="{{detail.summaryStatus}}" data-export-kind="text">{{detail.summaryStatus}}</text>
@@ -76,9 +101,9 @@
       </view>
     </view>
 
-    <official-ad placement="stock_simulation_above" allowed="{{!!detail && !detailLoading && !detailError}}"></official-ad>
+    <official-ad placement="stock_simulation_above" allowed="{{(!inlineComponent || active) && !!detail && !detailLoading && !detailError}}"></official-ad>
     <view class="section simulation-section stock-export-node stock-export-section" data-export-section="simulation" data-export-kind="box">
-      <view class="simulation-head stock-export-node" data-export-section="simulation" data-export-kind="box"><view class="simulation-heading stock-export-node" data-export-section="simulation" data-export-kind="box"><view class="simulation-title stock-export-node" data-export-section="simulation" data-export-text="模拟计算" data-export-kind="text">模拟计算</view><view class="simulation-note stock-export-node" data-export-section="simulation" data-export-text="填入股票与指数涨幅后自动重算" data-export-kind="text">填入股票与指数涨幅后自动重算</view></view><view class="days-picker stock-export-node" data-export-section="simulation" data-export-kind="box"><view class="day-option {{simulationExpanded ? 'active' : ''}} stock-export-node" hover-class="button-press" hover-stay-time="100" bindtap="expandSimulation" aria-role="button" aria-label="展开十日模拟计算" data-export-section="simulation" data-export-text="{{simulationUnlocking ? '解锁中…' : '10日计算'}}" data-export-kind="text">{{simulationUnlocking ? '解锁中…' : '10日计算'}}</view><view class="simulation-clear stock-export-node" hover-class="simulation-clear-pressed" hover-stay-time="360" bindtap="clearInputs" aria-role="button" aria-label="清空模拟输入并恢复{{simulationExpanded ? '十日' : '两日'}}默认计算" data-export-section="simulation" data-export-kind="box"><image class="history-trash stock-export-node" src="/assets/clear-history.svg" mode="aspectFit" aria-hidden="true" data-export-section="simulation" data-export-src="/assets/clear-history.svg" data-export-kind="image"></image></view></view></view>
+      <view class="simulation-head stock-export-node" data-export-section="simulation" data-export-kind="box"><view class="simulation-heading stock-export-node" data-export-section="simulation" data-export-kind="box"><view class="simulation-title stock-export-node" data-export-section="simulation" data-export-text="模拟计算" data-export-kind="text">模拟计算</view><view class="simulation-note stock-export-node" data-export-section="simulation" data-export-text="填入股票与指数涨幅后自动重算" data-export-kind="text">填入股票与指数涨幅后自动重算</view></view><view class="days-picker stock-export-node" data-export-section="simulation" data-export-kind="box"><view class="day-option {{simulationExpanded ? 'active' : ''}} stock-export-node" hover-class="button-press" hover-stay-time="100" bindtap="expandSimulation" aria-role="button" aria-label="展开十日模拟计算" data-export-section="simulation" data-export-text="{{simulationUnlocking ? '解锁中…' : '10日计算'}}" data-export-kind="text">{{simulationUnlocking ? '解锁中…' : '10日计算'}}</view><view class="simulation-clear stock-export-node" hover-class="simulation-clear-pressed" hover-stay-time="360" bindtap="clearInputs" aria-role="button" aria-label="清空模拟输入并恢复{{simulationExpanded ? '十日' : '两日'}}默认计算" data-export-section="simulation" data-export-kind="box"><image class="simulation-clear-icon stock-export-node" src="/assets/clear-history.svg" mode="aspectFit" aria-hidden="true" data-export-section="simulation" data-export-src="/assets/clear-history.svg" data-export-kind="image"></image></view></view></view>
       <view wx:if="{{simulationRewarded && !simulationExpanded}}" class="simulation-note stock-export-node" data-export-section="simulation" data-export-text="完整观看视频，解锁本次页面的10日计算" data-export-kind="text">完整观看视频，解锁本次页面的10日计算</view>
       <view wx:if="{{!simulationReady}}" class="simulation-loading stock-export-node" data-export-section="simulation" data-export-text="{{detailLoading ? '正在计算模拟基线…' : '模拟数据暂不可用'}}" data-export-kind="text">{{detailLoading ? '正在计算模拟基线…' : '模拟数据暂不可用'}}</view>
       <block wx:if="{{simulationReady}}">
@@ -96,11 +121,21 @@
       </view>
     </view>
   </view>
-  <view class="legal-footer-links">
-    <navigator class="page-footer-link" url="/pages/privacy/index" hover-class="tap-feedback" hover-stay-time="80">隐私与用户协议</navigator>
-    <text class="footer-separator">·</text>
-    <navigator class="page-footer-link" url="/pages/rules/index" hover-class="tap-feedback" hover-stay-time="80">规则说明</navigator>
-  </view>
+  <include src="../../templates/business-footer.wxml" />
   <canvas type="2d" id="stock-share-canvas" class="stock-share-canvas" aria-hidden="true"></canvas>
   <canvas type="2d" id="stock-share-cover-canvas" class="stock-share-canvas" aria-hidden="true"></canvas>
 </view>
+<block wx:if="{{watchMenu}}">
+  <view class="watch-menu-mask" catchtap="closeWatchActions" catchtouchmove="preventWatchMenuScroll" aria-label="关闭自选操作窗" />
+  <view class="watch-menu-popover" style="left: {{watchMenu.left}}px; top: {{watchMenu.top}}px; width: {{watchMenu.width}}px;" catchtouchmove="preventWatchMenuScroll" role="dialog" aria-label="管理{{watchMenu.name}}自选">
+    <view class="watch-menu-actions">
+      <button class="watch-menu-action watch-menu-delete" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="delete" aria-label="将{{watchMenu.name}}移出自选"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-delete.svg" mode="aspectFit" aria-hidden="true" /></view><text>删除</text></button>
+      <button class="watch-menu-action" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="up" disabled="{{watchMenu.first}}" aria-label="将{{watchMenu.name}}上移一位"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-up.svg" mode="aspectFit" aria-hidden="true" /></view><text>上移</text></button>
+      <button class="watch-menu-action" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="down" disabled="{{watchMenu.last}}" aria-label="将{{watchMenu.name}}下移一位"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-down.svg" mode="aspectFit" aria-hidden="true" /></view><text>下移</text></button>
+    </view>
+  </view>
+</block>
+
+<main-navigation wx:if="{{nativeDetail && !inlineComponent}}" id="main-navigation" selected="{{-1}}" hide="{{!!watchMenu}}" />
+
+<block wx:if="{{!inlineComponent}}"><include src="../../templates/secondary-stack.wxml" /></block>

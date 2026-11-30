@@ -43,7 +43,7 @@ async function run() {
   stock.saveStockView({ ...detail(a.ts_code), dataQuality: { isComplete: false } })
   assert.strictEqual(stock._stockViews.has(a.ts_code), false, 'unavailable data cannot resurrect old available cache')
   for (let i = 0; i < 12; i++) stock.saveStockView(detail(String(600000 + i) + '.SH'))
-  assert.strictEqual(stock._stockViews.size, 8, 'bounded cache cannot grow with unlimited stock searches')
+  assert.strictEqual(stock._stockViews.size, 8, 'bounded cache accommodates all eight watchlist stocks')
   clock = NativeDate.parse('2026-11-13T00:00:01+08:00')
   await stock.chooseStock(b)
   assert.deepStrictEqual([reads, quotes], [3, 4], 'next day must reacquire stock data and quote')

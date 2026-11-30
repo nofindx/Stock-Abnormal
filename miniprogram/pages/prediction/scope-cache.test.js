@@ -30,6 +30,10 @@ async function run() {
   }
   require('./index')
   const p = page(); await p.onLoad()
+  assert.strictEqual(p.data.scope, 'today', 'first open defaults to today')
+  await p.switchScope(event('rules'))
+  assert.strictEqual(p.data.scope, 'today', 'removed rules tab cannot change scope')
+  assert.strictEqual(reads.length, 1)
   await p.switchScope(event('next_day'))
   const before = reads.length
   await p.switchScope(event('today'))

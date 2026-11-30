@@ -4,7 +4,9 @@
     "pages/monitor/index",
     "pages/prediction/index",
     "pages/rules/index",
-    "pages/privacy/index"
+    "pages/privacy/index",
+    "pages/detail/index",
+    "pages/my/index"
   ],
   "window": {
     "navigationBarTitleText": "异动查查",
@@ -13,6 +15,8 @@
     "backgroundColor": "#F5F6F8",
     "backgroundTextStyle": "light"
   },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
   "tabBar": {
     "custom": true,
     "color": "#A2A9B8",
@@ -20,11 +24,24 @@
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
-      {"pagePath": "pages/stock/index", "text": "单股计算", "iconPath": "assets/query.png", "selectedIconPath": "assets/query-active.png"},
-      {"pagePath": "pages/monitor/index", "text": "重点监控", "iconPath": "assets/monitor.png", "selectedIconPath": "assets/monitor-active.png"},
-      {"pagePath": "pages/prediction/index", "text": "异动预测", "iconPath": "assets/prediction.png", "selectedIconPath": "assets/prediction-active.png"}
+      {
+        "pagePath": "pages/stock/index",
+        "text": "首页",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-active.png"
+      },
+      {
+        "pagePath": "pages/rules/index",
+        "text": "规则说明",
+        "iconPath": "assets/rules.png",
+        "selectedIconPath": "assets/rules-active.png"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "我的",
+        "iconPath": "assets/my.png",
+        "selectedIconPath": "assets/my-active.png"
+      }
     ]
-  },
-  "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  }
 }

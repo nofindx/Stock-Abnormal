@@ -76,7 +76,10 @@ async function testTabSwitchUsesOneSnapshotAndDropsSupersededResponse() {
   assert.strictEqual(page.data.items[0].symbol, '301139', 'delisting tab keeps its existing unfiltered records')
   page.selectType({ currentTarget: { dataset: { type: 'risk' } } })
   assert.strictEqual(page.data.items[0].days, '01', 'tabs share the newest countdown, never old per-tab copies')
-  assert.strictEqual(requests.length, 2, 'loaded filter changes need no further GET')
+  page.selectType({ currentTarget: { dataset: { type: 'rules' } } })
+  assert.strictEqual(page.data.type, 'risk', 'removed rules tab cannot change the selected filter')
+  assert.strictEqual(page.data.items[0].days, '01')
+  assert.strictEqual(requests.length, 2, 'invalid tab selection must not read another snapshot')
   page.onUnload()
 }
 

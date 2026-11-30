@@ -38,6 +38,14 @@ async function run() {
   assert.strictEqual(calls,before,'no content, no config/ad attempt')
   d.properties.allowed=true;enabled=true
   await d.checkConfig();assert.strictEqual(d.data.mounted,true)
+  const attempt = d._attempted, unitId = d.data.unitId
+  d.properties.allowed=false
+  await d.checkConfig()
+  assert.strictEqual(d.data.mounted,true,'hiding a lower inline view retains its existing ad instance')
+  d.properties.allowed=true
+  await d.checkConfig()
+  assert.strictEqual(d._attempted,attempt)
+  assert.strictEqual(d.data.unitId,unitId,'returning to a saved inline view cannot remount the ad')
   const e=component()
   let finish
   client.placement=()=>new Promise(resolve=>{finish=resolve})

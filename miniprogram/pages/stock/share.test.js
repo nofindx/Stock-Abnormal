@@ -70,7 +70,7 @@ async function run() {
   let reads = 0, quotes = 0
   api.getStockDetail = async code => { reads++; return detail(code) }
   api.refreshStockDetail = async code => { quotes++; return detail(code) }
-  require('./index')
+  require('../detail/index')
   const p = page(); p.onLoad({})
   assert.deepStrictEqual(menus[0], ['shareAppMessage', 'shareTimeline'])
   await p.chooseStock({ ts_code: '301313.SZ', name: '凡拓数创' })
@@ -283,7 +283,7 @@ async function run() {
   const markup = fs.readFileSync(path.join(__dirname, 'index.wxml'), 'utf8')
   const shareSection = markup.indexOf('class="stock-share-card card"')
   assert(shareSection > markup.indexOf('class="section simulation-section"'))
-  assert(shareSection < markup.indexOf('class="legal-footer-links"'))
+  assert(shareSection < markup.indexOf('templates/business-footer.wxml'), 'share card stays above the shared footer')
   assert(markup.includes('分享一下') && markup.includes('保存当前股票状态与异动计算结果'))
   assert(markup.includes('stock-share-card card'))
   assert(markup.includes('class="share-actions"'), 'share buttons use the horizontal action row')
@@ -302,7 +302,8 @@ async function run() {
   const privacy = fs.readFileSync(path.join(__dirname, '../privacy/index.wxml'), 'utf8')
   for (const description of ['保存图片', '相册写入', '不读取', '模拟输入信息不上传', '不建立用户画像']) assert(privacy.includes(description))
   const footerCss = fs.readFileSync(path.join(__dirname, '../../app.wxss'), 'utf8')
-  assert(footerCss.includes('margin: 42rpx 0 24rpx;'), 'legal footer spacing stays unchanged')
+  assert(footerCss.includes('.business-footer { margin: 24rpx 0; }'), 'shared footer spacing stays compact')
+  assert(footerCss.includes('color: #4B5563; font-size: 25rpx; font-weight: 400; line-height: 36rpx;'), 'footer name and links use one typography and color')
   console.log('stock share tests passed: current stock cover and empty default simulation, native paths, privacy, warm/cold initialization, races, direct saving, permission refusal, cancel, configuration failures and retry')
 }
 run().catch(e => { console.error(e); process.exitCode = 1 })

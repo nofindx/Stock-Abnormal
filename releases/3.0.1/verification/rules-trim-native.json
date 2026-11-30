@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "environment": "WeChat Developer Tools simulator",
+  "headings": [
+    "偏离值",
+    "计算口径",
+    "新股适用范围",
+    "风险提示"
+  ],
+  "homeFooter": {
+    "nameSize": 13,
+    "dotSize": "16px",
+    "color": "rgb(75, 85, 99)"
+  },
+  "rulesFooter": {
+    "nameSize": 13,
+    "dotSize": "16px",
+    "color": "rgb(75, 85, 99)"
+  },
+  "checks": [
+    "footer separators larger, same gray, aligned single row",
+    "rules first threshold card removed and remaining four cards retained",
+    "homepage threshold table retained"
+  ],
+  "passed": true,
+  "productionWrites": false
+}

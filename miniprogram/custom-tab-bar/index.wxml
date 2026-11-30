@@ -1,4 +1,4 @@
-<view class="tabbar" role="navigation">
+<view wx:if="{{!hide}}" class="tabbar" role="navigation">
   <view
     wx:for="{{list}}"
     wx:key="pagePath"

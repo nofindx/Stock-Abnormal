@@ -340,9 +340,15 @@ const orderedWarnings = presentWarnings([
 ] })
 assert.deepStrictEqual(orderedWarnings.map(item => item.title), ['3 日偏离', '10 日同向', '10 日偏离', '30 日偏离'])
 assert.deepStrictEqual(orderedWarnings.map(item => item.labelTone), ['warning', 'severe', 'severe', 'severe'])
-assert.strictEqual(orderedWarnings[1].currentText, '+1次')
-assert.strictEqual(orderedWarnings[1].currentNumber, '+1')
-assert.strictEqual(orderedWarnings[1].currentUnit, '次')
+assert.strictEqual(orderedWarnings[1].currentText, '1次上涨')
+assert.strictEqual(orderedWarnings[1].currentNumber, '1')
+const downsideCount = presentWarnings([
+  { title: '10 日同向', up: '0', down: '1', exact_count: 1, target: '阈值 4 次' }
+])[0]
+assert.strictEqual(downsideCount.currentText, '1次下跌')
+assert.strictEqual(downsideCount.target, '阈值 4次')
+assert.strictEqual(downsideCount.ringText, '3次')
+assert.strictEqual(orderedWarnings[1].currentUnit, '次上涨')
 const isolatedNextDayRisk = presentWarnings([
   { title: '30 日偏离', value: '+20.00%', downValue: '-5.00%', target: '阈值 +200% / -70%' },
   { title: '10 日偏离', value: '+30.00%', downValue: '-5.00%', target: '阈值 +100% / -50%' }

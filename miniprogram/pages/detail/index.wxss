@@ -1,0 +1,2 @@
+@import "../stock/index.wxss";
+.stock-page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }

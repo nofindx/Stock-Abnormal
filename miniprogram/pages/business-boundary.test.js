@@ -148,7 +148,7 @@ async function run() {
     return delayedStock ? delayedStock.promise : Promise.resolve({ ts_code: code, serial: stockReads, realtimeRefreshAllowed: true })
   }
   api.refreshStockDetail = async code => { stockQuotes++; return { ts_code: code } }
-  const stock = page('./stock/index')
+  const stock = page('./detail/index')
   stock.renderStockDetail = function(detail, monitor, selected, requestId) {
     if (requestId === this.detailRequestId) this.setData({ detail, detailLoading: false })
   }
@@ -181,6 +181,7 @@ async function run() {
   let monitorReads = 0
   api.getMonitor = async () => ({ items: ++monitorReads === 1 ? [{ name: 'expired', riskTone: 'ordinary', days: 0 }] : [] })
   const monitor = page('./monitor/index')
+  monitor.data.type = 'risk'
   monitor.onLoad()
   monitor.onShow()
   await tick()

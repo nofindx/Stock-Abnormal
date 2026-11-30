@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "change": "点击搜索区外收起候选，保留query，重新focus继续检索；隔离blur/tap、取消防抖及迟到响应；正常模拟输入不误关键盘",
+  "verification": {
+    "frontendFiles": 23,
+    "frontendFailed": 0,
+    "evidence": "search-frontend-tests.txt",
+    "compile": {
+      "wxml": {
+        "files": 18,
+        "exitCode": 0
+      },
+      "wxss": {
+        "files": 16,
+        "exitCode": 0
+      }
+    },
+    "native": "search-dismiss-native.json",
+    "nativePassed": true,
+    "runtime": "search-runtime-manifest.json"
+  },
+  "truevis": "truevis-readonly-20261130.json",
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false,
+  "productionWrites": false
+}

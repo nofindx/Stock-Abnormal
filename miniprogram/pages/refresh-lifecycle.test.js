@@ -57,7 +57,7 @@ async function run() {
   const result = code => ({ ts_code: code, realtimeRefreshAllowed: true, monitoringFacts: [] })
   api.getStockDetail = async code => { stockReads++; return result(code) }
   api.refreshStockDetail = async code => { stockQuotes++; return result(code) }
-  const stock = page('./stock/index')
+  const stock = page('./detail/index')
   stock.renderStockDetail = function(detail) { this.setData({ detail, detailLoading: false, simulationReady: true }) }
   stock.onLoad({})
   await stock.chooseStock({ ts_code: '002724.SZ', name: '海洋王' })
@@ -81,7 +81,7 @@ async function run() {
     options.onS1({ ...result(code), currentPrice: '12.34', monitoringFacts: [{ sourceId: 'new-fact' }] })
     return new Promise(resolve => { finishStock = resolve })
   }
-  const progressingStock = page('./stock/index')
+  const progressingStock = page('./detail/index')
   progressingStock.data.selected = { ts_code: '002724.SZ', name: '海洋王' }
   progressingStock.detailRequestId = 1
   progressingStock.renderStockDetail = stock.renderStockDetail

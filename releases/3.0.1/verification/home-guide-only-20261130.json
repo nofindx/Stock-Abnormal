@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "change": "撤回重点监控和异动预测的新增规则说明标签与卡片，仅保留首页说明卡；恢复默认风险提示和当日预测，原页脚规则文档保留",
+  "tests": {
+    "frontend": {
+      "files": 20,
+      "result": "pass",
+      "evidence": "home-guide-only-frontend-tests.txt"
+    },
+    "wxmlCompile": {
+      "files": 10,
+      "result": "pass"
+    },
+    "wxssCompile": {
+      "files": 9,
+      "result": "pass"
+    },
+    "nativeTargeted": {
+      "result": "pass",
+      "evidence": "home-guide-only-native.json"
+    },
+    "businessBoundary": {
+      "result": "pass",
+      "evidence": "home-guide-only-temporal-tests.json"
+    }
+  },
+  "sourceSha256": {
+    "miniprogram/pages/monitor/index.js": "8d62a4e04d128ebda0827c5db13ee88acec1810adf0432a7da7c9efeb331d627",
+    "miniprogram/pages/monitor/index.wxml": "594b665496120d1097c2c31000f96114ca97e506d4bc2ef00e010e140bceef9c",
+    "miniprogram/pages/monitor/index.wxss": "004070dce2f6d91db857ab7fd6478c111faa0b2be3acd3860df2cf5c935a6dac",
+    "miniprogram/pages/monitor/index.test.js": "4b37a5724da400660685c7559c4f7fcad35a840dec73248c553b2a11820ee56c",
+    "miniprogram/pages/prediction/index.js": "a56f7fdb5245b55f01b699382cdb16cad7d7f135219713c7b88ac84fa2364b70",
+    "miniprogram/pages/prediction/index.wxml": "4d18be3f4aa1a6125ec982c63446dcd5617788cad57f28f78e65c3d01f210ca5",
+    "miniprogram/pages/prediction/index.wxss": "d889c54d97e16354b562afc8a6a604ca43850698f9d42fd5e721e72b9bb27454",
+    "miniprogram/pages/prediction/scope-cache.test.js": "e6293e0ac6b2469db0fc39bddde51adc895cc155eb92ec523b8fed2227536296",
+    "miniprogram/pages/rules/index.wxml": "cb2953dd57feead4c3591076ef9eb01fa0fa1ed725b2a0402e052a548fd4bf9a",
+    "miniprogram/pages/refresh-lifecycle.test.js": "937e424a6aa36a17ab82c3960b17601b9bd4f34e5446f016e0def93f010d0b66",
+    "miniprogram/pages/stock/watchlist-native.check.js": "8113ce38d09c72566073df176b2270ea335adb136a1b6557bf3d8fde724b2f7e",
+    "miniprogram/styles/guide-brand.wxss": "1b7cb1baa73e46ddcfdd60fd5d13dd54cbc1e3aebb22142ea65291f0afae9412"
+  },
+  "removedFiles": [
+    "miniprogram/pages/rules/deviation-value.wxml",
+    "miniprogram/pages/rules/calculation-policy.wxml",
+    "miniprogram/pages/rules/deviation-formula.wxml",
+    "miniprogram/pages/rules/calculation-copy.wxml",
+    "miniprogram/pages/prediction/rules-native.check.js"
+  ],
+  "backendChanged": false,
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false,
+  "productionWrites": false
+}

@@ -49,7 +49,7 @@ MONITOR_PERIOD_TRADING_DAYS = {
 MONITOR_WINDOW_TRADING_DAYS = MONITOR_PERIOD_TRADING_DAYS
 # 公告分类口径变化时，启动任务主动重采一次当前快照；避免必须等到次日
 # 00:00 才让修复后的北交所严重异动进入重点监控。
-MONITOR_RULE_VERSION = "20261124-product-policy-v35"
+MONITOR_RULE_VERSION = "20261129-product-policy-v36"
 
 # 只有官方披露平台上的发行人/交易所事实，才有资格改变行情累计基线。
 # 可读正文优先；普通异动正文短时不可读时，官方标题只能作为待行情核验
@@ -683,9 +683,9 @@ class OfficialMonitorService:
     def _ordinary_event_direction(body: str) -> str:
         """Extract direction only when the ordinary notice states it explicitly."""
         text = re.sub(r"\s+", "", str(body or ""))
-        if re.search(r"(?<!涨)(?:累计)?跌幅偏离值|偏离值累计下跌|累计下跌幅度", text):
+        if re.search(r"(?<!涨)跌幅(?:累计|累积)?偏离值|偏离值累计下跌|累计下跌幅度", text):
             return "down"
-        if re.search(r"(?:累计)?涨幅偏离值|偏离值累计上涨|累计上涨幅度", text):
+        if re.search(r"涨幅(?:累计|累积)?偏离值|偏离值累计上涨|累计上涨幅度", text):
             return "up"
         return ""
 
@@ -815,7 +815,7 @@ class OfficialMonitorService:
 
     @staticmethod
     def _event_end_date(announcement_date: str, body: str) -> str:
-        """从严重异动正文提取不晚于公告日的最后事实交易日。"""
+        """从异动正文提取不晚于公告日的最后事实交易日。"""
 
         if not body or not announcement_date:
             return ""
@@ -841,7 +841,8 @@ class OfficialMonitorService:
         # in parentheses, frequently abbreviating the repeated year/month.
         fragments = []
         fragments.extend(m.group(1) for m in re.finditer(r"连续\d+个交易日(?:内)?[（(]([^）)]{1,180})[）)]", text))
-        fragments.extend(m.group(1) for m in re.finditer(r"(?:于|自|在)([^。；;]{1,180}?)连续\d+个交易日", text))
+        fragments.extend(m.group(1) for m in re.finditer(r"(?:于|自|在)([^。；;]{1,180}?)连续\d+个交易日", text)
+                         if not m.group(1).endswith(("起", "以来")))
         for fragment in fragments:
             year, month = int(announcement_date[:4]), None
             for match in re.finditer(r"(?:(20\d{2})年)?(?:(\d{1,2})月)?(\d{1,2})日", fragment):
@@ -874,7 +875,7 @@ class OfficialMonitorService:
         # Severe-abnormality announcements commonly say "自 YYYY年M月D日以来
         # 连续 N 个交易日" without spelling out the last date. The fact was
         # confirmed at the announcement close, so monitoring begins next session.
-        if re.search(
+        if not candidates and re.search(
             r"(?:自|从)?(?:20\d{2}年)?\d{1,2}月\d{1,2}日(?:以来|起).{0,24}?连续\d+个交易日",
             text,
         ):

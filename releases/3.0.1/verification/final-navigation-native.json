@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-30",
+  "environment": "WeChat Developer Tools simulator",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "checks": [
+    "HOME: 原首页卡片保留；Logo/名称 · 重点监控 · 异动预测同一行、同字号/字重/灰色",
+    "MENU/MY: 三个原生主页面无返回键；仅首页业务入口；同大三图标、双协议去重、版本/反馈正常；协议无侧滑/叠层",
+    "WATCH/DETAIL: 8只/触点管理保持；首页卡片进入无动画详情，文档往返保留输入，返回恢复自选",
+    "MONITOR: 二级列表→详情→实际来源，无动画逐层返回保留筛选/列表、无叠层，再返回首页",
+    "PREDICTION: 二级列表→详情→实际来源，无动画逐层返回保留筛选/列表、无叠层，再返回首页",
+    "SHARE/MENU: 冷分享补首页底栈并恢复默认输入；二级页主菜单切换清理原栈"
+  ],
+  "geometry": [
+    {
+      "page": "watchlist",
+      "cardHeightRpx": 119.23076923076923,
+      "infoHeightRpx": 46.15384615384615,
+      "gapRpx": 9.615384615384615
+    },
+    {
+      "page": "monitor",
+      "cardHeightRpx": 119.23076923076923,
+      "infoHeightRpx": 46.15384615384615,
+      "gapRpx": 9.615384615384615
+    },
+    {
+      "page": "prediction",
+      "cardHeightRpx": 119.23076923076923,
+      "infoHeightRpx": 46.15384615384615,
+      "gapRpx": 9.615384615384615
+    }
+  ],
+  "passed": true,
+  "productionWrites": false,
+  "notes": [
+    "反馈仅核验原生入口，不代提交；真实发送由用户操作。"
+  ]
+}

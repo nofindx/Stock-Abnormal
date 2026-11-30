@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "scope": "重点监控新增默认规则说明标签；首页与监控复用Logo和名称；说明卡替换行情引导为公告监管规则说明",
+  "tabs": [
+    "规则说明",
+    "风险提示",
+    "严重异动",
+    "退市整理"
+  ],
+  "defaultTab": "rules",
+  "dataPolicy": "规则说明为静态视图，原首次后台监控读取不阻塞说明；切分类复用同一快照，返回保留当前分类",
+  "tests": {
+    "frontendFiles": 20,
+    "frontendPassed": true,
+    "temporalPolicy": "pass",
+    "wxml": "pass",
+    "wxss": "pass",
+    "nativePassed": true,
+    "screenshot": "design/3.0.1/shots/native-monitor-rules.png"
+  },
+  "backendChanged": false,
+  "uploaded": false,
+  "deployed": false
+}

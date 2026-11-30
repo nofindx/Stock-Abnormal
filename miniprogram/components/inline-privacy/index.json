@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "official-ad": "/components/official-ad/index",
+    "main-navigation": "/custom-tab-bar/index"
+  }
+}

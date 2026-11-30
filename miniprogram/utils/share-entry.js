@@ -1,5 +1,5 @@
 // Share URLs identify a stock only. Inputs, grants and API read tokens never travel in URLs.
-const STOCK_PAGE = 'pages/stock/index'
+const STOCK_PAGE = 'pages/detail/index'
 function stockCode(value) {
   const code = String(value || '').toUpperCase()
   return /^\d{6}\.(SH|SZ|BJ)$/.test(code) ? code : ''

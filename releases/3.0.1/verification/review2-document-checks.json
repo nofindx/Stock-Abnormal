@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-30",
+  "timezone": "America/Los_Angeles",
+  "documents": 10,
+  "passed": true,
+  "checks": [
+    "Five canonical document headers match frontend/backend release metadata",
+    "Quote table acceptance/rejection boundary matches runtime constant60s",
+    "All local Markdown targets exist",
+    "All JSON fenced examples parse",
+    "No current five-document header version drift"
+  ],
+  "brokenLinks": [],
+  "invalidJsonExamples": [],
+  "runtimeQuoteTolerance": 60
+}

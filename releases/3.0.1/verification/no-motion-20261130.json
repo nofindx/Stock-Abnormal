@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "change": "全部二级视图无侧滑切换；修复重点监控及异动预测进入详情时下层画面透出的共用问题",
+  "rootCause": "hidden设置在隔离自定义组件上，业务onHide已执行但内部渲染树仍可见；详情留白透出下层列表",
+  "fix": [
+    "外层原生view独占显示：当前层display:block，下层display:none且真实宽高为0",
+    "每层不透明背景；保留来源控制器、筛选、名单及模拟输入；逐层返回时恢复",
+    "零时长page-container和微信样式自定义返回；常规二级进入/返回不走原生侧滑路由",
+    "统一活动层生命周期、下拉和分享委托；关闭清理，旧URL兼容；广告隐藏保留实例"
+  ],
+  "verification": {
+    "frontend": {
+      "files": 22,
+      "failed": 0,
+      "evidence": "no-motion-frontend-tests.txt"
+    },
+    "compile": {
+      "wxml": {
+        "files": 18,
+        "exitCode": 0
+      },
+      "wxss": {
+        "files": 16,
+        "exitCode": 0
+      }
+    },
+    "native": {
+      "passed": true,
+      "evidence": "no-motion-native.json",
+      "checks": [
+        "首页→详情→协议→详情→首页",
+        "首页→监控→详情→监控→首页",
+        "首页→预测→详情→预测→首页",
+        "我的→双协议→我的",
+        "各层唯一可见、下层布局0、不改变原生单根栈",
+        "新旧冷分享默认输入、主菜单清空二级栈"
+      ]
+    },
+    "utc": "no-motion-temporal.txt",
+    "diffCheck": "pass",
+    "runtimeManifest": "no-motion-runtime-manifest.json"
+  },
+  "limits": [
+    "本地微信开发者工具模拟器验证，未代替真机触摸/系统硬件返回、真实分享与保存验收",
+    "未提交、推送、上传、部署或修改生产数据"
+  ],
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false
+}

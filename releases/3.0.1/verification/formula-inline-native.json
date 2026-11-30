@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "environment": "WeChat Developer Tools simulator",
+  "title": "偏离值计算公式",
+  "numerators": [
+    "证券期末收盘价",
+    "对应指数期末点数"
+  ],
+  "denominators": [
+    "证券期初前收盘价",
+    "对应指数期初点数"
+  ],
+  "fractions": [
+    {
+      "left": 97.390625,
+      "top": 73,
+      "width": 92,
+      "height": 39
+    },
+    {
+      "left": 202.390625,
+      "top": 73,
+      "width": 92,
+      "height": 39
+    }
+  ],
+  "bounds": {
+    "left": 22,
+    "top": 73,
+    "width": 346,
+    "height": 39
+  },
+  "checks": [
+    "single row vertical fractions fit inside card",
+    "corresponding index named in numerator and denominator",
+    "formula note removed",
+    "equivalent factored expression retains division"
+  ],
+  "passed": true,
+  "productionWrites": false
+}

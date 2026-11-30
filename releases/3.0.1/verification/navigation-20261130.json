@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "scope": "Local3.0.1 navigation, shared footer and ordinary3-day trigger presentation",
+  "changes": [
+    "Three native tab roots: Home, Rules, My; no Back arrow on primary pages",
+    "All secondary stock/list/protocol pages use native navigation and Back to their real source",
+    "Every page reuses the same bottom menu and inline gray brand/monitor/prediction footer",
+    "My shows same-source runtime version, separate protocols, native WeChat feedback",
+    "3-day ordinary-only touch is risk, not trigger; upward prediction eligibility applies; regulatory fact takes precedence",
+    "New/legacy cold share entries establish Home below native stock detail; no inputs or access grants in URLs"
+  ],
+  "tests": {
+    "frontend": {
+      "files": 21,
+      "result": "pass",
+      "evidence": "navigation-frontend-tests.txt"
+    },
+    "compiler": {
+      "wxml": {
+        "files": 13,
+        "exitCode": 0
+      },
+      "wxss": {
+        "files": 11,
+        "exitCode": 0
+      }
+    },
+    "native": {
+      "result": "pass",
+      "evidence": "navigation-native.json"
+    },
+    "businessBoundary": {
+      "result": "pass",
+      "evidence": "navigation-temporal.json"
+    }
+  },
+  "sourceSha256": {
+    "miniprogram/app.js": "00d06bc4f0bbfde5d13199931433f26c2f98adff7507f502d33817c662f67468",
+    "miniprogram/app.json": "294fa215014323dbe402917642e6c742d982dcae0c809b88380febfc4ab58e70",
+    "miniprogram/app.wxss": "d35b13f0945df898232a9f5091df23b40facd0dc61abff881239956f58a4ddd8",
+    "miniprogram/custom-tab-bar/index.js": "373d69477c152678c75315977d5d5dbe6a3118e7ad60c33e27617e93fda9b9be",
+    "miniprogram/custom-tab-bar/index.wxml": "6512a177c07655a92afb6e0330a34c710e77e0cbf051301513194b0d508f0ac2",
+    "miniprogram/utils/page-navigation.js": "2031088174fde9994570b25ed19c1c689f5a54a7fa2ca3e2043537972c38e770",
+    "miniprogram/utils/stock-navigation.js": "a9936f567442353a4e6375f99b88e678a0efce4ada426a47a796bcfeb88b1098",
+    "miniprogram/utils/document-navigation.js": "ace7f1312ad45e69e73feeedca48700551dc386c68ddeb1787c3c67b77d77407",
+    "miniprogram/utils/share-entry.js": "79fb108d6e37051c76ed1924444444101918d16b8960988ab1509e5fc2d13cbb",
+    "miniprogram/utils/watchlist.js": "ca13046835cf780c7e31c3ac28ed3734cd3cb12f84b57bf19867f9a2aa247341",
+    "miniprogram/templates/business-footer.wxml": "12ad1a088ccc515aa09476c27ce9285165adf5f936334c92cd82dad1bc49cb10",
+    "miniprogram/pages/stock/controller.js": "c7229bab464604c4f787cef1fd8cb9ef262bdf796c7956daee8b84f910ca9543",
+    "miniprogram/pages/stock/index.wxml": "65e668009cde958155ec2fbac203baa2dca5ed5aeed15d39c90847b268c418b8",
+    "miniprogram/pages/stock/index.wxss": "e1c428db8ed4063238e19f3bb8e6e1f52ae5d010980b446afadc7bbc43ff2fbf",
+    "miniprogram/pages/rules/index.js": "71dfb4f1f650875fb35e5f139c85eee080419bea7ab37d5fd095aba451d00da5",
+    "miniprogram/pages/rules/index.json": "7090dd0bc1a30cafd55b79c785da259a178d70f6487dd7eb30920f877e35f5fb",
+    "miniprogram/pages/rules/index.wxml": "1cfa3c29bd7746e156d29807174e9be5018a904ef7f3b12c42c3cf9ed9344c26",
+    "miniprogram/pages/my/index.js": "8c67e74a18b2d1e705b887be8f15dac99c8e64d867f39c79f4b32b446059110b",
+    "miniprogram/pages/my/index.json": "580ca9126040130a94f0c59bec75ad6c7f80b97440e18ab6151bce0a761c9ec4",
+    "miniprogram/pages/my/index.wxml": "ee7823f27f143a2d226b47fa8e7b8c5e59bee1b342725421e449de5efc858975",
+    "miniprogram/pages/my/index.wxss": "d03888901936b8da154454817572f656124f52883052e3f3f5f5abbc4272495e",
+    "miniprogram/pages/privacy/index.js": "fa7b4dc19a309614c8b1e3ce39695d0fa4d33d1f70ce8a56fca72363cf9771be",
+    "miniprogram/pages/privacy/index.json": "156f6871e2e8bf16ce650fd1f96cb933a1b3df0f3366ec0d3c7969b9211d5ae3",
+    "miniprogram/pages/privacy/index.wxml": "c05e33fde18ea2de965d4be1cfd91f81aca0d3903a8a92b5c81586a261112927",
+    "miniprogram/pages/detail/index.js": "ebf7df74da572ec2673ce3b3b627eadadd2e70f002ed2cdc01929a1a00659043",
+    "miniprogram/pages/detail/index.json": "cc55a2e1c03188e6f11d3e18c207d7e01db4694c120f034efb4b13404ec685fb",
+    "miniprogram/pages/detail/index.wxml": "8d885a1337d6f73e2f2057511cc608bf5527f32cbf0a6b42198d8b0118dbe209",
+    "miniprogram/pages/detail/index.wxss": "43723cc9f9fb052b85df68cf0a64cb0bdade1011567ab9867837d4e9a7efd564",
+    "miniprogram/pages/navigation-contract.test.js": "f302fe5404605e3a4d91297908a488080ba7492250842da4751a3d1675f3f3ad",
+    "miniprogram/pages/stock/watchlist-native.check.js": "93df3e4b68b0bf7af1107835b1e845e4258b1739cdf5ff520e76c8336dc52a46"
+  },
+  "limitations": [
+    "WeChat feedback submission, real-device gestures and production deployment are not claimed by local simulator checks.",
+    "Backend unchanged in this navigation increment; existing3.0.1 announcement parserv36 changes remain local and pending deployment."
+  ],
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false,
+  "productionWrites": false
+}

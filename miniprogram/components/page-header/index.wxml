@@ -1,0 +1,6 @@
+<view class="page-header" style="padding-top:{{statusHeight}}px;">
+  <view class="page-header-row" style="height:{{barHeight}}px;">
+    <view wx:if="{{back}}" class="page-header-back" hover-class="page-header-back-pressed" bindtap="back" aria-role="button" aria-label="返回上一页"><view class="page-header-arrow" /></view>
+    <text class="page-header-title">{{title}}</text>
+  </view>
+</view>

@@ -1,0 +1,191 @@
+{
+  "date": "2026-11-30",
+  "timezone": "America/Los_Angeles",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "scope": "第二轮：逐份PRD、架构/开发、测试、运维与上线清单复核；重跑本地自动化与微信模拟器；只读检查旧生产服务",
+  "status": "local-document-and-functional-review-passed; device/delivery/performance acceptance not complete",
+  "findingsFixed": [
+    {
+      "id": "REVIEW2-001",
+      "type": "frontend bug",
+      "problem": "保留的搜索文字阻断可见自选列表跨日/阶段重读和下拉刷新",
+      "reproduction": "新增回归在旧代码失败，跨日S1 reads实际5、期望6；修正后单测及真实小程序下拉通过",
+      "fix": "checkTimeBoundary/onPullDownRefresh按是否选中详情选择分支，不按query空值；保留检索词，边界仍只读S1",
+      "files": [
+        "miniprogram/pages/stock/controller.js",
+        "miniprogram/pages/stock/watchlist.test.js",
+        "miniprogram/pages/stock/watchlist-native.check.js"
+      ]
+    },
+    {
+      "id": "REVIEW2-002",
+      "type": "documentation drift",
+      "problem": "测试表仍写300/301秒，正文及运行只有60秒配对",
+      "fix": "测试矩阵改为0/59/60允许、61以上拒绝；文档检查从实际MAX_QUOTE_SKEW_SECONDS核对"
+    },
+    {
+      "id": "REVIEW2-003",
+      "type": "documentation contract",
+      "problem": "普通公告windowDays固定3、未决计次明细及缺基线行为写旧",
+      "fix": "使用公告实际2/3日窗口；区分已知/未决计次；已知证券缺基线仍返回状态卡；修正isST大小写和行情时间字段位置"
+    },
+    {
+      "id": "REVIEW2-004",
+      "type": "documentation lifecycle",
+      "problem": "开发§5.2仍把详情关闭写成清空所有内存，与§7共享缓存矛盾",
+      "fix": "列表按实例、行情共享进程缓存、模拟/许可关闭即清；缓存命中不重复自动S2"
+    },
+    {
+      "id": "REVIEW2-005",
+      "type": "documentation release",
+      "problem": "操作手册仍指示后续用2.0.6包提审，审核说明仍是2.0.7界面",
+      "fix": "当前流程/更新说明改为3.0.1，旧回执归档；五份标题统一源己异动阈值助手；消除重复停复牌来源条目"
+    }
+  ],
+  "tests": {
+    "frontend": {
+      "files": 23,
+      "failed": 0,
+      "evidence": "review2-frontend-tests.txt"
+    },
+    "backend": {
+      "run": 502,
+      "passed": 501,
+      "skipped": 1,
+      "failed": 0,
+      "evidence": "review2-backend-tests.txt",
+      "skipReason": "previously cancelled isolated MySQL recovery drill"
+    },
+    "compile": {
+      "jsSyntax": {
+        "files": 62,
+        "exitCode": 0
+      },
+      "wxml": {
+        "files": 18,
+        "exitCode": 0
+      },
+      "wxss": {
+        "files": 16,
+        "exitCode": 0
+      },
+      "json": {
+        "files": 19,
+        "exitCode": 0
+      }
+    },
+    "documentation": {
+      "date": "2026-11-30",
+      "timezone": "America/Los_Angeles",
+      "documents": 10,
+      "passed": true,
+      "checks": [
+        "Five canonical document headers match frontend/backend release metadata",
+        "Quote table acceptance/rejection boundary matches runtime constant60s",
+        "All local Markdown targets exist",
+        "All JSON fenced examples parse",
+        "No current five-document header version drift"
+      ],
+      "brokenLinks": [],
+      "invalidJsonExamples": [],
+      "runtimeQuoteTolerance": 60
+    },
+    "native": {
+      "navigation": "review2-navigation-native.json",
+      "search": "review2-search-native.json",
+      "shareSaveAndSystemLeave": "review2-sharing-native.json",
+      "passed": true,
+      "sdk": "3.17.3",
+      "albumApiMocked": true
+    },
+    "utc": "review2-temporal.txt",
+    "localSimulatedConcurrency": "review2-low-resource.json"
+  },
+  "productionReadonly": {
+    "evidence": "review2-production-readonly.json",
+    "release": {
+      "releaseId": "20261128.1",
+      "miniProgramVersion": "2.0.7",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "checks": {
+      "mysql": true,
+      "redis": true,
+      "sourceGate": "pass",
+      "search": true,
+      "pdf": true,
+      "predictions": {
+        "today": {
+          "targetTradeDate": "20261130",
+          "items": 4,
+          "dataUnavailable": false,
+          "dataStage": "formal",
+          "ruleVersion": null,
+          "nextDayAvailable": true
+        },
+        "next": {
+          "targetTradeDate": "20261201",
+          "items": 6,
+          "dataUnavailable": false,
+          "dataStage": "formal",
+          "ruleVersion": null,
+          "nextDayAvailable": true
+        }
+      }
+    }
+  },
+  "performance": {
+    "status": "not accepted as device3s target",
+    "sequentialGetMs": [
+      {
+        "endpoint": "prediction_today",
+        "ms": 2733.3,
+        "code": 0,
+        "targetDate": "20261130"
+      },
+      {
+        "endpoint": "stock_xinhua",
+        "ms": 2436,
+        "code": 0,
+        "targetDate": "20261130"
+      }
+    ],
+    "parallelGetMs": {
+      "today": 4138.8,
+      "next": 4828.9
+    },
+    "limits": "Old production2.0.7 HTTP GET samples only; includes >3s observations; not 3.0.1 device S1→S2 timing or capacity acceptance"
+  },
+  "synchronization": {
+    "localDocsAndCode": true,
+    "frontendBackendRelease": true,
+    "devtools": true,
+    "git": {
+      "branch": "codex/watchlist-3.0.1",
+      "head": "076f61e82682df06fcfb731d25810fc9dd1af57c",
+      "frozen207": "17a85bc3641576192f0c946ba42051fa5296c4ed",
+      "candidateCommitted": false,
+      "candidatePushed": false
+    },
+    "candidateUploaded": false,
+    "candidateDeployed": false,
+    "candidateSubmitted": false,
+    "runtimeManifest": "review2-runtime-manifest.json"
+  },
+  "remaining": [
+    "physical mobile Chinese IME/hardware return/real friend share and album save",
+    "candidate commit/push,existing cloud deployment and mini-program upload when authorized",
+    "backendv36 deploy/reparse and verify Truevis pending direction/count in production",
+    "real device performance against2s/3s target; retain slow samples"
+  ],
+  "productionWrites": false,
+  "notes": [
+    "No new market rule,API,schema,Redis key or production rebuild",
+    "Cancelled infrastructure drills are not reinstated",
+    "Prior final-series evidence remains historical;review2 reflects current source"
+  ]
+}

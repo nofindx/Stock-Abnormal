@@ -1,10 +1,10 @@
-.prediction-page { padding-top: 24rpx; padding-bottom: 220rpx; }
+.prediction-page { padding-top: 24rpx; padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .next-day-notice { position: fixed; z-index: 100; top: 50%; left: 50%; display: flex; width: 400rpx; max-width: calc(100vw - 80rpx); box-sizing: border-box; flex-direction: column; align-items: center; justify-content: center; padding: 24rpx 28rpx; border-radius: 14rpx; background: #59595B; color: #FFFFFF; font-size: 28rpx; line-height: 46rpx; text-align: center; transform: translate(-50%, -50%); }
 .prediction-page .page-header { display: none; }
 .prediction-page .segmented { height: 60rpx; align-items: center; margin-top: 12rpx; }
-.prediction-snapshot-row { position: relative; display: flex; width: 100%; height: 48rpx; min-height: 48rpx; align-items: center; justify-content: space-between; gap: 12rpx; margin-top: 22rpx; padding-right: 0; box-sizing: border-box; }
-.prediction-snapshot-row .snapshot-summary { display: flex; min-width: 0; width: auto; max-width: none; flex: 1; align-items: baseline; gap: 10rpx; color: #6B7280; font-size: 22rpx; line-height: 30rpx; white-space: nowrap; overflow: hidden; }
-.prediction-snapshot-row .snapshot-count { color: #1A1A1A; font-size: 28rpx; font-weight: 700; font-variant-numeric: tabular-nums; }
+.prediction-snapshot-row { position: relative; display: flex; width: 100%; height: 48rpx; min-height: 48rpx; align-items: center; justify-content: space-between; gap: 12rpx; margin-top: 12rpx; padding-right: 0; box-sizing: border-box; }
+.prediction-snapshot-row .snapshot-summary { display: flex; min-width: 0; width: auto; max-width: none; flex: 1; align-items: baseline; gap: 12rpx; color: #6B7280; font-size: 22rpx; font-weight: 400; line-height: 30rpx; white-space: nowrap; overflow: hidden; }
+.prediction-snapshot-row .snapshot-count { color: #6B7280; font-size: 22rpx; font-weight: 400; font-variant-numeric: tabular-nums; }
 .prediction-snapshot-row .snapshot-dot { color: #636366; }
 .prediction-snapshot-row .snapshot-pending { color: #636366; }
 .prediction-page .snapshot-refresh { display: flex; width: 48rpx; height: 48rpx; flex: 0 0 48rpx; align-items: center; justify-content: center; margin-left: auto; border: 1rpx solid #B9D6F2; border-radius: 9rpx; background: #EAF3FC; color: #185A96; box-sizing: border-box; }
@@ -46,12 +46,15 @@
 .prediction-page .segment-disabled { color: #4B5158; opacity: 1; }
 .notice { display: none; }
 .summary, .list-head, .title-row { display: none; }
-.prediction-list { overflow: visible; margin-top: 24rpx; border: 0; background: transparent; }
+.prediction-list { overflow: visible; margin-top: 12rpx; border: 0; background: transparent; }
 .prediction-page .loading-state, .prediction-page .error-state { margin-top: 14rpx; padding: 34rpx 24rpx; color: #636366; text-align: center; }
 .prediction-page .error-state { color: #C83A36; }
 .prediction-row {
-  margin-top: 12rpx;
-  padding: 18rpx;
+  display: flex;
+  height: 120rpx;
+  flex-direction: column;
+  margin-top: 10rpx;
+  padding: 10rpx 18rpx;
   border: 1rpx solid #EBEDF0;
   border-radius: 14rpx;
   background: #FFFFFF;
@@ -60,12 +63,12 @@
 .prediction-row-triggered { border-color: #E9A6A1; background: #FFF1F0; }
 .prediction-alert { display: none; }
 .prediction-row:first-child { margin-top: 0; }
-.prediction-top { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.prediction-top { display: flex; flex: 0 0 40rpx; align-items: center; justify-content: space-between; gap: 12rpx; }
 .prediction-stock { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: flex-start; gap: 4rpx; overflow: hidden; }
 .prediction-page .stock-line { display: flex; min-width: 0; align-items: baseline; gap: 12rpx; overflow: hidden; }
 .quote-label { color: #636366; font-size: 18rpx; }
 .scope-mark { flex: 0 0 auto; padding: 4rpx 9rpx; border-radius: 7rpx; background: #F2F2F7; color: #636366; font-size: 19rpx; }
-.prediction-page .stock-name { min-width: 0; overflow: hidden; color: #1A1A1A; font-size: 30rpx; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.prediction-page .stock-name { min-width: 0; overflow: hidden; color: #1A1A1A; font-size: 30rpx; font-weight: 600; line-height: 40rpx; text-overflow: ellipsis; white-space: nowrap; }
 .prediction-page .stock-meta { flex: 0 0 auto; margin-left: 0; color: #6B7280; font-size: 20rpx; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .prediction-quote, .trigger-field { display: flex; flex: 0 0 192rpx; width: 192rpx; align-items: center; white-space: nowrap; }
 .prediction-metric-control { position: relative; left: -10rpx; flex-basis: 202rpx; width: 202rpx; }
@@ -76,12 +79,13 @@
 .badge-today { background: #F2F2F7; color: #636366; }
 .prediction-middle {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
   gap: 8rpx;
-  min-height: 44rpx;
-  margin-top: 12rpx;
-  padding-top: 12rpx;
+  min-height: 0;
+  margin-top: 6rpx;
+  padding-top: 6rpx;
   border-top: 1rpx solid #F2F2F7;
 }
 .deviation-field { display: flex; min-width: 0; flex: 1; align-items: center; justify-content: flex-start; gap: 12rpx; overflow: hidden; white-space: nowrap; }

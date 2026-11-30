@@ -45,6 +45,10 @@ function boot(envVersion) {
   assert.strictEqual(definition.globalData.pendingStock.fromShare, true)
   assert.strictEqual(definition.globalData.pendingStock.inputRows, undefined)
   definition.globalData.pendingStock = null
+  definition.onShow({ path: 'pages/detail/index', query: { from: 'stock_share', ts_code: '600825.SH', stock: 'do not copy' } })
+  assert.strictEqual(definition.globalData.pendingStock.ts_code, '600825.SH', 'warm timeline entry also resets a native detail route')
+  assert.strictEqual(definition.globalData.pendingStock.stock, undefined)
+  definition.globalData.pendingStock = null
   definition.onShow({ path: 'pages/stock/index', query: { ts_code: '301313.SZ' } })
   assert.strictEqual(definition.globalData.pendingStock, null, 'ordinary foreground must not initialize shared state')
   definition.onShow({ path: 'pages/stock/index', query: { from: 'stock_share', ts_code: '../invalid' } })

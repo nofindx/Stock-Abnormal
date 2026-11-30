@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "change": "异动预测增加默认规则说明标签，复用现有规则页的偏离值与计算口径完整内容；当日/次日API、缓存与授权沿用",
+  "tests": {
+    "frontend": {
+      "files": 20,
+      "result": "pass",
+      "evidence": "prediction-rules-frontend-tests.txt"
+    },
+    "wxmlCompile": {
+      "files": 12,
+      "result": "pass"
+    },
+    "wxssCompile": {
+      "files": 9,
+      "result": "pass"
+    },
+    "nativeSimulator": {
+      "result": "pass",
+      "evidence": "prediction-rules-native.json"
+    },
+    "businessBoundary": {
+      "result": "pass",
+      "evidence": "prediction-rules-temporal-tests.json"
+    }
+  },
+  "notes": [
+    "原生对比排除独立广告配置请求，仅验证标签切换不增加业务GET或S2。",
+    "本轮未改后端，未重跑既有后端全量回归；不将模拟器结果当作真机或发布验收。"
+  ],
+  "sourceSha256": {
+    "miniprogram/pages/prediction/index.js": "eaae395bb662248c3f4d33efdde90edfb27bd01331de4c1c87c3d851373c77f2",
+    "miniprogram/pages/prediction/index.wxml": "4e6b59b1b1fc3abacc0658ab3fb60ddb726f208a974ce60f76ed11c44799a6b9",
+    "miniprogram/pages/prediction/index.wxss": "44efc171594ca2228d1d4f479aed11fe81288a161c59d0f29f0c524db5e83634",
+    "miniprogram/pages/prediction/scope-cache.test.js": "dc5d2ba281ab66c48a6be53eec56358cafdf36600c3a1b496c16b87fce4fe99c",
+    "miniprogram/pages/prediction/rules-native.check.js": "fd521f1b04fef120f5f3b2acd5bcd0b6b3749e166b75e6daeed597a2047e2838",
+    "miniprogram/pages/rules/index.wxml": "28d419bc041142df83670798040082feb3a9223fc6ac9433496bc3e37c53df5e",
+    "miniprogram/pages/rules/deviation-value.wxml": "ddfead5c6b5ca7913c6f3adfdc421fd6e30e5c6d2a7387df58b92cf11f6f7d40",
+    "miniprogram/pages/rules/calculation-policy.wxml": "92193768a9135d2e51bee9a9cc0c1390a0d4b3d00e829dc9f7d8fe5ff51779ca",
+    "miniprogram/pages/refresh-lifecycle.test.js": "2b7d02c5e1286c16823dc256a6ce8ed355ba00b805d6b009b1919f7a15067dba",
+    "miniprogram/pages/stock/watchlist-native.check.js": "c0e54e25c1ea9fad84a8f2259315072de486efcad3a7f87603197e54920704ed",
+    "miniprogram/pages/temporal-policy.check.js": "32bf24bb816802d5ca2bbcd5677aaf5efa4d4331d76446eb6eb6b1c90e4195b6"
+  },
+  "backendChanged": false,
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false,
+  "productionWrites": false
+}

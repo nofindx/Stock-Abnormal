@@ -4,6 +4,8 @@
   "navigationBarTextStyle": "black",
   "enablePullDownRefresh": true,
   "usingComponents": {
-    "official-ad": "/components/official-ad/index"
-  }
+    "official-ad": "/components/official-ad/index",
+    "main-navigation": "/custom-tab-bar/index"
+  },
+  "navigationStyle": "custom"
 }

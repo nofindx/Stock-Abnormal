@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "我的",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "main-navigation": "/custom-tab-bar/index",
+    "page-header": "/components/page-header/index",
+    "inline-stock": "/components/inline-stock/index",
+    "inline-monitor": "/components/inline-monitor/index",
+    "inline-prediction": "/components/inline-prediction/index",
+    "inline-privacy": "/components/inline-privacy/index"
+  }
+}

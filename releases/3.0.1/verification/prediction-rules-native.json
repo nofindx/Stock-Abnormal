@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-30",
+  "environment": "WeChat Developer Tools simulator",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "headings": [
+    "偏离值",
+    "计算口径"
+  ],
+  "formula": "偏离值 =（证券期末收盘价 ÷ 证券期初前收盘价 − 1）× 100% −（对应指数期末点数 ÷ 指数期初点数 − 1）× 100%",
+  "copy": [
+    "期初前收盘价指区间起始日前一交易日收盘价。对应指数按股票所属板块选取，结果是个股涨幅与指数涨幅之差。",
+    "3、10、30 日分别使用最多 3、10、30 个股票与指数共同有效交易日的收益。各子区间都以最新共同交易日为终点，分别取最大的上涨侧偏离和最小的下跌侧偏离。上市或重置后的合法短历史按实际窗口计算；停牌、无效价格、缺失指数不补 0。",
+    "10 日同向按最近 10 个有效交易日内正式公告确认的 3 日偏离类普通异动，分涨跌方向计数。换手率和单日偏离不计。同一事件只计一次，独立事件即使区间重叠仍分别计数。公告决定计次和重置，行情用于核验；方向或公告覆盖未核实，不显示为 0 次。",
+    "普通异动按公告方向加 1，生效日只重置 3 日偏离。严重异动公告确认后，生效日重置四项。普通事项停牌后复牌重置 3、10、30 日偏离，保留同向计次；因严重异动停牌后复牌四项一并重置。仅行情触及阈值或一般风险提示不重置。"
+  ],
+  "sectionSizes": [
+    {
+      "width": 360,
+      "height": 123
+    },
+    {
+      "width": 360,
+      "height": 263
+    }
+  ],
+  "checks": [
+    "default rules and three tabs",
+    "shared brand",
+    "exact original rule text",
+    "business states and ads hidden",
+    "natural scrollable content height",
+    "loaded today/rules zero-request roundtrip",
+    "original rules document parity and return"
+  ],
+  "screenshots": [
+    "design/3.0.1/shots/native-prediction-rules-top.png",
+    "design/3.0.1/shots/native-prediction-rules-bottom.png"
+  ],
+  "passed": true,
+  "productionWrites": false
+}

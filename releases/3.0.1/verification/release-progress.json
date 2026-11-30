@@ -1,0 +1,32 @@
+{
+  "updatedAt": "2026-11-30T07:44:24.849637-08:00",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "authorizedActions": [
+    "git commit",
+    "git push",
+    "mini-program upload",
+    "cloudrun deployment"
+  ],
+  "wechatUploadDescription": "更新大版本，增加规则说明和我的。",
+  "git": {
+    "status": "preparing"
+  },
+  "wechat": {
+    "status": "compiling",
+    "version": "3.0.1",
+    "description": "更新大版本，增加规则说明和我的。",
+    "submittedForReview": false,
+    "publicRelease": false
+  },
+  "cloud": {
+    "status": "pending production branch push; reuse existing pipeline",
+    "service": "flask-9a5y",
+    "migrationMode": "reuse existing additive release; no rebuild"
+  },
+  "frozen207": "preserved",
+  "productionBusinessDataReset": false
+}

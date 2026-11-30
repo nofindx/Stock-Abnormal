@@ -10,3 +10,5 @@
 .legal-section { margin-top: 22rpx; padding: 20rpx; border: 1rpx solid #E5E5EA; border-radius: 18rpx; background: #FFFFFF; }
 .legal-heading { margin-bottom: 14rpx; color: #1C1C1E; font-size: 25rpx; font-weight: 600; line-height: 34rpx; }
 .legal-copy { margin-top: 12rpx; color: #636366; font-size: 21rpx; line-height: 34rpx; }
+
+.legal-page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }

@@ -21,10 +21,7 @@
     </view>
   </view></view>
   <view wx:if="{{!items.length && !loading && !refreshing}}" class="card empty">当前范围暂无候选股票</view>
-  <official-ad placement="prediction_footer" allowed="{{items.length > 0 && !loading && !error && !dataUnavailable}}"></official-ad>
-  <view class="legal-footer-links">
-    <navigator class="page-footer-link" url="/pages/privacy/index" hover-class="tap-feedback" hover-stay-time="80">隐私与用户协议</navigator>
-    <text class="footer-separator">·</text>
-    <navigator class="page-footer-link" url="/pages/rules/index" hover-class="tap-feedback" hover-stay-time="80">规则说明</navigator>
-  </view>
+  <official-ad placement="prediction_footer" allowed="{{(!inlineComponent || active) && items.length > 0 && !loading && !error && !dataUnavailable}}"></official-ad>
+  <include src="../../templates/business-footer.wxml" />
 </view>
+<main-navigation wx:if="{{!inlineComponent}}" id="main-navigation" selected="{{-1}}" />

@@ -31,6 +31,7 @@ async function run() {
   api.refreshPredictions = async () => { quotes++; return { items: [] } }
   const prediction = page('./prediction/index')
   await prediction.onLoad()
+  prediction.switchScope({ currentTarget: { dataset: { scope: 'today' } } })
   clock = cutoff
   await prediction.onShow()
   await tick()
@@ -48,6 +49,7 @@ async function run() {
       ? [{ symbol: '301313', name: '凡拓数创', riskTone: 'ordinary', days: 0 }] : [], refreshing: false }
   }
   const monitor = page('./monitor/index')
+  monitor.data.type = 'risk'
   monitor.onLoad()
   await tick()
   clock = NativeDate.parse('2026-11-07T00:00:00+08:00')

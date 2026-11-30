@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "mode": "read-only production HTTP GET",
+  "releaseObserved": {
+    "releaseId": "20261128.1",
+    "miniProgramVersion": "2.0.7",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "security": "002771.SZ",
+  "sameDirection": {
+    "availability": "unavailable",
+    "exact_count": null,
+    "confirmedUpEvents": [
+      {
+        "sourceId": "1dbbfb4efd8268218b2d6da5",
+        "startDate": "20261119",
+        "endDate": "20261119",
+        "direction": "up"
+      }
+    ],
+    "pendingEvents": [
+      {
+        "sourceId": "f7ac6fd9a78263a395783ef2",
+        "eventDate": "20261121",
+        "direction": "",
+        "directionSource": "pending_verification",
+        "directionStatus": "pending_verification",
+        "reason": "aligned_three_day_market_window_or_direction_unavailable",
+        "marketDeviation": null
+      }
+    ],
+    "reasons": [
+      "ANNOUNCEMENT_COVERAGE_OR_DIRECTION_UNAVAILABLE"
+    ]
+  },
+  "rootCause": "线上旧解析未识别涨幅累计偏离值，且将11-21披露日当事实末日；市场核验无法在非交易日对齐，保留未决",
+  "localFix": {
+    "parser": "20261129-product-policy-v36",
+    "eventDates": [
+      "20261118",
+      "20261120"
+    ],
+    "directions": [
+      "up",
+      "up"
+    ],
+    "previousLocalRecalculation": {
+      "up": 2,
+      "down": 0,
+      "pending": 0
+    },
+    "targetedParserTests": "2 passed, 2026-11-30",
+    "pending": "deploy candidate backend; complete announcement reparse and verify production count"
+  },
+  "productionWrites": false
+}

@@ -1,0 +1,17 @@
+<view class="threshold-table">
+  <view class="threshold-row threshold-header">
+    <text>板块</text><text>3日</text><text>10日</text><text>30日</text><text>同向</text>
+  </view>
+  <view class="threshold-row">
+    <text class="threshold-name">主板</text><text>±20%</text><text class="threshold-pair">+100%/-50%</text><text class="threshold-pair">+200%/-70%</text><text>4次</text>
+  </view>
+  <view class="threshold-row">
+    <text class="threshold-name">创业板</text><text>±30%</text><text class="threshold-pair">+100%/-50%</text><text class="threshold-pair">+200%/-70%</text><text>3次</text>
+  </view>
+  <view class="threshold-row">
+    <text class="threshold-name">科创板</text><text>±30%</text><text class="threshold-pair">+100%/-50%</text><text class="threshold-pair">+200%/-70%</text><text>3次</text>
+  </view>
+  <view class="threshold-row">
+    <text class="threshold-name">北交所</text><text>±40%</text><text class="threshold-pair">+150%/-60%</text><text class="threshold-pair">+300%/-75%</text><text>3次</text>
+  </view>
+</view>

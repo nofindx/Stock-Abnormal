@@ -9,8 +9,13 @@ const LOCAL_DEVELOPMENT_ONLY = false
 App({
   onShow(options = {}) {
     // onLoad does not run again when a shared link returns to an already-open tab.
-    const stock = String(options.path || '').replace(/^\//, '') === STOCK_PAGE ? parseShareEntry(options.query) : null
-    if (stock) this.globalData.pendingStock = stock
+    // Timeline shares keep the current page path; both shared controller routes
+    // must reset a warm entry to the same empty/default calculation state.
+    const route = String(options.path || '').replace(/^\//, '')
+    const stock = [STOCK_PAGE, 'pages/stock/index', 'pages/rules/index', 'pages/my/index'].includes(route) ? parseShareEntry(options.query) : null
+    if (stock) {
+      this.globalData.pendingStock = stock
+    }
   },
   onLaunch() {
     let envVersion = ''

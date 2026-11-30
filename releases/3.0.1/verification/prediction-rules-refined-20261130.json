@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "change": "异动预测说明合并为一个标题；保留公式及全部计算口径正文，移除两个小标题及公式解释，标题下仅留一条横线",
+  "tests": {
+    "frontend": {
+      "files": 20,
+      "result": "pass",
+      "evidence": "prediction-rules-refined-frontend-tests.txt"
+    },
+    "wxmlCompile": {
+      "files": 14,
+      "result": "pass"
+    },
+    "wxssCompile": {
+      "files": 9,
+      "result": "pass"
+    },
+    "nativeSimulator": {
+      "result": "pass",
+      "evidence": "prediction-rules-refined-native.json"
+    }
+  },
+  "sourceSha256": {
+    "miniprogram/pages/prediction/index.wxml": "8815b690dd4dc0399fcc637b5aff4084c992a8abc8b4226658dc44f028acf025",
+    "miniprogram/pages/prediction/index.wxss": "68b2548a2ac0af6cfa6e6ab63b75e5341503d41f06c7ef04b30ef1168bca9e28",
+    "miniprogram/pages/prediction/rules-native.check.js": "4cc6a3ac4ed798e22a4fce99329adbb661948e38cb8c12a5f16a1987df47f3fb",
+    "miniprogram/pages/rules/deviation-value.wxml": "e0636e466d24ffa310278ca83a58a295ff1de812d638cd6d73ed73275015b7eb",
+    "miniprogram/pages/rules/calculation-policy.wxml": "402bb11281bc5847382955e8e1a7d10607c928bcaa17a2f0f8334ab0dfef2d45",
+    "miniprogram/pages/rules/deviation-formula.wxml": "2ee3ad1667712ba76e5a8ac8d5cc3b0b18742cc83b2fecc8c0620b68cf80f1c5",
+    "miniprogram/pages/rules/calculation-copy.wxml": "80bf52185403f799ddefc3e8f2218faf9ada659d6d7884ca8553f15dcf382647",
+    "miniprogram/pages/stock/watchlist-native.check.js": "45ccec545dd8adaa401eb731fc83976c18188aee468edd2954d717e6a2957891"
+  },
+  "backendChanged": false,
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false
+}

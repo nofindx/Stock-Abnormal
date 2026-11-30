@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-30",
+  "timezone": "America/Los_Angeles",
+  "scope": "3.0.0 local candidate; documentation, frontend, backend, tests and read-only production version comparison",
+  "branch": "codex/watchlist-3.0.0",
+  "sourceCommit": "076f61e82682df06fcfb731d25810fc9dd1af57c",
+  "workingTreeHasUncommittedChanges": true,
+  "release": {
+    "releaseId": "20261130.1",
+    "miniProgramVersion": "3.0.0",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "predictionRuleVersion": "v76",
+  "announcementParseVersion": "20261129-product-policy-v36",
+  "frozenBaseline": {
+    "tag": "freeze/v2.0.7-20261128",
+    "commit": "076f61e82682df06fcfb731d25810fc9dd1af57c",
+    "modified": false
+  },
+  "correctedFindings": [
+    {
+      "id": "ALIGN-01",
+      "problem": "Canonical documentation still described frozen 2.0.7 while local feature draft described 3.0.0",
+      "resolution": "Merged current self-selected stock requirements, architecture, tests and delivery state into one canonical 3.0.0 set; original draft now points to it"
+    },
+    {
+      "id": "ALIGN-02",
+      "problem": "Default advertisement version allowlist omitted 3.0.0 and failed backend release test",
+      "resolution": "Added 3.0.0; bumped configVersion to ads-v2-3; advertising remains disabled/free"
+    },
+    {
+      "id": "ALIGN-03",
+      "problem": "Eight-entry detail cache was smaller than the ten-stock watchlist",
+      "resolution": "Cache limit follows watchlist.LIMIT=10; bounded-cache regression updated"
+    },
+    {
+      "id": "ALIGN-04",
+      "problem": "Selecting bottom Home from a different tab could restore leftover stock detail",
+      "resolution": "Explicit in-memory Home intent consumed onShow, failed navigation clears intent and restores selected tab; native regression passed"
+    },
+    {
+      "id": "ALIGN-05",
+      "problem": "In-place legal documents did not explicitly hide underlying ad placements",
+      "resolution": "Both stock ad placements now require !staticDocument; privacy feature description includes local watchlist"
+    },
+    {
+      "id": "ALIGN-06",
+      "problem": "Prior native evidence depended on temporary scripts and IDE could run stale JavaScript",
+      "resolution": "Added repeatable native check excluded from upload; verifies runtime release, uses actual page state across reused IDE page IDs; forced IDE rebuild before final pass"
+    }
+  ],
+  "validation": {
+    "backend": {
+      "total": 502,
+      "passed": 501,
+      "failed": 0,
+      "skipped": 1,
+      "skipReason": "Previously cancelled isolated MySQL recovery exercise remains skipped"
+    },
+    "frontend": {
+      "testFiles": 20,
+      "failed": 0
+    },
+    "nativeSimulator": {
+      "passed": true,
+      "runtimeReleaseMatchesCandidate": true,
+      "checks": [
+        "WATCH: 10只上限、触点菜单、高亮、首项禁用、长按不进入详情",
+        "WATCH: 移动顺序落盘、删除后详情取消自选",
+        "NAV: 详情协议/规则无滑动路由、保留模拟输入、文档广告关闭",
+        "NAV: pages/monitor/index详情/协议/规则回到来源，筛选及列表保留",
+        "NAV: pages/prediction/index详情/协议/规则回到来源，筛选及列表保留",
+        "NAV: 其他tab点击底部首页回自选，清除残留详情"
+      ],
+      "restoreLocalWatchlist": true
+    },
+    "static": {
+      "weChatWxmlCompiler": "pass",
+      "weChatWxssCompiler": "pass",
+      "allFrontendJsSyntax": "pass",
+      "utcBusinessBoundary": "pass",
+      "temporalPolicy": "pass",
+      "gitDiffCheck": "pass",
+      "releaseMetadataEquality": "pass"
+    },
+    "lowResourceLocalSimulation": {
+      "passed": true,
+      "users": [
+        5,
+        10
+      ],
+      "realCloudFailoverOrCapacityTest": false
+    },
+    "runtimeManifest": {
+      "fileCount": 134,
+      "sha256": "c230b56f611d3ea26727e359a04fb5a92576c669661d9d4737dd73e159049418"
+    }
+  },
+  "productionReadOnlyObservation": {
+    "healthCode": 0,
+    "release": {
+      "releaseId": "20261128.1",
+      "miniProgramVersion": "2.0.7",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "writesPerformed": false,
+    "miniProgramPublicVersion": "not inferred from backend health"
+  },
+  "delivery": {
+    "committed": false,
+    "pushed": false,
+    "miniProgramUploaded": false,
+    "backendDeployed": false,
+    "productionSchemaChanged": false,
+    "productionDataChanged": false
+  },
+  "remaining": [
+    "User real-device acceptance of 3.0.0, including full ten-stock refresh timing, touch interactions, share and image saving",
+    "Authorized Git commit/push, backend deployment and mini-program upload; not requested by this audit",
+    "After backend deployment, wait for announcement v36 refresh/rebuild and verify actual counts/official fact dates, including Truevis",
+    "Public-platform category/review status remains as recorded; this feature iteration does not itself resolve the previous financial-services rejection",
+    "Advertising stays disabled; real ad units and ad-specific device acceptance are needed before future enablement"
+  ],
+  "conclusion": "Local candidate aligned after fixes and regression; not a claim that 3.0.0 is deployed or real-device accepted.",
+  "followUp": "watchlist-eight-20261130.json",
+  "followUpNote": "Subsequent user adjustment sets watchlist cap to eight and brand/card gap to 24rpx. The test results above retain their original ten-stock scope; use follow-up evidence for the latest frontend."
+}

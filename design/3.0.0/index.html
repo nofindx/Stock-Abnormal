@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="tonal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="3.0.0 本地自选股交互设计，支持添加、移除与二十只数量限制的演示。">
+  <meta name="theme-color" content="#F2F3F5">
+  <meta property="og:title" content="3.0.0 · 本地自选股设计">
+  <meta property="og:description" content="自选首页与个股详情可点击效果稿。">
+  <title>3.0.0 · 本地自选股设计</title>
+  <link rel="icon" href="assets/home.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="native.css">
+  <link rel="stylesheet" href="stock-preview.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Existing native app: retain its palette, density and UI. No marketing hero or motion quota. -->
+  <a class="skip-link" href="#prototype">跳到交互稿</a>
+  <header class="review-head">
+    <div class="review-title"><span class="version">3.0.0</span><h1>本地自选股</h1><span class="draft">交互效果稿</span></div>
+    <p class="demo-notice">基于 2.0.7 界面 · 行情为演示数据</p>
+  </header>
+  <main id="prototype" class="workspace">
+    <aside class="review-controls" aria-label="效果稿操作">
+      <div class="control-label">查看场景</div>
+      <div class="scenario-buttons">
+        <button class="scenario active" data-scenario="populated" aria-pressed="true"><span>已有自选</span><small>首页显示股票卡片</small></button>
+        <button class="scenario" data-scenario="empty" aria-pressed="false"><span>首次使用</span><small>保留原来的搜索引导</small></button>
+        <button class="scenario" data-scenario="full" aria-pressed="false"><span>20 只上限</span><small>试着添加右侧这只股票</small></button>
+      </div>
+      <div class="design-notes">
+        <p>点卡片查看详情，用股票代码旁的按钮加减自选。</p>
+
+      </div>
+    </aside>
+    <div class="mobile-switch" aria-label="预览页面"><button class="active" data-view="home" aria-pressed="true">自选首页</button><button data-view="detail" aria-pressed="false">个股详情</button></div>
+    <div class="devices">
+      <section class="device home-device" aria-label="首页预览">
+        <div class="device-bar"><span>9:41</span><span class="device-indicators" aria-hidden="true">▮▮▮ <span class="battery"></span></span></div>
+        <div class="native-nav"><h2>单股计算</h2><span class="wechat-menu" aria-hidden="true">•••<i></i>◉</span></div>
+        <div class="screen-scroll" id="home-scroll">
+          <div class="stock-page home-page">
+            <div class="search-region" data-search="home"></div>
+            <div id="watchlist-home"></div>
+            <div class="legal-footer"><button data-legal="privacy">隐私与用户协议</button><span>·</span><button data-legal="rules">规则说明</button></div>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="小程序导航"><button class="selected" data-view="home"><img src="assets/home.svg" width="24" height="24" alt="">首页</button><button data-placeholder="重点监控"><img src="assets/monitor.png" width="24" height="24" alt="">重点监控</button><button data-placeholder="异动预测"><img src="assets/prediction.png" width="24" height="24" alt="">异动预测</button></nav>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </section>
+      <section class="device detail-device" aria-label="个股详情预览">
+        <div class="device-bar"><span>9:41</span><span class="device-indicators" aria-hidden="true">▮▮▮ <span class="battery"></span></span></div>
+        <div class="native-nav"><h2>单股计算</h2><span class="wechat-menu" aria-hidden="true">•••<i></i>◉</span></div>
+        <div class="screen-scroll" id="detail-scroll"><div class="stock-page detail-page"><div class="search-region" data-search="detail"></div><div id="stock-detail"></div><div class="legal-footer"><button data-legal="privacy">隐私与用户协议</button><span>·</span><button data-legal="rules">规则说明</button></div></div></div>
+        <nav class="tabbar" aria-label="详情页小程序导航"><button class="selected" data-view="home"><img src="assets/home.svg" width="24" height="24" alt="">首页</button><button data-placeholder="重点监控"><img src="assets/monitor.png" width="24" height="24" alt="">重点监控</button><button data-placeholder="异动预测"><img src="assets/prediction.png" width="24" height="24" alt="">异动预测</button></nav>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="info-dialog"><h2 id="dialog-title"></h2><p id="dialog-content"></p><button id="close-dialog">知道了</button></dialog>
+</body>
+</html>

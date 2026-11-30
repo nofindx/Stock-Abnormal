@@ -35,13 +35,18 @@ const detail=(code='000001.SZ',day='20261112')=>({
 async function run(){
   const markup=name=>fs.readFileSync(path.join(__dirname,name,'index.wxml'),'utf8')
   const stockMarkup=markup('stock')
-  assert(stockMarkup.indexOf('placement="home_history_below"')>stockMarkup.indexOf('class="history-row"'))
+  assert(!stockMarkup.includes('class="history-row"'))
+  assert(stockMarkup.indexOf('placement="home_history_below"') > stockMarkup.indexOf('class="search-wrap"'))
+  assert(stockMarkup.indexOf('placement="home_history_below"') < stockMarkup.indexOf('class="watchlist-head"'))
   assert(stockMarkup.indexOf('placement="stock_simulation_above"')<stockMarkup.indexOf('class="section simulation-section'))
   assert.strictEqual((stockMarkup.match(/<official-ad /g)||[]).length,2)
+  assert(stockMarkup.includes('placement="home_history_below" allowed="{{!secondaryOpen && (!inlineComponent || active)}}"'), 'top stock ad hides when covered on Home or inside an inactive detail')
+  assert(stockMarkup.includes('allowed="{{(!inlineComponent || active) && !!detail && !detailLoading && !detailError}}"'), 'simulation ad requires the active view and available detail')
+  for (const name of ['rules', 'privacy', 'my']) assert(!markup(name).includes('<official-ad'), 'native documents and My contain no ads')
   for(const name of ['prediction','monitor']){
     const text=markup(name)
     assert.strictEqual((text.match(/<official-ad /g)||[]).length,1)
-    assert(text.indexOf('<official-ad ')<text.indexOf('class="legal-footer-links"'))
+    assert(text.indexOf('<official-ad ')<text.indexOf('templates/business-footer.wxml'))
   }
   assert(!markup('privacy').includes('<official-ad'))
   assert(!markup('rules').includes('<official-ad'))

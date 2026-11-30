@@ -1,2 +1,3 @@
-// 隐私与用户协议静态页面，不包含业务逻辑。
-Page({})
+const { createPrivacyPage } = require('./controller')
+const { legacyEntry } = require('../../utils/secondary-host')
+Page(legacyEntry(createPrivacyPage(), 'pages/privacy/index'))

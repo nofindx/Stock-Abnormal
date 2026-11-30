@@ -35,7 +35,7 @@
     }
   },
   "compileType": "miniprogram",
-  "libVersion": "3.8.8",
+  "libVersion": "3.17.3",
   "appid": "wxfcc1de5372046e6c",
   "projectname": "stock-abnormal",
   "miniprogramRoot": "./",

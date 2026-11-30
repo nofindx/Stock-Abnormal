@@ -1,2 +1,5 @@
-// 规则说明页只负责解释口径，不承担行情或异动计算。
-Page({})
+const { withSecondaryHost } = require('../../utils/secondary-host')
+Page(withSecondaryHost({
+  data: { showBusinessEntries: false },
+  onShow() { const menu = this.getTabBar && this.getTabBar(); if (menu) menu.setData({ selected: 1, hide: false }) }
+}))

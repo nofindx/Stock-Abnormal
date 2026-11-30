@@ -875,7 +875,7 @@ class MonitorWindowTests(unittest.TestCase):
         self.assertEqual(OfficialMonitorService._severe_event_direction("严重异常波动，未披露方向"), "")
 
     def test_monitor_rule_version_requires_refresh_after_official_notice_identity_fix(self):
-        self.assertEqual("20261124-product-policy-v35", MONITOR_RULE_VERSION)
+        self.assertEqual("20261129-product-policy-v36", MONITOR_RULE_VERSION)
 
     def test_zts_risk_period_starts_on_announcement_date(self):
         dates = [
@@ -1241,6 +1241,25 @@ class MonitorWindowTests(unittest.TestCase):
         self.assertTrue(evidence["countsForSameDirection"])
         self.assertEqual(evidence["windowDays"], 2)
         self.assertEqual(self.service._event_end_date("2026-10-22", body), "2026-10-21")
+
+    def test_explicit_notice_window_end_takes_priority_over_disclosure_date(self):
+        samples = (
+            ("2026-11-19", "17", "18", "22.24"),
+            ("2026-11-21", "19", "20", "26.09"),
+        )
+        for disclosed, start, end, deviation in samples:
+            with self.subTest(disclosed=disclosed):
+                body = (
+                    f"公司股票自 2026 年 11 月 {start} 日起连续两个交易日"
+                    f"（2026 年 11 月 {start} 日、2026 年 11 月 {end} 日）"
+                    f"内收盘价格涨幅累计偏离值为 {deviation}%，属于股票交易异常波动。"
+                )
+                self.assertEqual(self.service._event_end_date(disclosed, body), f"2026-11-{end}")
+                self.assertEqual(self.service._ordinary_event_direction(body), "up")
+        self.assertEqual(self.service._ordinary_event_direction("跌幅累计偏离值为21%"), "down")
+        self.assertEqual(self.service._ordinary_event_direction("涨跌幅累计偏离值为21%"), "")
+        self.assertEqual(self.service._event_end_date("2026-11-20",
+            "公司股票自2026年11月10日以来连续9个交易日内涨幅偏离值累计超过100%。"), "2026-11-20")
 
     def test_failed_reread_preserves_confirmed_ordinary_date_and_direction(self):
         announcements = Mock()

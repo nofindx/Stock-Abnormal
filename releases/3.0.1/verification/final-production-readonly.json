@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-30",
+  "timezone": "America/Los_Angeles",
+  "method": "Read-only HTTP GET /health and compatible stock detail",
+  "release": {
+    "releaseId": "20261128.1",
+    "miniProgramVersion": "2.0.7",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "mysqlAvailable": true,
+  "latestDataDate": "20261130",
+  "monitorAvailable": true,
+  "monitorUpdatedAt": "2026-11-30 00:05",
+  "redisPing": true,
+  "sourcePolicyGate": "pass",
+  "truevis": {
+    "security": "002771.SZ",
+    "tradeDate": "20261130",
+    "availability": "unavailable",
+    "exact_count": null,
+    "pendingEvents": [
+      {
+        "sourceId": "f7ac6fd9a78263a395783ef2",
+        "eventDate": "20261121",
+        "direction": "",
+        "directionSource": "pending_verification",
+        "directionStatus": "pending_verification",
+        "reason": "aligned_three_day_market_window_or_direction_unavailable",
+        "marketDeviation": null
+      }
+    ],
+    "reasons": [
+      "ANNOUNCEMENT_COVERAGE_OR_DIRECTION_UNAVAILABLE"
+    ]
+  },
+  "candidateDeployed": false,
+  "publicMiniProgramVersion": "not inferred from backend",
+  "productionWrites": false
+}

@@ -1,0 +1,18 @@
+<page-meta page-style="{{secondaryOpen ? 'overflow: hidden;' : ''}}" />
+<page-header title="我的" />
+<view class="page my-page">
+  <view class="my-brand">
+    <image class="my-logo" src="/assets/brand-mark.svg" mode="aspectFit" aria-hidden="true" />
+    <view class="my-name">源己异动阈值助手</view>
+    <view class="my-version">版本 {{version}}</view>
+  </view>
+  <view class="my-links card">
+    <button class="my-link" data-document="user" bindtap="openDocument" hover-class="my-link-pressed" aria-label="查看用户协议"><image class="my-row-icon" src="/assets/user-agreement.svg" mode="aspectFit" aria-hidden="true" /><text>用户协议</text><view class="my-chevron" aria-hidden="true" /></button>
+    <button class="my-link" data-document="privacy" bindtap="openDocument" hover-class="my-link-pressed" aria-label="查看隐私协议"><image class="my-row-icon" src="/assets/privacy-shield.svg" mode="aspectFit" aria-hidden="true" /><text>隐私协议</text><view class="my-chevron" aria-hidden="true" /></button>
+    <button class="my-link" open-type="feedback" hover-class="my-link-pressed" aria-label="通过微信提交反馈建议"><image class="my-row-icon" src="/assets/feedback.svg" mode="aspectFit" aria-hidden="true" /><text>反馈建议</text><view class="my-chevron" aria-hidden="true" /></button>
+  </view>
+  <include src="../../templates/business-footer.wxml" />
+</view>
+
+
+<include src="../../templates/secondary-stack.wxml" />
