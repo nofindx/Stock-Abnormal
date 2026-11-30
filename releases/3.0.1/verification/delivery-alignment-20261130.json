@@ -1,0 +1,13 @@
+{
+  "version": "3.0.1",
+  "releaseId": "20261130.2",
+  "uploadedRuntimeCommit": "5a227987f2e9cb6592291d8ac8cbef44e9404cd6",
+  "productionBranchCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
+  "reviewedRuntimeFiles": 170,
+  "runtimeIdentical": true,
+  "wechatDescription": "更新大版本，增加规则说明和我的。",
+  "uploadBytes": 477656,
+  "productionConfirmed": false,
+  "productionPending": "console pipeline release and acceptance",
+  "frozen207": "17a85bc3641576192f0c946ba42051fa5296c4ed"
+}
