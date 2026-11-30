@@ -23,3 +23,8 @@
 本目录verification内的version-sync、navigation、rules-trim、formula-inline、calculation-copy、my-polish、my-cleanup、my-order、no-motion、search-dismiss、search-ime等记录保留修改当时的结果；各自哈希不能代替上方当前哈希。新增监控/预测规则说明标签、20/10只上限、原生侧滑导航等曾有过程稿，已被最新需求替代。3.0.0证据保留原版本号，不冒充3.0.1验收。
 
 用户已授权提交、推送、上传和部署；[交付进度](verification/release-progress.json)按实际回执更新。微信上传说明固定为“更新大版本，增加规则说明和我的。”，不附其他内容。不代提交微信代码审核或公开发布；广告继续关闭/free，2.0.7冻结基线保持。
+
+
+## 微信交付
+
+官方微信开发者工具上传3.0.1成功，包477656字节，运行源码5a22798；说明仅“更新大版本，增加规则说明和我的。”。[上传确认](verification/upload-confirmation-20261130.json)及[官方大小回执](verification/upload-3.0.1.json)。未代提交审核或公开发布。云托管执行结果继续按交付进度登记。
