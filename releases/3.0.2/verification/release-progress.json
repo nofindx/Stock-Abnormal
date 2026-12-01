@@ -4,9 +4,9 @@
     "miniProgramVersion": "3.0.2",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261201.6",
+  "documentRevision": "20261201.7",
   "definition": "Overall bug-fix release based on 3.0.1",
-  "updatedAtUtc": "2026-12-01T04:20:28.981197+00:00",
+  "updatedAtUtc": "2026-12-01T06:14:30.871716+00:00",
   "clientDate": "2026-12-01",
   "git": {
     "developmentBranch": "codex/bugfix-3.0.2",
@@ -36,7 +36,40 @@
     },
     "patchProductionAcceptance": "pending",
     "oldVersionInstanceListVerified": false,
-    "consolePublicationBy": "user, as previously requested"
+    "consolePublicationBy": "user, as previously requested",
+    "observedAtFreeze": {
+      "observedAtUtc": "2026-12-01T06:12:52.788336+00:00",
+      "readOnly": true,
+      "health": {
+        "status": 200,
+        "data": {
+          "release": {
+            "releaseId": "20261130.2",
+            "miniProgramVersion": "3.0.1",
+            "quoteRefreshPolicy": "latest-available-all-hours"
+          },
+          "marketCalcAvailable": true,
+          "redisPing": true
+        }
+      },
+      "launch": {
+        "status": 404
+      },
+      "ads": {
+        "status": 200,
+        "data": {
+          "enabled": false,
+          "gates": {
+            "simulation_10d": {
+              "mode": "free"
+            },
+            "prediction_next": {
+              "mode": "free"
+            }
+          }
+        }
+      }
+    }
   },
   "wechat": {
     "version": "3.0.2",
@@ -101,5 +134,12 @@
   "frozen207Preserved": true,
   "releaseFullyClosed": false,
   "pendingProductDecisions": [],
-  "latestValidation": "launch-home-20261201.json"
+  "latestValidation": "launch-home-20261201.json",
+  "finalization": {
+    "status": "code and documents finalized by user",
+    "tag": "freeze/v3.0.2-20261201",
+    "runtimeSourceCommit": "8e2e03752132c92384ad8b1710bb4fda43735242",
+    "receipt": "../freeze.json",
+    "productionReleaseComplete": false
+  }
 }
