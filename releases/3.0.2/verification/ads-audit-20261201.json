@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Singapore",
+  "executedAtUtc": "2026-12-01T03:28:17.313233+00:00",
+  "sourceCommit": "73afb06b3ac58a953f55fe3a6c4879d5edd6cdc9",
+  "release": {
+    "releaseId": "20261201.1",
+    "miniProgramVersion": "3.0.2",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "scope": "Ads compatibility with new Home/root/inline-secondary structure",
+  "productionConfig": {
+    "observedAtUtc": "2026-12-01T03:26:42.148158+00:00",
+    "adsEnabled": false,
+    "allowedVersions": [
+      "2.0.0",
+      "2.0.1",
+      "2.0.2",
+      "2.0.3",
+      "2.0.4",
+      "2.0.5",
+      "2.0.6",
+      "2.0.7",
+      "3.0.0",
+      "3.0.1"
+    ],
+    "featureGates": {
+      "simulation_10d": {
+        "mode": "free"
+      },
+      "prediction_next": {
+        "mode": "free"
+      }
+    },
+    "unitIdsConfigured": {
+      "placements": {
+        "home_history_below": false,
+        "prediction_footer": false,
+        "stock_simulation_above": false,
+        "monitor_footer": false
+      },
+      "rewarded": {
+        "simulation_10d": false,
+        "prediction_next": false
+      }
+    }
+  },
+  "regularChecks": [
+    {
+      "path": "miniprogram/utils/ads-config.test.js",
+      "passed": true,
+      "output": "ad config tests passed: cache, single-flight, backoff, fail-closed known gates, defaults, malformed/version\n"
+    },
+    {
+      "path": "miniprogram/utils/rewarded-access.test.js",
+      "passed": true,
+      "output": "rewarded access tests passed: full/partial, duplicate, failures, reset/dispose, independent scopes, compatibility\n"
+    },
+    {
+      "path": "miniprogram/components/official-ad/index.test.js",
+      "passed": true,
+      "output": "official ad component tests passed: visibility, one mount, config shutdown, late load/error/config, content\n"
+    },
+    {
+      "path": "miniprogram/pages/ads-integration.test.js",
+      "passed": true,
+      "output": "ad page integration tests passed: input/refresh/reset, IPO, next readiness/target, retry, S2 isolation, free defaults\n"
+    },
+    {
+      "path": "miniprogram/utils/secondary-host.test.js",
+      "passed": true,
+      "output": "secondary stack tests passed: nested entry/back, source identity/input/scroll retention, exclusive lifecycle, active pull/share, cleanup, legacy entry; no native slide routes\n"
+    },
+    {
+      "path": "miniprogram/pages/navigation-contract.test.js",
+      "passed": true,
+      "output": "navigation contract tests passed: main roots, zero-duration secondary stack, exclusive native-view visibility, shared footer/menu, typography and version\n"
+    }
+  ],
+  "allRegularChecksPassed": true,
+  "adIntegrationReadyForActivation": false,
+  "hiddenPageReproducer": {
+    "case": "prediction covered by detail while next-readiness response is pending",
+    "productionReads": false,
+    "productionWrites": false,
+    "realAdRequest": false,
+    "active": false,
+    "expectedModals": 0,
+    "actualModals": 1,
+    "expectedVideoCreations": 0,
+    "actualVideoCreations": 1,
+    "reproduced": true
+  },
+  "findings": [
+    {
+      "id": "ADS302-001",
+      "priority": "P2",
+      "category": "placement decision",
+      "status": "recorded; no runtime modification",
+      "location": "miniprogram/pages/stock/index.wxml:23,104",
+      "detail": "Home search ad also qualifies inside nativeDetail because both share the template, giving two detail display slots versus originally requested one. Home history row no longer exists.",
+      "recommended": "Use legacy home_history_below key only on Home below search and above watchlist/guide; keep only stock_simulation_above on detail. Confirm actual placement before enabling."
+    },
+    {
+      "id": "ADS302-002",
+      "priority": "P2",
+      "category": "reproduced bug",
+      "status": "open; blocks rewarded activation, not ad-free release",
+      "location": "miniprogram/pages/prediction/controller.js:135-168",
+      "detail": "Pending next readiness continues when inline prediction becomes inactive; intent predicate checks disposal and boundary but not current inline layer, so a hidden view starts modal and video.",
+      "recommended": "Guard each start/continuation by active inline view; cancel pending launch on logical navigation without revoking previously earned grants or cancelling video merely because native hide occurred."
+    },
+    {
+      "id": "ADS302-003",
+      "category": "deployment prerequisite",
+      "status": "pending future activation",
+      "detail": "Local default includes3.0.2; current production config ends at3.0.1, with all slots disabled and free gates. New backend default or explicit cloud JSON must allow3.0.2 before activation; version mismatch currently falls back to no ads/free on first load."
+    },
+    {
+      "id": "ADS302-004",
+      "category": "activation acceptance",
+      "status": "not performed",
+      "detail": "No real ad IDs or fill. Need real display/rewarded acceptance in inline page-container and current disclosure update before enabling. Current agreement correctly says ads off."
+    }
+  ],
+  "currentAdFreeImpact": "No ad display/video in current disabled/free config; normal calculation/navigation unaffected.",
+  "controlsConfirmed": [
+    "monitor/prediction display slots remain after lists",
+    "inactive display placements hidden and existing instance retained",
+    "static pages and PDF have no display ad",
+    "full isEnded=true required and grants isolated/reset/disposed",
+    "same-session input/cache retained and ad actions do not trigger S2"
+  ],
+  "runtimeFilesChangedByAudit": false,
+  "productionWrites": false,
+  "realAdRequests": false,
+  "realDeviceAdAcceptance": false
+}
