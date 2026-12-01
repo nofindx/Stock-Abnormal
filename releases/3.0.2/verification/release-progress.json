@@ -4,16 +4,17 @@
     "miniProgramVersion": "3.0.2",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261201.7",
+  "documentRevision": "20261201.8",
   "definition": "Overall bug-fix release based on 3.0.1",
-  "updatedAtUtc": "2026-12-01T06:14:30.871716+00:00",
+  "updatedAtUtc": "2026-12-01T06:59:26.328008+00:00",
   "clientDate": "2026-12-01",
   "git": {
     "developmentBranch": "codex/bugfix-3.0.2",
     "baseCommit": "86da1e3920b6da3a12eb8603f2d4f4773f7f84f8",
     "productionBranch": "Stock-Abnormal",
-    "productionSourceCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
-    "productionSynchronized": false
+    "productionSourceCommit": "44267ba681320ee94c673c0ac4e474aeaf213f06",
+    "productionSynchronized": true,
+    "productionSyncMethod": "fast-forward push; no force"
   },
   "implemented": [
     "CODE-008: per-request announcement facts and quality, 8 concurrent cases",
@@ -27,70 +28,46 @@
   "localValidation": "local-validation-20261201.json",
   "knownOpenImplementationIssues": [],
   "cloud": {
-    "status": "3.0.2 not deployed",
+    "status": "3.0.2 deployed; nine live contract checks passed",
     "service": "flask-9a5y",
     "observedRelease": {
-      "releaseId": "20261130.2",
-      "miniProgramVersion": "3.0.1",
+      "releaseId": "20261201.1",
+      "miniProgramVersion": "3.0.2",
       "quoteRefreshPolicy": "latest-available-all-hours"
     },
-    "patchProductionAcceptance": "pending",
-    "oldVersionInstanceListVerified": false,
+    "patchProductionAcceptance": "passed",
+    "oldVersionInstanceListVerified": true,
     "consolePublicationBy": "user, as previously requested",
-    "observedAtFreeze": {
-      "observedAtUtc": "2026-12-01T06:12:52.788336+00:00",
-      "readOnly": true,
-      "health": {
-        "status": 200,
-        "data": {
-          "release": {
-            "releaseId": "20261130.2",
-            "miniProgramVersion": "3.0.1",
-            "quoteRefreshPolicy": "latest-available-all-hours"
-          },
-          "marketCalcAvailable": true,
-          "redisPing": true
-        }
-      },
-      "launch": {
-        "status": 404
-      },
-      "ads": {
-        "status": 200,
-        "data": {
-          "enabled": false,
-          "gates": {
-            "simulation_10d": {
-              "mode": "free"
-            },
-            "prediction_next": {
-              "mode": "free"
-            }
-          }
-        }
-      }
-    }
+    "requestedSourceCommit": "44267ba681320ee94c673c0ac4e474aeaf213f06",
+    "acceptanceEvidence": "production-acceptance-20261201.json",
+    "containerVersion": "flask-9a5y-343",
+    "instances": 1,
+    "consoleEvidence": "cloud-console-20261201.json",
+    "consoleEvidenceSource": "user screenshot",
+    "oldVersionInstancesZero": false,
+    "oldVersion342Instances": 1
   },
   "wechat": {
     "version": "3.0.2",
-    "compiledAndUploaded": false,
-    "existingUploadedVersion": "3.0.1",
+    "compiledAndUploaded": true,
+    "existingUploadedVersion": "3.0.2",
     "description": "基于3.0.1的整体BUG修复，优化稳定性。",
     "submittedForReview": false,
     "publicRelease": false,
-    "nativeCompiledLocally": true
+    "nativeCompiledLocally": true,
+    "uploadBytes": 490465,
+    "uploadEvidence": "upload-confirmation-20261201.json",
+    "runtimeSourceCommit": "8e2e03752132c92384ad8b1710bb4fda43735242",
+    "sourceCommit": "44267ba681320ee94c673c0ac4e474aeaf213f06",
+    "nativeVersionEvidence": "upload/native-version-20261201.json",
+    "experienceVersionSelected": false,
+    "experienceSelectionStatus": "Uploaded development package; user should select3.0.2 as trial in WeChat console before phone acceptance"
   },
-  "remainingDeveloperActions": [
-    "Synchronize verified candidate to production branch",
-    "Compile and upload 3.0.2; retain actual package receipt",
-    "Verify deployed source, legacy/alias/v2 S1/S2, predictions, PDF, health and instance list",
-    "After backend deployment verify /api/launch-ad-config disabled default; preserve old /api/client-config shape"
-  ],
+  "remainingDeveloperActions": [],
   "remainingUserActions": [
-    "Publish specified production commit in existing cloud console",
-    "Real-device 3.0.2 function and first-open/cache/manual timing acceptance",
-    "Submit WeChat code review and publish after approval",
-    "Resolve prior finance-category/individual-subject rejection if still raised by platform"
+    "Real-device3.0.2 trial acceptance and first-open/cache/manual timing",
+    "WeChat review submission and public release after approval",
+    "Address prior financial-category/individual-subject review issue if platform still raises it"
   ],
   "realDevicePerformance": {
     "targetSeconds": 3,
@@ -140,6 +117,22 @@
     "tag": "freeze/v3.0.2-20261201",
     "runtimeSourceCommit": "8e2e03752132c92384ad8b1710bb4fda43735242",
     "receipt": "../freeze.json",
-    "productionReleaseComplete": false
+    "productionReleaseComplete": false,
+    "productionBackendDeliveryComplete": true
+  },
+  "remainingOperationalActions": [
+    "Old flask-9a5y-342 still had1 instance in user screenshot; stop/scale to0 when343 stable, no deletion performed"
+  ],
+  "deliveryAlignmentEvidence": "delivery-alignment-20261201.json",
+  "developerDeliveryComplete": true,
+  "userDeviceAcceptanceReady": true,
+  "nativeDeliveryAcceptance": {
+    "passed": true,
+    "evidence": [
+      "delivery-native-20261201.json",
+      "delivery-search-20261201.json",
+      "delivery-sharing-20261201.json"
+    ],
+    "realDevice": false
   }
 }

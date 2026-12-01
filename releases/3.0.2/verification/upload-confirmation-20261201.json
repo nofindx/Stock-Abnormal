@@ -1,0 +1,28 @@
+{
+  "completedAtUtc": "2026-12-01T06:49:46.769036+00:00",
+  "clientDate": "2026-12-01",
+  "version": "3.0.2",
+  "releaseId": "20261201.1",
+  "runtimeSourceCommit": "8e2e03752132c92384ad8b1710bb4fda43735242",
+  "frozenSourceCommit": "44267ba681320ee94c673c0ac4e474aeaf213f06",
+  "productionBranchSourceCommit": "44267ba681320ee94c673c0ac4e474aeaf213f06",
+  "description": "基于3.0.1的整体BUG修复，优化稳定性。",
+  "tool": "Official WeChat Developer Tools CLI upload",
+  "result": "success",
+  "bytes": 490465,
+  "rawReceipt": "upload/upload-3.0.2.json",
+  "runtimeManifest": "launch-home-20261201.json",
+  "runtimeFilesMatched": 171,
+  "submittedForReview": false,
+  "publicRelease": false,
+  "attempts": [
+    {
+      "result": "failed before upload",
+      "reason": "Tool rejected /tmp info-output parent path; no success receipt created"
+    },
+    {
+      "result": "success",
+      "change": "Use existing repository release receipt directory; runtime unchanged"
+    }
+  ]
+}

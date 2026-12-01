@@ -1,0 +1,28 @@
+{
+  "source": "user-provided screenshot",
+  "clientDate": "2026-12-01",
+  "service": "flask-9a5y",
+  "imageFileName": "codex-clipboard-ed772c6a-fced-4c05-855a-d78cdc48ce4c.png",
+  "versions": [
+    {
+      "name": "flask-9a5y-343",
+      "onlineLabel": true,
+      "instances": 1,
+      "createdAtAsShown": "2026-12-01 14:47:47",
+      "remark": "Finalize and freeze 3.0.2 code and documents",
+      "commitInference": "Remark matches44267ba commit title; full SHA not present in screenshot"
+    },
+    {
+      "name": "flask-9a5y-342",
+      "onlineLabel": false,
+      "instances": 1,
+      "createdAtAsShown": "2026-12-01 14:12:50",
+      "remark": "docs: record 3.0.1 upload and authorize existing deployment pipeline"
+    }
+  ],
+  "oldVersionInstancesZero": false,
+  "oldVersionDeleted": false,
+  "trafficPercentagesShown": false,
+  "productionDataOverwriteByOldVersionProven": false,
+  "consoleIndependentlyOperated": false
+}
