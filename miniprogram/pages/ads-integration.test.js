@@ -40,7 +40,8 @@ async function run(){
   assert(stockMarkup.indexOf('placement="home_history_below"') < stockMarkup.indexOf('class="watchlist-head"'))
   assert(stockMarkup.indexOf('placement="stock_simulation_above"')<stockMarkup.indexOf('class="section simulation-section'))
   assert.strictEqual((stockMarkup.match(/<official-ad /g)||[]).length,2)
-  assert(stockMarkup.includes('placement="home_history_below" allowed="{{!nativeDetail && !secondaryOpen && (!inlineComponent || active)}}"'), 'Home ad never appears in detail or while Home is covered')
+  assert(stockMarkup.includes('allowed="{{!nativeDetail && !secondaryOpen && (!inlineComponent || active)}}"'), 'Home ad never appears in detail or while Home is covered')
+  assert(stockMarkup.includes('class="home-ad-frame"') && stockMarkup.includes('class="home-ad-placeholder"'), 'Home reserves space even while ads are off')
   assert(stockMarkup.includes('allowed="{{(!inlineComponent || active) && !!detail && !detailLoading && !detailError}}"'), 'simulation ad requires the active view and available detail')
   for (const name of ['rules', 'privacy', 'my']) assert(!markup(name).includes('<official-ad'), 'native documents and My contain no ads')
   for(const name of ['prediction','monitor']){

@@ -703,7 +703,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       query: '', suggestions: [], suggestionHint: false, suggestionTotal: 0, selected: null, detail: null,
       watchlistItems: [], watchlistLimit: watchlist.LIMIT, watchlistRefreshing: false, selectedIsWatched: false, watchMenu: null,
       navigationStatusHeight: 0, navigationBarHeight: 44, navigationHeight: 44,
-      nativeDetail, showBusinessEntries: !nativeDetail,
+      nativeDetail, showBusinessEntries: !nativeDetail, homeAdLoaded: false,
       detailLoading: false, detailError: '', searchError: '', searchFocused: false, dataUpdatedAt: '',
       futureTradeDates: [], nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日预测…', nextDayForecastNotice: '',
       dayOptions: ['10'], simulationExpanded: false, simulationReady: false, visibleDays: 2, simulationRewarded: false, simulationUnlocking: false,
@@ -774,6 +774,10 @@ function createStockPage({ nativeDetail = false } = {}) {
       this.closeWatchActions()
       this.syncNavigationBar()
     },
+    onHomeAdVisibility(event) {
+      const loaded = Boolean(event.detail && event.detail.visible)
+      if (loaded !== Boolean(this.data.homeAdLoaded)) this.setData({ homeAdLoaded: loaded })
+    },
     checkTimeBoundary() {
       const date = stockBusinessDateKey()
       const boundary = businessBoundaryKey()
@@ -838,6 +842,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       }, 250)
     },
     onSearchFocus() {
+      this._launchAdNavigationVersion = (this._launchAdNavigationVersion || 0) + 1
       this._searchActive = true
       this.setData({ searchFocused: true })
       const query = typeof this.data.query === 'string' ? this.data.query : ''
@@ -933,6 +938,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       const stocks = this._watchlist || []
       const index = stocks.findIndex(stock => stock.ts_code === code)
       if (index < 0) return
+      this._launchAdNavigationVersion = (this._launchAdNavigationVersion || 0) + 1
       const stock = stocks[index]
       const intent = this._watchMenuIntent = (this._watchMenuIntent || 0) + 1
       this._watchTapAfter = Date.now() + 350

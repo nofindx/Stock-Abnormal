@@ -58,6 +58,32 @@ def load_client_config(environ=None):
     return validate_config(value)
 
 
+def load_launch_ad_config(environ=None):
+    """Independent startup config keeps existing strict client-config consumers compatible."""
+    raw = (os.environ if environ is None else environ).get('CLIENT_LAUNCH_AD_CONFIG_JSON', '')
+    if not raw:
+        return {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2']}
+    try:
+        value = json.loads(raw)
+        if not isinstance(value, dict) or set(value) != {'enabled', 'type', 'unitId', 'allowedVersions'}:
+            raise ValueError()
+        if type(value['enabled']) is not bool or value['type'] != 'interstitial':
+            raise ValueError()
+        unit = value['unitId']
+        if not isinstance(unit, str) or (unit and not re.fullmatch(r'adunit-[A-Za-z0-9]{1,64}', unit)):
+            raise ValueError()
+        if value['enabled'] and not unit:
+            raise ValueError()
+        versions = value['allowedVersions']
+        if not isinstance(versions, list) or not 1 <= len(versions) <= 20:
+            raise ValueError()
+        if not all(isinstance(v, str) and re.fullmatch(r'\d+\.\d+\.\d+', v) for v in versions):
+            raise ValueError()
+        return value
+    except (ValueError, TypeError, KeyError):
+        raise ValueError('启动广告配置无效') from None
+
+
 def next_prediction_status(payload):
     """Metadata only, NOT proof of video completion or API authorization."""
     target = str(payload.get('targetTradeDate') or '')

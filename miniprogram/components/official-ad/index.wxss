@@ -1,2 +1,3 @@
 .ad-slot { width: 100%; box-sizing: border-box; }
 .ad-slot-loaded { margin: 24rpx 0; }
+.ad-slot-compact.ad-slot-loaded { margin: 0; }

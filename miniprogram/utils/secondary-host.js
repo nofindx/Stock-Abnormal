@@ -46,6 +46,7 @@ function open(url) {
   if (!root || !target) return null
   if ((root._secondaryEntries || []).length >= 8) { wx.showToast({ title: '请先返回上一级页面', icon: 'none' }); return Promise.resolve(false) }
   if (!root._secondaryEntries.length && root._secondaryRootHide) root._secondaryRootHide.call(root)
+  root._launchAdNavigationVersion = (root._launchAdNavigationVersion || 0) + 1
   let title = ROUTES[target.route].title
   if (target.route === 'pages/privacy/index') title = target.options.kind === 'user' ? '用户协议' : target.options.kind === 'privacy' ? '隐私协议' : title
   const entry = { id: 'secondary-' + (++sequence), route: target.route, kind: ROUTES[target.route].kind, title, options: target.options }
@@ -103,7 +104,14 @@ function withSecondaryHost(definition) {
         update(this)
       } else if (definition.onShow) return definition.onShow.call(this)
     },
+    onReady() {
+      const result = definition.onReady && definition.onReady.call(this)
+      const app = typeof getApp === 'function' && getApp()
+      if (this.route === HOME_PAGE && app && app.tryLaunchAd) app.tryLaunchAd(this)
+      return result
+    },
     onHide() {
+      this._launchAdNavigationVersion = (this._launchAdNavigationVersion || 0) + 1
       for (const controller of (this._secondaryControllers || new Map()).values()) if (controller._secondaryHide) controller._secondaryHide()
       if (definition.onHide) definition.onHide.call(this)
     },

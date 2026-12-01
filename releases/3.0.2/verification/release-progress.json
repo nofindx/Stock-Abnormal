@@ -4,9 +4,9 @@
     "miniProgramVersion": "3.0.2",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261201.5",
+  "documentRevision": "20261201.6",
   "definition": "Overall bug-fix release based on 3.0.1",
-  "updatedAtUtc": "2026-12-01T03:39:10.475943+00:00",
+  "updatedAtUtc": "2026-12-01T04:20:28.981197+00:00",
   "clientDate": "2026-12-01",
   "git": {
     "developmentBranch": "codex/bugfix-3.0.2",
@@ -20,7 +20,9 @@
     "META-001: current name in default title, project and sitemap metadata",
     "3.0.2 release metadata, default version compatibility and current documentation",
     "ADS302-001: Home-only display position; one slot per business page",
-    "ADS302-002: inline-visit guarded rewarded launch and continuation, including simulation"
+    "ADS302-002: inline-visit guarded rewarded launch and continuation, including simulation",
+    "Home minimum144rpx ad reservation and single-screen empty guide with visible footer",
+    "Independent default-off startup interstitial with one cold attempt and native user close"
   ],
   "localValidation": "local-validation-20261201.json",
   "knownOpenImplementationIssues": [],
@@ -42,12 +44,14 @@
     "existingUploadedVersion": "3.0.1",
     "description": "基于3.0.1的整体BUG修复，优化稳定性。",
     "submittedForReview": false,
-    "publicRelease": false
+    "publicRelease": false,
+    "nativeCompiledLocally": true
   },
   "remainingDeveloperActions": [
     "Synchronize verified candidate to production branch",
     "Compile and upload 3.0.2; retain actual package receipt",
-    "Verify deployed source, legacy/alias/v2 S1/S2, predictions, PDF, health and instance list"
+    "Verify deployed source, legacy/alias/v2 S1/S2, predictions, PDF, health and instance list",
+    "After backend deployment verify /api/launch-ad-config disabled default; preserve old /api/client-config shape"
   ],
   "remainingUserActions": [
     "Publish specified production commit in existing cloud console",
@@ -72,7 +76,18 @@
       "Real qualification and units, device/fill/navigation acceptance",
       "Update current ads-off disclosures on enable"
     ],
-    "fixEvidence": "ads-fix-20261201.json"
+    "fixEvidence": "ads-fix-20261201.json",
+    "startup": {
+      "implemented": true,
+      "enabled": false,
+      "type": "interstitial",
+      "environmentVariable": "CLIENT_LAUNCH_AD_CONFIG_JSON",
+      "videoOrImmediateDisplayGuaranteed": false,
+      "nativeStartupRestrictionsRespected": true,
+      "customSkipTimer": false
+    },
+    "homeReserved": true,
+    "latestEvidence": "launch-home-20261201.json"
   },
   "existingAdministrativeWork": {
     "filing": "completed per user",
@@ -85,12 +100,6 @@
   "cancelledDrillsReintroduced": false,
   "frozen207Preserved": true,
   "releaseFullyClosed": false,
-  "pendingProductDecisions": [
-    {
-      "request": "Startup automatic video with5s skip",
-      "status": "not implemented; official capabilities do not support requested behavior",
-      "decision": "await user choice: no startup ad or voluntary Home video entry"
-    }
-  ],
-  "latestValidation": "ads-fix-20261201.json"
+  "pendingProductDecisions": [],
+  "latestValidation": "launch-home-20261201.json"
 }

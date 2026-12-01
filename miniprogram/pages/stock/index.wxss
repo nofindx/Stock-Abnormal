@@ -82,6 +82,24 @@
 .neutral { color: #6B7280; }
 .stock-page.stock-page-guide { display: flex; height: calc(100vh - var(--stock-navigation-height, 0px)); flex-direction: column; padding-bottom: calc(120rpx + env(safe-area-inset-bottom)); }
 .stock-page-guide .search-wrap, .stock-page-guide .business-footer { flex-shrink: 0; }
+.home-ad-frame { position: relative; flex: 0 0 auto; min-height: 144rpx; margin-top: 12rpx; border: 1rpx solid #E5E7EB; border-radius: 12rpx; background: #F7F8FA; }
+.home-ad-frame official-ad { display: block; width: 100%; }
+.home-ad-placeholder { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #9CA3AF; font-size: 20rpx; line-height: 28rpx; pointer-events: none; }
+.stock-page-guide .guide-card { flex: 1 1 0; min-height: 0; }
+.stock-page-guide .guide-intro { flex: 1 1 0; min-height: 0; padding-top: 16rpx; padding-bottom: 16rpx; }
+.stock-page-guide .guide-target { margin-bottom: 16rpx; }
+.stock-page-guide .business-footer { margin-top: 12rpx; margin-bottom: 0; }
+@media (max-height: 720px) {
+  .stock-page-guide .guide-target { width: 96rpx; height: 96rpx; margin-bottom: 10rpx; }
+  .stock-page-guide .guide-ring-outer { width: 96rpx; height: 96rpx; border-width: 6rpx; }
+  .stock-page-guide .guide-ring-middle { width: 64rpx; height: 64rpx; border-width: 5rpx; }
+  .stock-page-guide .guide-ring-inner { width: 34rpx; height: 34rpx; border-width: 4rpx; }
+  .stock-page-guide .guide-pointer { width: 54rpx; height: 7rpx; left: 20rpx; top: 13rpx; }
+  .stock-page-guide .guide-lines { margin-top: 8rpx; }
+  .stock-page-guide .guide-line { line-height: 32rpx; }
+  .stock-page-guide .threshold-row { min-height: 52rpx; }
+  .stock-page-guide .threshold-header { min-height: 48rpx; }
+}
 .guide-rules .threshold-name { color: #636366; font-size: 21rpx; font-weight: 600; }
 .guide-rules .threshold-table { width: 100%; margin: 0; border: 0; border-top: 1rpx solid #E5E5EA; border-radius: 0; background: transparent; }
 .guide-rules .threshold-row, .guide-rules .threshold-header { background: transparent; }

@@ -7,10 +7,24 @@ from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-from server.client_config import default_config, load_client_config, next_prediction_status, validate_config
+from server.client_config import default_config, load_client_config, load_launch_ad_config, next_prediction_status, validate_config
 
 
 class ClientConfigTests(unittest.TestCase):
+    def test_launch_ad_defaults_off_and_does_not_expand_existing_strict_config(self):
+        value = load_launch_ad_config({})
+        self.assertEqual(value, {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2']})
+        self.assertEqual(set(default_config()), {'configVersion', 'ads', 'featureGates'})
+
+    def test_launch_ad_accepts_own_unit_and_rejects_invalid_values_without_echo(self):
+        value = {'enabled': True, 'type': 'interstitial', 'unitId': 'adunit-launchTest', 'allowedVersions': ['3.0.2']}
+        self.assertEqual(load_launch_ad_config({'CLIENT_LAUNCH_AD_CONFIG_JSON': json.dumps(value)}), value)
+        for bad in [dict(value, type='rewarded-video'), dict(value, unitId=''),
+                    dict(value, enabled='true'), dict(value, allowedVersions=['latest']),
+                    dict(value, extra='private-marker'), []]:
+            with self.assertRaisesRegex(ValueError, '^启动广告配置无效$'):
+                load_launch_ad_config({'CLIENT_LAUNCH_AD_CONFIG_JSON': json.dumps(bad)})
+
     def test_defaults_are_disabled_and_free(self):
         value = load_client_config({})
         self.assertFalse(value['ads']['enabled'])
@@ -97,6 +111,22 @@ class ClientConfigHTTPTests(unittest.TestCase):
                 body = json.load(response)
             self.assertEqual(body['code'], 0)
             self.assertEqual(service.mock_calls, [])
+
+    def test_launch_ad_configuration_is_independent_read_only_and_defaults_off(self):
+        with patch('server.app.SERVICE', new=Mock()) as service, patch.dict('os.environ', {'CLIENT_LAUNCH_AD_CONFIG_JSON': ''}):
+            with urlopen(self.base + '/api/launch-ad-config', timeout=3) as response:
+                self.assertEqual(response.headers.get('Cache-Control'), 'no-store')
+                body = json.load(response)
+            self.assertFalse(body['data']['enabled'])
+            self.assertEqual(body['data']['type'], 'interstitial')
+            self.assertEqual(service.mock_calls, [])
+
+    def test_invalid_launch_ad_config_http_is_sanitized(self):
+        with patch.dict('os.environ', {'CLIENT_LAUNCH_AD_CONFIG_JSON': 'private-marker'}):
+            with self.assertRaises(HTTPError) as result:
+                urlopen(self.base + '/api/launch-ad-config', timeout=3)
+            self.assertEqual(result.exception.code, 503)
+            self.assertNotIn('private-marker', result.exception.read().decode())
 
     def test_invalid_configuration_http_is_sanitized(self):
         with patch.dict('os.environ', {'CLIENT_ADS_CONFIG_JSON': 'private-marker'}):

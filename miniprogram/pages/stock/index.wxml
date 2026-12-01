@@ -20,7 +20,10 @@
       <view wx:if="{{suggestionHint}}" class="suggestion-hint">匹配到 {{suggestionTotal}} 条，仅显示前 5 条，请继续输入</view>
     </view>
   </view>
-  <official-ad placement="home_history_below" allowed="{{!nativeDetail && !secondaryOpen && (!inlineComponent || active)}}"></official-ad>
+  <view wx:if="{{!nativeDetail}}" class="home-ad-frame" aria-label="首页广告区域">
+    <text wx:if="{{!homeAdLoaded}}" class="home-ad-placeholder">广告位</text>
+    <official-ad placement="home_history_below" compact="{{true}}" allowed="{{!nativeDetail && !secondaryOpen && (!inlineComponent || active)}}" bindvisibility="onHomeAdVisibility"></official-ad>
+  </view>
   <block wx:if="{{!detail && !detailError && !detailLoading}}">
     <block wx:if="{{watchlistItems.length}}">
       <view class="watchlist-head">

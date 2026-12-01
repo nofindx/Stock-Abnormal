@@ -2,6 +2,8 @@
 const CLOUD_ENV = 'prod-d1g25zvvkd79d524b'
 const releaseInfo = require('./release-info')
 const { STOCK_PAGE, parseShareEntry } = require('./utils/share-entry')
+const { createLaunchAd } = require('./utils/launch-ad')
+const { request } = require('./utils/request')
 // 本地开发默认复用既有云端数据。仅启动隔离后端联调时显式设为true，
 // 并将devApiBaseUrl设为环回地址；本地开发不等于必须运行本地后端。
 const LOCAL_DEVELOPMENT_ONLY = false
@@ -12,12 +14,19 @@ App({
     // Timeline shares keep the current page path; both shared controller routes
     // must reset a warm entry to the same empty/default calculation state.
     const route = String(options.path || '').replace(/^\//, '')
+    if (!this._launchEntrySeen) {
+      this._launchEntrySeen = true
+      this._launchEntryPath = route || 'pages/stock/index'
+    }
     const stock = [STOCK_PAGE, 'pages/stock/index', 'pages/rules/index', 'pages/my/index'].includes(route) ? parseShareEntry(options.query) : null
     if (stock) {
+      this._launchFromShare = true
       this.globalData.pendingStock = stock
     }
   },
   onLaunch() {
+    this._launchAd = createLaunchAd({ version: releaseInfo.miniProgramVersion,
+      fetchConfig: () => request({ url: '/api/launch-ad-config', timeout: 1500, retry: 0 }).then(result => result.data) })
     let envVersion = ''
     try {
       envVersion = wx.getAccountInfoSync().miniProgram.envVersion || ''
@@ -31,6 +40,17 @@ App({
         traceUser: false
       })
     }
+  },
+  onHide() { if (this._launchAd) this._launchAd.background() },
+  tryLaunchAd(page) {
+    if (!this._launchAd || this._launchFromShare || this._launchEntryPath !== 'pages/stock/index') return
+    const navigationVersion = page._launchAdNavigationVersion || 0
+    // Only the first visible Home may offer the cold-start ad. Sharing and
+    // navigation continue normally while its independent configuration loads.
+    return this._launchAd.tryShow(() => !this._launchFromShare && !page.data.secondaryOpen
+      && !page.data.searchFocused && !page.data.watchMenu
+      && navigationVersion === (page._launchAdNavigationVersion || 0)
+      && getCurrentPages().slice(-1)[0] === page)
   },
   globalData: {
     releaseInfo,

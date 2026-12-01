@@ -6,6 +6,7 @@ global.wx = { getAppBaseInfo: () => ({SDKVersion:'3.8.8'}) }
 require('./index')
 function component() {
   return { ...definition.methods, properties: { placement: 'monitor_footer', allowed: true },
+    events: [], triggerEvent(name, detail) { this.events.push({name, detail}) },
     data: JSON.parse(JSON.stringify(definition.data)), setData(values) { Object.assign(this.data,values) } }
 }
 const tick = async()=>{for(let i=0;i<8;i++)await Promise.resolve()}
@@ -17,7 +18,9 @@ async function run() {
   assert.strictEqual(c.data.mounted,true)
   const id=c.data.unitId
   c.onAdLoad();assert.strictEqual(c.data.loaded,true)
+  assert.equal(c.events.at(-1).detail.visible,true,'Home can replace its reserved label only after load')
   c.onAdError();assert.strictEqual(c.data.failed,true)
+  assert.equal(c.events.at(-1).detail.visible,false,'failed ad restores the reserved label')
   c.onAdLoad();assert.strictEqual(c.data.failed,false,'official late recovery load is allowed')
   definition.pageLifetimes.hide.call(c)
   assert.strictEqual(c.data.foreground,false)

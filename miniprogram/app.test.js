@@ -8,10 +8,12 @@ const vm = require('vm')
 function boot(envVersion) {
   const root = __dirname
   let definition
+  let activePages = []
   const cloudCalls = []
   const cache = new Map()
   const context = vm.createContext({
     App(value) { definition = value },
+    getCurrentPages: () => activePages,
     wx: {
       getAccountInfoSync: () => ({ miniProgram: { envVersion } }),
       cloud: { init: value => cloudCalls.push(value) }
@@ -40,6 +42,24 @@ function boot(envVersion) {
   assert.strictEqual(cloudCalls.length, envVersion === 'develop' ? 0 : 1,
     'developer tools use the existing HTTPS source; trial/release retain cloud initialization')
   if (cloudCalls.length) assert.strictEqual(cloudCalls[0].traceUser, false)
+  const launch = definition._launchAd
+  const home = { data: { secondaryOpen: false, searchFocused: false, watchMenu: null } }
+  let valid
+  definition._launchAd = { tryShow(check) { valid = check; return Promise.resolve('disabled') } }
+  activePages = [home]
+  definition.onShow({ path: 'pages/stock/index', query: {} })
+  definition.tryLaunchAd(home)
+  assert.strictEqual(valid(), true)
+  home._launchAdNavigationVersion = 1
+  assert.strictEqual(valid(), false, 'navigation or search before config arrives permanently invalidates that launch')
+  definition.tryLaunchAd(home)
+  assert.strictEqual(valid(), true)
+  home.data.searchFocused = true
+  assert.strictEqual(valid(), false)
+  home.data.searchFocused = false
+  activePages = []
+  assert.strictEqual(valid(), false)
+  definition._launchAd = launch
   definition.onShow({ path: 'pages/stock/index', query: { from: 'stock_share', ts_code: '301313.SZ', inputRows: 'never copy' } })
   assert.strictEqual(definition.globalData.pendingStock.ts_code, '301313.SZ')
   assert.strictEqual(definition.globalData.pendingStock.fromShare, true)
