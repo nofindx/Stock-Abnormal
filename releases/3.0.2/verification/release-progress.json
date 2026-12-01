@@ -4,9 +4,9 @@
     "miniProgramVersion": "3.0.2",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261201.8",
+  "documentRevision": "20261201.9",
   "definition": "Overall bug-fix release based on 3.0.1",
-  "updatedAtUtc": "2026-12-01T06:59:26.328008+00:00",
+  "updatedAtUtc": "2026-12-01T07:04:23.504906+00:00",
   "clientDate": "2026-12-01",
   "git": {
     "developmentBranch": "codex/bugfix-3.0.2",
@@ -44,8 +44,10 @@
     "instances": 1,
     "consoleEvidence": "cloud-console-20261201.json",
     "consoleEvidenceSource": "user screenshot",
-    "oldVersionInstancesZero": false,
-    "oldVersion342Instances": 1
+    "oldVersionInstancesZero": null,
+    "oldVersion342InstancesAtScreenshot": 1,
+    "oldVersion342DeletedUserConfirmed": true,
+    "oldVersion342DeletionEvidence": "user-confirmation-old342-deleted-20261201.json"
   },
   "wechat": {
     "version": "3.0.2",
@@ -120,9 +122,7 @@
     "productionReleaseComplete": false,
     "productionBackendDeliveryComplete": true
   },
-  "remainingOperationalActions": [
-    "Old flask-9a5y-342 still had1 instance in user screenshot; stop/scale to0 when343 stable, no deletion performed"
-  ],
+  "remainingOperationalActions": [],
   "deliveryAlignmentEvidence": "delivery-alignment-20261201.json",
   "developerDeliveryComplete": true,
   "userDeviceAcceptanceReady": true,

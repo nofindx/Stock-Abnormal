@@ -1,0 +1,18 @@
+{
+  "recordedAtUtc": "2026-12-01T07:04:23.504906+00:00",
+  "clientDate": "2026-12-01",
+  "source": "direct user statement",
+  "statement": "342 deleted by user",
+  "containerVersion": "flask-9a5y-342",
+  "deletedBy": "user",
+  "independentlyVerifiedInConsole": false,
+  "priorScreenshotEvidence": "cloud-console-20261201.json",
+  "runtimeChanged": false,
+  "remainingOperationalActions": [],
+  "remainingUserActions": [
+    "Select uploaded3.0.2 as trial and perform real-device acceptance",
+    "Submit WeChat code review after acceptance",
+    "Public release after review approval"
+  ],
+  "adsRemainDisabled": true
+}
