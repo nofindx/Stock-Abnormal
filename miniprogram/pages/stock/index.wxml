@@ -20,7 +20,7 @@
       <view wx:if="{{suggestionHint}}" class="suggestion-hint">匹配到 {{suggestionTotal}} 条，仅显示前 5 条，请继续输入</view>
     </view>
   </view>
-  <official-ad placement="home_history_below" allowed="{{!secondaryOpen && (!inlineComponent || active)}}"></official-ad>
+  <official-ad placement="home_history_below" allowed="{{!nativeDetail && !secondaryOpen && (!inlineComponent || active)}}"></official-ad>
   <block wx:if="{{!detail && !detailError && !detailLoading}}">
     <block wx:if="{{watchlistItems.length}}">
       <view class="watchlist-head">

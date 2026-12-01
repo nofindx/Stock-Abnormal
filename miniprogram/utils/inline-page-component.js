@@ -9,10 +9,24 @@ function inlinePage(createPage, route) {
     options: { styleIsolation: 'apply-shared' },
     properties: { entryId: String, entryOptions: { type: Object, value: {} }, active: { type: Boolean, value: false } },
     data: { ...definition.data, inlineComponent: true, pullRefreshing: false },
-    observers: { active(value) { if (this._secondaryMounted) value ? this._secondaryShow() : this._secondaryHide() } },
+    observers: {
+      active(value) {
+        if (!this._secondaryMounted) return
+        const active = Boolean(value)
+        // Logical navigation invalidates pending user actions even if the user
+        // returns before a response. Native video hide/show does not change it.
+        if (active !== this._inlineActive) {
+          this._inlineActive = active
+          this._inlineActivityVersion++
+        }
+        active ? this._secondaryShow() : this._secondaryHide()
+      }
+    },
     lifetimes: {
       attached() {
         this.route = route; this._inlineComponent = true
+        this._inlineActive = Boolean(this.properties.active)
+        this._inlineActivityVersion = 0
         this._secondaryRoot = secondary.registerController(this.properties.entryId, this)
         this._secondaryMounted = true
         if (definition.onLoad) definition.onLoad.call(this, this.properties.entryOptions || {})

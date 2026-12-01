@@ -1237,13 +1237,15 @@ function createStockPage({ nativeDetail = false } = {}) {
       if (this.data.simulationUnlocking) return
       if (!this._simulationAccess) this._simulationAccess = createRewardedAccess()
       const epoch = this._simulationEpoch || 0
+      const activityVersion = this._inlineActivityVersion
+      const current = () => !this._stockDisposed && epoch === (this._simulationEpoch || 0)
+        && (!this._inlineComponent || this.properties.active && activityVersion === this._inlineActivityVersion)
       const key = JSON.stringify([epoch, (this.data.selected || {}).ts_code, detail.tradeDate || ''])
       this.setData({ simulationUnlocking: true })
-      const allowed = await this._simulationAccess.request('simulation_10d', key,
-        () => !this._stockDisposed && epoch === (this._simulationEpoch || 0))
+      const allowed = await this._simulationAccess.request('simulation_10d', key, current)
       if (this._stockDisposed) return
       this.setData({ simulationUnlocking: false })
-      if (!allowed || epoch !== (this._simulationEpoch || 0)) return
+      if (!allowed || !current()) return
       const nextRows = createInputRows(10, this.data.futureTradeDates)
       const inputRows = calculateSimulationRows(nextRows.map((item, index) => ({ ...item, stock: this.data.inputRows[index] ? this.data.inputRows[index].stock : item.stock, index: this.data.inputRows[index] ? this.data.inputRows[index].index : item.index })), this.data.detail)
       this.setData({ simulationExpanded: true, visibleDays: 10, inputRows, matrixGroups: buildMatrixGroups(inputRows) })

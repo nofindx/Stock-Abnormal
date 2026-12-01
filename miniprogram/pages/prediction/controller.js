@@ -136,7 +136,9 @@ function createPredictionPage() {
     if (this.data.nextUnlocking) return
     const intent = this._nextIntent = (this._nextIntent || 0) + 1
     const boundary = predictionBoundaryKey()
+    const activityVersion = this._inlineActivityVersion
     const current = () => !this._predictionDisposed && intent === this._nextIntent && boundary === predictionBoundaryKey()
+      && (!this._inlineComponent || this.properties.active && activityVersion === this._inlineActivityVersion)
     if (!this._nextAccess) this._nextAccess = createRewardedAccess()
     this.setData({ nextUnlocking: true })
     try {

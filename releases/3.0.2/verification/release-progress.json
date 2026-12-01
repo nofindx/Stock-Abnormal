@@ -4,9 +4,9 @@
     "miniProgramVersion": "3.0.2",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261201.4",
+  "documentRevision": "20261201.5",
   "definition": "Overall bug-fix release based on 3.0.1",
-  "updatedAtUtc": "2026-12-01T03:28:17.313233+00:00",
+  "updatedAtUtc": "2026-12-01T03:39:10.475943+00:00",
   "clientDate": "2026-12-01",
   "git": {
     "developmentBranch": "codex/bugfix-3.0.2",
@@ -18,12 +18,12 @@
   "implemented": [
     "CODE-008: per-request announcement facts and quality, 8 concurrent cases",
     "META-001: current name in default title, project and sitemap metadata",
-    "3.0.2 release metadata, default version compatibility and current documentation"
+    "3.0.2 release metadata, default version compatibility and current documentation",
+    "ADS302-001: Home-only display position; one slot per business page",
+    "ADS302-002: inline-visit guarded rewarded launch and continuation, including simulation"
   ],
   "localValidation": "local-validation-20261201.json",
-  "knownOpenImplementationIssues": [
-    "ADS302-002: hidden inline prediction may start a rewarded video after delayed readiness response; only reachable when enabled"
-  ],
+  "knownOpenImplementationIssues": [],
   "cloud": {
     "status": "3.0.2 not deployed",
     "service": "flask-9a5y",
@@ -68,11 +68,11 @@
     "auditEvidence": "ads-audit-20261201.json",
     "readyForActivation": false,
     "pending": [
-      "ADS302-001: clarify Home-only versus duplicate detail display slot",
-      "ADS302-002: repair rewarded launch after inline hide",
       "Ensure actual production whitelist includes3.0.2 when enabling",
-      "Real ad unit/fill/inline navigation acceptance and current agreement disclosures"
-    ]
+      "Real qualification and units, device/fill/navigation acceptance",
+      "Update current ads-off disclosures on enable"
+    ],
+    "fixEvidence": "ads-fix-20261201.json"
   },
   "existingAdministrativeWork": {
     "filing": "completed per user",
@@ -84,5 +84,13 @@
   "redisClearRequired": false,
   "cancelledDrillsReintroduced": false,
   "frozen207Preserved": true,
-  "releaseFullyClosed": false
+  "releaseFullyClosed": false,
+  "pendingProductDecisions": [
+    {
+      "request": "Startup automatic video with5s skip",
+      "status": "not implemented; official capabilities do not support requested behavior",
+      "decision": "await user choice: no startup ad or voluntary Home video entry"
+    }
+  ],
+  "latestValidation": "ads-fix-20261201.json"
 }
