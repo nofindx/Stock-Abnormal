@@ -1,0 +1,528 @@
+{
+  "executedAtUtc": "2026-12-01T01:55:10.791181+00:00",
+  "clientDate": "2026-12-01",
+  "timezone": "Asia/Singapore",
+  "version": "3.0.1",
+  "documentRevision": "20261201.1",
+  "releaseId": "20261130.2",
+  "runtimeSourceCommit": "5a227987f2e9cb6592291d8ac8cbef44e9404cd6",
+  "productionBranchCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
+  "reviewedDevelopmentCommitBeforeThisAudit": "fd071aa85742f36ae2e1f1ea705774096a400c98",
+  "scope": [
+    "all eight current Markdown documents",
+    "frontend controllers, native UI, navigation, watchlist, search, sharing/save and privacy",
+    "backend facts, price validation, S1/S2, compatibility routes, publications and jobs",
+    "test harness and archive indexes",
+    "Git runtime hashes, deployment evidence and production HTTP"
+  ],
+  "overallConclusion": "Open CODE-008 prevents claiming all code is free of known gaps. Normal v2 and current product UI checks passed. Only documentation and excluded test utilities were fixed.",
+  "knownOpenFindings": [
+    {
+      "id": "CODE-008",
+      "priority": "P2",
+      "title": "Legacy detail announcement quality crosses concurrent securities",
+      "status": "reproduced, business code unchanged",
+      "locations": [
+        "server/app.py:453",
+        "server/app.py:459",
+        "server/services/market_service.py:1531",
+        "server/services/market_service.py:1674"
+      ],
+      "impact": "A stock with unresolved announcement can be exposed as exact_count=0/available when another stock overwrites shared quality. Existing legacy clients are affected; v2 context/S1 uses request-local copies.",
+      "recommendedFix": "Pass quality together with facts as request-scoped data, cover legacy detail and abnormal aliases plus v2/S2, then deploy backend; do not globally serialize all detail requests.",
+      "reproducer": "legacy-quality-race-repro.py",
+      "isolatedHttpEvidence": {
+        "issue": "CODE-008",
+        "productionRequests": false,
+        "productionWrites": false,
+        "reproduced": true,
+        "v2Isolated": true,
+        "expectedPendingStockQuality": "pending_verification",
+        "results": {
+          "legacy": {
+            "stockWithPendingNotice": {
+              "factQuality": {
+                "status": "available",
+                "available": true,
+                "message": "发行人公告覆盖完整",
+                "pendingCount": 0,
+                "snapshotUpdatedAt": ""
+              },
+              "countAvailability": "available",
+              "exactCount": 0
+            },
+            "cleanStock": {
+              "factQuality": {
+                "status": "available",
+                "available": true,
+                "message": "发行人公告覆盖完整",
+                "pendingCount": 0,
+                "snapshotUpdatedAt": ""
+              },
+              "countAvailability": "available",
+              "exactCount": 0
+            }
+          },
+          "v2": {
+            "stockWithPendingNotice": {
+              "factQuality": {
+                "status": "pending_verification",
+                "available": true,
+                "message": "存在公告命中但正文待核验",
+                "pendingCount": 1,
+                "snapshotUpdatedAt": ""
+              },
+              "countAvailability": "unavailable",
+              "exactCount": null
+            },
+            "cleanStock": {
+              "factQuality": {
+                "status": "available",
+                "available": true,
+                "message": "发行人公告覆盖完整",
+                "pendingCount": 0,
+                "snapshotUpdatedAt": ""
+              },
+              "countAvailability": "available",
+              "exactCount": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "META-001",
+      "priority": "P3",
+      "title": "Old brand strings remain in default configuration metadata",
+      "status": "recorded; current visible custom navigation uses current branding",
+      "locations": [
+        "miniprogram/app.json:12",
+        "miniprogram/project.config.json:2",
+        "miniprogram/sitemap.json:2"
+      ],
+      "nextAction": "Clean metadata with a subsequent frontend edit and compile/upload; no business calculation effect."
+    }
+  ],
+  "fixedMaterialGaps": [
+    {
+      "area": "README",
+      "change": "Add v2 context/S1/S2/jobs, next-status, client-config and PDF routes; label compatibility/diagnostic routes."
+    },
+    {
+      "area": "native test evidence",
+      "change": "Use actual Shanghai date and UTC execution time; write new screenshots in unique temporary directory; failed run overwrites prior passed result."
+    },
+    {
+      "area": "repeatable native refresh assertion",
+      "change": "Isolate the bounded30-entry diagnostic ring before comparing context counts; observed false negative on rerun was caused by eviction, not missing refresh."
+    }
+  ],
+  "verification": {
+    "backend": {
+      "python": "3.12.13 isolated test environment",
+      "command": "python -m unittest discover -s server -t .",
+      "run": 502,
+      "passed": 501,
+      "skipped": 1,
+      "failures": 0,
+      "note": "Known cancelled isolated restore test skipped. Existing suite did not cover CODE-008.",
+      "outputTail": "........................................s.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 502 tests in 15.317s\n\nOK (skipped=1)\n"
+    },
+    "frontend": {
+      "testFiles": 23,
+      "passed": true,
+      "files": [
+        "miniprogram/app.test.js",
+        "miniprogram/components/official-ad/index.test.js",
+        "miniprogram/custom-tab-bar/index.test.js",
+        "miniprogram/pages/ads-integration.test.js",
+        "miniprogram/pages/business-boundary.test.js",
+        "miniprogram/pages/local-view-cache.test.js",
+        "miniprogram/pages/monitor/index.test.js",
+        "miniprogram/pages/navigation-contract.test.js",
+        "miniprogram/pages/prediction/index.test.js",
+        "miniprogram/pages/prediction/prediction.test.js",
+        "miniprogram/pages/prediction/scope-cache.test.js",
+        "miniprogram/pages/refresh-lifecycle.test.js",
+        "miniprogram/pages/stock/search.test.js",
+        "miniprogram/pages/stock/share.test.js",
+        "miniprogram/pages/stock/simulation.test.js",
+        "miniprogram/pages/stock/watchlist.test.js",
+        "miniprogram/utils/ads-config.test.js",
+        "miniprogram/utils/api.test.js",
+        "miniprogram/utils/request-local.test.js",
+        "miniprogram/utils/rewarded-access.test.js",
+        "miniprogram/utils/secondary-host.test.js",
+        "miniprogram/utils/stock-navigation.test.js",
+        "miniprogram/utils/stock-save.test.js"
+      ]
+    },
+    "syntax": {
+      "jsFiles": 62,
+      "passed": true,
+      "modifiedNativeScriptsRechecked": true,
+      "utcBoundaryPassed": true
+    },
+    "nativeChecks": {
+      "native": {
+        "date": "2026-12-01",
+        "timezone": "Asia/Shanghai",
+        "executedAtUtc": "2026-12-01T01:51:13.841Z",
+        "screenshotDirectory": "/var/folders/fm/12fn2gyj1gdd6qn1sd_x61qh0000gn/T/stock301-native-NPoRa2",
+        "environment": "WeChat Developer Tools simulator",
+        "release": {
+          "releaseId": "20261130.2",
+          "miniProgramVersion": "3.0.1",
+          "quoteRefreshPolicy": "latest-available-all-hours"
+        },
+        "checks": [
+          "HOME: 原首页卡片保留；Logo/名称 · 重点监控 · 异动预测同一行、同字号/字重/灰色",
+          "MENU/MY: 三个原生主页面无返回键；仅首页业务入口；同大三图标、双协议去重、版本/反馈正常；协议无侧滑/叠层",
+          "WATCH/SEARCH: 保留检索词时下拉仍重读自选S1，结束刷新且保留文本",
+          "WATCH/DETAIL: 8只/触点管理保持；首页卡片进入无动画详情，文档往返保留输入，返回恢复自选",
+          "MONITOR: 二级列表→详情→实际来源，无动画逐层返回保留筛选/列表、无叠层，再返回首页",
+          "PREDICTION: 二级列表→详情→实际来源，无动画逐层返回保留筛选/列表、无叠层，再返回首页",
+          "SHARE/MENU: 冷分享补首页底栈并恢复默认输入；二级页主菜单切换清理原栈"
+        ],
+        "geometry": [
+          {
+            "page": "watchlist",
+            "cardHeightRpx": 119.23076923076923,
+            "infoHeightRpx": 46.15384615384615,
+            "gapRpx": 9.615384615384615
+          },
+          {
+            "page": "monitor",
+            "cardHeightRpx": 119.23076923076923,
+            "infoHeightRpx": 46.15384615384615,
+            "gapRpx": 9.615384615384615
+          },
+          {
+            "page": "prediction",
+            "cardHeightRpx": 119.23076923076923,
+            "infoHeightRpx": 46.15384615384615,
+            "gapRpx": 9.615384615384615
+          }
+        ],
+        "passed": true,
+        "productionWrites": false,
+        "notes": [
+          "反馈仅核验原生入口，不代提交；真实发送由用户操作。"
+        ]
+      },
+      "search": {
+        "date": "2026-12-01",
+        "timezone": "Asia/Shanghai",
+        "executedAtUtc": "2026-12-01T01:53:19.447Z",
+        "environment": "WeChat Developer Tools simulator",
+        "release": {
+          "releaseId": "20261130.2",
+          "miniProgramVersion": "3.0.1",
+          "quoteRefreshPolicy": "latest-available-all-hours"
+        },
+        "passed": true,
+        "checks": [
+          "Chinese/pinyin composition payloads, progressive deletion and empty native values",
+          "Chinese name, numeric code and pinyin search after deletion",
+          "clear button empties native and model value",
+          "live zst candidates",
+          "outside tap closes popup and retains query",
+          "refocus restores search",
+          "candidate tap opens the correct inline detail",
+          "return keeps popup closed"
+        ],
+        "inputCases": [
+          {
+            "typed": "xin",
+            "nativeValue": "xin",
+            "modelValue": "xin"
+          },
+          {
+            "typed": "新",
+            "nativeValue": "新",
+            "modelValue": "新"
+          },
+          {
+            "typed": "新华",
+            "nativeValue": "新华",
+            "modelValue": "新华"
+          },
+          {
+            "typed": "新",
+            "nativeValue": "新",
+            "modelValue": "新"
+          },
+          {
+            "typed": "",
+            "nativeValue": "",
+            "modelValue": ""
+          },
+          {
+            "typed": "新华传媒",
+            "nativeValue": "新华传媒",
+            "modelValue": "新华传媒"
+          },
+          {
+            "typed": "zhen",
+            "nativeValue": "zhen",
+            "modelValue": "zhen"
+          },
+          {
+            "typed": "",
+            "nativeValue": "",
+            "modelValue": ""
+          },
+          {
+            "typed": "真",
+            "nativeValue": "真",
+            "modelValue": "真"
+          },
+          {
+            "typed": "",
+            "nativeValue": "",
+            "modelValue": ""
+          },
+          {
+            "typed": "真视通",
+            "nativeValue": "真视通",
+            "modelValue": "真视通"
+          },
+          {
+            "typed": "",
+            "nativeValue": "",
+            "modelValue": ""
+          },
+          {
+            "typed": "002771",
+            "nativeValue": "002771",
+            "modelValue": "002771"
+          },
+          {
+            "typed": "",
+            "nativeValue": "",
+            "modelValue": ""
+          },
+          {
+            "typed": "zst",
+            "nativeValue": "zst",
+            "modelValue": "zst"
+          }
+        ],
+        "limitation": "simulator input payload sequences; physical mobile IME candidate selection requires user device verification",
+        "productionWrites": false,
+        "storageWrites": false
+      },
+      "sharing": {
+        "date": "2026-12-01",
+        "timezone": "Asia/Shanghai",
+        "executedAtUtc": "2026-12-01T01:53:36.132Z",
+        "environment": "WeChat Developer Tools simulator",
+        "sdk": "3.17.3",
+        "release": {
+          "releaseId": "20261130.2",
+          "miniProgramVersion": "3.0.1",
+          "quoteRefreshPolicy": "latest-available-all-hours"
+        },
+        "checks": [
+          "Inline detail actual canvas export succeeds with user input; album API mocked, no permission or album write",
+          "my root timeline query opens one default inline detail; friend/timeline events delegate correctly",
+          "rules root timeline query opens one default inline detail; friend/timeline events delegate correctly",
+          "page-container leave callback pops exactly one nested level and restores monitor without animation"
+        ],
+        "passed": true,
+        "albumPermissionRequested": false,
+        "albumApiMocked": true,
+        "productionWrites": false
+      }
+    },
+    "productionContract": {
+      "command": "python server/tools/api_contract_check.py --base-url <existing production> --require-data",
+      "passed": true
+    },
+    "healthAlerts": {
+      "service": "stock-abnormal",
+      "alerts": [],
+      "alertCount": 0
+    },
+    "productionReadOnlySummary": {
+      "observedAtUtc": "2026-12-01T01:53:11.688107+00:00",
+      "clientDate": "2026-12-01",
+      "600825.SH": {
+        "tradeDate": "20261201",
+        "quoteTradeDate": "20261201",
+        "quoteUpdatedAt": "2026-12-01T09:53:08",
+        "quoteAvailable": true,
+        "realtime": true,
+        "ruleFacts": {
+          "status": "available",
+          "available": true,
+          "message": "发行人公告覆盖完整",
+          "pendingCount": 0,
+          "snapshotUpdatedAt": "2026-12-01 01:17"
+        },
+        "sameDirection": {
+          "availability": "available",
+          "exact_count": 0,
+          "up": "0",
+          "down": "0"
+        }
+      },
+      "002771.SZ": {
+        "tradeDate": "20261201",
+        "quoteTradeDate": "20261201",
+        "quoteUpdatedAt": "2026-12-01T09:53:09",
+        "quoteAvailable": true,
+        "realtime": true,
+        "ruleFacts": {
+          "status": "available",
+          "available": true,
+          "message": "发行人公告覆盖完整",
+          "pendingCount": 0,
+          "snapshotUpdatedAt": "2026-12-01 01:17"
+        },
+        "sameDirection": {
+          "availability": "available",
+          "exact_count": 2,
+          "up": "2",
+          "down": "0"
+        }
+      },
+      "health": {
+        "release": {
+          "releaseId": "20261130.2",
+          "miniProgramVersion": "3.0.1",
+          "quoteRefreshPolicy": "latest-available-all-hours"
+        },
+        "marketCalc": {
+          "available": true,
+          "configured": {
+            "host": true,
+            "user": true,
+            "database": true,
+            "driver": true
+          },
+          "today": "20261201",
+          "todayIsTradeDay": true,
+          "lastSuccessDate": "20261130",
+          "latestDataDate": "20261130",
+          "dataStage": "formal",
+          "lastError": "",
+          "lastFailureDate": "",
+          "lastErrorActive": false,
+          "stockBasicCoverage": {
+            "total": 5582,
+            "active": 5581,
+            "activeWithListDate": 5581,
+            "activeWithPriceLimit": 5581,
+            "activeWithStFlag": 5581,
+            "complete": true
+          },
+          "predictionMigration": {
+            "compatReadEnabled": false,
+            "fallbackReadsSinceProcessStart": 0,
+            "predictionDatasetRows": 46,
+            "predictionCacheRows": 0,
+            "predictionCacheTableExists": true,
+            "legacyReadFree": true,
+            "legacyReadAudit": []
+          }
+        },
+        "monitor": {
+          "updatedAt": "2026-12-01 01:17",
+          "lastStatus": "success",
+          "lastError": "",
+          "itemCount": 34,
+          "stale": false
+        },
+        "publications": {
+          "available": true,
+          "backend": "mysql",
+          "factCount": 1529,
+          "outboxPending": 0
+        },
+        "redisPing": true,
+        "prediction": {
+          "today": {
+            "available": true,
+            "phaseAvailable": true,
+            "tradeDate": "20261130",
+            "targetTradeDate": "20261201",
+            "updatedAt": "2026-12-01 01:19",
+            "ageSeconds": 30821,
+            "stale": false,
+            "effectiveScope": "next_day",
+            "phase": "intraday",
+            "itemCount": 6,
+            "datasetQuoteUpdatedAt": "2026-11-30 16:14",
+            "datasetQuoteComplete": true,
+            "exclusionStats": {
+              "excludedByLimit": 7179,
+              "excludedByMonitor": 0,
+              "excludedByTriggered": 0,
+              "excludedByDataQuality": 3589,
+              "excludedBySpecialStock": 196
+            },
+            "status": "ready",
+            "dataStage": "formal",
+            "dataQuality": "confirmed",
+            "ruleVersion": "v76",
+            "lastError": ""
+          },
+          "next_day": {
+            "available": false,
+            "phaseAvailable": false,
+            "tradeDate": "20261130",
+            "targetTradeDate": "20261201",
+            "updatedAt": "2026-12-01 01:19",
+            "ageSeconds": 30821,
+            "stale": false,
+            "effectiveScope": "next_day",
+            "phase": "intraday",
+            "itemCount": 0,
+            "datasetQuoteUpdatedAt": "2026-11-30 16:14",
+            "datasetQuoteComplete": true,
+            "exclusionStats": {
+              "excludedByLimit": 7179,
+              "excludedByMonitor": 0,
+              "excludedByTriggered": 0,
+              "excludedByDataQuality": 3589,
+              "excludedBySpecialStock": 196
+            },
+            "status": "not_available_in_phase",
+            "dataStage": "formal",
+            "dataQuality": "confirmed",
+            "ruleVersion": "v76",
+            "lastError": ""
+          }
+        }
+      }
+    },
+    "alignment": {
+      "businessRuntimeFiles": 170,
+      "businessRuntimeHashesUnchanged": true,
+      "excludedTestScriptsChanged": true,
+      "productionRebuildOrUploadThisAudit": false,
+      "frozen207TagPreserved": true,
+      "frozenArchiveSha256": "e97458a89ecebc25b3e69b5aeb3513839ec097a70032e06e487392bfbe3cb433"
+    },
+    "documentation": {
+      "markdownFilesChecked": 23,
+      "currentDocuments": 8,
+      "brokenLinks": [],
+      "invalidJsonExamples": [],
+      "currentDocumentRevision": "20261201.1"
+    }
+  },
+  "limits": [
+    "Native album API mocked; no phone album write or real friend message sent.",
+    "Normal production reads do not prove absence of CODE-008 under concurrency.",
+    "Real-device3.0.1 acceptance and quantified2s/3s performance not supplied.",
+    "WeChat review/public release not performed.",
+    "Ads remain disabled/free pending actual qualification and units.",
+    "Cloud console old-version instance list not independently verified because Safari page JavaScript unavailable; no versions deleted.",
+    "Historical source parser snapshot alternation is not attributed to an unverified writer."
+  ],
+  "realtimeRequests": "ordinary read/refresh contract checks only; temporary authorized views may be created",
+  "cancelledInfrastructureDrillsReintroduced": false,
+  "productionBusinessFactsOrMarketWrites": false
+}

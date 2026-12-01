@@ -48,7 +48,7 @@ async function run() {
   const returned=await info();assert.deepEqual(returned.stack,['pages/monitor/index']);assert.equal(returned.open,true)
   checks.push('page-container leave callback pops exactly one nested level and restores monitor without animation')
   const runtime=await app.evaluate(()=>({sdk:wx.getAppBaseInfo().SDKVersion,release:getApp().globalData.releaseInfo}))
-  const report={date:'2026-11-30',environment:'WeChat Developer Tools simulator',...runtime,checks,passed:true,albumPermissionRequested:false,albumApiMocked:true,productionWrites:false}
+  const report={date:new Date(Date.now()+8*3600000).toISOString().slice(0,10),timezone:'Asia/Shanghai',executedAtUtc:new Date().toISOString(),environment:'WeChat Developer Tools simulator',...runtime,checks,passed:true,albumPermissionRequested:false,albumApiMocked:true,productionWrites:false}
   if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n')
   console.log(JSON.stringify(report,null,2))
  }finally{
@@ -57,4 +57,7 @@ async function run() {
   await app.reLaunch('/pages/stock/index');await app.disconnect()
  }
 }
-run().catch(error=>{console.error(error);process.exitCode=1})
+run().catch(error=>{
+ if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({passed:false,executedAtUtc:new Date().toISOString(),failure:'Native sharing/canvas check failed; see command output'},null,2)+'\n')
+ console.error(error);process.exitCode=1
+})

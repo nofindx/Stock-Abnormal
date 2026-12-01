@@ -64,12 +64,22 @@
   "productionBusinessDataReset": false,
   "dataRepairAcceptanceComplete": true,
   "remainingDataCheck": null,
-  "updatedAtUtc": "2026-11-30T23:43:08.633973+00:00",
+  "updatedAtUtc": "2026-12-01T01:52:41.053004+00:00",
   "clientDate": "2026-12-01",
   "runtimeCodeChangedDuringAcceptance": false,
   "remainingUserActions": [
     "3.0.1 real-device acceptance",
     "WeChat review submission and public release"
   ],
-  "ads": "disabled/free; real activation requires separate existing conditions"
+  "ads": "disabled/free; real activation requires separate existing conditions",
+  "documentRevision": "20261201.1",
+  "latestComprehensiveAudit": "comprehensive-reaudit-20261201.json",
+  "knownOpenCodeIssues": [
+    "CODE-008: legacy detail request-scoped announcement quality is shared across concurrent securities; v2 isolated"
+  ],
+  "releaseFullyClosed": false,
+  "remainingDeveloperActions": [
+    "Fix CODE-008 and add a regular legacy/v2 concurrent regression, then deploy backend",
+    "Clean legacy brand metadata with next frontend edit"
+  ]
 }

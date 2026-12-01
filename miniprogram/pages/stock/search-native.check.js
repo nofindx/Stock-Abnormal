@@ -49,11 +49,14 @@ async function run() {
   assert.equal(top.route, 'pages/detail/index'); assert.equal(top.options.ts_code, code)
   await page.callMethod('closeSecondary'); await delay(250)
   assert.equal(await page.$('.suggestions'), null, 'return cannot reopen the prior search popup')
-  const report = {date:'2026-11-30',environment:'WeChat Developer Tools simulator',release:require('../../release-info'),passed:true,
+  const report = {date:new Date(Date.now()+8*3600000).toISOString().slice(0,10),timezone:'Asia/Shanghai',executedAtUtc:new Date().toISOString(),environment:'WeChat Developer Tools simulator',release:require('../../release-info'),passed:true,
    checks:['Chinese/pinyin composition payloads, progressive deletion and empty native values','Chinese name, numeric code and pinyin search after deletion','clear button empties native and model value','live zst candidates','outside tap closes popup and retains query','refocus restores search','candidate tap opens the correct inline detail','return keeps popup closed'],inputCases,
    limitation:'simulator input payload sequences; physical mobile IME candidate selection requires user device verification',productionWrites:false,storageWrites:false}
   if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n')
   console.log(JSON.stringify(report,null,2))
  } finally { await app.reLaunch('/pages/stock/index'); await app.disconnect() }
 }
-run().catch(error=>{console.error(error);process.exitCode=1})
+run().catch(error=>{
+ if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify({passed:false,executedAtUtc:new Date().toISOString(),failure:'Native search check failed; see command output'},null,2)+'\n')
+ console.error(error);process.exitCode=1
+})

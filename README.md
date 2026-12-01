@@ -4,7 +4,7 @@
 
 ## 当前版本
 
-**当前交付版本为 3.0.1 / 20261130.2 / v76，公告解析v36；已提交推送、小程序上传并完成后端部署。** 新增8只本机自选、长按三项菜单、刷新与缓存共用、来源返回、页脚品牌；说明卡片仅保留在无自选的首页；底部为首页/规则说明/我的三个无返回键的主页面，监控/预测从首页文字入口进入无动画二级视图；详情和协议逐层即时返回，保留来源状态。本轮整体复核见[逐项结论](docs/3.0.1-自选股效果稿检查记录.md)，主文档已同步，交付状态见[正式上线清单](docs/05-正式上线清单.md)。生产接口及真视通v36重解析验收通过；进度以[交付记录](releases/3.0.1/verification/release-progress.json)为准。
+**当前交付版本为 3.0.1 / 20261130.2 / v76，公告解析v36；已提交推送、小程序上传并完成后端部署。** 新增8只本机自选、长按三项菜单、刷新与缓存共用、来源返回、页脚品牌；说明卡片仅保留在无自选的首页；底部为首页/规则说明/我的三个无返回键的主页面，监控/预测从首页文字入口进入无动画二级视图；详情和协议逐层即时返回，保留来源状态。本轮整体复核见[逐项结论](docs/3.0.1-自选股效果稿检查记录.md)，主文档已同步，交付状态见[正式上线清单](docs/05-正式上线清单.md)。生产接口冒烟及真视通v36重解析验收通过；后续全量补审发现旧兼容接口并发缺口CODE-008，详见正式上线清单；进度以[交付记录](releases/3.0.1/verification/release-progress.json)为准。
 
 **2.0.7冻结版**保留于`freeze/v2.0.7-20261128`及[2.0.7记录](releases/2.0.7/README.md)。2026-11-30发布后健康检查已确认后端3.0.1 / 20261130.2；小程序3.0.1已上传，微信审核和公开发布尚未执行。历史平台审核与备案记录沿用台账。
 
@@ -73,12 +73,25 @@ git diff --check
 GET  /health
 GET  /health/ui
 GET  /api/stocks/search?q=...
+GET  /api/v2/context?page=stock|prediction&role=current|next&entry_id=...&include_s1=1
+GET  /api/v2/stocks/detail?security_id=...&read_token=...
+GET  /api/v2/predictions?role=current|next&read_token=...
+POST /api/v2/realtime/refresh
+GET  /api/v2/jobs/{id}?read_token=...
+GET  /api/predictions/next-status
+GET  /api/client-config
+GET  /api/monitor?status=current&type=all|risk|severe|delisting
+GET  /api/monitor/announcement?token=...
+```
+
+当前小程序单股和预测使用 v2 主链路，优先由 context 嵌入授权 S1，再获取 S2；单股 context 还须带 `security_id`，具体字段见架构设计。以下保留兼容与诊断入口，不作为新增页面的默认调用方式：
+
+```text
 GET  /api/stocks/detail?ts_code=...
 GET  /api/market/history-coverage?offset=0&limit=100
 GET  /api/market/calculation-bases?ts_codes=...
 GET  /api/market/dataset-status
 GET  /api/market/jobs
-GET  /api/monitor?status=current&type=all|risk|severe
 GET  /api/predictions?scope=today|next_day
 POST /api/predictions/refresh
 POST /api/quotes/realtime

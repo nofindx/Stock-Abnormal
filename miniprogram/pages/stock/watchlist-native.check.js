@@ -121,7 +121,7 @@ async function run() {
     }
     geometry.push({ page: name, cardHeightRpx: Number(first.height) / scale, infoHeightRpx: Number(rowSize.height) / scale, gapRpx: gap === null ? null : gap / scale })
   }
-  const shots = path.resolve(__dirname, '../../../design/3.0.1/shots')
+  const shots = process.env.WECHAT_AUDIT_SHOTS_DIR || fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'stock301-native-'))
   fs.mkdirSync(shots, { recursive: true })
   const checks = [], record = value => { checks.push(value); console.log(value) }
   let saved, savedRead = false
@@ -188,6 +188,9 @@ async function run() {
     assert.equal((await app.callWxMethod('getStorageSync', 'stockWatchlist')).length, 2)
     for (let n = 0; n < 80 && await page.data('watchlistRefreshing'); n++) await delay(150)
     await page.setData({ query: 'zst' })
+    // The diagnostic ring holds at most 30 entries. Repeated runs can evict
+    // prior context samples, so isolate this measurement before comparing counts.
+    await app.evaluate(() => { getApp().globalData.requestPerformance = []; return true })
     const readsBeforePull = await app.evaluate(() => (getApp().globalData.requestPerformance || []).filter(item => item.path === '/api/v2/context').length)
     await page.callMethod('onPullDownRefresh')
     for (let n = 0; n < 100 && await page.data('watchlistRefreshing'); n++) await delay(150)
@@ -245,7 +248,7 @@ async function run() {
     assert.deepEqual(await stack(), ['pages/my/index'], 'explicit main menu closes secondary stack')
     await openMenu(0)
     record('SHARE/MENU: 冷分享补首页底栈并恢复默认输入；二级页主菜单切换清理原栈')
-    const report = { date: '2026-11-30', environment: 'WeChat Developer Tools simulator', release: require('../../release-info'), checks, geometry,
+    const report = { date: new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), timezone: 'Asia/Shanghai', executedAtUtc: new Date().toISOString(), screenshotDirectory: shots, environment: 'WeChat Developer Tools simulator', release: require('../../release-info'), checks, geometry,
       passed: true, productionWrites: false, notes: ['反馈仅核验原生入口，不代提交；真实发送由用户操作。'] }
     if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(report, null, 2) + '\n')
     console.log(JSON.stringify(report, null, 2))
@@ -258,4 +261,7 @@ async function run() {
     await app.disconnect()
   }
 }
-run().catch(error => { console.error(error); process.exitCode = 1 })
+run().catch(error => {
+  if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ passed: false, executedAtUtc: new Date().toISOString(), failure: 'Native watchlist/navigation check failed; see command output' }, null, 2) + '\n')
+  console.error(error); process.exitCode = 1
+})
