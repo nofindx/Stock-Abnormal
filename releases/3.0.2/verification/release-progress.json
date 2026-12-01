@@ -1,0 +1,78 @@
+{
+  "release": {
+    "releaseId": "20261201.1",
+    "miniProgramVersion": "3.0.2",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "documentRevision": "20261201.3",
+  "definition": "Overall bug-fix release based on 3.0.1",
+  "updatedAtUtc": "2026-12-01T02:27:08.816883+00:00",
+  "clientDate": "2026-12-01",
+  "git": {
+    "developmentBranch": "codex/bugfix-3.0.2",
+    "baseCommit": "86da1e3920b6da3a12eb8603f2d4f4773f7f84f8",
+    "productionBranch": "Stock-Abnormal",
+    "productionSourceCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
+    "productionSynchronized": false
+  },
+  "implemented": [
+    "CODE-008: per-request announcement facts and quality, 8 concurrent cases",
+    "META-001: current name in default title, project and sitemap metadata",
+    "3.0.2 release metadata, default version compatibility and current documentation"
+  ],
+  "localValidation": "local-validation-20261201.json",
+  "knownOpenImplementationIssues": [],
+  "cloud": {
+    "status": "3.0.2 not deployed",
+    "service": "flask-9a5y",
+    "observedRelease": {
+      "releaseId": "20261130.2",
+      "miniProgramVersion": "3.0.1",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "patchProductionAcceptance": "pending",
+    "oldVersionInstanceListVerified": false,
+    "consolePublicationBy": "user, as previously requested"
+  },
+  "wechat": {
+    "version": "3.0.2",
+    "compiledAndUploaded": false,
+    "existingUploadedVersion": "3.0.1",
+    "description": "基于3.0.1的整体BUG修复，优化稳定性。",
+    "submittedForReview": false,
+    "publicRelease": false
+  },
+  "remainingDeveloperActions": [
+    "Synchronize verified candidate to production branch",
+    "Compile and upload 3.0.2; retain actual package receipt",
+    "Verify deployed source, legacy/alias/v2 S1/S2, predictions, PDF, health and instance list"
+  ],
+  "remainingUserActions": [
+    "Publish specified production commit in existing cloud console",
+    "Real-device 3.0.2 function and first-open/cache/manual timing acceptance",
+    "Submit WeChat code review and publish after approval",
+    "Resolve prior finance-category/individual-subject rejection if still raised by platform"
+  ],
+  "realDevicePerformance": {
+    "targetSeconds": 3,
+    "preferredSeconds": 2,
+    "measuredFor302": false
+  },
+  "ads": {
+    "enabled": false,
+    "featureGates": "free",
+    "realActivationAcceptanceComplete": false,
+    "blocksAdFreeRelease": false
+  },
+  "existingAdministrativeWork": {
+    "filing": "completed per user",
+    "certification": "completed per user",
+    "privacyGuidance": "completed per user"
+  },
+  "databaseMigrationRequired": false,
+  "forceAnnouncementReparseRequired": false,
+  "redisClearRequired": false,
+  "cancelledDrillsReintroduced": false,
+  "frozen207Preserved": true,
+  "releaseFullyClosed": false
+}

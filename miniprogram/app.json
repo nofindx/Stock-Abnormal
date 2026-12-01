@@ -9,7 +9,7 @@
     "pages/my/index"
   ],
   "window": {
-    "navigationBarTitleText": "异动查查",
+    "navigationBarTitleText": "源己异动阈值助手",
     "navigationBarBackgroundColor": "#FFFFFF",
     "navigationBarTextStyle": "black",
     "backgroundColor": "#F5F6F8",

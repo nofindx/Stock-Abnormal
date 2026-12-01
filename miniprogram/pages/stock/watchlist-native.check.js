@@ -156,7 +156,7 @@ async function run() {
     await openMenu(2); page = await current()
     assert.deepEqual(await stack(), ['pages/my/index'], 'My is a native root without a back arrow')
     await footerCheck(page, false)
-    assert.equal(await (await page.$('.my-version')).text(), '版本 3.0.1')
+    assert.equal(await (await page.$('.my-version')).text(), '版本 ' + require('../../release-info').miniProgramVersion)
     assert.equal(await page.$('.my-section-label'), null)
     assert.deepEqual(await Promise.all((await page.$$('.my-link image')).map(e => e.attribute('src'))), ['/assets/user-agreement.svg', '/assets/privacy-shield.svg', '/assets/feedback.svg'])
     assert.equal(await (await page.$('.my-link[open-type="feedback"]')).attribute('open-type'), 'feedback')
