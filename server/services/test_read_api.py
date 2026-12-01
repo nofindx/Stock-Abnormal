@@ -4,6 +4,7 @@ import tempfile
 import threading
 import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime
 from http.server import ThreadingHTTPServer
@@ -180,6 +181,82 @@ class ReadApiTests(unittest.TestCase):
         self.assertEqual(response["data"]["refreshStatus"], "fallback")
         self.assertEqual(response["data"]["result_state"], "stale")
         self.assertEqual(response["data"]["dataset_id"], context["dataset_id"])
+
+    def test_concurrent_stock_fact_quality_is_isolated_in_legacy_alias_s1_and_s2(self):
+        self.service.set_monitor_provider(lambda: {
+            "items": [], "resetFacts": [],
+            "unresolvedFacts": [{"symbol": "600825", "status": "pending_verification"}],
+            "dataQuality": {"sourceHealth": {"issuerBackup": "available"}},
+        })
+        codes = ("600825.SH", "002724.SZ")
+        original = type(self.service)._rule_reset_facts_for_stock
+        for iteration, (mode, first_code) in enumerate(
+            (mode, first) for mode in ("legacy", "abnormal", "s1", "s2") for first in codes
+        ):
+            with self.subTest(mode=mode, first=first_code):
+                # Separate S2 jobs even when this fast local test falls into
+                # the same three-second shared request-merging interval.
+                self.store.clock = lambda iteration=iteration: time.time() + iteration * 10
+                contexts = ({code: self.context("stock", code, entry=f"quality-{iteration}-{code}")
+                             for code in codes} if mode == "s2" else {})
+                first_ready, second_ready = threading.Event(), threading.Event()
+
+                def interleave(service, stock):
+                    facts = original(service, stock)
+                    if stock["ts_code"] == first_code:
+                        first_ready.set()
+                        if not second_ready.wait(3):
+                            raise AssertionError("independent requests must make progress concurrently")
+                    else:
+                        second_ready.set()
+                    return facts
+
+                def read(code):
+                    if mode in ("legacy", "abnormal"):
+                        path = "/api/stocks/detail" if mode == "legacy" else f"/api/stocks/{code}/abnormal"
+                        status, response = self.call(path, {"ts_code": code})
+                        data = response.get("data") or {}
+                    elif mode == "s1":
+                        status, response = self.call("/api/v2/context", {
+                            "page": "stock", "role": "current", "security_id": code,
+                            "entry_id": f"quality-{iteration}-{code}", "include_s1": "1",
+                        })
+                        data = (response.get("data") or {}).get("s1") or {}
+                    else:
+                        token = contexts[code]["read_token"]["value"]
+                        status, response = self.call("/api/v2/realtime/refresh", {
+                            "page": "stock", "security_id": code, "read_token": token,
+                        }, "POST")
+                        data = response.get("data") or {}
+                        for _ in range(20):
+                            if data.get("refresh_state") != "queued":
+                                break
+                            time.sleep(.05)
+                            status, response = self.call("/api/v2/jobs/" + data["job_id"], {"read_token": token})
+                            data = response.get("data") or {}
+                    self.assertEqual(status, 200, response)
+                    return data
+
+                with patch.object(type(self.service), "_rule_reset_facts_for_stock", interleave):
+                    with ThreadPoolExecutor(max_workers=2) as pool:
+                        first = pool.submit(read, first_code)
+                        self.assertTrue(first_ready.wait(3))
+                        second_code = next(code for code in codes if code != first_code)
+                        second = pool.submit(read, second_code)
+                        results = {first_code: first.result(), second_code: second.result()}
+                for code, data in results.items():
+                    quality = data["dataQuality"]["ruleFacts"]
+                    warning = next(w for w in data["warnings"] if w.get("title") == "10 日同向")
+                    if code == "600825.SH":
+                        self.assertEqual(quality["status"], "pending_verification")
+                        self.assertEqual(quality["pendingCount"], 1)
+                        self.assertEqual(warning["availability"], "unavailable")
+                        self.assertIsNone(warning["exact_count"])
+                    else:
+                        self.assertEqual(quality["status"], "available")
+                        self.assertEqual(quality["pendingCount"], 0)
+                        self.assertEqual(warning["availability"], "available")
+                        self.assertEqual(warning["exact_count"], 0)
 
     def test_stock_token_cannot_read_or_refresh_another_security(self):
         token = self.context("stock", "600825.SH")["read_token"]["value"]

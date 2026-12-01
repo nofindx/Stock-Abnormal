@@ -1,0 +1,186 @@
+{
+  "issue": "CODE-008",
+  "date": "2026-12-01",
+  "timezone": "Asia/Singapore",
+  "executedAtUtc": "2026-12-01T02:08:35.885218+00:00",
+  "status": "fixed locally; backend deployment pending",
+  "release": {
+    "releaseId": "20261130.2",
+    "miniProgramVersion": "3.0.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "documentRevision": "20261201.2",
+  "startingHead": "78f7d2be02851a1a4473695ab31d4945c2f4c9ba",
+  "deployedSourceCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
+  "rootCause": "A request wrote announcement quality into a shared MarketService property before another operation read it; concurrent securities could overwrite one another.",
+  "fix": {
+    "method": "_rule_reset_facts_for_stock",
+    "return": "(facts, quality) per invocation, including no-provider, empty-snapshot and exception paths",
+    "consumer": "_rule_vectors_for_stock consumes quality from the same invocation",
+    "removedSharedProperty": "_last_rule_facts_quality",
+    "globalRequestSerializationAdded": false,
+    "publicContractChanged": false,
+    "calculationPolicyChanged": false
+  },
+  "regression": {
+    "test": "server.services.test_read_api.ReadApiTests.test_concurrent_stock_fact_quality_is_isolated_in_legacy_alias_s1_and_s2",
+    "transport": "isolated local HTTP server with deterministic interleaving",
+    "cases": [
+      {
+        "path": "legacy detail",
+        "firstRequest": "pending stock",
+        "passed": true
+      },
+      {
+        "path": "legacy detail",
+        "firstRequest": "clean stock",
+        "passed": true
+      },
+      {
+        "path": "legacy abnormal alias",
+        "firstRequest": "pending stock",
+        "passed": true
+      },
+      {
+        "path": "legacy abnormal alias",
+        "firstRequest": "clean stock",
+        "passed": true
+      },
+      {
+        "path": "v2 embedded S1",
+        "firstRequest": "pending stock",
+        "passed": true
+      },
+      {
+        "path": "v2 embedded S1",
+        "firstRequest": "clean stock",
+        "passed": true
+      },
+      {
+        "path": "v2 S2",
+        "firstRequest": "pending stock",
+        "passed": true
+      },
+      {
+        "path": "v2 S2",
+        "firstRequest": "clean stock",
+        "passed": true
+      }
+    ],
+    "expected": {
+      "pendingStock": {
+        "quality": "pending_verification",
+        "pendingCount": 1,
+        "availability": "unavailable",
+        "exact_count": null
+      },
+      "cleanStock": {
+        "quality": "available",
+        "pendingCount": 0,
+        "availability": "available",
+        "exact_count": 0
+      }
+    },
+    "before": {
+      "legacyAndAliasFailures": 4,
+      "v2ControlPassed": true,
+      "outputTail": "----------------------------------------------------------------------\nRan 1 test in 0.557s\n\nFAILED (failures=4)\n"
+    },
+    "after": {
+      "allEightCasesPassed": true,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.556s\n\nOK\n"
+    },
+    "independentReproducerAfter": {
+      "issue": "CODE-008",
+      "productionRequests": false,
+      "productionWrites": false,
+      "reproduced": false,
+      "v2Isolated": true,
+      "expectedPendingStockQuality": "pending_verification",
+      "results": {
+        "legacy": {
+          "stockWithPendingNotice": {
+            "factQuality": {
+              "status": "pending_verification",
+              "available": true,
+              "message": "存在公告命中但正文待核验",
+              "pendingCount": 1,
+              "snapshotUpdatedAt": ""
+            },
+            "countAvailability": "unavailable",
+            "exactCount": null
+          },
+          "cleanStock": {
+            "factQuality": {
+              "status": "available",
+              "available": true,
+              "message": "发行人公告覆盖完整",
+              "pendingCount": 0,
+              "snapshotUpdatedAt": ""
+            },
+            "countAvailability": "available",
+            "exactCount": 0
+          }
+        },
+        "v2": {
+          "stockWithPendingNotice": {
+            "factQuality": {
+              "status": "pending_verification",
+              "available": true,
+              "message": "存在公告命中但正文待核验",
+              "pendingCount": 1,
+              "snapshotUpdatedAt": ""
+            },
+            "countAvailability": "unavailable",
+            "exactCount": null
+          },
+          "cleanStock": {
+            "factQuality": {
+              "status": "available",
+              "available": true,
+              "message": "发行人公告覆盖完整",
+              "pendingCount": 0,
+              "snapshotUpdatedAt": ""
+            },
+            "countAvailability": "available",
+            "exactCount": 0
+          }
+        }
+      }
+    }
+  },
+  "backendSuite": {
+    "command": "python -m unittest discover -s server -t .",
+    "python": "3.12.13 isolated environment",
+    "run": 503,
+    "passed": 502,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipReason": "Previously cancelled isolated MySQL restore drill",
+    "output": "........................................s..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 503 tests in 15.340s\n\nOK (skipped=1)\n"
+  },
+  "alignment": {
+    "baselineManifest": "review2-runtime-manifest.json",
+    "runtimeFilesChecked": 170,
+    "changedRuntimeFiles": [
+      {
+        "path": "server/services/market_service.py",
+        "baselineSha256": "b47b3525cef43d3181b52a5fd7e3f7b697c9767e2262f401983d59573d244b7e",
+        "sha256": "3384530d6acc7ffdcbb9c895bce22597e6a7d2275cdd293b96bf0ae53a2d2bf7"
+      }
+    ],
+    "frontendRuntimeFilesChecked": 114,
+    "frontendRuntimeUnchanged": true,
+    "frontendChecks": "Prior 23 test files and native checks retained; not rerun for backend-only patch",
+    "testFileSha256": "23402a17f0b1285cfb5de7f1b107c0a1a814c0c90615718443e04812e1bd4c88",
+    "frozen207Commit": "076f61e82682df06fcfb731d25810fc9dd1af57c"
+  },
+  "productionRequestsDuringFix": false,
+  "productionBusinessDataWrites": false,
+  "databaseMigrationRequired": false,
+  "redisClearRequired": false,
+  "miniProgramUploadRequired": false,
+  "backendDeployed": false,
+  "productionAcceptanceForPatch": "pending; prior baseline acceptance is preserved, not reused as proof of patch delivery"
+}

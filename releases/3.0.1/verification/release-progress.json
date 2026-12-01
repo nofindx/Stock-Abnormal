@@ -12,7 +12,7 @@
   ],
   "wechatUploadDescription": "更新大版本，增加规则说明和我的。",
   "git": {
-    "status": "pushed",
+    "status": "baseline pushed; CODE-008 follow-up on development branch, production unchanged",
     "runtimeSourceCommit": "5a227987f2e9cb6592291d8ac8cbef44e9404cd6",
     "developmentBranch": "codex/watchlist-3.0.1",
     "productionBranch": "Stock-Abnormal",
@@ -20,7 +20,7 @@
     "productionRemoteCommit": "f4a37d8597a7176c61aaf28e214ac9c7ca9c7adb",
     "transport": "buffered HTTP/1.1 retry succeeded",
     "lastVerifiedDevelopmentRemoteCommitBeforeReceiptCommit": "866df04707b2cc001a654a0c85fb98fb0314d14a",
-    "receiptCommitPolicy": "Only documentation/acceptance receipts are pushed on development branch; production source remains f4a37d8"
+    "receiptCommitPolicy": "Follow-up code/docs/tests remain on development branch; production stays f4a37d8 until backend publication"
   },
   "wechat": {
     "status": "uploaded",
@@ -64,7 +64,7 @@
   "productionBusinessDataReset": false,
   "dataRepairAcceptanceComplete": true,
   "remainingDataCheck": null,
-  "updatedAtUtc": "2026-12-01T01:52:41.053004+00:00",
+  "updatedAtUtc": "2026-12-01T02:08:35.885218+00:00",
   "clientDate": "2026-12-01",
   "runtimeCodeChangedDuringAcceptance": false,
   "remainingUserActions": [
@@ -72,14 +72,28 @@
     "WeChat review submission and public release"
   ],
   "ads": "disabled/free; real activation requires separate existing conditions",
-  "documentRevision": "20261201.1",
+  "documentRevision": "20261201.2",
   "latestComprehensiveAudit": "comprehensive-reaudit-20261201.json",
   "knownOpenCodeIssues": [
-    "CODE-008: legacy detail request-scoped announcement quality is shared across concurrent securities; v2 isolated"
+    "META-001: old brand metadata remains; clean with next frontend edit"
   ],
   "releaseFullyClosed": false,
   "remainingDeveloperActions": [
-    "Fix CODE-008 and add a regular legacy/v2 concurrent regression, then deploy backend",
+    "Deploy CODE-008 backend patch and verify source plus legacy/alias/v2 contracts",
     "Clean legacy brand metadata with next frontend edit"
-  ]
+  ],
+  "knownProductionCodeIssues": [
+    "CODE-008: locally fixed and tested, pending backend deployment"
+  ],
+  "code008": {
+    "status": "fixed locally; backend deployment pending",
+    "evidence": "code008-fix-20261201.json",
+    "concurrentCasesPassed": 8,
+    "backendRun": 503,
+    "backendPassed": 502,
+    "backendSkipped": 1,
+    "frontendRuntimeChanged": false,
+    "miniProgramUploadRequired": false,
+    "productionDeployed": false
+  }
 }

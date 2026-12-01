@@ -221,12 +221,6 @@ class MarketService:
         self._market_last_formal_attempt = ""
         self._market_update_error = ""
         self._monitor_provider = None
-        self._last_rule_facts_quality: Dict[str, Any] = {
-            "status": "not_configured",
-            "available": False,
-            "message": "公告事实提供器未配置",
-            "pendingCount": 0,
-        }
         # 重点监控由 OfficialMonitorService 公告快照链路独立负责。
 
     def set_monitor_provider(self, provider: Any) -> None:
@@ -1468,28 +1462,28 @@ class MarketService:
 
         return monitor_reset_date(monitoring)
 
-    def _rule_reset_facts_for_stock(self, stock: Dict[str, Any]) -> List[Dict[str, Any]]:
-        """读取该股近期经官方事实核验的普通/严重异动重置事实。"""
+    def _rule_reset_facts_for_stock(
+        self, stock: Dict[str, Any],
+    ) -> tuple[List[Dict[str, Any]], Dict[str, Any]]:
+        """将本次读取的公告事实与质量一起返回，避免跨请求共享状态。"""
 
         if not self._monitor_provider:
-            self._last_rule_facts_quality = {
+            return [], {
                 "status": "not_configured",
                 "available": False,
                 "message": "公告事实提供器未配置",
                 "pendingCount": 0,
             }
-            return []
         symbol = str(stock.get("symbol") or stock.get("ts_code") or "").split(".")[0]
         try:
             snapshot = self._monitor_provider() or {}
             if not snapshot:
-                self._last_rule_facts_quality = {
+                return [], {
                     "status": "unavailable",
                     "available": False,
                     "message": "公告事实快照不可用，不能判定为无公告",
                     "pendingCount": 0,
                 }
-                return []
             quality = snapshot.get("dataQuality") or {}
             source_health = quality.get("sourceHealth") or {}
             health_values = [str(value) for value in source_health.values() if value]
@@ -1528,7 +1522,7 @@ class MarketService:
             else:
                 status = "available"
                 message = "公告事实快照可用"
-            self._last_rule_facts_quality = {
+            facts_quality = {
                 "status": status,
                 "available": status in {"available", "partial", "pending_verification"},
                 "message": message,
@@ -1569,20 +1563,19 @@ class MarketService:
             return sorted(matches, key=lambda value: (
                 str(value.get("ruleResetDate") or "").replace("-", ""),
                 str(value.get("announcementDate") or value.get("monitorStartDate") or "").replace("-", ""),
-            ))
+            )), facts_quality
         except Exception as exc:
-            self._last_rule_facts_quality = {
+            return [], {
                 "status": "unavailable",
                 "available": False,
                 "message": f"读取公告事实失败：{str(exc)[:120]}",
                 "pendingCount": 0,
             }
-            return []
 
     def _latest_rule_monitor_for_stock(self, stock: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """读取该股票最近一条正式异动公告重置事实（兼容旧消费者）。"""
 
-        facts = self._rule_reset_facts_for_stock(stock)
+        facts, _quality = self._rule_reset_facts_for_stock(stock)
         return facts[-1] if facts else None
 
     @classmethod
@@ -1610,7 +1603,7 @@ class MarketService:
 
         stock_vector, index_vector, listing = self._listing_vectors(stock, stock_vector, index_vector)
         stock_vector, index_vector, suspension = self._trim_vectors_after_suspension(stock_vector, index_vector)
-        reset_facts = self._rule_reset_facts_for_stock(stock)
+        reset_facts, facts_quality = self._rule_reset_facts_for_stock(stock)
         reset_context = build_reset_context(reset_facts)
         ordinary_reset_dates = reset_context.ordinary_reset_dates
         severe_reset_dates = reset_context.severe_reset_dates
@@ -1671,7 +1664,7 @@ class MarketService:
             "severeResetDates": severe_reset_dates,
             "priceResetDates": [suspension_reset_date] if suspension_reset_date else [],
             "resetEvidence": reset_context.reset_evidence,
-            "ruleFactsQuality": dict(self._last_rule_facts_quality),
+            "ruleFactsQuality": facts_quality,
         }
         return stock_vector, index_vector, {**suspension, **rule_reset}
 
