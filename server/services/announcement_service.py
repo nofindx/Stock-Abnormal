@@ -540,15 +540,18 @@ class AnnouncementService:
         }
 
     def query_suspension_notices(self, symbol, start_date, end_date):
-        """Two bounded official search pages, restricted to one exact issuer."""
+        """Two latest official pages; filter issuer/date locally.
+
+        CNINFO date-range search can omit a suspension notice that its latest
+        issuer list includes. A bounded latest-list read avoids that omission.
+        """
         column = "bse" if symbol.startswith(("4", "8", "9")) else "szse" if symbol.startswith(("0", "2", "3")) else "sse"
         items = []
         try:
             for page in (1, 2):
                 result = self._request({"pageNum": page, "pageSize": 30, "column": column,
                     "tabName": "fulltext", "plate": "", "stock": "", "searchkey": symbol,
-                    "secid": "", "category": "", "trade": "", "seDate": f"{start_date}~{end_date}",
-                    "sortName": "time", "sortType": "desc", "isHLtitle": "false"})
+                    "secid": "", "category": "", "trade": "", "seDate": ""})
                 for row in result.get("announcements") or []:
                     title = str(row.get("announcementTitle") or "")
                     if str(row.get("secCode")) != symbol or "停牌" not in title:
@@ -556,7 +559,10 @@ class AnnouncementService:
                     path = str(row.get("adjunctUrl") or "")
                     if not path.startswith("finalpage/"):
                         continue
-                    items.append({"stockCode": symbol, "title": title, "date": self._announcement_date(row),
+                    announced = self._announcement_date(row)
+                    if not start_date <= announced <= end_date:
+                        continue
+                    items.append({"stockCode": symbol, "title": self._html_text(title), "date": announced,
                                   "url": self.detail_prefix + path})
                 if items or not result.get("hasMore"):
                     break

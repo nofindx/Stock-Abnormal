@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "productionWrites": false,
+  "source": "Real production tradingEvidence + live official issuer latest-list/PDF, replaying exact new collector",
+  "quality": {
+    "status": "available",
+    "suspendedSecurities": 1,
+    "searched": 1,
+    "bodiesRead": 1,
+    "unverifiedSecurities": 0
+  },
+  "fact": {
+    "sourceId": "3ecb906e1c2834bd8ac0fb08",
+    "symbol": "603030",
+    "title": "关于股票停牌核查的公告",
+    "announcementDate": "20261201",
+    "riskTone": "suspension",
+    "sourceType": "issuer-disclosure",
+    "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225698171.PDF",
+    "suspensionStartDate": "20261201",
+    "suspensionReason": "公司将就股票交易波动情况进行停牌核查",
+    "contentHash": "072eb3eb38ba3f4596844c7a9de891e8055319558d638e5dafca1dbc5d8242ae",
+    "suspensionCheckedBucket": "20261203-session",
+    "suspensionVerifiedOn": "20261203"
+  },
+  "display": {
+    "startDate": "20261201",
+    "timing": "",
+    "reason": "公司将就股票交易波动情况进行停牌核查",
+    "source": "issuer-disclosure",
+    "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225698171.PDF"
+  }
+}

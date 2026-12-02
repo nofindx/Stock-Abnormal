@@ -1,0 +1,41 @@
+{
+  "events": [
+    {
+      "request_id": "release-303-20261203-838684e"
+    },
+    {
+      "attempts": 0,
+      "job_id": "1a455968d8b1461a90fc018aa68b767d",
+      "phase": "waiting_for_background_slot",
+      "requested_at": 1796252867.2107759,
+      "status": "queued"
+    },
+    {
+      "attempts": 1,
+      "job_id": "1a455968d8b1461a90fc018aa68b767d",
+      "phase": "collecting_announcements",
+      "requested_at": 1796252867.2107759,
+      "started_at": 1796252867.5107803,
+      "status": "running",
+      "updated_at": 1796252867.510784
+    },
+    {
+      "attempts": 1,
+      "coverage_complete": true,
+      "finished_at": 1796253382.6111057,
+      "job_id": "1a455968d8b1461a90fc018aa68b767d",
+      "monitor_count": 81,
+      "phase": "finished",
+      "requested_at": 1796252867.2107759,
+      "snapshot_id": "20261203070747716099",
+      "snapshot_updated_at": "2026-12-03 07:14",
+      "started_at": 1796252867.5107803,
+      "status": "succeeded",
+      "unread_body_count": 0,
+      "updated_at": 1796253382.6111095
+    }
+  ],
+  "succeeded": true,
+  "suspensionEnrichmentVerified": false,
+  "gap": "initial scan only daily new suspensions; final corrected source not deployed in this run"
+}

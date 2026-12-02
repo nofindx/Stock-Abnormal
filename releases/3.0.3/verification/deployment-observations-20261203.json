@@ -1,0 +1,25 @@
+[
+  {
+    "observedAtUtc": "2026-12-02T23:01:35.957614+00:00",
+    "release": {
+      "releaseId": "20261201.2",
+      "miniProgramVersion": "3.0.3",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "batch": null,
+    "redisPing": true
+  },
+  {
+    "observedAtUtc": "2026-12-02T23:05:26.710412+00:00",
+    "release": {
+      "releaseId": "20261203.1",
+      "miniProgramVersion": "3.0.3",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "batch": {
+      "supported": true,
+      "maxSecurities": 8
+    },
+    "redisPing": true
+  }
+]

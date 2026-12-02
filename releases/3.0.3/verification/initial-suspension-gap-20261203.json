@@ -1,0 +1,25 @@
+{
+  "release": {
+    "releaseId": "20261203.1",
+    "miniProgramVersion": "3.0.3",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "suspensionNotices": {
+    "status": "partial",
+    "searched": 1,
+    "bodiesRead": 0,
+    "suspendedSecurities": 1,
+    "unverifiedSecurities": 1
+  },
+  "updatedAt": "2026-12-03 07:14",
+  "healthMs": 3793.4,
+  "suspension": {
+    "startDate": "20261202",
+    "timing": "",
+    "reason": "",
+    "source": "tushare.suspend_d",
+    "sourceUrl": ""
+  },
+  "tradingState": "suspended",
+  "stockMs": 818.5
+}

@@ -262,5 +262,22 @@ class PdfBodyExtractionTests(unittest.TestCase):
         self.assertEqual([item["title"] for item in result["supportingItems"]], ["关于公司股票交易异常波动征询函的回函"])
 
 
+
+class SuspensionSearchTests(unittest.TestCase):
+    def test_latest_issuer_list_is_locally_date_bounded_and_does_not_use_lossy_date_search(self):
+        service = AnnouncementService()
+        payloads = []
+        def query(payload):
+            payloads.append(payload)
+            return {"announcements": [
+                {"secCode": "603030", "announcementTitle": "关于股票停牌核查的公告", "adjunctUrl": "finalpage/2026-12-01/notice.PDF"},
+                {"secCode": "600000", "announcementTitle": "停牌公告", "adjunctUrl": "finalpage/2026-12-01/other.PDF"},
+                {"secCode": "603030", "announcementTitle": "停牌公告", "adjunctUrl": "finalpage/2026-09-01/expired.PDF"},
+            ], "hasMore": False}
+        service._request = query
+        result = service.query_suspension_notices("603030", "2026-10-19", "2026-12-03")
+        self.assertEqual([x["url"] for x in result["items"]], ["https://static.cninfo.com.cn/finalpage/2026-12-01/notice.PDF"])
+        self.assertEqual(payloads[0]["seDate"], "")
+
 if __name__ == "__main__":
     unittest.main()

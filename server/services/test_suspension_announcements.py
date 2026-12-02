@@ -40,3 +40,21 @@ class SuspensionCollectionTests(TestCase):
         self.assertEqual([item["symbol"] for item in facts], ["600001"])
         self.assertEqual(health["status"], "partial")
         self.assertEqual(health["unverifiedSecurities"], 1)
+
+    def test_prior_day_suspension_stays_eligible_until_explicit_resumption(self):
+        rows = [
+            {"ts_code": "603030.SH", "trade_date": "20261202", "suspend_type": "S"},
+            {"ts_code": "600000.SH", "trade_date": "20261201", "suspend_type": "S"},
+            {"ts_code": "600000.SH", "trade_date": "20261202", "suspend_type": "R"},
+            {"ts_code": "600001.SH", "trade_date": "20261201", "suspend_type": "S", "suspend_timing": "10:00-10:30"},
+        ]
+        client = SimpleNamespace(suspend_d=Mock(return_value=rows))
+        a = SimpleNamespace(query_suspension_notices=Mock(return_value={"available": True, "items": [
+            {"stockCode": "603030", "title": "停牌核查公告", "date": "2026-12-01", "url": "q.pdf"}]}),
+            extract_pdf_body=lambda *_: {"text": "603030公司将就股票交易波动情况进行停牌核查，自2026年12月1日起停牌。"})
+        facts, quality = collect_suspension_facts(client, a, [], datetime(2026,12,3,7))
+        self.assertEqual(quality["suspendedSecurities"], 1)
+        self.assertEqual(facts[0]["symbol"], "603030")
+        self.assertEqual(facts[0]["suspensionStartDate"], "20261201")
+        a.query_suspension_notices.assert_called_once()
+        self.assertLess(client.suspend_d.call_args.args[0], "20261202")

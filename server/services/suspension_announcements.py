@@ -1,16 +1,31 @@
 """Bounded background-only enrichment of currently suspended securities."""
 from datetime import timedelta
 from server.data.suspension_notice import suspension_notice_fact
+from server.data.trading_state import resolve_trading_state
+from server.domain.contracts import TradeState
+import re
 
 
 def collect_suspension_facts(client, announcements, previous, now):
     today = now.strftime('%Y%m%d')
     previous = list(previous or [])
     try:
-        frame = client.suspend_d(today, today)
+        # Ongoing suspensions are absent from a daily new-event response.
+        # Resolve bounded history with the same classifier as stock details.
+        floor = (now - timedelta(days=45)).strftime('%Y%m%d')
+        frame = client.suspend_d(floor, today)
         rows = frame.to_dict('records') if hasattr(frame, 'to_dict') else list(frame or [])
-        codes = sorted({str(row.get('ts_code') or '').split('.')[0] for row in rows
-                        if str(row.get('suspend_type') or '').upper() == 'S'})
+        by_code = {}
+        for row in rows:
+            code = str(row.get('ts_code') or '').split('.')[0]
+            day = str(row.get('trade_date') or today).replace('-', '')
+            if not re.fullmatch(r'\d{6}', code) or not re.fullmatch(r'\d{8}', day) or day > today:
+                continue
+            by_code.setdefault(code, []).append((day, str(row.get('suspend_type') or '').upper(),
+                                                 str(row.get('suspend_timing') or '')))
+        codes = sorted(code for code, events in by_code.items()
+            if resolve_trading_state('L', '', today, now.strftime('%H:%M'), events,
+                                     known_recent_trade='')[0] == TradeState.SUSPENDED)
     except Exception:
         return previous, {'status': 'unavailable', 'searched': 0}
     codes = [code for code in codes if len(code) == 6 and code.isdigit()]
