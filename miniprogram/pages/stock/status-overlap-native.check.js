@@ -9,7 +9,7 @@ async function run() {
     saved = await app.callWxMethod('getStorageSync', 'stockWatchlist')
     await app.callWxMethod('setStorageSync', 'stockWatchlist', [{ ts_code: '600410.SH', name: '华胜天成', symbol: '600410' }])
     await app.reLaunch('/pages/stock/index')
-    await app.evaluate(() => { getCurrentPages().slice(-1)[0].openStockDetail({ ts_code: '600410.SH', name: '华胜天成', symbol: '600410' }); return true })
+    await (await app.currentPage()).callMethod('openStockDetail', { ts_code: '600410.SH', name: '华胜天成', symbol: '600410' })
     for (let n = 0; n < 150; n++) {
       if (await app.evaluate(() => { const r = getCurrentPages().slice(-1)[0], p = r._secondaryControllers.get(r.data.secondaryTopId); return !!p?.stockReadResult && !p.data.detailLoading && !r.data.secondaryBusy })) break
       await delay(100)
@@ -21,13 +21,13 @@ async function run() {
     }
     await delay(500)
     const cases = [
-      ['safe', ['安全']], ['ordinary-warning', ['安全']], ['risk', ['风险']], ['trigger', ['触发']],
-      ['regulation', ['监管']], ['regulated-down', ['监管']], ['regulated-both', ['监管', '触发']], ['unregulated-down', ['触发']], ['regulation-ordinary-warning', ['监管', '风险']],
-      ['regulation-ordinary-trigger', ['监管', '触发']], ['overlap', ['监管', '触发', '风险']],
-      ['partial-trigger', ['触发']], ['ipo-regulation', ['新股', '监管']],
-      ['suspended-overlap', ['停牌', '监管', '触发·停牌前', '风险·停牌前']],
-      ['delisting-regulation', ['退市整理', '监管']],
-      ['suspended-five', ['停牌', '退市整理', '监管', '触发·停牌前', '风险·停牌前']]
+      ['safe', ['安全']], ['ordinary-warning', ['安全']], ['risk', ['30 日偏离']], ['trigger', ['触发']],
+      ['regulation', ['监管中']], ['regulated-down', ['监管中']], ['regulated-both', ['监管中', '触发']], ['unregulated-down', ['安全']], ['regulation-ordinary-warning', ['监管中', '3 日偏离']],
+      ['regulation-ordinary-trigger', ['监管中', '触发']], ['overlap', ['监管中', '触发', '30 日偏离']],
+      ['partial-trigger', ['触发']], ['ipo-regulation', ['新股', '监管中']],
+      ['suspended-overlap', ['停牌', '监管中', '触发·停牌前', '10 日同向·停牌前']],
+      ['delisting-regulation', ['退市整理', '监管中']],
+      ['suspended-five', ['停牌', '退市整理', '监管中', '触发·停牌前', '10 日同向·停牌前']]
     ]
     for (const [name, expected] of cases) {
       const observed = await app.evaluate(name => {
@@ -54,6 +54,7 @@ async function run() {
           base.stockState.tradingState = 'suspended'
           base.stockState.suspension = { startDate: today, reason: '测试夹具：筹划重大事项' }
           base.warnings[1] = { ...base.warnings[1], up: 3, exact_count: 3 }
+          base.nextDayForecast.rules = [{ ruleKey: 'same_direction_10d', direction: 'up', rule: '正式可用的停牌前同向候选（测试夹具）' }]
         }
         if (['delisting-regulation', 'suspended-five'].includes(name)) base.monitoringRecords.push({ ...active, riskTone: 'delisting-warning', monitorType: '退市整理期', delistingActive: true })
         r._watchlist = [{ ts_code: raw.ts_code, symbol: raw.symbol, name: raw.name }]
@@ -67,8 +68,8 @@ async function run() {
           explanation: p.data.detail.explanation, price: p.data.detail.currentPrice, card: r.data.watchlistItems[0] }
       }, name)
       assert.deepEqual(observed.labels, expected, name + ' detail')
-      if (JSON.stringify(observed.cardLabels) !== JSON.stringify(expected)) console.log(JSON.stringify(observed, null, 2))
-      assert.deepEqual(observed.cardLabels, expected, name + ' watchlist')
+      const cardExpected = ['regulation-ordinary-warning', 'regulation-ordinary-trigger'].includes(name) ? ['监管中'] : expected
+      assert.deepEqual(observed.cardLabels, cardExpected, name + ' watchlist (ordinary3d ignored)')
       if (name === 'regulated-down') { assert(!observed.explanation.calculation.some(line => line.includes('已触发'))); assert.equal(observed.card.triggered, false) }
       if (name === 'partial-trigger') assert(observed.explanation.data.some(line => line.includes('10 日同向')))
       if (['suspended-overlap', 'suspended-five'].includes(name)) { assert.equal(observed.price, '—'); assert.equal(observed.explanation.forecastTitle, '') }

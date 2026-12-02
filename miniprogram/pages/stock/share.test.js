@@ -146,13 +146,23 @@ async function run() {
     assert.strictEqual(coverRings[i].color, w.color)
     assert(cover.commands.some(c => c.type === 'text' && c.value === w.ring && c.align === 'center'))
   })
+  for (const statusClass of ['safe','warning','severe','monitoring','current-triggered']) {
+    const plan=share.createShareCoverPlan({...custom,statusClass},measure)
+    assert.equal(plan.commands.find(c=>c.type==='box' && c.w===694).fill,'#FFFFFF','status card always white')
+    assert(!plan.commands.some(c=>c.type==='box'&&c.w===658&&c.h===1),'no status divider')
+  }
   const triggeredCover = share.createShareCoverPlan({ ...custom, status: '当日已触发严重异动',
     statusClass: 'current-triggered', summaryTone: 'risk', badges: [] }, measure)
   assert.strictEqual(triggeredCover.commands.find(c => c.value === '当日已触发严重异动').color, '#C0271E')
   const overlapCover = share.createShareCoverPlan({ ...custom, badges: [
-    { label: '监管', tone: 'severe' }, { label: '触发', tone: 'severe' }, { label: '风险', tone: 'warning' }
+    { label: '监管', tone: 'severe' }, { label: '触发', tone: 'severe' }, { label: '30 日偏离', tone: 'severe' }
   ] }, measure)
-  assert.deepStrictEqual(overlapCover.commands.filter(c => c.type === 'text' && c.y === 111).map(c => c.value), ['监管', '触发', '风险'])
+  assert.deepStrictEqual(overlapCover.commands.filter(c => c.type === 'text' && c.y === 111).map(c => c.value), ['监管', '触发', '30 日偏离'])
+  const manyPills = share.createShareCoverPlan({...custom, badges:[
+    {label:'停牌',tone:'severe'},{label:'监管',tone:'severe'},
+    {label:'触发·停牌前',tone:'severe'},{label:'10 日同向·停牌前',tone:'severe'},
+    {label:'30 日偏离·停牌前',tone:'severe'}]},measure)
+  assert(manyPills.commands.filter(c=>c.type==='box'&&c.y===104).every(c=>c.x+c.w<=704), 'named historical metric pills fit the friend cover')
   const unavailableCover = share.createShareCoverPlan({ ...custom, status: '未知状态', summaryTone: 'unknown', badges: [],
     warnings: custom.warnings.map(w => ({ ...w, value: '待核验', number: '待核验', unit: '', ring: '—', progress: 0, color: '#999999', tone: 'unknown' })) }, measure)
   assert(unavailableCover.commands.filter(c => c.type === 'ring').every(c => c.progress === 0))

@@ -22,10 +22,10 @@ function captureStockShare(data, defaultRows = [], now = new Date()) {
       d.explanation.forecastTitle, d.explanation.forecastLine, d.explanation.forecastText, ...d.explanation.data]
       : [data.nextDayForecastLine, data.nextDayForecastText, data.nextDayForecastNotice,
         d.currentTriggered ? d.futureForecastLine : '', d.currentTriggered ? d.futureForecastText : '']).filter(Boolean).map(text),
-    monitoringRecords: (d.monitoringSummaries || []).map(item => ({ badge: text(item.title || item.badgeText),
-      dates: text(item.dateText), remaining: text(item.remainingText), rule: text(item.ruleText), pending: item.pendingStart })),
+    monitoringRecords: (d.monitoringSummaries || []).map(item => ({ badge: item.pendingStart ? text(item.title) : '',
+      dates: text(item.dateText), remaining: text(item.remainingText), rule: text(item.ruleText), pending: item.pendingStart, unit: text(item.remainingUnit || '天') })),
     monitoring: monitor ? { badge: text(monitor.badgeText), dates: text(monitor.dateText),
-      remaining: text(monitor.remainingText), rule: text(monitor.ruleText) } : null,
+      remaining: text(monitor.remainingText), unit: text(monitor.remainingUnit || '天'), rule: text(monitor.ruleText) } : null,
     dataNotice: text(data.detailError),
     warnings: (d.warnings || []).map(w => ({ title: text(w.title), value: text(w.currentText || '--'),
       number: text(w.currentNumber || w.currentText || '--'), unit: text(w.currentUnit), numberSize: Number(w.currentFontSize) || 30,
@@ -93,7 +93,7 @@ function createSharePlan(snapshot, ctx) {
   })
   for (const m of snapshot.monitoringRecords?.length ? snapshot.monitoringRecords : snapshot.monitoring ? [snapshot.monitoring] : []) {
     bodyY += 10
-    for (const line of [m.badge, `监控期：${m.dates}${m.pending ? '' : ` · 剩余 ${m.remaining} 个自然日`}`, `公告依据：${m.rule}`].filter(Boolean)) {
+    for (const line of [m.badge, `监管日期：${m.dates}${m.pending ? '' : ` · 剩余 ${m.remaining} ${m.unit || '天'}`}`, `公告提示：${m.rule}`].filter(Boolean)) {
       bodyY += paragraph(line, 48, bodyY, 650, 22, COLORS.severe)
     }
   }
@@ -220,7 +220,7 @@ function createShareCoverPlan(snapshot, ctx) {
   const triggered = statusClass === 'current-triggered'
   const severeCard = ['risk', 'severe', 'monitoring'].includes(statusClass)
   const statusCard = statusClass === 'warning' ? palettes.warning : severeCard ? palettes.severe : palettes.base
-  box(28, 20, 694, 132, triggered ? '#FFF5F5' : severeCard ? '#FDF3F2' : statusCard.fill,
+  box(28, 20, 694, 132, '#FFFFFF',
     triggered ? '#D93025' : severeCard ? '#E7A8A2' : statusCard.border, 14)
   const changeColor = snapshot.change.startsWith('-') ? '#16835D' : snapshot.change.startsWith('+') ? '#D93025' : '#6B7280'
   const priceWidth = measure(snapshot.price, 40, 'bold'), changeWidth = measure(snapshot.change, 28, 'bold')
@@ -233,17 +233,20 @@ function createShareCoverPlan(snapshot, ctx) {
     label(snapshot.price, quoteX, 32, 40, changeColor, 'bold')
     label(snapshot.change, 704 - changeWidth, 44, 28, changeColor, 'bold')
   }
-  box(46, 88, 658, 1, '#F2F2F7', '#F2F2F7', 0)
   const badges = snapshot.badges?.length ? snapshot.badges : [{ label: snapshot.status || '状态暂不可用', tone: snapshot.summaryTone }]
+  let pillSize = 19, pillPadding = 24, pillGap = 10
+  const badgeWidth = () => badges.reduce((sum, badge) => sum + measure(text(badge.label), pillSize, 'bold') + pillPadding, 0) + Math.max(0, badges.length - 1) * pillGap
+  if (badgeWidth() > 658) { pillPadding = 16; pillGap = 6 }
+  while (pillSize > 12 && badgeWidth() > 658) pillSize--
   let pillX = 46
   for (const badge of badges) {
     const tone = badge.tone
     const statusPill = ['risk', 'severe'].includes(tone) ? palettes.severe :
       tone === 'warning' ? palettes.warning : tone === 'unknown' ? palettes.unknown : tone === 'safe' ? { ...palettes.base, pill: '#E9F5EE', pillBorder: '#B8DEC7', ink: '#166D4D' } : palettes.base
-    const statusText = text(badge.label), pillWidth = measure(statusText, 19, 'bold') + 24
+    const statusText = text(badge.label), pillWidth = measure(statusText, pillSize, 'bold') + pillPadding
     box(pillX, 104, pillWidth, 34, statusPill.pill, statusPill.pillBorder, 7)
-    label(statusText, pillX + 12, 111, 19, statusPill.ink, 'bold')
-    pillX += pillWidth + 10
+    label(statusText, pillX + pillPadding / 2, 111, pillSize, statusPill.ink, 'bold')
+    pillX += pillWidth + pillGap
   }
   snapshot.warnings.slice(0, 4).forEach((w, i) => {
     const x = 28 + i % 2 * 357, y = 172 + Math.floor(i / 2) * 196

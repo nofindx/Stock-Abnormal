@@ -1,0 +1,370 @@
+{
+  "capturedAtUtc": "2026-12-02T16:27:30.852848+00:00",
+  "source": "347 read-only detail; after ordinary notice refreshed to3/4, no upward next-day candidates",
+  "items": [
+    {
+      "ts_code": "000158.SZ",
+      "symbol": "000158",
+      "name": "常山北明",
+      "tradeDate": "20261202",
+      "warnings": [
+        {
+          "title": "3 日偏离",
+          "value": "+21.47%",
+          "upValue": "+21.47%",
+          "downValue": "+9.19%",
+          "actualWindow": 2,
+          "upWindow": 2,
+          "downWindow": 1,
+          "target": "阈值 +20% / -20%",
+          "upThreshold": 20.0,
+          "downThreshold": -20.0,
+          "upTriggered": true,
+          "downTriggered": false,
+          "className": "risk"
+        },
+        {
+          "title": "10 日同向",
+          "value": "",
+          "up": "3",
+          "down": "0",
+          "upEvents": [
+            {
+              "sourceId": "6582a62a1f14bb73e181f058",
+              "symbol": "000158",
+              "startDate": "20261119",
+              "endDate": "20261119",
+              "direction": "up",
+              "windowDays": 3,
+              "deviation": null,
+              "contentHash": "26d1c4c5eb186c4c8a8c6377601eaa0f3255421e9127415026f8f81a0176298a",
+              "bodyHash": "d70708be316342f07f5525355ef29736907dcd4adf13c658a6f0a96cbb05eb45",
+              "directionSource": "announcement",
+              "directionStatus": "resolved",
+              "marketDeviation": null
+            },
+            {
+              "sourceId": "af8d0717ae549fffd13cc40b",
+              "symbol": "000158",
+              "startDate": "20261130",
+              "endDate": "20261130",
+              "direction": "up",
+              "windowDays": 3,
+              "deviation": null,
+              "contentHash": "ff5a63a0d655b3638ca13815f9b8f0e7a767ec4f06bba923b383cc55d03fbb5b",
+              "bodyHash": "5b4ca7c0040aaff28a9e9e7ce647529bb030a00807350767ea5e4d0731ae676e",
+              "directionSource": "announcement",
+              "directionStatus": "resolved",
+              "marketDeviation": null
+            },
+            {
+              "sourceId": "e4ebced08b7f79a5d0c0a1ee",
+              "symbol": "000158",
+              "startDate": "20261202",
+              "endDate": "20261202",
+              "direction": "up",
+              "windowDays": 2,
+              "deviation": null,
+              "contentHash": "4618cd0bc5320bc37b5a523b095d199c184ebbb2d44a95d8b336ef7ccbe90be1",
+              "bodyHash": "54574aaef6469bddde70e26e91715d596406c75b273e80f5c574aea1cb51abdf",
+              "directionSource": "announcement",
+              "directionStatus": "resolved",
+              "marketDeviation": null
+            }
+          ],
+          "downEvents": [],
+          "pendingEvents": [],
+          "target": "阈值 4 次",
+          "upThreshold": 4,
+          "downThreshold": -4,
+          "className": "safe",
+          "availability": "available",
+          "exact_count": 3
+        },
+        {
+          "title": "10 日偏离",
+          "value": "+60.44%",
+          "upValue": "+60.44%",
+          "downValue": "+9.19%",
+          "actualWindow": 10,
+          "upWindow": 10,
+          "downWindow": 1,
+          "target": "阈值 +100% / -50%",
+          "upThreshold": 100.0,
+          "downThreshold": -50.0,
+          "upTriggered": false,
+          "downTriggered": false,
+          "className": "safe"
+        },
+        {
+          "title": "30 日偏离",
+          "value": "+96.35%",
+          "upValue": "+96.35%",
+          "downValue": "+9.19%",
+          "actualWindow": 23,
+          "upWindow": 23,
+          "downWindow": 1,
+          "target": "阈值 +200% / -70%",
+          "upThreshold": 200.0,
+          "downThreshold": -70.0,
+          "upTriggered": false,
+          "downTriggered": false,
+          "className": "safe"
+        }
+      ],
+      "monitoringRecords": [],
+      "stockState": {
+        "status": "ordinary-risk",
+        "marketRiskState": "ordinary-risk",
+        "ruleApplicability": {
+          "applicable": true,
+          "effectiveFrom": "",
+          "reason": "",
+          "message": ""
+        },
+        "regulatoryState": "none",
+        "tradingState": "normal",
+        "tradingStateReason": "有交易记录且未见新的停牌",
+        "dataState": "available",
+        "marketDataState": "complete",
+        "factsDataState": "available",
+        "dataAvailable": true,
+        "dataError": "",
+        "facts": [
+          {
+            "sourceId": "6582a62a1f14bb73e181f058",
+            "symbol": "000158",
+            "startDate": "20261119",
+            "endDate": "20261119",
+            "windowDays": 3,
+            "direction": "up",
+            "riskTone": "ordinary-abnormality",
+            "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-11-20/1225679889.PDF",
+            "contentHash": "26d1c4c5eb186c4c8a8c6377601eaa0f3255421e9127415026f8f81a0176298a",
+            "bodyHash": "d70708be316342f07f5525355ef29736907dcd4adf13c658a6f0a96cbb05eb45",
+            "confirmationStatus": "official-ordinary-abnormality-body-confirmed",
+            "verificationMode": ""
+          },
+          {
+            "sourceId": "af8d0717ae549fffd13cc40b",
+            "symbol": "000158",
+            "startDate": "20261130",
+            "endDate": "20261130",
+            "windowDays": 3,
+            "direction": "up",
+            "riskTone": "ordinary-abnormality",
+            "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225696397.PDF",
+            "contentHash": "ff5a63a0d655b3638ca13815f9b8f0e7a767ec4f06bba923b383cc55d03fbb5b",
+            "bodyHash": "5b4ca7c0040aaff28a9e9e7ce647529bb030a00807350767ea5e4d0731ae676e",
+            "confirmationStatus": "official-ordinary-abnormality-body-confirmed",
+            "verificationMode": ""
+          },
+          {
+            "sourceId": "e4ebced08b7f79a5d0c0a1ee",
+            "symbol": "000158",
+            "startDate": "20261202",
+            "endDate": "20261202",
+            "windowDays": 2,
+            "direction": "up",
+            "riskTone": "ordinary-abnormality",
+            "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225703154.PDF",
+            "contentHash": "4618cd0bc5320bc37b5a523b095d199c184ebbb2d44a95d8b336ef7ccbe90be1",
+            "bodyHash": "54574aaef6469bddde70e26e91715d596406c75b273e80f5c574aea1cb51abdf",
+            "confirmationStatus": "official-ordinary-abnormality-body-confirmed",
+            "verificationMode": ""
+          }
+        ],
+        "calculation": {
+          "warnings": [
+            {
+              "title": "3 日偏离",
+              "value": "+21.47%",
+              "upValue": "+21.47%",
+              "downValue": "+9.19%",
+              "actualWindow": 2,
+              "upWindow": 2,
+              "downWindow": 1,
+              "target": "阈值 +20% / -20%",
+              "upThreshold": 20.0,
+              "downThreshold": -20.0,
+              "upTriggered": true,
+              "downTriggered": false,
+              "className": "risk"
+            },
+            {
+              "title": "10 日同向",
+              "value": "",
+              "up": "3",
+              "down": "0",
+              "upEvents": [
+                {
+                  "sourceId": "6582a62a1f14bb73e181f058",
+                  "symbol": "000158",
+                  "startDate": "20261119",
+                  "endDate": "20261119",
+                  "direction": "up",
+                  "windowDays": 3,
+                  "deviation": null,
+                  "contentHash": "26d1c4c5eb186c4c8a8c6377601eaa0f3255421e9127415026f8f81a0176298a",
+                  "bodyHash": "d70708be316342f07f5525355ef29736907dcd4adf13c658a6f0a96cbb05eb45",
+                  "directionSource": "announcement",
+                  "directionStatus": "resolved",
+                  "marketDeviation": null
+                },
+                {
+                  "sourceId": "af8d0717ae549fffd13cc40b",
+                  "symbol": "000158",
+                  "startDate": "20261130",
+                  "endDate": "20261130",
+                  "direction": "up",
+                  "windowDays": 3,
+                  "deviation": null,
+                  "contentHash": "ff5a63a0d655b3638ca13815f9b8f0e7a767ec4f06bba923b383cc55d03fbb5b",
+                  "bodyHash": "5b4ca7c0040aaff28a9e9e7ce647529bb030a00807350767ea5e4d0731ae676e",
+                  "directionSource": "announcement",
+                  "directionStatus": "resolved",
+                  "marketDeviation": null
+                },
+                {
+                  "sourceId": "e4ebced08b7f79a5d0c0a1ee",
+                  "symbol": "000158",
+                  "startDate": "20261202",
+                  "endDate": "20261202",
+                  "direction": "up",
+                  "windowDays": 2,
+                  "deviation": null,
+                  "contentHash": "4618cd0bc5320bc37b5a523b095d199c184ebbb2d44a95d8b336ef7ccbe90be1",
+                  "bodyHash": "54574aaef6469bddde70e26e91715d596406c75b273e80f5c574aea1cb51abdf",
+                  "directionSource": "announcement",
+                  "directionStatus": "resolved",
+                  "marketDeviation": null
+                }
+              ],
+              "downEvents": [],
+              "pendingEvents": [],
+              "target": "阈值 4 次",
+              "upThreshold": 4,
+              "downThreshold": -4,
+              "className": "safe",
+              "availability": "available",
+              "exact_count": 3
+            },
+            {
+              "title": "10 日偏离",
+              "value": "+60.44%",
+              "upValue": "+60.44%",
+              "downValue": "+9.19%",
+              "actualWindow": 10,
+              "upWindow": 10,
+              "downWindow": 1,
+              "target": "阈值 +100% / -50%",
+              "upThreshold": 100.0,
+              "downThreshold": -50.0,
+              "upTriggered": false,
+              "downTriggered": false,
+              "className": "safe"
+            },
+            {
+              "title": "30 日偏离",
+              "value": "+96.35%",
+              "upValue": "+96.35%",
+              "downValue": "+9.19%",
+              "actualWindow": 23,
+              "upWindow": 23,
+              "downWindow": 1,
+              "target": "阈值 +200% / -70%",
+              "upThreshold": 200.0,
+              "downThreshold": -70.0,
+              "upTriggered": false,
+              "downTriggered": false,
+              "className": "safe"
+            }
+          ],
+          "status": "警示",
+          "ruleApplicability": {
+            "applicable": true,
+            "effectiveFrom": "",
+            "reason": "",
+            "message": ""
+          }
+        },
+        "tradingEvidence": {
+          "listStatus": "L",
+          "delistDate": "",
+          "events": [],
+          "knownTrade": "20261202"
+        },
+        "suspension": null
+      },
+      "nextDayForecast": {
+        "ruleApplicability": {
+          "applicable": true,
+          "effectiveFrom": "",
+          "reason": "",
+          "message": ""
+        },
+        "baseTradeDate": "20261202",
+        "targetTradeDate": "20261203",
+        "available": true,
+        "unavailableReason": "",
+        "rules": []
+      },
+      "dataQuality": {
+        "source": "CloudBase MySQL + 实时行情",
+        "tradeDate": "20261202",
+        "asOfTradeDate": "20261202",
+        "stage": "formal",
+        "intraday": true,
+        "realtime": true,
+        "quoteAvailable": true,
+        "quoteSource": "腾讯行情",
+        "fallback": false,
+        "isComplete": true,
+        "commonDays": 30,
+        "requiredCommonDays": 30,
+        "suspensionResetDate": "",
+        "ruleResetDate": "20261203",
+        "ruleResetWindow": 3,
+        "ruleResetScope": "ordinary",
+        "ruleFacts": {
+          "status": "available",
+          "available": true,
+          "message": "发行人公告覆盖完整",
+          "pendingCount": 0,
+          "snapshotUpdatedAt": "2026-12-03 00:06"
+        },
+        "ordinaryResetDates": [
+          "20261120",
+          "20261201",
+          "20261203"
+        ],
+        "severeResetDate": "",
+        "resetEvidence": {
+          "code": "official_ordinary_abnormality_body",
+          "signals": [
+            "连续2个交易日异常波动",
+            "板块普通偏离阈值"
+          ],
+          "bodyHash": "54574aaef6469bddde70e26e91715d596406c75b273e80f5c574aea1cb51abdf",
+          "authority": "交易所/发行人正式异常波动公告正文",
+          "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225703154.PDF",
+          "sourceType": "issuer-disclosure",
+          "windowDays": 2,
+          "verifiedRiskTone": "ordinary-abnormality",
+          "marketCheckRequired": false,
+          "countsForSameDirection": true
+        },
+        "suspended": false,
+        "quoteUpdatedAt": "2026-12-02T16:14:57",
+        "message": ""
+      },
+      "ruleApplicability": {
+        "applicable": true,
+        "effectiveFrom": "",
+        "reason": "",
+        "message": ""
+      },
+      "change": "+10.01%"
+    }
+  ]
+}

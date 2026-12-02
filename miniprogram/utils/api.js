@@ -5,6 +5,36 @@ function searchStocks(query) {
   return request({ url: '/api/stocks/search', data: { q: query }, timeout: 6000 }).then((response) => response.data || { items: [], hasMore: false })
 }
 
+let watchlistBatchSupported = true
+function watchlistScope(codes) {
+  const members = [...new Set(codes)].sort()
+  if (!members.length || members.length > 8 || members.some(code => !/^\d{6}\.(SH|SZ|BJ)$/.test(code))) throw new Error('自选读取范围无效')
+  return members.join(',')
+}
+function refreshWatchlistDetails(codes, options = {}) {
+  if (!watchlistBatchSupported) return Promise.reject(Object.assign(new Error('后端尚未支持批量自选'), { batchUnsupported: true }))
+  const scope = watchlistScope(codes)
+  const read = () => readLatestS1('watchlist', 'current', scope, () => { throw new Error('批量读取缺少S1') })
+  return read().catch(error => {
+    //347/older servers do not recognize the new page scope. Retain the old
+    //bounded path until deployment, without repeatedly probing that server.
+    if (error.code === 40001 || error.statusCode === 404) {
+      watchlistBatchSupported = false
+      error.batchUnsupported = true
+    }
+    throw error
+  }).then(fresh => {
+    if (typeof options.onS1 === 'function') options.onS1(fresh)
+    if (options.realtime === false || fresh.realtimeRefreshAllowed === false) return fresh
+    return withReadContext('watchlist', 'current', scope, token => request({
+      url: '/api/v2/realtime/refresh', method: 'POST',
+      data: { page: 'watchlist', security_id: scope, read_token: token }, timeout: 15000, retry: 0
+    }).then(response => waitRealtimeJob(response, token)), fresh).then(response => response.data).catch(() => ({
+      ...fresh, refresh_state: 'failed', result_state: 'stale', reasons: ['REALTIME_REFRESH_FAILED']
+    }))
+  })
+}
+
 function getStockDetail(tsCode) {
   return readLatestS1('stock', 'current', tsCode, (token) => request({
     url: '/api/v2/stocks/detail',
@@ -20,7 +50,8 @@ function readLatestS1(page, role, code, readLegacy) {
     const s1 = context.s1
     if (!s1 || !s1.read_token || s1.read_token.value !== context.read_token.value ||
         ['dataset_id', 'dataset_version', 'pool_hash', 'pool_version', 'rule_version', 'time_context_id'].some(key => s1[key] !== context[key]) ||
-        page === 'stock' && s1.ts_code !== code) throw new Error('读取数据与授权范围不一致')
+        page === 'stock' && s1.ts_code !== code || page === 'watchlist' && (!Array.isArray(s1.items)
+          || s1.items.map(item => item.ts_code).sort().join(',') !== code)) throw new Error('读取数据与授权范围不一致')
     return s1
   })
   return acquire().catch(error => {
@@ -121,4 +152,4 @@ function getVNextPredictions(readToken, role = 'current') {
   return request({ url: '/api/v2/predictions', data: { read_token: readToken, role }, timeout: 8000 }).then((response) => response.data || { items: [] })
 }
 
-module.exports = { searchStocks, getStockDetail, refreshStockDetail, getMonitor, getPredictions, getNextPredictionStatus, refreshPredictions, getRealtimeQuotes, getVNextContext, getVNextPredictions }
+module.exports = { refreshWatchlistDetails, searchStocks, getStockDetail, refreshStockDetail, getMonitor, getPredictions, getNextPredictionStatus, refreshPredictions, getRealtimeQuotes, getVNextContext, getVNextPredictions }

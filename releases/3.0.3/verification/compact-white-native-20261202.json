@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-02T09:07:35.116Z",
+  "environment": "WeChat Developer Tools simulator; local renderer fixtures",
+  "realDevice": false,
+  "productionWrites": false,
+  "screenshotDirectory": "/tmp/stock303-white-30PbDG",
+  "checks": [
+    {
+      "mode": "regulated",
+      "badges": [
+        {
+          "key": "regulated",
+          "state": "regulated",
+          "label": "监管",
+          "tone": "severe"
+        }
+      ],
+      "explanation": {
+        "context": [],
+        "calculation": [],
+        "data": [],
+        "forecastTitle": "按 20261202 收盘数据预测 20261203",
+        "forecastLine": "",
+        "forecastText": "未发现下一交易日可触发的异动规则"
+      },
+      "summary": [
+        {
+          "key": "local-severe",
+          "pendingStart": false,
+          "dateText": "2026-12-02 ～ 2026-12-14",
+          "title": "监管期内",
+          "periodLabel": "监控期",
+          "basisLabel": "公告提示",
+          "badgeText": "已被重点监管",
+          "ruleText": "连续10个交易日上涨偏离达到100%",
+          "remainingText": "9",
+          "remainingUnit": "交易日"
+        }
+      ],
+      "warningValues": [
+        "+0.00%",
+        "0次",
+        "+0.00%",
+        "+0.00%"
+      ],
+      "remainingTypography": {
+        "numberSize": 12,
+        "regularSize": 9,
+        "text": "监控期：2026-12-02 ～ 2026-12-14 · 剩余 9 交易日"
+      },
+      "background": "rgb(255, 255, 255)",
+      "cardHeight": 167.5
+    },
+    {
+      "mode": "risk",
+      "badges": [
+        {
+          "key": "risk-severe_10d",
+          "state": "risk",
+          "ruleKey": "severe_10d",
+          "label": "10 日偏离",
+          "tone": "severe"
+        },
+        {
+          "key": "risk-severe_30d",
+          "state": "risk",
+          "ruleKey": "severe_30d",
+          "label": "30 日偏离",
+          "tone": "severe"
+        }
+      ],
+      "explanation": {
+        "context": [],
+        "calculation": [],
+        "data": [],
+        "forecastTitle": "按 20261202 收盘数据预测 20261203",
+        "forecastLine": "",
+        "forecastText": "次日可能触发：连续10个交易日收盘价涨幅偏离值累计达到+100%；连续30个交易日收盘价涨幅偏离值累计达到+200%"
+      },
+      "summary": [],
+      "warningValues": [
+        "+0.00%",
+        "0次",
+        "+0.00%",
+        "+0.00%"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "cardHeight": 126
+    },
+    {
+      "mode": "safe",
+      "badges": [
+        {
+          "key": "safe",
+          "state": "safe",
+          "label": "安全",
+          "tone": "safe"
+        }
+      ],
+      "explanation": {
+        "context": [],
+        "calculation": [],
+        "data": [],
+        "forecastTitle": "按 20261202 收盘数据预测 20261203",
+        "forecastLine": "",
+        "forecastText": "未发现下一交易日可触发的异动规则"
+      },
+      "summary": [],
+      "warningValues": [
+        "+0.00%",
+        "0次",
+        "+0.00%",
+        "+0.00%"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "cardHeight": 112
+    },
+    {
+      "mode": "triggered",
+      "badges": [
+        {
+          "key": "triggered",
+          "state": "triggered",
+          "label": "触发",
+          "tone": "severe"
+        }
+      ],
+      "explanation": {
+        "context": [],
+        "calculation": [
+          "当前规则计算已触发：10 日偏离 +100%。",
+          "计算达到阈值不等于公告已认定，监管状态以有效公告为准。"
+        ],
+        "data": [],
+        "forecastTitle": "按 20261202 收盘数据预测 20261203",
+        "forecastLine": "",
+        "forecastText": "未发现下一交易日可触发的异动规则"
+      },
+      "summary": [],
+      "warningValues": [
+        "+0.00%",
+        "0次",
+        "+100.00%",
+        "+0.00%"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "cardHeight": 150
+    }
+  ],
+  "documentRevision": "20261202.5"
+}

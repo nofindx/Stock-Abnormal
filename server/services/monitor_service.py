@@ -1749,6 +1749,15 @@ class OfficialMonitorService:
                 # an empty announcement result.
                 "unresolvedFacts": issuer_unread_facts,
             }
+            # Supplement current suspension causes outside request handlers.
+            # This evidence neither enters monitor tabs nor resets/counts rules.
+            if isinstance(self.announcements, AnnouncementService):
+                from server.services.suspension_announcements import collect_suspension_facts
+                suspension_facts, suspension_health = collect_suspension_facts(self.client, self.announcements,
+                    previous_snapshot.get("suspensionFacts") or [], now)
+                snapshot["suspensionFacts"] = suspension_facts
+                snapshot["dataQuality"]["suspensionNotices"] = suspension_health
+                raw_announcements.extend(suspension_facts)
             raw_announcements.extend(parsed_events)
             raw_announcements.extend(parsed_reset_facts)
             published = self.repository.publish(snapshot, raw_announcements, run_id)
@@ -1813,7 +1822,8 @@ class OfficialMonitorService:
                     continue
             # 页面展示“还剩几天”按自然日计算；monitorDates 仍保留用于审计监管交易日序列。
             remaining = self._remaining_natural_days(end_date, today)
-            row = {**item, "ts_code": item.get("ts_code") or self._standard_ts_code(item.get("symbol", "")), "days": remaining}
+            row = {**item, "ts_code": item.get("ts_code") or self._standard_ts_code(item.get("symbol", "")), "days": remaining,
+                   "monitorType": "一般异动" if item.get("riskTone") == "ordinary" else item.get("monitorType", "")}
             if self._pdf_eligible(item):
                 # Availability is source-based; cache state is local to this instance.
                 row["pdfAvailable"] = bool(self._trusted_pdf_url(item))

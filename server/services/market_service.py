@@ -1439,7 +1439,7 @@ class MarketService:
                 **{key: item[key] for key in ("sourceId", "monitorKey", "title", "announcementDate", "eventDirection",
                    "sourceType", "sourceRole", "sourceRelation", "supportingFacts", "recognitionBasis", "days", "daysTotal") if key in item},
                 "active": in_effect, "confirmedPendingStart": not in_effect,
-                "monitorType": item.get("monitorType") or "重点监控",
+                "monitorType": "一般异动" if item.get("riskTone") == "ordinary" else item.get("monitorType") or "重点监控",
                 "riskTone": item.get("riskTone") or "ordinary",
                 "ruleText": item.get("ruleText") or item.get("monitorReason") or "",
                 "monitorStartDate": start, "monitorEndDate": end, "monitorDates": dates,
@@ -2624,7 +2624,7 @@ class MarketService:
             facts_data_state=facts_status, trading_state=trading[0], trading_reason=trading[1],
         )
         stock_state["tradingEvidence"] = trading[2]
-        stock_state["suspension"] = suspension_display_info(trading[0], trading[2], projection_facts)
+        stock_state["suspension"] = suspension_display_info(trading[0], trading[2], [*projection_facts, *(self._suspension_facts_for_stock(stock) if trading[0] == TradeState.SUSPENDED else [])])
         return {
             **stock,
             "ruleApplicability": applicability,
@@ -3340,6 +3340,15 @@ class MarketService:
                     # published dataset with an empty or partial snapshot.
                     self._calc_repository.fail_prediction(scope, str(exc))
 
+    def _suspension_facts_for_stock(self, stock):
+        code = str(stock.get("symbol") or stock.get("ts_code") or "").split(".")[0]
+        try:
+            snapshot = self._monitor_provider() if self._monitor_provider else {}
+            return [item for item in (snapshot or {}).get("suspensionFacts", [])
+                    if str(item.get("symbol") or "") == code]
+        except Exception:
+            return []
+
     def _trading_state(self, stock, calc, index_day="", *, evidence=None):
         now = self._now()
         today = now.strftime("%Y%m%d")
@@ -3401,7 +3410,7 @@ class MarketService:
                                   data_error=reason, market_data_state="unavailable", facts_data_state="unknown",
                                   trading_state=trading[0], trading_reason=trading[1])
         state["tradingEvidence"] = trading[2]
-        state["suspension"] = suspension_display_info(trading[0], trading[2], effective)
+        state["suspension"] = suspension_display_info(trading[0], trading[2], [*effective, *(self._suspension_facts_for_stock(stock) if trading[0] == TradeState.SUSPENDED else [])])
         return {**stock, "monitoring": next(iter(effective), None), "monitoringRecords": records,
                 "stockState": state, "currentPrice": f"{float(calc['latest_close']):.2f}" if calc.get("latest_close") else "--",
                 "change": "--", "tradeDate": self._date_key(calc.get("as_of_trade_date")), "warnings": warnings,

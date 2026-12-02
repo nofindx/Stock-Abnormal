@@ -182,11 +182,11 @@ assert.strictEqual(formatMonitoringSummary({ active: true, monitorType: '退市�
 assert.strictEqual(formatMonitoringSummary({ active: true, riskTone: 'severe-10d', monitorStartDate: '2026-10-23', monitorEndDate: '2026-11-05' }, '20261026').badgeText, '已被重点监管')
 assert.deepStrictEqual(formatMonitoringSummary({ active: true, monitorStartDate: '2026-10-15', monitorEndDate: '2026-10-22', monitorDates: ['2026-10-16', '2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22'], riskTone: 'severe-10d', days: 4 }, '20261018'), {
   key: 'severe-10d|2026-10-15|2026-10-22||', pendingStart: false,
-  dateText: '2026-10-15 ～ 2026-10-22', title: '严重异动', periodLabel: '监控期', basisLabel: '公告认定', badgeText: '已被重点监管', ruleText: '10日严重异动，以公告为准', remainingText: '4'
+  dateText: '2026-10-15 ～ 2026-10-22', title: '', periodLabel: '监管日期', basisLabel: '公告提示', badgeText: '已被重点监管', ruleText: '10日严重异动，以公告为准', remainingText: '04', remainingUnit: '天'
 })
-assert.strictEqual(remainingMonitoringDays({ monitorDates: ['2026-10-18', '2026-10-19', '2026-10-20'] }, '20261018'), '2')
-assert.strictEqual(remainingMonitoringDays({ monitorDates: ['2026-10-20', '2026-10-21'], monitorEndDate: '2026-10-21' }, '20261017'), '4')
-assert.strictEqual(remainingMonitoringDays({ monitorEndDate: '2026-10-18' }, '20261018'), '0')
+assert.strictEqual(remainingMonitoringDays({ monitorDates: ['2026-10-18', '2026-10-19', '2026-10-20'] }, '20261018'), '02')
+assert.strictEqual(remainingMonitoringDays({ monitorDates: ['2026-10-20', '2026-10-21'], monitorEndDate: '2026-10-21' }, '20261017'), '04')
+assert.strictEqual(remainingMonitoringDays({ monitorEndDate: '2026-10-18' }, '20261018'), '00')
 assert.strictEqual(formatMonitoringSummary(null), null)
 assert.strictEqual(findStockMonitoring([
   { ts_code: '301190.SZ', riskTone: 'ordinary', monitorEndDate: '2026-10-22' },
@@ -616,11 +616,11 @@ console.log('stock simulation tests passed')
 
 const sameDirectionBasis = { kind: 'same_direction', ruleKey: 'same_direction_10d', windowDays: 9,
   count: 4, text: '公告认定：连续9个交易日内出现4次同向异常波动' }
-assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', recognitionBasis: [sameDirectionBasis] }), sameDirectionBasis.text)
-assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', ruleText: sameDirectionBasis.text }), sameDirectionBasis.text)
+assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', recognitionBasis: [sameDirectionBasis] }), sameDirectionBasis.text.replace(/^公告认定：/, ''))
+assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', ruleText: sameDirectionBasis.text }), sameDirectionBasis.text.replace(/^公告认定：/, ''))
 assert(!monitoringRuleLabel({ riskTone: 'severe-10d' }).includes('100%'), 'old facts must not invent a price recognition basis')
 const mixedBases = [sameDirectionBasis, { kind: 'price_deviation', text: '公告认定：连续8个交易日收盘价涨幅偏离值达到+117.06%' }]
-assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', recognitionBasis: mixedBases }), mixedBases.map(x => x.text).join('；'))
+assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', recognitionBasis: mixedBases }), mixedBases.map(x => x.text.replace(/^公告认定：/, '')).join('；'))
 for (const [code, explanation] of [
   ['ANNOUNCEMENT_COVERAGE_UNAVAILABLE', '公告采集覆盖不完整'],
   ['ANNOUNCEMENT_BODY_UNVERIFIED', '公告正文待核验'],
@@ -630,3 +630,12 @@ for (const [code, explanation] of [
   assert.equal(result.currentText, '待核验')
   assert.equal(result.remainingText, explanation)
 }
+
+assert.equal(monitoringRuleLabel({ ruleText: '公告认定：连续10个交易日内出现4次同向异常波动' }), '连续10个交易日内出现4次同向异常波动')
+assert.equal(monitoringRuleLabel({ recognitionBasis: [{ text: '公告认定：10日偏离达标' }, { text: '公告认定：30日偏离达标' }] }), '10日偏离达标；30日偏离达标')
+assert.equal(remainingMonitoringDays({ monitorDates: ['2026-12-02', '20261202', '20261203', '20261204', '20261207'] }, '20261204'), '03')
+assert.equal(remainingMonitoringDays({ monitorDates: ['20261204'] }, '20261204'), '00')
+assert.equal(remainingMonitoringDays({ monitorDates: ['20261204'] }, '20261205'), '00')
+assert.equal(remainingMonitoringDays({ days: 4, remainingDays: 4 }, '20261202'), '--', 'never infer a countdown without an end date')
+
+assert.equal(monitoringRuleLabel({ ruleText: '公告认定：10日偏离达标；公告认定：30日偏离达标' }), '10日偏离达标；30日偏离达标')

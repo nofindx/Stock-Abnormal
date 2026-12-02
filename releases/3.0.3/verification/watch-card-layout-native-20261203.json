@@ -1,0 +1,439 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-02T16:38:04.495Z",
+  "environment": "WeChat Developer Tools simulator; isolated quote and multi-capsule renderer fixtures",
+  "realDevice": false,
+  "productionWrites": false,
+  "storageWrites": false,
+  "screenshotDirectory": "/tmp/stock303-watch-card-4779py",
+  "checks": [
+    {
+      "card": {
+        "left": 14,
+        "top": 186,
+        "width": 362,
+        "height": 62
+      },
+      "name": {
+        "left": 24,
+        "top": 194.5,
+        "width": 60,
+        "height": 20
+      },
+      "change": "+10.00%",
+      "fontSize": "12px",
+      "top": {
+        "left": 24,
+        "top": 192,
+        "width": 342,
+        "height": 25
+      },
+      "bottom": {
+        "left": 24,
+        "top": 217,
+        "width": 342,
+        "height": 25
+      },
+      "label": {
+        "left": 260,
+        "top": 196.5,
+        "width": 41,
+        "height": 16
+      },
+      "value": {
+        "left": 307,
+        "top": 196.5,
+        "width": 52,
+        "height": 16
+      },
+      "badges": [
+        {
+          "left": 132.5,
+          "top": 196,
+          "width": 37,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "card": {
+        "left": 14,
+        "top": 253,
+        "width": 362,
+        "height": 62
+      },
+      "name": {
+        "left": 24,
+        "top": 261.5,
+        "width": 60,
+        "height": 20
+      },
+      "change": "-10.00%",
+      "fontSize": "12px",
+      "top": {
+        "left": 24,
+        "top": 259,
+        "width": 342,
+        "height": 25
+      },
+      "bottom": {
+        "left": 24,
+        "top": 284,
+        "width": 342,
+        "height": 25
+      },
+      "label": {
+        "left": 260,
+        "top": 263.5,
+        "width": 41,
+        "height": 16
+      },
+      "value": {
+        "left": 307,
+        "top": 263.5,
+        "width": 52,
+        "height": 16
+      },
+      "badges": [
+        {
+          "left": 132.5,
+          "top": 263,
+          "width": 37,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "card": {
+        "left": 14,
+        "top": 320,
+        "width": 362,
+        "height": 62
+      },
+      "name": {
+        "left": 24,
+        "top": 328.5,
+        "width": 60,
+        "height": 20
+      },
+      "change": "+100.00%",
+      "fontSize": "10px",
+      "top": {
+        "left": 24,
+        "top": 326,
+        "width": 342,
+        "height": 25
+      },
+      "bottom": {
+        "left": 24,
+        "top": 351,
+        "width": 342,
+        "height": 25
+      },
+      "label": {
+        "left": 260,
+        "top": 330.5,
+        "width": 41,
+        "height": 16
+      },
+      "value": {
+        "left": 307,
+        "top": 330.5,
+        "width": 52,
+        "height": 16
+      },
+      "badges": [
+        {
+          "left": 132.5,
+          "top": 330,
+          "width": 37,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "card": {
+        "left": 14,
+        "top": 387,
+        "width": 362,
+        "height": 92
+      },
+      "name": {
+        "left": 24,
+        "top": 393,
+        "width": 90,
+        "height": 20
+      },
+      "change": "-999.99%",
+      "fontSize": "10px",
+      "top": {
+        "left": 24,
+        "top": 393,
+        "width": 342,
+        "height": 40
+      },
+      "bottom": {
+        "left": 24,
+        "top": 433,
+        "width": 342,
+        "height": 40
+      },
+      "label": {
+        "left": 260,
+        "top": 405,
+        "width": 41,
+        "height": 16
+      },
+      "value": {
+        "left": 307,
+        "top": 405,
+        "width": 52,
+        "height": 16
+      },
+      "badges": [
+        {
+          "left": 162.5,
+          "top": 394.5,
+          "width": 37,
+          "height": 17
+        },
+        {
+          "left": 204.5,
+          "top": 394.5,
+          "width": 28,
+          "height": 17
+        },
+        {
+          "left": 24,
+          "top": 416,
+          "width": 46,
+          "height": 17
+        },
+        {
+          "left": 75,
+          "top": 416,
+          "width": 58.1484375,
+          "height": 17
+        },
+        {
+          "left": 138.1484375,
+          "top": 416,
+          "width": 81.875,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "card": {
+        "left": 14,
+        "top": 484,
+        "width": 362,
+        "height": 62
+      },
+      "name": {
+        "left": 24,
+        "top": 492.5,
+        "width": 60,
+        "height": 20
+      },
+      "change": "+0.00%",
+      "fontSize": "12px",
+      "top": {
+        "left": 24,
+        "top": 490,
+        "width": 342,
+        "height": 25
+      },
+      "bottom": {
+        "left": 24,
+        "top": 515,
+        "width": 342,
+        "height": 25
+      },
+      "label": {
+        "left": 260,
+        "top": 494.5,
+        "width": 41,
+        "height": 16
+      },
+      "value": {
+        "left": 307,
+        "top": 494.5,
+        "width": 52,
+        "height": 16
+      },
+      "badges": [
+        {
+          "left": 132.5,
+          "top": 494,
+          "width": 37,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "card": {
+        "left": 14,
+        "top": 551,
+        "width": 362,
+        "height": 62
+      },
+      "name": {
+        "left": 24,
+        "top": 559.5,
+        "width": 60,
+        "height": 20
+      },
+      "change": "+1.00%",
+      "fontSize": "12px",
+      "top": {
+        "left": 24,
+        "top": 557,
+        "width": 342,
+        "height": 25
+      },
+      "bottom": {
+        "left": 24,
+        "top": 582,
+        "width": 342,
+        "height": 25
+      },
+      "label": {
+        "left": 260,
+        "top": 561.5,
+        "width": 41,
+        "height": 16
+      },
+      "value": {
+        "left": 307,
+        "top": 561.5,
+        "width": 52,
+        "height": 16
+      },
+      "badges": [
+        {
+          "left": 132.5,
+          "top": 561,
+          "width": 37,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "card": {
+        "left": 14,
+        "top": 618,
+        "width": 362,
+        "height": 62
+      },
+      "name": {
+        "left": 24,
+        "top": 626.5,
+        "width": 60,
+        "height": 20
+      },
+      "change": "—",
+      "fontSize": "12px",
+      "top": {
+        "left": 24,
+        "top": 624,
+        "width": 342,
+        "height": 25
+      },
+      "bottom": {
+        "left": 24,
+        "top": 649,
+        "width": 342,
+        "height": 25
+      },
+      "label": {
+        "left": 260,
+        "top": 628.5,
+        "width": 41,
+        "height": 16
+      },
+      "value": {
+        "left": 307,
+        "top": 628.5,
+        "width": 52,
+        "height": 16
+      },
+      "badges": [
+        {
+          "left": 132.5,
+          "top": 628,
+          "width": 37,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "card": {
+        "left": 14,
+        "top": 685,
+        "width": 362,
+        "height": 62
+      },
+      "name": {
+        "left": 24,
+        "top": 693.5,
+        "width": 60,
+        "height": 20
+      },
+      "change": "+12345.67%",
+      "fontSize": "8px",
+      "top": {
+        "left": 24,
+        "top": 691,
+        "width": 342,
+        "height": 25
+      },
+      "bottom": {
+        "left": 24,
+        "top": 716,
+        "width": 342,
+        "height": 25
+      },
+      "label": {
+        "left": 260,
+        "top": 695.5,
+        "width": 41,
+        "height": 16
+      },
+      "value": {
+        "left": 307,
+        "top": 695.5,
+        "width": 52,
+        "height": 16
+      },
+      "badges": [
+        {
+          "left": 132.5,
+          "top": 695,
+          "width": 37,
+          "height": 17
+        }
+      ]
+    }
+  ],
+  "selection": {
+    "before": {
+      "left": 14,
+      "top": 387,
+      "width": 362,
+      "height": 92
+    },
+    "after": {
+      "left": 14,
+      "top": 387,
+      "width": 362,
+      "height": 92
+    },
+    "menu": {
+      "left": 158,
+      "top": 387,
+      "width": 218,
+      "height": 92
+    }
+  }
+}

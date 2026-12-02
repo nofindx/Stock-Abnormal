@@ -142,7 +142,6 @@
 .summary-top .quote-line { flex: 0 0 auto; justify-content: flex-end; margin-left: auto; }
 .status-name { min-width: 0; overflow: hidden; color: #1A1A1A; font-size: 30rpx; font-weight: 600; line-height: 40rpx; text-overflow: ellipsis; white-space: nowrap; }
 .summary-top .status-symbol { flex: 0 0 auto; margin: 0; color: #6B7280; font-size: 20rpx; line-height: 28rpx; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.status-label-divider { margin-top: 12rpx; border-top: 1rpx solid #F2F2F7; }
 .status-stock-line { display: block; min-width: 0; margin-top: 0; }
 .next-day-forecast { display: flex; flex-direction: column; gap: 4rpx; margin-top: 28rpx; color: #4B5563; font-size: 20rpx; font-weight: 400; line-height: 28rpx; }
 .next-day-forecast-date,
@@ -151,8 +150,7 @@
 .next-day-prediction-extra { display: flex; flex-direction: column; gap: 4rpx; margin-top: 8rpx; padding-top: 8rpx; border-top: 1rpx solid #E5E7EB; }
 .trading-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8rpx; margin-top: 14rpx; color: #475569; font-size: 21rpx; }
 .trading-status-label { font-weight: 600; color: #334155; }
-.monitoring-summary { margin-top: 16rpx; }
-.monitoring-divider { border-top: 1rpx solid #F2F2F7; }
+.monitoring-summary { margin-top: 12rpx; }
 .monitoring-badge { display: inline-flex; margin-top: 12rpx; padding: 4rpx 12rpx; border: 1rpx solid #E7A8A2; border-radius: 7rpx; background: #FDF3F2; color: #C0271E; font-size: 19rpx; font-weight: 600; line-height: 28rpx; }
 .monitoring-meta,
 .monitoring-reason { display: block; color: #4B5563; font-size: 20rpx; font-weight: 400; line-height: 28rpx; overflow-wrap: anywhere; }
@@ -268,9 +266,9 @@
 .stock-page .status-safe,
 .stock-page .status-risk,
 .stock-page .status-severe,
-.stock-page .status-neutral { border-color: rgba(209, 213, 219, .84) !important; background: rgba(255, 255, 255, .72) !important; color: #1C1C1E !important; -webkit-backdrop-filter: blur(18rpx); backdrop-filter: blur(18rpx); }
-.stock-page .status-monitoring { border-color: rgba(231, 168, 162, .92) !important; background: rgba(253, 243, 242, .88) !important; color: #1C1C1E !important; -webkit-backdrop-filter: blur(18rpx); backdrop-filter: blur(18rpx); }
-.stock-page .status-current-triggered { border-color: #D93025 !important; background: #FFF5F5 !important; color: #1C1C1E !important; -webkit-backdrop-filter: blur(18rpx); backdrop-filter: blur(18rpx); }
+.stock-page .status-neutral { border-color: rgba(209, 213, 219, .84) !important; background: #FFFFFF !important; color: #1C1C1E !important; }
+.stock-page .status-monitoring { border-color: rgba(231, 168, 162, .92) !important; background: #FFFFFF !important; color: #1C1C1E !important; }
+.stock-page .status-current-triggered { border-color: #D93025 !important; background: #FFFFFF !important; color: #1C1C1E !important; }
 .stock-page .status-safe .status-state,
 .stock-page .status-risk .status-state,
 .stock-page .status-severe .status-state,
@@ -279,9 +277,9 @@
 .stock-page .monitoring-reason { color: #4B5563 !important; }
 .stock-page .monitoring-meta .monitoring-emphasis { color: #C0271E !important; }
 .stock-page .status-current-triggered .next-day-forecast-notice { color: #C0271E !important; font-weight: 700; }
-.stock-page .status-risk { border-color: rgba(231, 168, 162, .92) !important; background: rgba(253, 243, 242, .88) !important; }
+.stock-page .status-risk { border-color: rgba(231, 168, 162, .92) !important; background: #FFFFFF !important; }
 .stock-page .status-risk .status-state { color: #C0271E !important; }
-.stock-page .status-warning { border-color: rgba(240, 211, 106, .9) !important; background: rgba(255, 250, 232, .82) !important; }
+.stock-page .status-warning { border-color: rgba(240, 211, 106, .9) !important; background: #FFFFFF !important; }
 .stock-page .alert-bar,
 .stock-page .alert-bar.risk,
 .stock-page .alert-bar.severe,
@@ -343,25 +341,26 @@
 .stock-page .snapshot-refreshing .snapshot-refresh-icon { animation: watch-refresh-spin .8s linear infinite; }
 @keyframes watch-refresh-spin { to { transform: rotate(315deg); } }
 
-.watch-card { position: relative; display: flex; min-height: 120rpx; flex-direction: column; margin-top: 10rpx; padding: 10rpx 18rpx; border: 1rpx solid #EBEDF0; border-radius: 14rpx; background: #FFFFFF; box-shadow: 0 2rpx 8rpx rgba(26, 26, 26, .025); }
+.watch-card { position: relative; display: grid; grid-template-rows: repeat(2, minmax(min-content, 1fr)); min-height: 120rpx; margin-top: 10rpx; padding: 10rpx 18rpx; border: 1rpx solid #EBEDF0; border-radius: 14rpx; background: #FFFFFF; box-shadow: 0 2rpx 8rpx rgba(26, 26, 26, .025); }
 .watchlist-cards { margin-top: 12rpx; }
 .watch-card:first-child { margin-top: 0; }
 .watch-card-triggered { border-color: #D93025; background: #FFF5F5; }
 .watch-top, .watch-identity, .watch-quote { display: flex; min-width: 0; align-items: center; gap: 12rpx; }
-.watch-top { flex: 0 0 auto; min-height: 40rpx; align-items: flex-start; justify-content: space-between; }
-.watch-identity { flex: 1; flex-wrap: wrap; gap: 6rpx 10rpx; }
+.watch-top { min-height: 40rpx; align-items: center; justify-content: space-between; }
+.watch-identity { flex: 1 1 0; width: 0; flex-wrap: wrap; align-content: center; overflow: visible; gap: 6rpx 10rpx; }
 .watch-name { flex-shrink: 0; min-width: 0; max-width: 100%; overflow: hidden; color: #1A1A1A; font-size: 30rpx; font-weight: 600; line-height: 40rpx; text-overflow: ellipsis; white-space: nowrap; }
 .watch-code, .watch-quote-label { flex-shrink: 0; color: #6B7280; font-size: 20rpx; white-space: nowrap; }
-.watch-quote { flex: 0 0 auto; align-items: baseline; }
-.watch-change { min-width: 88rpx; color: #636366; font-size: 24rpx; font-weight: 700; text-align: right; white-space: nowrap; }
+.watch-quote { flex: 0 0 204rpx; width: 204rpx; padding-right: 12rpx; align-items: center; gap: 12rpx; }
+.watch-quote-label { flex: 0 0 80rpx; width: 80rpx; line-height: 32rpx; }
+.watch-change { display: block; flex: 0 0 100rpx; width: 100rpx; min-width: 100rpx; line-height: 32rpx; color: #636366; font-size: 24rpx; font-weight: 700; text-align: left; white-space: nowrap; }
 .watch-change.up { color: #D93025; }
 .watch-change.down { color: #16835D; }
-.watch-state { flex-shrink: 0; margin: 0; padding: 1rpx 9rpx; border: 1rpx solid; border-radius: 8rpx; font-size: 19rpx; font-weight: 600; line-height: 30rpx; white-space: nowrap; }
+.watch-state { display: flex; flex: 0 0 auto; min-height: 34rpx; max-width: 100%; align-items: center; margin: 0; padding: 0 9rpx; border: 1rpx solid; border-radius: 8rpx; font-size: 19rpx; font-weight: 600; line-height: 30rpx; white-space: nowrap; }
 .watch-state-safe { border-color: #B8DEC7; background: #E9F5EE; color: #166D4D; }
 .watch-state-triggered, .watch-state-regulated, .watch-state-suspended, .watch-state-terminated, .watch-state-delisting { border-color: #E7A8A2; background: #FDF3F2; color: #B92F25; }
 .watch-state-unknown { border-color: #DCE0E6; background: #F2F3F5; color: #636366; }
 
-.watch-metrics { display: grid; flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8rpx; min-height: 0; margin-top: 6rpx; padding-top: 6rpx; border-top: 1rpx solid #F2F2F7; }
+.watch-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8rpx; min-height: 42rpx; margin-top: 0; padding-top: 0; border-top: 0; }
 .watch-metric { display: flex; min-width: 0; flex-direction: column; justify-content: center; gap: 4rpx; }
 .watch-metric-copy { display: flex; min-width: 0; align-items: baseline; justify-content: flex-start; gap: 8rpx; padding: 0; line-height: 30rpx; white-space: nowrap; }
 .watch-metric-label { flex-shrink: 0; color: #636366; font-size: 19rpx; }
@@ -420,6 +419,21 @@
 @import "../../styles/footer-layout.wxss";
 
 /* Independent facts and calculations share one ordered explanation. */
-.status-description-group { margin-top: 14rpx; padding-top: 12rpx; border-top: 1rpx solid #E9ECF0; }
-.status-section-title { display: block; margin-top: 10rpx; color: #4B5563; font-size: 20rpx; font-weight: 600; line-height: 28rpx; }
-.status-description { display: block; margin-top: 6rpx; color: #4B5563; font-size: 20rpx; font-weight: 400; line-height: 30rpx; overflow-wrap: anywhere; }
+.status-description-group { margin-top: 12rpx; }
+.status-section-title { display: block; margin-top: 0; color: #4B5563; font-size: 20rpx; font-weight: 600; line-height: 28rpx; }
+.status-description { display: block; margin-top: 4rpx; color: #4B5563; font-size: 20rpx; font-weight: 400; line-height: 30rpx; overflow-wrap: anywhere; }
+
+/* Keep the regulatory period and its natural-day countdown on one row. */
+.monitoring-period-line { display: flex; align-items: baseline; white-space: nowrap; font-size: 19rpx; }
+.monitoring-remaining { margin-left: 6rpx; }
+
+/* Specific metric pills use exactly the four-warning label palettes. */
+.watch-state-risk.watch-badge-warning { border-color: #F0D36A; background: #FFF5CC; color: #8A6D0B; }
+.watch-state-risk.watch-badge-severe { border-color: #E7A8A2; background: #FDF3F2; color: #C0271E; }
+.status-forecast-group .status-section-title { font-size: 20rpx; font-weight: 400; line-height: 28rpx; }
+.status-forecast-group .status-description { line-height: 28rpx; }
+.stock-page .monitoring-meta .monitoring-emphasis { margin: 0 3rpx; font-size: 24rpx; font-weight: 600; color: #C0271E !important; }
+
+/* View capsules own their full line box on devices as well as in the simulator. */
+.watch-state-label { display: block; font-size: inherit; font-weight: inherit; line-height: 30rpx; white-space: nowrap; }
+.stock-page .monitoring-meta .monitoring-countdown { margin-left: 10rpx; margin-right: 10rpx; }

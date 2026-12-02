@@ -49,6 +49,8 @@ function preserveItemOrder(currentItems, nextItems) {
   return ordered.concat(nextItems.filter(item => !existingKeys.has(item.predictionKey)))
 }
 
+const predictionMemory = { boundary: '', views: {} }
+
 function createPredictionPage() {
   const { getPredictions, getNextPredictionStatus, refreshPredictions } = require('../../utils/api')
   return {
@@ -56,13 +58,16 @@ function createPredictionPage() {
   onLoad() {
     this._predictionDisposed = false
     this._nextAccess = createRewardedAccess()
-    this._scopeViews = {}
+    const currentBoundary = predictionBoundaryKey()
+    if (predictionMemory.boundary !== currentBoundary) { predictionMemory.boundary = currentBoundary; predictionMemory.views = {} }
+    this._scopeViews = { ...predictionMemory.views }
     adsConfig.policy('prediction_next').then(policy => { if (!this._predictionDisposed) this.setData({ nextRewarded: policy.mode === 'rewarded' }) })
-    // A tab page lives across onShow calls. Initialize once per page instance;
-    // subsequent quote updates are explicit pull-down refreshes.
+    // Recreated secondary pages reuse the same-phase view. Only a genuinely
+    // first visit performs automatic S2; later quote updates are manual.
     this._predictionBoundaryKey = predictionBoundaryKey()
     const initialBoundary = this._predictionBoundaryKey
-    this.initialLoad = this.loadData().then((result) => {
+    const cached = this.cachedScope('today')
+    this.initialLoad = cached ? this.enterPredictionScope('today') : this.loadData().then((result) => {
       if (result && initialBoundary === this._predictionBoundaryKey && initialBoundary === predictionBoundaryKey() && result.realtimeRefreshAllowed && this.data.scope === 'today') return this.refresh({ reuseContext: true })
       return result
     })
@@ -76,6 +81,7 @@ function createPredictionPage() {
     if (this._predictionBoundaryKey && boundary !== this._predictionBoundaryKey) {
       this._predictionBoundaryKey = boundary
       this._scopeViews = {}
+      predictionMemory.boundary = boundary; predictionMemory.views = {}
       // Business-boundary changes replace S1 only. S2 remains first-open/manual.
       this.readResult = null
       this.setData({ items: [], quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, refreshing: false })
@@ -113,10 +119,11 @@ function createPredictionPage() {
   },
   saveScopeView(scope) {
     if (!this._scopeViews) this._scopeViews = {}
-    if (!this.readResult || this.data.dataUnavailable) { delete this._scopeViews[scope]; return }
+    if (!this.readResult || this.data.dataUnavailable) { delete this._scopeViews[scope]; delete predictionMemory.views[scope]; return }
     this._scopeViews[scope] = { boundary: predictionBoundaryKey(), result: this.readResult,
-      view: { items: this.data.items, quoteUpdatedAt: this.data.quoteUpdatedAt,
+      view: { nextDayAvailable: this.data.nextDayAvailable, nextDayReason: this.data.nextDayReason, items: this.data.items, quoteUpdatedAt: this.data.quoteUpdatedAt,
         dataQuality: this.data.dataQuality, dataUnavailable: this.data.dataUnavailable, error: this.data.error } }
+    if (!this._predictionDisposed && predictionMemory.boundary === predictionBoundaryKey()) predictionMemory.views[scope] = this._scopeViews[scope]
   },
   enterPredictionScope(scope) {
     // Invalidate pending S1/S2 even when restoring a cached view without a read.
@@ -157,6 +164,7 @@ function createPredictionPage() {
       if (!current()) return
       if (!status.available) {
         if (this._scopeViews) delete this._scopeViews.next_day
+        delete predictionMemory.views.next_day
         this._nextAccess.reset()
         this.setData({ nextUnlocked: false })
         wx.showToast({ title: status.reason || '次日预测数据暂不可用', icon: 'none' }); return
@@ -173,6 +181,7 @@ function createPredictionPage() {
       if (!current()) return
       if (!latest.available || latest.targetTradeDate !== target) {
         if (this._scopeViews) delete this._scopeViews.next_day
+        delete predictionMemory.views.next_day
         this._nextAccess.reset()
         this.setData({ nextUnlocked: false })
         wx.showToast({ title: '预测日期或状态已更新，请重新进入', icon: 'none' }); return
@@ -189,6 +198,7 @@ function createPredictionPage() {
     if (scope !== 'next_day' || result.nextDayAvailable !== false) return false
     this.readResult = null
     if (this._scopeViews) delete this._scopeViews.next_day
+    delete predictionMemory.views.next_day
     if (this._nextAccess) this._nextAccess.reset()
     this.setData({ nextUnlocked: false })
     this.setData({ scope: 'today', items: [], quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, refreshing: false, nextDayAvailable: false, nextDayReason: result.nextDayReason || '' })
@@ -201,7 +211,7 @@ function createPredictionPage() {
     this.setData({ loading: true, error: '' })
     return getPredictions(scope).then((result) => {
       if (requestId !== this.readRequestId || scope !== this.data.scope || boundary !== predictionBoundaryKey()) return null
-      if (result.nextDayAvailable === false && this._scopeViews) delete this._scopeViews.next_day
+      if (result.nextDayAvailable === false) { if (this._scopeViews) delete this._scopeViews.next_day; delete predictionMemory.views.next_day }
       if (this.returnToTodayIfClosed(result, scope)) return this.loadData()
       if (scope === 'next_day' && this.data.nextRewarded && result.targetTradeDate !== this._nextTarget) {
         if (this._nextAccess) this._nextAccess.reset()
@@ -242,7 +252,7 @@ function createPredictionPage() {
     }
     return refreshPredictions(scope, this.readResult, { reuseContext: options.reuseContext === true, onS1 }).then((result) => {
       if (requestId !== this.readRequestId || scope !== this.data.scope || boundary !== predictionBoundaryKey()) return null
-      if (result.nextDayAvailable === false && this._scopeViews) delete this._scopeViews.next_day
+      if (result.nextDayAvailable === false) { if (this._scopeViews) delete this._scopeViews.next_day; delete predictionMemory.views.next_day }
       if (this.returnToTodayIfClosed(result, scope)) return this.loadData()
       if (scope === 'next_day' && this.data.nextRewarded && result.targetTradeDate !== this._nextTarget) {
         if (this._nextAccess) this._nextAccess.reset()

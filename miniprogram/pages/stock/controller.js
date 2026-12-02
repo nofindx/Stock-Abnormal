@@ -121,10 +121,11 @@ function formatMonthDay(value) {
 
 function monitoringRuleLabel(monitoring = {}) {
   const explicit = String(monitoring.ruleText || monitoring.monitorReason || '').trim()
-  if (explicit) return explicit
+  const clean = text => text.replace(/(^|[；;]\s*)(?:公告认定|公告提示|公告依据)\s*[:：]\s*/g, '$1')
+  if (explicit) return clean(explicit)
   const tone = String(monitoring.riskTone || '').trim()
   const bases = (Array.isArray(monitoring.recognitionBasis) ? monitoring.recognitionBasis : []).map(item => String(item.text || '').trim()).filter(Boolean)
-  if (bases.length) return bases.join('；')
+  if (bases.length) return bases.map(clean).join('；')
   if (tone === 'severe-10d') return String(monitoring.monitorType || '').includes('同向') ? '同向严重异动，以公告为准' : '10日严重异动，以公告为准'
   if (tone === 'severe-30d') return '30日严重异动，以公告为准'
   if (tone === 'delisting-warning') return isDelistingPeriod(monitoring) ? '股票进入退市整理期' : '退市整理相关风险提示，以公告为准'
@@ -163,16 +164,12 @@ function localTodayKey() {
 }
 
 function remainingMonitoringDays(monitoring = {}, today = localTodayKey()) {
-  const dates = (monitoring.monitorDates || []).map(dateKey).filter(Boolean).sort()
-  const end = dateKey(monitoring.monitorEndDate || monitoring.monitorEnd || dates[dates.length - 1])
-  if (end && today) {
-    const endDate = Date.UTC(Number(end.slice(0, 4)), Number(end.slice(4, 6)) - 1, Number(end.slice(6, 8)))
-    const todayKey = dateKey(today)
-    const todayDate = Date.UTC(Number(todayKey.slice(0, 4)), Number(todayKey.slice(4, 6)) - 1, Number(todayKey.slice(6, 8)))
-    if (Number.isFinite(endDate) && Number.isFinite(todayDate)) return String(Math.max(0, Math.round((endDate - todayDate) / 86400000)))
-  }
-  const fallback = monitoring.remainingDays != null ? monitoring.remainingDays : monitoring.days
-  return fallback == null || fallback === '' ? '--' : String(fallback)
+  const end = dateKey(monitoring.monitorEndDate || monitoring.monitorEnd || (monitoring.monitorDates || []).slice().sort().at(-1))
+  const current = dateKey(today)
+  if (!/^\d{8}$/.test(end) || !/^\d{8}$/.test(current)) return '--'
+  const stamp = key => Date.UTC(Number(key.slice(0,4)),Number(key.slice(4,6))-1,Number(key.slice(6,8)))
+  return String(Math.max(0,Math.round((stamp(end)-stamp(current))/86400000))).padStart(2,'0')
+
 }
 
 function formatMonitoringSummary(monitoring, today = localTodayKey()) {
@@ -184,12 +181,13 @@ function formatMonitoringSummary(monitoring, today = localTodayKey()) {
     key: monitoring.monitorKey || monitoring.sourceId || [monitoring.riskTone, start, end, monitoring.title, monitoring.ruleText].join('|'),
     pendingStart: Boolean(monitoring.confirmedPendingStart),
     dateText: `${displayDate(start) || formatMonthDay(start)} ～ ${displayDate(end) || formatMonthDay(end)}`,
-    title: monitoring.confirmedPendingStart ? '待生效严重异动' : isDelistingPeriod(monitoring) ? '退市整理' : monitoring.riskTone === 'delisting-warning' ? '退市风险提示' : monitoring.riskTone === 'ordinary' ? '风险提示' : '严重异动',
-    periodLabel: isDelistingPeriod(monitoring) ? '整理期' : '监控期',
-    basisLabel: monitoring.riskTone === 'ordinary' ? '公告提示' : '公告认定',
-    badgeText: monitoring.confirmedPendingStart ? '将进入重点监控' : isDelistingPeriod(monitoring) ? '退市整理期' : monitoring.riskTone === 'delisting-warning' ? '退市风险提示' : monitoring.riskTone === 'ordinary' ? '风险提示' : '已被重点监管',
+    title: monitoring.confirmedPendingStart ? '待进入监管期' : '',
+    periodLabel: isDelistingPeriod(monitoring) ? '整理期' : '监管日期',
+    basisLabel: '公告提示',
+    badgeText: monitoring.confirmedPendingStart ? '将进入重点监控' : isDelistingPeriod(monitoring) ? '退市整理期' : monitoring.riskTone === 'delisting-warning' ? '退市风险提示' : monitoring.riskTone === 'ordinary' ? '一般异动' : '已被重点监管',
     ruleText: monitoringRuleLabel(monitoring),
-    remainingText: remainingMonitoringDays(monitoring, today)
+    remainingText: remainingMonitoringDays(monitoring, today),
+    remainingUnit: '天'
   }
 }
 
@@ -657,7 +655,12 @@ function presentStockSignals(detail, stock, monitorItems = []) {
   )].filter(Boolean) }, {}, true)
   const records = monitoringContext.records
   const monitoring = records.find(item => item.active !== false && !item.confirmedPendingStart) || null
-  const monitoringSummaries = records.map(item => formatMonitoringSummary({
+  // Severe periods take display precedence over ordinary periods. Keep all
+  // records in the payload/status policy so no valid fact is deleted.
+  const activeSevere = records.filter(item => item.active !== false && !item.confirmedPendingStart
+    && ['severe-10d', 'severe-30d'].includes(item.riskTone))
+  const summaryRecords = activeSevere.length ? records.filter(item => item.riskTone !== 'ordinary') : records
+  const monitoringSummaries = summaryRecords.map(item => formatMonitoringSummary({
     ...item, ts_code: item.ts_code || stockCode, symbol: item.symbol || detail.symbol || stock.symbol
   }, monitoringDate)).filter(Boolean)
   const detailWithMonitoring = { ...detail, monitoring, monitoringRecords: records,
@@ -698,7 +701,7 @@ function presentStockSignals(detail, stock, monitorItems = []) {
 }
 
 function createStockPage({ nativeDetail = false } = {}) {
-  const { searchStocks, getStockDetail, refreshStockDetail } = require('../../utils/api')
+  const { searchStocks, getStockDetail, refreshStockDetail, refreshWatchlistDetails } = require('../../utils/api')
   return {
     data: {
       query: '', suggestions: [], suggestionHint: false, suggestionTotal: 0, selected: null, detail: null,
@@ -1048,7 +1051,39 @@ function createStockPage({ nativeDetail = false } = {}) {
         }
       }
       this.syncWatchlist({ watchlistRefreshing: true })
-      const run = Promise.resolve().then(() => Promise.all([worker(), worker()])).finally(() => {
+      const run = Promise.resolve().then(async () => {
+        if (stocks.length > 1 && typeof refreshWatchlistDetails === 'function') {
+          const previous = new Map(stocks.map(stock => [stock.ts_code, summaries.get(stock.ts_code)]))
+          const publish = batch => {
+            for (const detail of batch.items || []) {
+              const code = detail.ts_code
+              if (!isCurrent() || !previous.has(code) || summaries.get(code) !== previous.get(code)
+                || !this._watchlist.some(item => item.ts_code === code)) continue
+              if (detail.readError) { failed = true; continue }
+              // A batch token is never put in a single-stock cached view.
+              // Opening detail still obtains its own authorized stock context.
+              if (detail.refresh_state === 'failed' || detail.result_state === 'stale' || batch.refresh_state === 'failed') failed = true
+              const result = batch.refresh_state === 'failed'
+                ? { ...detail, refresh_state: 'failed', result_state: 'stale' } : detail
+              summaries.set(code, watchlist.summarize(result, presentStockSignals(result, detail), {
+                stale: result.result_state === 'stale' || result.refresh_state === 'failed'
+              }))
+              previous.set(code, summaries.get(code))
+            }
+            if (isCurrent()) this.syncWatchlist()
+          }
+          try {
+            const result = await refreshWatchlistDetails(stocks.map(stock => stock.ts_code), { realtime, onS1: publish })
+            publish(result)
+            return
+          } catch (error) {
+            if (!error.batchUnsupported) { failed = true; return }
+          }
+        }
+        // Compatibility with347 uses the original two workers; simply
+        //increasing concurrency regresses on the0.25-core instance.
+        await Promise.all([worker(), worker()])
+      }).finally(() => {
         if (this._watchlistLoad !== run) return
         this._watchlistLoad = null
         if (this._stockDisposed) return
@@ -1372,4 +1407,4 @@ function createStockPage({ nativeDetail = false } = {}) {
 }
 
 // 纯计算函数导出给前端回归测试；小程序运行时不影响 Page 注册。
-if (typeof module !== 'undefined') module.exports = { createStockPage, additionalRiseToThreshold, bestDeviation, buildMatrixGroups, buildNextDayForecast, calculateSimulationRows, createInputRows, nearestUpwardThreshold, presentWarnings, summaryStatus, formatMonthDay, monitoringRuleLabel, formatMonitoringSummary, remainingMonitoringDays, findStockMonitoring, selectStockMonitoring, currentSevereRuleTexts, tradingBanner }
+if (typeof module !== 'undefined') module.exports = { presentStockSignals, createStockPage, additionalRiseToThreshold, bestDeviation, buildMatrixGroups, buildNextDayForecast, calculateSimulationRows, createInputRows, nearestUpwardThreshold, presentWarnings, summaryStatus, formatMonthDay, monitoringRuleLabel, formatMonitoringSummary, remainingMonitoringDays, findStockMonitoring, selectStockMonitoring, currentSevereRuleTexts, tradingBanner }

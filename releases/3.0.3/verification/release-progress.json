@@ -1,13 +1,13 @@
 {
   "release": {
-    "releaseId": "20261201.2",
+    "releaseId": "20261203.1",
     "miniProgramVersion": "3.0.3",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261202.3",
-  "stage": "347 production backfill succeeded; coverage/body/outbox and five-stock counts plus S1/S2 verified. Frontend not uploaded",
+  "documentRevision": "20261203.2",
+  "stage": "Frontend3.0.3 uploaded; full backend validation then production push/deployment in progress",
   "branch": "codex/iteration-3.0.3",
-  "baseCommit": "51fc8491e1de274b1b3001a057a1ad975ad7abda",
+  "baseCommit": "01cd0b6e511954f53dcd40ec9a4d7e408bf45fcb",
   "implemented": [
     "300ms uniform secondary push/pop, source-state retention and transition cleanup",
     "Ad explanation exact user wording, penultimate agreement card",
@@ -38,9 +38,9 @@
     "CNINFO unstable daily pagination repaired with bounded unique-count verified reverse-order recovery",
     "Same-direction unavailable reasons distinguish coverage, unread body and unresolved direction"
   ],
-  "committed": true,
-  "pushed": true,
-  "uploaded": false,
+  "committed": false,
+  "pushed": false,
+  "uploaded": true,
   "backendDeployed": true,
   "productionBaseline": {
     "version": "3.0.3",
@@ -50,8 +50,9 @@
     "containerEvidence": "User report; public health confirms release and configured operations"
   },
   "pending": [
-    "User feedback and real-device acceptance for3.0.3",
-    "Frontend upload only when user requests"
+    "Push source and publish backend20261203.1",
+    "Production batch S1/S2 and official suspension acceptance",
+    "User real-device acceptance and platform review/public release"
   ],
   "ads": {
     "realAdsEnabled": false,
@@ -83,7 +84,24 @@
     "maintenance-local-20261202.json",
     "maintenance-activation-check-20261202.json",
     "maintenance-submit-347-20261202.json",
-    "maintenance-production-347-20261202.json"
+    "maintenance-production-347-20261202.json",
+    "local-refinement-20261202.json",
+    "compact-summary-native-20261202.json",
+    "status-overlap-refinement-native-20261202.json",
+    "watchlist-before-batch-20261202.json",
+    "compact-white-native-20261202.json",
+    "status-metric-native-20261202.json",
+    "watchlist-payload-compact-20261202.json",
+    "local-polish-20261202.json",
+    "local-feedback8-20261202.json",
+    "feedback8-native-20261202.json",
+    "feedback8-overlap-native-20261202.json",
+    "suspension-quanzhu-official-20261202.json",
+    "local-watch-card-20261203.json",
+    "watch-card-layout-native-20261203.json",
+    "watch-card-overlap-native-20261203.json",
+    "delivery-tests-20261203.json",
+    "upload-confirmation-20261203.json"
   ],
   "validation": {
     "local-validation-20261201.json": true,
@@ -101,12 +119,26 @@
     "announcement-pagination-full-live-20261202.json": true,
     "production-backfill-20261202.json": true,
     "maintenance-local-20261202.json": true,
-    "maintenance-production-347-20261202.json": true
+    "maintenance-production-347-20261202.json": true,
+    "local-refinement-20261202.json": true,
+    "compact-summary-native-20261202.json": true,
+    "status-overlap-refinement-native-20261202.json": true,
+    "compact-white-native-20261202.json": true,
+    "status-metric-native-20261202.json": true,
+    "local-polish-20261202.json": true,
+    "local-feedback8-20261202.json": true,
+    "feedback8-native-20261202.json": true,
+    "feedback8-overlap-native-20261202.json": true,
+    "suspension-quanzhu-official-20261202.json": true,
+    "local-watch-card-20261203.json": true,
+    "watch-card-layout-native-20261203.json": true,
+    "watch-card-overlap-native-20261203.json": true,
+    "delivery-tests-20261203.json": true
   },
   "localAcceptancePassed": true,
   "realDeviceAcceptancePassed": false,
-  "updatedAtUtc": "2026-12-02T02:12:30.153495+00:00",
-  "suspensionReasonCoverage": "suspend_d supplies dates/timing only; same-episode issuer facts may supply reason and explicit expected resume/date duration; absent evidence stays unspecified, no page PDF scraping.",
+  "updatedAtUtc": "2026-12-02T22:59:47.788769+00:00",
+  "suspensionReasonCoverage": "Local background official-notice collector for confirmed current suspensions; bounded12securities/24bodies, isolated source failures, episode guards, two display lines. Official Quanzhu verified locally. NOT deployed to347.",
   "cancelledFeatures": [
     "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
   ],
@@ -120,11 +152,13 @@
     "sampleStockCount": 5,
     "evidence": "maintenance-production-347-20261202.json"
   },
-  "validationScope": "Local code tests + WeChat simulator fixtures + live official query recovery +347 production maintenance task, five-stock counts and S1/S2. Frontend not uploaded; real-device acceptance not performed.",
+  "validationScope": "347 ops acceptance remains valid for deployed2e6e960. Eight-item fixes, compact batch, official suspension enrichment and local native tests are distinct undeployed candidates; no real-device timing claim.",
   "backendTests": {
-    "count": 529,
-    "passed": 528,
-    "skipped": 1
+    "count": 541,
+    "passed": 540,
+    "skipped": 1,
+    "failed": 0,
+    "result": "OK (skipped=1)"
   },
   "productionDeployed": true,
   "productionAnnouncementRepublished": true,
@@ -146,5 +180,23 @@
     "publishedSnapshotId": "20261202100009738543",
     "derivedPublicationDelivered": true,
     "verificationEvidence": "maintenance-production-347-20261202.json"
-  }
+  },
+  "localRefinement": {
+    "scope": "Changshan3/4 no-candidate correction; full view capsules, fixed quote columns and equal-height watchlist rows without divider; quote block moved12rpx left, value left aligned with constant gap and right whitespace at least name inset",
+    "committed": false,
+    "pushed": false,
+    "backendDeployed": false,
+    "frontendUploaded": true,
+    "realPerformanceVerified": false,
+    "productionBaselineUnchanged": true,
+    "localTestsPassed": true,
+    "nativeFixturesPassed": true,
+    "frontendTests": 29,
+    "backendTests": 541,
+    "evidence": "local-watch-card-20261203.json",
+    "syntaxFiles": 51,
+    "realDeviceAcceptancePassed": false
+  },
+  "backendCandidateDeployed": false,
+  "frontendUploadEvidence": "upload-confirmation-20261203.json"
 }

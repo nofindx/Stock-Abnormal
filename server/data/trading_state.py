@@ -56,9 +56,13 @@ def suspension_display_info(state, evidence, facts=()):
     day, timing = stopped[0] if stopped else ("", "")
     result = {"startDate": day, "timing": timing, "reason": "", "source": "tushare.suspend_d" if day else "", "sourceUrl": ""}
     # A risk notice or a title mentioning suspension is not proof of its cause.
-    for fact in facts:
+    for fact in sorted(facts, key=lambda item: str(item.get("announcementDate") or ""), reverse=True):
+        start = str(fact.get("suspensionStartDate") or "").replace("-", "")
         if (day and fact.get("riskTone") == "suspension" and fact.get("sourceType") == "issuer-disclosure"
-                and fact.get("suspensionStartDate") == day):
+                and re.fullmatch(r"\d{8}", start) and start <= day
+                and (not resumed or start > resumed)
+                and (start == day or str(fact.get("suspensionVerifiedOn") or "") >= day)):
+            result["startDate"] = start
             result.update(reason=str(fact.get("suspensionReason") or ""), source="issuer-disclosure", sourceUrl=str(fact.get("sourceUrl") or ""))
             # An explicit announcement estimate is display evidence, never an
             # automatic resumption decision or a generic three-day default.

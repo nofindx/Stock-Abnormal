@@ -539,6 +539,31 @@ class AnnouncementService:
             "source": "东方财富证券 18.cn", "sourceUrl": self.broker_alert_list,
         }
 
+    def query_suspension_notices(self, symbol, start_date, end_date):
+        """Two bounded official search pages, restricted to one exact issuer."""
+        column = "bse" if symbol.startswith(("4", "8", "9")) else "szse" if symbol.startswith(("0", "2", "3")) else "sse"
+        items = []
+        try:
+            for page in (1, 2):
+                result = self._request({"pageNum": page, "pageSize": 30, "column": column,
+                    "tabName": "fulltext", "plate": "", "stock": "", "searchkey": symbol,
+                    "secid": "", "category": "", "trade": "", "seDate": f"{start_date}~{end_date}",
+                    "sortName": "time", "sortType": "desc", "isHLtitle": "false"})
+                for row in result.get("announcements") or []:
+                    title = str(row.get("announcementTitle") or "")
+                    if str(row.get("secCode")) != symbol or "停牌" not in title:
+                        continue
+                    path = str(row.get("adjunctUrl") or "")
+                    if not path.startswith("finalpage/"):
+                        continue
+                    items.append({"stockCode": symbol, "title": title, "date": self._announcement_date(row),
+                                  "url": self.detail_prefix + path})
+                if items or not result.get("hasMore"):
+                    break
+            return {"items": sorted(items, key=lambda item: item["date"], reverse=True), "available": True}
+        except Exception:
+            return {"items": [], "available": False}
+
     def query(self, symbol: str, name: str = "", limit: int = 10) -> Dict[str, Any]:
         symbol = str(symbol or "").strip()
         if not symbol:

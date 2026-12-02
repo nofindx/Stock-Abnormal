@@ -1,0 +1,11 @@
+{
+  "executedAtUtc": "2026-12-02T09:06:37.863753+00:00",
+  "scope": "Local historical fixture;8-stock item payload only, excludes context overhead and HTTP timing",
+  "stockCount": 8,
+  "fullDetailBytes": 120371,
+  "compactSummaryBytes": 36270,
+  "reductionPercent": 69.87,
+  "warningsAndFactsUnchanged": true,
+  "productionMeasured": false,
+  "resourceIncrease": false
+}

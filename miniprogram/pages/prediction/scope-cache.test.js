@@ -64,6 +64,14 @@ async function run() {
   assert.strictEqual(p.cachedScope('next_day') !== null && p.cachedScope('next_day').boundary.startsWith('20261112'), false)
   p.onUnload(); assert.deepStrictEqual(p._scopeViews, {})
 
+  const reopened = page(), reopenedReads=reads.length, reopenedQuotes=refreshes.length
+  await reopened.onLoad()
+  assert.equal(reads.length,reopenedReads,'returning to a destroyed prediction page restores its shared same-phase cache')
+  assert.equal(refreshes.length,reopenedQuotes,'reopening does not autoS2 again')
+  await reopened.refresh()
+  assert.equal(refreshes.length,reopenedQuotes+1,'manual refresh after cache restoration still follows the normal latest-S1/S2 API')
+  reopened.onUnload()
+  clock = NativeDate.parse('2026-11-13T15:01:00+08:00')
   // Unavailable results are not accepted as reusable successful views.
   unavailable = true; const q = page(); await q.onLoad()
   assert.strictEqual(Boolean(q.cachedScope('today')), false)

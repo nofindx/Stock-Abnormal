@@ -78,6 +78,7 @@ class ReadApiTests(unittest.TestCase):
             {"ts_code": "A", "sourceId": "ordinary", "pdfAvailable": True, "sourceUrl": "original"},
             {"ts_code": "A", "sourceId": "severe", "pdfAvailable": True, "sourceUrl": "original"}],
             "resetFacts": [{"evidence": "keep internally"}], "unresolvedFacts": [{"reason": "pending"}],
+            "suspensionFacts": [{"symbol": "600000", "suspensionReason": "internal evidence"}],
             "dataQuality": {"status": "partial"}, "updatedAt": "2026-11-13 00:10:00"}
         original = deepcopy(snapshot)
         monitor = SimpleNamespace(read=lambda *_: snapshot, create_pdf_token=lambda item: item["sourceId"])
@@ -88,6 +89,7 @@ class ReadApiTests(unittest.TestCase):
             body = response["data"]
             self.assertNotIn("resetFacts", body)
             self.assertNotIn("unresolvedFacts", body)
+            self.assertNotIn("suspensionFacts", body)
             self.assertEqual(len(body["items"]), 2)
             self.assertEqual([item["marketChange"] for item in body["items"]], [2, 2])
             self.assertTrue(all("/api/monitor/announcement?token=" in item["sourceUrl"] for item in body["items"]))
@@ -594,3 +596,102 @@ class ReadApiTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(updated["data"]["calculationBasisId"], current["data"]["calculationBasisId"])
         self.assertEqual(updated["data"]["monitoringRecords"], current["data"]["monitoringRecords"])
+
+    def test_watchlist_batch_captures_eight_once_and_reuses_stock_calculations(self):
+        from unittest.mock import Mock
+        codes = sorted(self.fixture.stocks)[:8]
+        provider = Mock(wraps=self.service._monitor_provider)
+        self.service._monitor_provider = provider
+        status, response = self.call('/api/v2/context', {'page': 'watchlist', 'role': 'current',
+            'security_id': ','.join(codes), 'entry_id': 'eight-member-batch', 'include_s1': '1'})
+        self.assertEqual(status, 200)
+        batch = response['data']
+        self.assertEqual(batch['pool_count'], 8)
+        self.assertEqual([item['ts_code'] for item in batch['s1']['items']], codes)
+        self.assertEqual(provider.call_count, 1, 'all eight must use one announcement publication')
+        for item in batch['s1']['items']:
+            self.assertNotIn('read_token', item, 'batch token cannot masquerade as a stock token')
+            self.assertEqual(item['warnings'], self.service.detail(item['ts_code'], use_realtime=False)['warnings'])
+        self.assertEqual(self.call('/api/v2/stocks/detail', {
+            'security_id': codes[0], 'read_token': batch['read_token']['value']})[0], 403)
+        self.assertEqual(self.call('/api/v2/realtime/refresh', {'page': 'watchlist',
+            'security_id': ','.join(codes[:-1]), 'read_token': batch['read_token']['value']}, 'POST')[0], 403)
+        self.assertEqual(self.call('/api/v2/realtime/refresh', {'page': 'stock',
+            'security_id': codes[0], 'read_token': batch['read_token']['value']}, 'POST')[0], 403)
+        fetch = Mock(return_value={})
+        self.service._fetch_realtime_many = fetch
+        status, refreshed = self.call('/api/v2/realtime/refresh', {'page': 'watchlist',
+            'security_id': ','.join(codes), 'read_token': batch['read_token']['value']}, 'POST')
+        for _ in range(30):
+            if status != 202:
+                break
+            time.sleep(.03)
+            status, refreshed = self.call('/api/v2/jobs/'+refreshed['data']['job_id'],
+                {'read_token': batch['read_token']['value']})
+        self.assertEqual(status, 200)
+        self.assertEqual(fetch.call_count, 1, 'one batched stock+index quote request instead of8 upstream calls')
+        self.assertEqual({item['ts_code'] for item in refreshed['data']['items']}, set(codes))
+        for item in refreshed['data']['items']:
+            self.assertEqual(item['warnings'], self.service.detail(item['ts_code'], use_realtime=False)['warnings'])
+            self.assertTrue(all(str(fact.get('symbol') or fact.get('ts_code') or '').split('.')[0]
+                == item['ts_code'].split('.')[0] for fact in item['monitoringFacts']))
+
+    def test_watchlist_scope_is_bounded_and_missing_member_is_isolated(self):
+        codes = sorted(self.fixture.stocks)
+        for members, role in [([f'{600000+i}.SH' for i in range(9)], 'current'), ([codes[0], codes[0]], 'current'),
+                              ([codes[1], codes[0]], 'current'), (['bad'], 'current'),
+                              (codes[:2], 'next')]:
+            status, result = self.call('/api/v2/context', {'page': 'watchlist', 'role': role,
+                'security_id': ','.join(members), 'entry_id': 'bad-batch', 'include_s1': '1'})
+            self.assertEqual(status, 400)
+        members = sorted(['000000.SZ', '600825.SH'])
+        status, response = self.call('/api/v2/context', {'page': 'watchlist', 'role': 'current',
+            'security_id': ','.join(members), 'entry_id': 'missing-member', 'include_s1': '1'})
+        self.assertEqual(status, 200)
+        by_code = {item['ts_code']: item for item in response['data']['s1']['items']}
+        self.assertTrue(by_code['000000.SZ']['readError'])
+        self.assertEqual(len(by_code['600825.SH']['warnings']), 4)
+
+    def test_ordinary_display_alias_keeps_official_title_and_raw_fact(self):
+        from types import SimpleNamespace
+        from server.services.monitor_service import OfficialMonitorService
+        fact = {'symbol': '600825', 'ts_code': '600825.SH', 'riskTone': 'ordinary',
+                'title': '股票交易风险提示公告', 'monitorType': '风险提示',
+                'monitorStartDate': '2026-10-01', 'monitorEndDate': '2026-12-31'}
+        original = deepcopy(fact)
+        self.service.set_monitor_provider(lambda: {'items': [fact]})
+        records = self.service._visible_monitors_for_stock(self.fixture.stocks['600825.SH'])
+        self.assertEqual(records[0]['monitorType'], '一般异动')
+        self.assertEqual(records[0]['title'], '股票交易风险提示公告')
+        monitor = object.__new__(OfficialMonitorService)
+        monitor.repository = SimpleNamespace(active_snapshot=lambda: {'items': [fact]})
+        monitor._clock = lambda: datetime(2026, 12, 2)
+        monitor.refreshing = False
+        monitor.last_error = ''
+        monitor._pdf_eligible = lambda item: False
+        self.assertEqual(monitor.read('current', 'risk')['items'][0]['monitorType'], '一般异动')
+        self.assertEqual(fact, original)
+
+    def test_watchlist_response_drops_simulation_payload_but_preserves_metrics_and_facts(self):
+        codes = sorted(self.fixture.stocks)[:8]
+        full = json.loads(app._json_bytes([self.service.detail(code, use_realtime=False) for code in codes]))
+        status, response = self.call('/api/v2/context', {'page': 'watchlist', 'role': 'current',
+            'security_id': ','.join(codes), 'entry_id': 'compact-watchlist', 'include_s1': '1'})
+        self.assertEqual(status, 200)
+        context = response['data']
+        compact = context['s1']['items']
+        for old, item in zip(full, compact):
+            self.assertEqual(item['warnings'], old['warnings'])
+            self.assertEqual(item['stockState'], old['stockState'])
+            self.assertEqual(item['monitoringRecords'], old['monitoringRecords'])
+            self.assertEqual(item['nextDayForecast'], old['nextDayForecast'])
+            self.assertTrue(item['calculationBasisId'])
+            for excluded in ('simulationBase', 'calculationInput', 'simulationThresholds', 'futureTradeDates', 'alerts'):
+                self.assertNotIn(excluded, item)
+        old_size = len(json.dumps(full, ensure_ascii=False).encode())
+        new_size = len(json.dumps(compact, ensure_ascii=False).encode())
+        self.assertLess(new_size, old_size * .8, 'compact data must materially reduce payload')
+        saved = self.reads.get(self.contexts.verify(context['read_token']['value']))
+        self.assertEqual(set(saved['basis']['calculations']), set(codes))
+        self.assertTrue(all('stock_return_vector' in row for row in saved['basis']['calculations'].values()),
+                        'private S2 still pins exact full bases even though list JSON is compact')

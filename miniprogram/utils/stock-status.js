@@ -45,18 +45,18 @@ const RULES = [
 ]
 const BADGES = {
   safe: ['安全', 'safe'], risk: ['风险', 'warning'], triggered: ['触发', 'severe'],
-  regulated: ['监管', 'severe'], suspended: ['停牌', 'severe'], terminated: ['退市', 'severe'],
+  regulated: ['监管中', 'severe'], suspended: ['停牌', 'severe'], terminated: ['退市', 'severe'],
   delisting: ['退市整理', 'severe'], 'not-applicable': ['新股', 'unknown'], unknown: ['未知', 'unknown']
 }
 function badge(state, historical = false) {
   const [label, tone] = BADGES[state]
-  return { state, label: label + (historical ? '·停牌前' : ''), tone }
+  return { key: state, state, label: label + (historical ? '·停牌前' : ''), tone }
 }
 function displayDate(value) {
   const digits = String(value || '').replace(/-/g, '')
   return /^\d{8}$/.test(digits) ? `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}` : ''
 }
-function stockStatus(detail = {}, signals = {}, { stale = false } = {}) {
+function stockStatus(detail = {}, signals = {}, { stale = false, ignoreOrdinary = false } = {}) {
   const axis = detail.stockState || {}, forecast = signals.forecast || {}
   const warnings = signals.warnings || detail.warnings || []
   const context = monitoringRecordsContext(detail, signals), records = context.records
@@ -72,24 +72,29 @@ function stockStatus(detail = {}, signals = {}, { stale = false } = {}) {
     && item.exact_count !== null && !(item.pendingEvents || []).length
   if (!stale && !ipo) warnings.forEach((item, index) => {
     const rule = ruleFor(item, index)
-    if (!rule) return
+    if (!rule || (rule.key === 'ordinary_3d' && (ignoreOrdinary || !eligibleOrdinary))) return
     const raw = (detail.warnings || []).find(w => w.title === item.title) || item
     if (!known(raw)) return
     const limit = Number(item.countLimit) || Number(String(raw.target || '').match(/(\d+)\s*次/)?.[1])
-    let directions = ['up', 'down'].filter(direction => raw[direction + 'Triggered'] === true || item[direction + 'Triggered'] === true
-      || (rule.key === 'same_direction_10d' && limit > 0 && Number(raw[direction]) >= limit))
-    if (!directions.length && item.tone === 'triggered') directions = ['']
-    // Current regulation is still visible. A downward touch during that
-    // period stays in the four metrics, not in the stock's trigger capsule.
-    if (eligibleOrdinary) directions = directions.filter(direction => direction === 'up')
+    // Summary capsules concern upward conditions only. Downward evidence is
+    // retained unchanged in the four metrics, including during regulation.
+    const upTriggered = raw.upTriggered === true || item.upTriggered === true
+      || (rule.key === 'same_direction_10d' && limit > 0 && Number(raw.up) >= limit)
+    const directions = upTriggered ? ['up'] : []
     for (const direction of directions) {
       const value = rule.key === 'same_direction_10d'
         ? `${raw[direction] == null ? item.count || '' : raw[direction]}次${direction === 'down' ? '下跌' : direction === 'up' ? '上涨' : ''}`
         : String((direction === 'down' ? raw.downValue : raw.upValue || raw.value) || item.currentText || '')
       triggeredItems.push({ ...rule, direction, text: `${rule.title} ${value}`.trim() })
     }
-    if (!directions.length && item.tone === 'warning' && (rule.key !== 'ordinary_3d' || eligibleOrdinary)) {
-      riskItems.push({ ...rule, direction: item.countDirection || '', source: 'current', text: `${rule.title} ${item.currentText || ''}`.trim() })
+    // Near-count/price progress is not a new severe-risk prediction. Only
+    // regulated ordinary3d has a current warning; other pending risks need
+    // an actual valid upward forecast below. Keep the four metrics intact.
+    const upValue = Number.parseFloat(String(raw.upValue ?? raw.value ?? item.currentText ?? ''))
+    const upwardWarning = rule.key === 'ordinary_3d' && item.tone === 'warning'
+      && upValue > 0 && !String(item.currentText || '').startsWith('-')
+    if (!directions.length && upwardWarning && (rule.key !== 'ordinary_3d' || eligibleOrdinary)) {
+      riskItems.push({ ...rule, direction: 'up', source: 'current', text: rule.title })
     }
   })
   const isTriggered = item => triggeredItems.some(t => t.key === item.key && (!t.direction || !item.direction || t.direction === item.direction))
@@ -104,11 +109,8 @@ function stockStatus(detail = {}, signals = {}, { stale = false } = {}) {
   if (forecastUsable) {
     for (const item of detail.nextDayForecast?.available === true ? detail.nextDayForecast.rules || [] : []) {
       const rule = RULES.find(rule => rule.key === item.ruleKey)
-      if (!rule || (rule.key === 'ordinary_3d' && !eligibleOrdinary) || isTriggered({ key: rule.key, direction: item.direction })) continue
+      if (!rule || item.direction !== 'up' || (rule.key === 'ordinary_3d' && (ignoreOrdinary || !eligibleOrdinary)) || isTriggered({ key: rule.key, direction: item.direction })) continue
       riskItems.push({ ...rule, direction: item.direction || '', source: historicalForecast ? 'historical-forecast' : 'forecast', text: String(item.rule || rule.title) })
-    }
-    if (!riskItems.length && !triggeredItems.length && !forecast.currentTriggered && ['risk', 'severe'].includes(forecast.summaryTone)) {
-      riskItems.push({ key: 'forecast', source: 'forecast', text: '目标交易日存在严重异动预测候选' })
     }
   }
   const available = signals.marketDataAvailable !== false && axis.marketDataState !== 'unavailable' && detail.dataQuality?.isComplete !== false
@@ -121,7 +123,16 @@ function stockStatus(detail = {}, signals = {}, { stale = false } = {}) {
   if (!terminated && !delisting && ipo) badges.push(badge('not-applicable'))
   if (regulated) badges.push(badge('regulated'))
   if (triggeredItems.length) badges.push(badge('triggered', suspended))
-  if (riskItems.length) badges.push(badge('risk', suspended))
+  // Use the actual metric labels/colors, rather than a generic risk pill.
+  // Deduplicate a rule that appears in both current and forecast evidence.
+  for (const rule of RULES) {
+    if (!riskItems.some(item => item.key === rule.key)) continue
+    const metric = warnings.find((item, index) => ruleFor(item, index)?.key === rule.key) || {}
+    const tone = ['warning', 'severe'].includes(metric.labelTone) ? metric.labelTone
+      : rule.key === 'ordinary_3d' ? 'warning' : 'severe'
+    badges.push({ key: 'risk-' + rule.key, state: 'risk', ruleKey: rule.key,
+      label: rule.title + (suspended ? '·停牌前' : ''), tone })
+  }
   // Unknown is a fallback, never an extra pill beside confirmed states.
   // Missing data remains explicit in each affected metric and explanation.
   if (!badges.length) badges.push(badge(incomplete ? 'unknown' : 'safe'))
@@ -135,31 +146,23 @@ function stockStatus(detail = {}, signals = {}, { stale = false } = {}) {
 function tradingDescription(state = {}) {
   if (state.tradingState === 'terminated') return '已确认终止上市，不再提供当前交易报价；四项保留最后确认的历史数据。'
   if (state.tradingState !== 'suspended') return ''
-  const info = state.suspension || {}, day = displayDate(info.startDate)
-  const parts = [day ? `自${day}起停牌${info.timing ? '（' + info.timing + '）' : ''}` : '已确认停牌',
-    info.reason ? `停牌原因：${info.reason}` : '停牌原因暂未获取']
-  if (info.expectedResumeDate && displayDate(info.expectedResumeDate)) parts.push(`公告预计复牌日：${displayDate(info.expectedResumeDate)}`)
-  else if (info.expectedTradingDays > 0) parts.push(`公告预计停牌${info.expectedTradingDays}个交易日`)
-  else parts.push('复牌日期尚未明确')
-  parts.push('实际复牌以公告为准。停牌前四项数据保留，复牌后按既定重置规则更新。')
-  return parts.join('；')
+  const info = state.suspension || {}, day = displayDate(info.startDate), resume = displayDate(info.expectedResumeDate)
+  const first = day ? `自 ${day} 开始停牌${resume ? `，公告预计 ${resume} 复牌` : ''}` : '已确认停牌'
+  return `${first}\n${info.reason ? `停牌原因：${info.reason}` : '停牌原因暂未获取'}`
 }
 
 function stockExplanation(detail, signals, status) {
   const context = [], calculation = [], data = []
   const date = displayDate(detail.tradeDate), applicability = detail.ruleApplicability || {}
-  if (status.suspended || status.terminated) context.push(tradingDescription(detail.stockState))
+  if (status.suspended || status.terminated) context.push(...tradingDescription(detail.stockState).split('\n'))
   if (status.delisting) context.push('当前处于已确认的退市整理期，交易安排及预计最后交易日以公告为准。')
   if (status.badges.some(b => b.state === 'not-applicable')) context.push(applicability.message || '当前处于新股无涨跌幅限制期间，四项常规预警及模拟计算暂不适用。')
   const prefix = status.suspended ? `停牌前最后确认${date ? '（' + date + '）' : ''}`
     : status.terminated ? `最后确认历史数据${date ? '（' + date + '）' : ''}` : '当前规则计算'
   if (status.triggeredItems.length) calculation.push(`${prefix}已触发：${status.triggeredItems.map(item => item.text).join('；')}。`)
-  const currentRisk = status.riskItems.filter(item => item.source === 'current')
-  if (currentRisk.length) calculation.push(`${status.suspended ? '停牌前' : '当前'}预警：${currentRisk.map(item => item.text).join('；')}。`)
   const historicalRisk = status.riskItems.filter(item => item.source === 'historical-forecast')
   if (historicalRisk.length) calculation.push(`停牌前预测记录（基于${displayDate(detail.nextDayForecast.baseTradeDate)}，原目标${displayDate(detail.nextDayForecast.targetTradeDate)}）：${historicalRisk.map(item => item.text).join('；')}。停牌期间不作为当前可交易预测。`)
   if (status.triggeredItems.length && !status.suspended && !status.terminated) calculation.push('计算达到阈值不等于公告已认定，监管状态以有效公告为准。')
-  if (status.badges[0].state === 'safe') calculation.push('当前未发现严重异动预警。')
   if (status.incomplete) {
     const unknowns = (signals.warnings || []).filter(item => item.tone === 'unknown' && item.availability !== 'not_applicable')
     for (const item of unknowns) data.push(`${item.title}：${item.remainingText || '数据暂不可判定'}。`)
@@ -170,12 +173,20 @@ function stockExplanation(detail, signals, status) {
   const source = detail.nextDayForecast || {}, forecast = signals.forecast || {}
   const target = displayDate(source.targetTradeDate), base = displayDate(source.baseTradeDate)
   const showForecast = !status.suspended && !status.terminated && applicability.applicable !== false
-  const rules = (source.rules || []).filter(item => item.ruleKey !== 'ordinary_3d' || status.regulated || status.delisting)
+  const rules = (source.rules || []).filter(item => item.direction === 'up'
+    && (item.ruleKey !== 'ordinary_3d' || status.regulated || status.delisting))
   const usable = showForecast && forecast.summaryTone !== 'unknown' && source.available === true && target && base
+  const period = String(source.targetTradeDate || '').replace(/-/g, '') > businessDateKey().replace(/-/g, '') ? '次日' : '当日'
+  const ruleText = [...new Set(rules.map(item => String(item.rule || RULES.find(rule => rule.key === item.ruleKey)?.title || '')).filter(Boolean))].join('；')
   return { context, calculation, data,
-    forecastTitle: showForecast ? (target ? `${target} 预测` : '交易日预测') : '',
-    forecastLine: usable ? `基于${base}收盘数据` : '',
-    forecastText: !showForecast ? '' : !usable ? '预测暂不可用，已确认的当前状态保留。'
-      : rules.length ? `可能触发：${[...new Set(rules.map(item => item.rule).filter(Boolean))].join('；')}` : '暂无符合条件的上涨预测候选。' }
+    // Restore3.0.1's plain two-line explanation, while keeping the latest
+    // upward-only scope and availability checks. No promise of regulation.
+    forecastTitle: showForecast && target && base
+      ? `按 ${String(source.baseTradeDate).replace(/-/g, '')} 收盘数据预测 ${String(source.targetTradeDate).replace(/-/g, '')}`
+      : showForecast ? '次日预测' : '',
+    forecastLine: '',
+    forecastText: !showForecast ? '' : !usable ? '次日预测暂不可用'
+      : rules.length ? `${period}可能触发：${ruleText}` : '未发现下一交易日可触发的异动规则' }
+
 }
 module.exports = { stockStatus, stockExplanation, tradingDescription, displayDate, isDelistingPeriod, currentMonitoringRecords, monitoringRecordsContext }

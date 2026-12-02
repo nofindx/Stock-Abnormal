@@ -2,6 +2,7 @@
 from copy import copy, deepcopy
 from datetime import timedelta
 import hashlib
+import re
 from types import SimpleNamespace
 from server.data.publication_store import canonical, PublicationUnavailable, PublicationStore
 from server.services.market_service import PREDICTION_RULE_VERSION, _index_code_for_stock
@@ -9,18 +10,44 @@ from server.services.context_service import ContextService
 from server.services.read_performance import READ_PERFORMANCE
 
 
+def watchlist_codes(value):
+    codes = str(value or '').split(',')
+    if not 1 <= len(codes) <= 8 or codes != sorted(set(codes)) or any(
+            not re.fullmatch(r"\d{6}\.(?:SH|SZ|BJ)", code) for code in codes):
+        raise ValueError("自选读取范围须为1～8个排序去重后的证券代码")
+    return codes
+
+
+WATCHLIST_FIELDS = frozenset({
+    "ts_code", "symbol", "name", "tradeDate", "change", "currentPrice",
+    "warnings", "stockState", "dataQuality", "ruleApplicability", "nextDayForecast",
+    "monitoring", "monitoringRecords", "monitoringFacts", "realtimeRefreshAllowed",
+    "calculationBasisId", "refresh_state", "result_state", "refreshStatus", "reasons", "readError",
+})
+
+
+def watchlist_summary(detail):
+    """Drop simulation vectors/unused display fields, retain exact status inputs.
+
+    The frozen calculation basis remains private in the shared read record.
+    This projection never changes a warning, fact, quote or expiry.
+    """
+    return {key: value for key, value in detail.items() if key in WATCHLIST_FIELDS}
+
+
 class ReadPublications:
     def __init__(self, service, store):
         self.service, self.store = service, store
 
     def capture(self, scope):
+        batch_codes = watchlist_codes(scope["security_id"]) if scope["page"] == "watchlist" else []
         # Pin announcement facts once per request; never let each stock read a
         # different worker's latest snapshot during the same calculation.
         provider = self.service._monitor_provider
         owner = getattr(provider, "__self__", None)
         with READ_PERFORMANCE.measure("s1.monitor"):
-            if scope["page"] == "stock" and isinstance(owner, PublicationStore):
-                snapshot = owner.active_snapshot_for([scope["security_id"]]) or {}
+            if scope["page"] in ("stock", "watchlist") and isinstance(owner, PublicationStore):
+                snapshot = owner.active_snapshot_for(batch_codes or [scope["security_id"]]) or {}
             else:
                 snapshot = (provider() or {}) if provider else {}
         service = copy(self.service)
@@ -30,8 +57,8 @@ class ReadPublications:
             with READ_PERFORMANCE.measure("s1.prediction"):
                 data = service.predictions("today" if role == "current" else "next_day")
             codes = sorted({x.get("ts_code") for x in data.get("items", []) if x.get("ts_code")})
-        elif page == "stock":
-            codes = [scope["security_id"]]
+        elif page in ("stock", "watchlist"):
+            codes = batch_codes or [scope["security_id"]]
             data = None
         else:
             data = deepcopy(snapshot)
@@ -41,29 +68,44 @@ class ReadPublications:
             with READ_PERFORMANCE.measure("s1.inputs"):
                 calculations, indexes = repo.read_inputs(codes, _index_code_for_stock)
         else:  # injected/local repository adapters retain the same contract
-            calculations = {code: repo.get_calc(code) for code in codes}
+            calculations = {}
+            for code in codes:
+                try:
+                    calculations[code] = repo.get_calc(code)
+                except KeyError:
+                    calculations[code] = None
             indexes = {code: repo.get_index(code) for code in {
                 _index_code_for_stock(row) for row in calculations.values() if row}}
         rows = {code: service._normalise_stock_row(row, default_list_status="") for code, row in calculations.items() if row}
-        if page == "stock":
-            # Render S1 from the exact inputs retained for S2, rather than
-            # reading the stock/index again after producing the visible body.
+        if page in ("stock", "watchlist"):
             service._calc_repository = SimpleNamespace(available=True,
                 get_calc=lambda code: deepcopy(calculations.get(code)),
                 get_index=lambda code: deepcopy(indexes.get(code)))
-            with READ_PERFORMANCE.measure("s1.render"):
-                data = service.detail(scope["security_id"], use_realtime=False)
-            data.setdefault("realtimeRefreshAllowed", service._detail_realtime_allowed())
-            # Identifies simulation inputs before live quotes. An announcement
-            # reset can change the baseline without changing its trading date.
-            data["calculationBasisId"] = hashlib.sha256(canonical({
-                "simulationBase": data.get("simulationBase"), "thresholds": data.get("simulationThresholds"),
-                "applicability": data.get("simulationApplicability"), "futureDates": data.get("futureTradeDates"),
-            }).encode()).hexdigest()
+            def render(code):
+                with READ_PERFORMANCE.measure("s1.render"):
+                    result = service.detail(code, use_realtime=False)
+                result.setdefault("realtimeRefreshAllowed", service._detail_realtime_allowed())
+                result["calculationBasisId"] = hashlib.sha256(canonical({
+                    "simulationBase": result.get("simulationBase"), "thresholds": result.get("simulationThresholds"),
+                    "applicability": result.get("simulationApplicability"), "futureDates": result.get("futureTradeDates"),
+                }).encode()).hexdigest()
+                return result
+            if page == "stock":
+                data = render(codes[0])
+            else:
+                items = []
+                for code in codes:
+                    try:
+                        items.append(watchlist_summary(render(code)))
+                    except Exception:
+                        # A removed/missing member cannot hide the other seven.
+                        items.append({"ts_code": code, "readError": True, "realtimeRefreshAllowed": False})
+                data = {"items": items, "tradeDate": max((item.get("tradeDate", "") for item in items), default=""),
+                        "realtimeRefreshAllowed": any(item.get("realtimeRefreshAllowed") for item in items)}
         symbols = {x.split(".")[0] for x in codes}
         scoped_snapshot = deepcopy({key: value for key, value in snapshot.items()
-                                    if key not in {"items", "resetFacts", "unresolvedFacts"}})
-        for key in ("items", "resetFacts", "unresolvedFacts"):
+                                    if key not in {"items", "resetFacts", "unresolvedFacts", "suspensionFacts"}})
+        for key in ("items", "resetFacts", "unresolvedFacts", "suspensionFacts"):
             scoped_snapshot[key] = deepcopy([x for x in snapshot.get(key, [])
                 if str(x.get("symbol") or x.get("ts_code") or "").split(".")[0] in symbols])
         snapshot = scoped_snapshot
@@ -124,36 +166,69 @@ class ReadPublications:
                 saved["quoteUpdatedAt"] = max(times)
             saved["realtimeRefreshAllowed"] = True
         elif scope["page"] == "stock":
-            code = scope["security_id"]
-            previous = saved
-            if previous.get("realtimeRefreshAllowed") is False:
-                saved.update(refresh_state="ready", result_state="stale", refreshStatus="fallback",
-                             reasons=["STOCK_BASIS_NOT_REFRESHABLE"])
-                return saved, self.store.freeze_read({"scope": scope, "data": saved, "basis": basis}, scope)
-            status = previous.get("stockState") or {}
-            trading = service._trading_state(basis["stocks"][code], basis["calculations"][code],
-                                              evidence=status.get("tradingEvidence"))
-            saved = service._detail_from_repository(basis["stocks"][code], basis["calculations"][code], trading=trading)
-            if saved is None:
-                raise PublicationUnavailable("pinned calculation basis unavailable")
-            if not (saved.get("dataQuality") or {}).get("quoteAvailable") and (previous.get("dataQuality") or {}).get("quoteUpdatedAt"):
-                # A later failed manual refresh retains this authorized view's
-                # last price, rather than regressing to its older S1 close.
-                saved = previous
-                saved["dataQuality"] = dict(saved.get("dataQuality") or {},
-                    quoteAvailable=False, realtime=False, fallback=True, message="最新行情暂不可用，保留上次数据")
-            saved["calculationBasisId"] = previous.get("calculationBasisId", "")
-            saved["monitoringFacts"] = deepcopy(basis["monitor"].get("items") or [])
-            saved["realtimeRefreshAllowed"] = True
-            price_available = bool((saved.get("dataQuality") or {}).get("quoteAvailable"))
-            fresh = price_available and bool((saved.get("dataQuality") or {}).get("realtime"))
-            saved.update(refresh_state="ready", result_state="fresh" if fresh else "stale",
-                         refreshStatus="applied" if price_available else "fallback",
-                         reasons=[] if fresh else ["INDEX_QUOTE_UNAVAILABLE" if price_available else "REALTIME_SOURCE_UNAVAILABLE"])
+            saved = self._refresh_stock(service, basis, scope["security_id"], saved)
+        elif scope["page"] == "watchlist":
+            # Fetch all stocks and their indexes once, then reuse the existing
+            # per-stock pair validator and calculation. No client-side formula.
+            earliest = {}
+            for item in saved["items"]:
+                code = item["ts_code"]
+                if item.get("readError") or item.get("realtimeRefreshAllowed") is False:
+                    continue
+                calc = basis["calculations"][code]
+                index_code = _index_code_for_stock(calc)
+                for member, row in ((code, calc), (index_code, basis["indexes"].get(index_code) or {})):
+                    day = service._date_key(row.get("as_of_trade_date"))
+                    earliest[member] = max(earliest.get(member, ""), day)
+            quotes = service._fetch_realtime_many(earliest, earliest) if earliest else {}
+            service._fetch_realtime_many = lambda codes, earliest_days=None: {
+                code: quotes[code] for code in codes if code in quotes}
+            items = []
+            for previous in saved["items"]:
+                if previous.get("readError") or previous.get("realtimeRefreshAllowed") is False:
+                    items.append(previous)
+                    continue
+                try:
+                    items.append(watchlist_summary(self._refresh_stock(service, basis, previous["ts_code"], deepcopy(previous))))
+                except Exception:
+                    items.append(dict(previous, refresh_state="failed", result_state="stale",
+                                      reasons=["REALTIME_REFRESH_FAILED"]))
+            saved.update(items=items, refresh_state="ready", result_state="fresh" if all(
+                item.get("result_state") == "fresh" or item.get("realtimeRefreshAllowed") is False and not item.get("readError")
+                for item in items) else "stale")
         else:
             raise PublicationUnavailable("scope does not support realtime refresh")
         view = self.store.freeze_read({"scope": scope, "data": saved, "basis": basis}, scope)
         return saved, view
+
+    def _refresh_stock(self, service, basis, code, previous):
+        saved = previous
+        if previous.get("realtimeRefreshAllowed") is False:
+            saved.update(refresh_state="ready", result_state="stale", refreshStatus="fallback",
+                         reasons=["STOCK_BASIS_NOT_REFRESHABLE"])
+            return saved
+        status = previous.get("stockState") or {}
+        trading = service._trading_state(basis["stocks"][code], basis["calculations"][code],
+                                          evidence=status.get("tradingEvidence"))
+        saved = service._detail_from_repository(basis["stocks"][code], basis["calculations"][code], trading=trading)
+        if saved is None:
+            raise PublicationUnavailable("pinned calculation basis unavailable")
+        if not (saved.get("dataQuality") or {}).get("quoteAvailable") and (previous.get("dataQuality") or {}).get("quoteUpdatedAt"):
+            # A later failed manual refresh retains this authorized view's
+            # last price, rather than regressing to its older S1 close.
+            saved = previous
+            saved["dataQuality"] = dict(saved.get("dataQuality") or {},
+                quoteAvailable=False, realtime=False, fallback=True, message="最新行情暂不可用，保留上次数据")
+        saved["calculationBasisId"] = previous.get("calculationBasisId", "")
+        saved["monitoringFacts"] = deepcopy([item for item in basis["monitor"].get("items") or []
+            if str(item.get("symbol") or item.get("ts_code") or "").split(".")[0] == code.split(".")[0]])
+        saved["realtimeRefreshAllowed"] = True
+        price_available = bool((saved.get("dataQuality") or {}).get("quoteAvailable"))
+        fresh = price_available and bool((saved.get("dataQuality") or {}).get("realtime"))
+        saved.update(refresh_state="ready", result_state="fresh" if fresh else "stale",
+                     refreshStatus="applied" if price_available else "fallback",
+                     reasons=[] if fresh else ["INDEX_QUOTE_UNAVAILABLE" if price_available else "REALTIME_SOURCE_UNAVAILABLE"])
+        return saved
 
     @staticmethod
     def next_boundary(now):

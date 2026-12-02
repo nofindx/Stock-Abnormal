@@ -21,7 +21,7 @@ from urllib.parse import parse_qs, quote, urlparse
 from .client_config import load_client_config, load_launch_ad_config, next_prediction_status
 from .services.market_service import CalculationDataUnavailable, MarketService, SHANGHAI_TZ, PREDICTION_RULE_VERSION
 from .data.publication_store import PublicationStore, PublicationUnavailable
-from .services.read_publications import ReadPublications
+from .services.read_publications import ReadPublications, watchlist_codes
 from .services.read_refresh_jobs import ReadRefreshJobs
 from .services.read_performance import READ_PERFORMANCE
 from .services.announcement_service import AnnouncementService
@@ -222,10 +222,14 @@ class ApiHandler(BaseHTTPRequestHandler):
         role = query.get("role", ["current"])[0]
         entry_id = query.get("entry_id", [""])[0]
         security_id = query.get("security_id", [""])[0]
-        if page not in ("prediction", "stock", "monitor") or role not in ("current", "next") or not entry_id:
+        if page not in ("prediction", "stock", "monitor", "watchlist") or role not in ("current", "next") or not entry_id:
             raise ApiError(40001, "page、role、entry_id 参数无效", 400)
         if page == "stock" and (role != "current" or not re.fullmatch(r"\d{6}\.(?:SH|SZ|BJ)", security_id)):
             raise ApiError(40001, "单股读取范围无效", 400)
+        if page == "watchlist":
+            if role != "current":
+                raise ApiError(40001, "自选读取范围无效", 400)
+            watchlist_codes(security_id)
         request = {"page": page, "role": role, "security_id": security_id}
         include_s1 = query.get("include_s1", [""])[0] == "1"
         with READ_PERFORMANCE.measure("context.capture"):
@@ -246,7 +250,7 @@ class ApiHandler(BaseHTTPRequestHandler):
         except IdempotencyConflict as exc:
             raise ApiError(40901, str(exc), 409) from exc
         response = {**context.as_payload(), "read_token": {"value": token, "expires_at": context.expires_at}, "entry_id": entry_id}
-        if include_s1 and page in ("stock", "prediction"):
+        if include_s1 and page in ("stock", "prediction", "watchlist"):
             # A retried entry may be pinned to an older dataset. Return its
             # exact saved S1, never label today's capture with yesterday's token.
             payload = saved if context.dataset_id == identity else READS.get(context)
@@ -355,7 +359,8 @@ class ApiHandler(BaseHTTPRequestHandler):
                 health_payload = {"code": 0, "data": {
                     "service": "ok",
                     "release": RELEASE_INFO,
-                    "operations": {"announcementBackfill": {"supported": True, "configured": maintenance_enabled()}},
+                    "operations": {"announcementBackfill": {"supported": True, "configured": maintenance_enabled()},
+                                   "watchlistBatch": {"supported": True, "maxSecurities": 8}},
                     "tushareConfigured": SERVICE.client.available,
                     "marketCalc": {
                         "available": market_calc_available,
@@ -524,7 +529,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                 snapshot = OFFICIAL_MONITOR.read(status, monitor_type)
                 # Trim a response copy only; resets and replay retain all facts.
                 data = {key: value for key, value in snapshot.items()
-                        if key not in {"resetFacts", "unresolvedFacts", "items"}}
+                        if key not in {"resetFacts", "unresolvedFacts", "suspensionFacts", "items"}}
                 data["items"] = [dict(item) for item in snapshot.get("items", [])]
                 try:
                     changes = SERVICE.latest_stock_returns(item.get("ts_code") for item in data["items"])
@@ -654,8 +659,8 @@ class ApiHandler(BaseHTTPRequestHandler):
                     self._respond({"code": 40902, "data": None, "message": str(exc)}, status=409)
                     return
                 page = str(payload.get("page") or "prediction")
-                if page == "stock":
-                    allowed = CONTEXTS.scope_matches(context, page="stock", role="current", security_id=str(payload.get("security_id") or ""))
+                if page in ("stock", "watchlist"):
+                    allowed = CONTEXTS.scope_matches(context, page=page, role="current", security_id=str(payload.get("security_id") or ""))
                 else:
                     scope = str(payload.get("scope") or ("today" if context.role == "current" else "next_day"))
                     role = "next" if scope == "next_day" else "current"

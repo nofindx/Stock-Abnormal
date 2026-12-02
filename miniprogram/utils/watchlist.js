@@ -67,7 +67,7 @@ function metric(warning, label, isCount) {
 
 function summarize(detail, signals, { stale = false } = {}) {
   const { warnings } = signals
-  const status = stockStatus(detail, signals, { stale })
+  const status = stockStatus(detail, signals, { stale, ignoreOrdinary: true })
   const { state, badges } = status
   return {
     name: detail.name,
@@ -78,22 +78,23 @@ function summarize(detail, signals, { stale = false } = {}) {
   }
 }
 
-const stateLabels = { safe: '安全', risk: '风险', triggered: '触发', regulated: '监管', suspended: '停牌', terminated: '退市', delisting: '退市整理', 'not-applicable': '新股', unknown: '未知' }
+const stateLabels = { safe: '安全', risk: '风险', triggered: '触发', regulated: '监管中', suspended: '停牌', terminated: '退市', delisting: '退市整理', 'not-applicable': '新股', unknown: '未知' }
 
 function card(stock, summary) {
   const state = summary ? summary.state : 'unknown'
   const change = summary ? summary.change : '—'
   const changeValue = Number.parseFloat(change.replace('−', '-'))
-  const badges = summary && summary.badges || [{ state, label: stateLabels[state] }]
+  const badges = summary && summary.badges || [{ key: state, state, label: stateLabels[state] }]
   return {
     ...stock,
     ...(summary || {}),
     name: (summary && summary.name) || stock.name,
     state,
-    label: stateLabels[state],
+    label: state === 'risk' ? badges.map(item => item.label).join('、') : stateLabels[state],
     badges,
     change,
     changeClass: changeValue > 0 ? 'up' : changeValue < 0 ? 'down' : 'neutral',
+    changeFontSize: Math.max(14, Math.min(24, Math.floor(24 * 7 / Math.max(7, String(change).length)))),
     metrics: summary ? summary.metrics : metricLabels.map(label => metric(null, label)),
     accessibility: [
       (summary && summary.name) || stock.name, stock.symbol, badges.map(item => item.label).join('、'), `当前涨跌 ${change}`,

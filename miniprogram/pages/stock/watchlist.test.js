@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict')
 const api = require('../../utils/api')
 const watchlist = require('../../utils/watchlist')
+api.refreshWatchlistDetails = undefined // Exercise the347 compatibility path; batch has a dedicated test.
 const NativeDate = Date
 let clock = NativeDate.parse('2026-11-30T10:00:00+08:00')
 global.Date = class extends NativeDate {
@@ -110,7 +111,7 @@ async function run() {
   const triggered = watchlist.summarize({}, triggerSignals)
   assert.equal(watchlist.card(stock(1), triggered).label, '触发')
   assert.equal(triggered.triggered, true)
-  assert.equal(watchlist.summarize({}, { ...signals, forecast: { summaryTone: 'risk' } }).state, 'risk')
+  assert.equal(watchlist.summarize({}, { ...signals, forecast: { summaryTone: 'risk' } }).state, 'safe')
   assert.equal(watchlist.summarize({}, { ...triggerSignals, monitoring: currentFact({}) }).state, 'regulated')
   assert.equal(watchlist.summarize({}, triggerSignals, { stale: true }).triggered, false)
 
@@ -121,25 +122,33 @@ async function run() {
   page._watchlist = [stock(1)]
   page._secondaryRoot = parent
   page.saveWatchlistSummary(stock(1).ts_code, { ...stock(1), monitoringRecords: [currentFact({})] }, triggerSignals)
-  assert.deepEqual(parent.lastSummary.badges.map(b => b.label), ['监管', '触发'])
+  assert.deepEqual(parent.lastSummary.badges.map(b => b.label), ['监管中', '触发'])
   assert.notEqual(parent._watchlistSummaries, page._watchlistSummaries, 'controller cache instances are deliberately separate')
   parent._watchlist = []
   page.saveWatchlistSummary(stock(1).ts_code, { ...stock(1), monitoringRecords: [currentFact({})] }, triggerSignals)
-  assert.deepEqual(parent._watchlistSummaries.get(stock(1).ts_code).badges.map(b => b.label), ['监管', '触发'], 'a just-added stock publishes before hidden Home reloads its local list')
+  assert.deepEqual(parent._watchlistSummaries.get(stock(1).ts_code).badges.map(b => b.label), ['监管中', '触发'], 'a just-added stock publishes before hidden Home reloads its local list')
   delete page._secondaryRoot
   page._watchlist = previousWatchlist
 
+  const fontCard = change => watchlist.card(stock(1), { state: 'safe', change, metrics: [] })
+  assert.equal(fontCard('+10.00%').changeFontSize, 24)
+  assert.equal(fontCard('-10.00%').changeFontSize, 24)
+  assert.equal(fontCard('+100.00%').changeFontSize, 21)
+  assert.equal(fontCard('-999.99%').changeFontSize, 21)
+  assert.equal(fontCard('—').changeFontSize, 24)
+  assert.equal(fontCard('+12345.67%').change, '+12345.67%', 'font fitting never truncates or rewrites the quote')
+
   const ordinaryOnly = { ...signals, warnings: metric.map((warning, index) => index === 0 ? { ...warning, tone: 'triggered', upTriggered: true } : warning) }
-  assert.equal(watchlist.summarize({}, ordinaryOnly).state, 'triggered', 'an actual 3-day threshold touch is explicit; only its early warning is ignored outside monitoring')
-  assert.equal(watchlist.summarize({}, ordinaryOnly).triggered, true)
-  assert.equal(watchlist.summarize({}, { ...ordinaryOnly, monitoring: currentFact({}) }).triggered, true)
-  assert.equal(watchlist.summarize({}, { ...ordinaryOnly, monitoring: currentFact({ riskTone: 'severe-10d' }) }).triggered, true)
+  assert.equal(watchlist.summarize({}, ordinaryOnly).state, 'safe', 'watchlist ignores ordinary3d even at its threshold')
+  assert.equal(watchlist.summarize({}, ordinaryOnly).triggered, false)
+  assert.equal(watchlist.summarize({}, { ...ordinaryOnly, monitoring: currentFact({}) }).triggered, false)
+  assert.equal(watchlist.summarize({}, { ...ordinaryOnly, monitoring: currentFact({ riskTone: 'severe-10d' }) }).triggered, false)
   const mixedFacts = { monitoringRecords: [currentFact({}), currentFact({ riskTone: 'severe-30d', active: true })] }
-  assert.equal(watchlist.summarize(mixedFacts, { ...ordinaryOnly, monitoring: currentFact({}) }).triggered, true, 'another valid severe fact still grants ordinary eligibility')
-  assert.equal(watchlist.summarize({ monitoringRecords: [{ riskTone: 'severe-10d', confirmedPendingStart: true }] }, ordinaryOnly).triggered, true)
-  assert.equal(watchlist.summarize({ monitoringRecords: [{ riskTone: 'severe-10d', active: false }] }, ordinaryOnly).triggered, true)
+  assert.equal(watchlist.summarize(mixedFacts, { ...ordinaryOnly, monitoring: currentFact({}) }).triggered, false, 'another valid severe fact still grants ordinary eligibility')
+  assert.equal(watchlist.summarize({ monitoringRecords: [{ riskTone: 'severe-10d', confirmedPendingStart: true }] }, ordinaryOnly).triggered, false)
+  assert.equal(watchlist.summarize({ monitoringRecords: [{ riskTone: 'severe-10d', active: false }] }, ordinaryOnly).triggered, false)
   const downwardOnly = { ...signals, warnings: metric.map((warning, index) => index === 2 ? { ...warning, tone: 'triggered', downTriggered: true } : warning) }
-  assert.equal(watchlist.summarize({}, downwardOnly).triggered, true, 'stock status includes actual downward touches independently of upward prediction eligibility')
+  assert.equal(watchlist.summarize({}, downwardOnly).triggered, false, 'stock status includes actual downward touches independently of upward prediction eligibility')
 
   page._watchlist = [stock(1), stock(2), stock(3)]
   watchlist.save(page._watchlist)

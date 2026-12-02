@@ -6,7 +6,7 @@ const { openStockDetail } = require('../../utils/stock-navigation')
 function createMonitorPage() {
   const { getMonitor } = require('../../utils/api')
   return {
-  data: { showBusinessEntries: false, type: 'severe', items: [], rawItems: [], visibleCount: 0, updatedAt: '', loading: false, refreshing: false, error: '', skeletonRows: [0, 1, 2, 3], types: [{ key: 'severe', label: '严重异动' }, { key: 'risk', label: '风险提示' }, { key: 'delisting', label: '退市整理' }] },
+  data: { showBusinessEntries: false, type: 'severe', items: [], rawItems: [], visibleCount: 0, updatedAt: '', loading: false, refreshing: false, error: '', skeletonRows: [0, 1, 2, 3], types: [{ key: 'severe', label: '严重异动' }, { key: 'risk', label: '一般异动' }, { key: 'delisting', label: '退市整理' }] },
   onLoad() { this._monitorDisposed = false; this._monitorBusinessDate = businessDateKey(); return this.loadData() },
   onShow() {
     this._monitorHidden = false
@@ -106,6 +106,7 @@ function createMonitorPage() {
       ...item,
       // 剩余自然日由后端计算，前端只负责格式化展示。
       days: formatRemainingDays(item.days),
+      monitorType: item.riskTone === 'ordinary' ? '一般异动' : item.monitorType,
       riskTone: item.riskTone || 'ordinary'
     }))
     filtered.sort((left, right) => Number(left.days == null ? 9999 : left.days) - Number(right.days == null ? 9999 : right.days))

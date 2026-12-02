@@ -251,8 +251,8 @@ class PublicationStore:
             return None
         symbols = {str(code).split(".")[0] for code in securities}
         scoped = {key: value for key, value in snapshot.items()
-                  if key not in {"items", "resetFacts", "unresolvedFacts"}}
-        for key in ("items", "resetFacts", "unresolvedFacts"):
+                  if key not in {"items", "resetFacts", "unresolvedFacts", "suspensionFacts"}}
+        for key in ("items", "resetFacts", "unresolvedFacts", "suspensionFacts"):
             scoped[key] = [row for row in snapshot.get(key, [])
                            if str(row.get("symbol") or row.get("ts_code") or "").split(".")[0] in symbols]
         return deepcopy(scoped)

@@ -43,3 +43,15 @@ class SuspensionDisplayTests(TestCase):
         self.assertEqual(info["startDate"], "20261201")
         self.assertNotIn("expectedResumeDate", info)
         self.assertNotIn("expectedTradingDays", info)
+
+    def test_fresh_official_notice_recovers_start_missing_from_daily_feed(self):
+        evidence = {"events": [("20261202", "S", "")]}
+        fact = {"riskTone": "suspension", "sourceType": "issuer-disclosure",
+                "suspensionStartDate": "20261201", "suspensionVerifiedOn": "20261202",
+                "suspensionReason": "公司将就股票交易波动情况进行停牌核查"}
+        info = suspension_display_info(TradeState.SUSPENDED, evidence, [fact])
+        self.assertEqual(info["startDate"], "20261201")
+        self.assertEqual(info["reason"], fact["suspensionReason"])
+        resumed = {"events": [("20261201", "R", ""), ("20261202", "S", "")]}
+        self.assertEqual(suspension_display_info(TradeState.SUSPENDED, resumed, [fact])["reason"], "",
+                         "a known resumption separates suspension episodes")

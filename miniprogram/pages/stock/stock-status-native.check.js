@@ -34,7 +34,7 @@ async function run() {
           nextDayForecast: { ...raw.nextDayForecast, rules: [] } }
         const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10).replace(/-/g, '')
         const active = { riskTone: 'ordinary', active: true, monitorStartDate: today, monitorEndDate: today, ts_code: raw.ts_code }
-        if (name === 'risk') base.nextDayForecast.rules = [{ ruleKey: 'severe_10d', rule: '10日严重规则测试候选' }]
+        if (name === 'risk') base.nextDayForecast.rules = [{ ruleKey: 'severe_10d', direction: 'up', rule: '10日严重规则测试候选' }]
         if (name === 'triggered') base.warnings = raw.warnings.map((w, i) => i === 2 ? { ...w, upTriggered: true } : w)
         if (name === 'regulated') base.monitoringRecords = [active]
         if (name === 'suspended' || name === 'terminated') base.stockState.tradingState = name
@@ -45,7 +45,7 @@ async function run() {
         p.renderStockDetail(base, { items: [] }, p.data.selected, p.detailRequestId)
         return { case: name, label: p.data.detail.summaryStatus, tone: p.data.detail.summaryTone }
       }, name)
-      assert.equal(result.label, ({ safe: '安全', risk: '风险', triggered: '触发', regulated: '监管', suspended: '停牌', terminated: '退市', ipo: '新股', unknown: '未知', expired: '安全', 'wrong-stock': '安全' })[name])
+      assert.equal(result.label, ({ safe: '安全', risk: '10 日偏离', triggered: '触发', regulated: '监管中', suspended: '停牌', terminated: '退市', ipo: '新股', unknown: '未知', expired: '安全', 'wrong-stock': '安全' })[name])
       checks.push(result)
     }
     await app.evaluate(() => { const r = getCurrentPages().slice(-1)[0], p = r._secondaryControllers.get(r.data.secondaryTopId);
@@ -59,7 +59,7 @@ async function run() {
       if (monitor) break
       await delay(100)
     }
-    assert.deepEqual(monitor, { type: 'severe', labels: ['严重异动', '风险提示', '退市整理'] })
+    assert.deepEqual(monitor, { type: 'severe', labels: ['严重异动', '一般异动', '退市整理'] })
     checks.push({ case: 'Monitor default/order; no suspension statistics', ...monitor })
     const report = { passed: true, release: require('../../release-info'), executedAtUtc: new Date().toISOString(),
       environment: 'WeChat Developer Tools', productionWrites: false, fixturesNotOfficialFacts: true, screenshotDirectory: shots, checks }
