@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "单股计算",
+  "navigationBarTitleText": "个股详情",
   "navigationStyle": "custom",
   "enablePullDownRefresh": true,
   "usingComponents": {

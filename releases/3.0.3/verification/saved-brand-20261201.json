@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-01T16:05:42.405853+00:00",
+  "environment": "WeChat Developer Tools actual canvas PNG",
+  "imagePath": "/tmp/stock303-export-8MHhWu/saved-with-brand.png",
+  "width": 780,
+  "height": 1494,
+  "sha256": "ce799ce0cf9eae89ef4daf7f87ac6e7075ff7b5b5175c2bc33666507d3715676",
+  "visuallyInspected": true,
+  "brandLogoAndNamePresent": true,
+  "uniformOuterPadding": true,
+  "userInputRetained": true,
+  "albumApiMocked": true,
+  "productionWrites": false,
+  "documentRevision": "20261201.16",
+  "newExplanationPresent": true
+}

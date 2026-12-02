@@ -1,0 +1,121 @@
+{
+  "release": {
+    "releaseId": "20261201.2",
+    "miniProgramVersion": "3.0.3",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "documentRevision": "20261202.1",
+  "stage": "local iteration; not finalized or delivered",
+  "branch": "codex/iteration-3.0.3",
+  "baseCommit": "51fc8491e1de274b1b3001a057a1ad975ad7abda",
+  "implemented": [
+    "300ms uniform secondary push/pop, source-state retention and transition cleanup",
+    "Ad explanation exact user wording, penultimate agreement card",
+    "Default-off layout preview switch; no empty ad space while off",
+    "Rules moved to first My row; two main tabs Home/My",
+    "Fixed outer layout, internal scrolling, no scrollbars/bounce on My and Rules",
+    "Native bottom menu reused by secondary views; no blank duplicate layer",
+    "Card-contained right aligned actions with equal card height",
+    "Centered down-triangle hints above both Home business links",
+    "Shared short-page footer baseline, long content footer flow",
+    "Home/Watchlist/Stock detail titles",
+    "Shared stock display states, ordinary-only3day stays safe; green/yellow/red/gray capsules",
+    "Suspension quote masking, confirmed event date and optional evidence-backed reason; retained metrics/reset rules",
+    "Centered single paused quote placeholder in detail/cover and centered watchlist value; gray main labels 新股/未知",
+    "Saved image includes actual footer logo/name and uniform outer padding",
+    "3.0.2 frozen ad placeholder confirmed; no3.0.3 upload yet; normal details use安全",
+    "Ignore stale programmatic container leave when a new secondary screen opens",
+    "Huasheng ordinary count/reset facts separated from current regulatory facts on backend and frontend",
+    "Regulation requires same-security valid-period typed monitoring records; malformed periods are unknown",
+    "Monitor default severe and labels severe/risk/delisting; suspension statistics cancelled with no new endpoint",
+    "Independent phase/regulation/trigger/risk badge groups; safety and unknown only fallback",
+    "Watchlist complete badges after code, wrapping minimum120rpx; adaptive menu height",
+    "Known trigger plus partial data keeps trigger without unknown badge; explanations keep the gap",
+    "Suspension retains regulator and last confirmed risk/trigger; official estimates optional, never default3days",
+    "Explicit inline-to-Home summary publication across separate controller cache instances",
+    "Announcement/confirmed calculations/dated forecasts separated in detail, cover and saved image",
+    "Active regulation suppresses downward stock trigger pills/explanations/highlight, preserves metrics",
+    "CNINFO unstable daily pagination repaired with bounded unique-count verified reverse-order recovery",
+    "Same-direction unavailable reasons distinguish coverage, unread body and unresolved direction"
+  ],
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "backendDeployed": false,
+  "productionBaseline": {
+    "version": "3.0.2",
+    "releaseId": "20261201.1",
+    "container": "flask-9a5y-343",
+    "source": "44267ba681320ee94c673c0ac4e474aeaf213f06",
+    "frozenTag": "freeze/v3.0.2-20261201"
+  },
+  "pending": [
+    "User feedback and real-device acceptance for3.0.3",
+    "Delivery only after user requests",
+    "After backend delivery, original monitor retry must publish complete issuer coverage before production same-direction recovery is accepted"
+  ],
+  "ads": {
+    "realAdsEnabled": false,
+    "featureGates": "free",
+    "showAdPlaceholders": false,
+    "layoutSwitchFile": "miniprogram/ui-config.js",
+    "layoutChangeRequiresCompileAndFutureUpload": true
+  },
+  "databaseMigrationRequired": false,
+  "redisClearRequired": false,
+  "calculationVersion": "v76",
+  "announcementParser": "20261129-product-policy-v36",
+  "evidence": [
+    "local-validation-20261201.json",
+    "navigation-native-20261201.json",
+    "motion-native-20261201.json",
+    "sharing-native-20261201.json",
+    "display-native-20261201.json",
+    "status-labels-20261201.json",
+    "saved-brand-20261201.json",
+    "stock-status-native-20261201.json",
+    "status-overlap-native-20261201.json",
+    "local-validation-20261202.json",
+    "status-overlap-native-20261202.json",
+    "announcement-pagination-live-20261202.json",
+    "announcement-pagination-full-live-20261202.json",
+    "same-direction-root-cause-20261202.json"
+  ],
+  "validation": {
+    "local-validation-20261201.json": true,
+    "navigation-native-20261201.json": true,
+    "motion-native-20261201.json": true,
+    "sharing-native-20261201.json": true,
+    "display-native-20261201.json": true,
+    "status-labels-20261201.json": true,
+    "saved-brand-20261201.json": true,
+    "stock-status-native-20261201.json": true,
+    "status-overlap-native-20261201.json": true,
+    "local-validation-20261202.json": true,
+    "status-overlap-native-20261202.json": true,
+    "announcement-pagination-live-20261202.json": true,
+    "announcement-pagination-full-live-20261202.json": true
+  },
+  "localAcceptancePassed": true,
+  "realDeviceAcceptancePassed": false,
+  "updatedAtUtc": "2026-12-02T00:05:51.734500+00:00",
+  "suspensionReasonCoverage": "suspend_d supplies dates/timing only; same-episode issuer facts may supply reason and explicit expected resume/date duration; absent evidence stays unspecified, no page PDF scraping.",
+  "cancelledFeatures": [
+    "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
+  ],
+  "regulationFixEvidence": "huasheng-regulation-20261201.json",
+  "productionSameDirectionRecovery": {
+    "deployed": false,
+    "sourceReadVerifiedLocally": true,
+    "fullProductionWindowCoverage": true,
+    "productionPublicationPerformed": false
+  },
+  "validationScope": "Local code tests + WeChat simulator fixtures + live official query recovery. Production deployment/publication and real-device acceptance not performed.",
+  "backendTests": {
+    "count": 518,
+    "passed": 517,
+    "skipped": 1
+  },
+  "productionDeployed": false,
+  "productionAnnouncementRepublished": false
+}

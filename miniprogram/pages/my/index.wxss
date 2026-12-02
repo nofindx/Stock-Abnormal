@@ -1,4 +1,6 @@
-.my-page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+.my-root { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.my-scroll { flex: 1; min-height: 0; height: 0; }
+.my-page { min-height: 0; padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
 .my-brand { display: flex; flex-direction: column; align-items: center; padding: 64rpx 0 60rpx; }
 .my-logo { width: 100rpx; height: 100rpx; }
 .my-name { margin-top: 24rpx; color: #1C1C1E; font-size: 32rpx; font-weight: 600; line-height: 44rpx; }
@@ -9,3 +11,5 @@
 .my-links .my-link-pressed { background: #F7F8FA; }
 .my-chevron { width: 12rpx; height: 12rpx; margin-left: auto; border-top: 2rpx solid #9CA3AF; border-right: 2rpx solid #9CA3AF; transform: rotate(45deg); }
 .my-row-icon { display: block; width: 32rpx; height: 32rpx; flex: 0 0 32rpx; }
+
+@import "../../styles/footer-layout.wxss";

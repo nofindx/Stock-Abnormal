@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "executedAtUtc": "2026-12-01T16:04:14.191Z",
+  "environment": "WeChat Developer Tools simulator",
+  "sdk": "3.17.3",
+  "release": {
+    "releaseId": "20261201.2",
+    "miniProgramVersion": "3.0.3",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "checks": [
+    "Inline detail actual canvas export succeeds with user input and footer brand; PNG saved to /tmp/stock303-export-8MHhWu/saved-with-brand.png; album API mocked, no permission or album write",
+    "my root timeline query opens one default inline detail; friend/timeline events delegate correctly",
+    "rules root timeline query opens one default inline detail; friend/timeline events delegate correctly",
+    "page-container leave callback pops exactly one nested level and restores monitor after the transition"
+  ],
+  "passed": true,
+  "albumPermissionRequested": false,
+  "albumApiMocked": true,
+  "productionWrites": false
+}

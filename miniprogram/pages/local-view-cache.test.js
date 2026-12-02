@@ -55,7 +55,7 @@ async function run() {
   stock.renderStockDetail({ ...detail(a.ts_code), tradeDate: '20261113', monitoring: expired,
     monitoringFacts: [expired, ordinary] }, { items: [] }, a, stock.detailRequestId)
   assert.strictEqual(stock.data.detail.monitoring.riskTone, 'ordinary')
-  assert.strictEqual(stock.data.detail.monitoringSummary.dateText, '20261113-20261126')
+  assert.strictEqual(stock.data.detail.monitoringSummary.dateText, '2026-11-13 ～ 2026-11-26')
   assert.strictEqual(stock.data.detail.monitoringSummary.remainingText, '11')
   clock = NativeDate.parse('2026-11-27T00:00:01+08:00')
   stock.renderStockDetail({ ...detail(a.ts_code), tradeDate: '20261126', monitoring: ordinary,
@@ -80,7 +80,12 @@ async function run() {
     stock.renderStockDetail(state, { items: [] }, a, stock.detailRequestId)
     assert.strictEqual(stock.data.detail.monitoringSummaries.length, 5)
     assert.strictEqual(stock.data.detail.monitoring.riskTone, 'delisting-warning')
-    assert.strictEqual(stock.data.detail.tradingBanner && stock.data.detail.tradingBanner.label, label)
+    if (['suspended', 'terminated'].includes(tradingState)) {
+      assert.equal(stock.data.detail.tradingBanner, null, 'paused/terminated state is the primary capsule, without a duplicate label')
+      assert.equal(stock.data.detail.summaryStatus, tradingState === 'suspended' ? '停牌' : '退市')
+      assert.equal(stock.data.detail.currentPrice, '—')
+      assert.equal(stock.data.detail.change, '—')
+    } else assert.strictEqual(stock.data.detail.tradingBanner && stock.data.detail.tradingBanner.label, label)
     assert.strictEqual(stock.data.detail.monitoringSummaries[4].badgeText, '将进入重点监控')
     assert.strictEqual(stock.data.detail.monitoringSummaries[0].remainingText, '11')
     assert.strictEqual(stock.data.detail.monitoringSummaries[2].ruleText, records[2].recognitionBasis[0].text)
@@ -94,8 +99,13 @@ async function run() {
   const markup = require('fs').readFileSync(require('path').join(__dirname, 'stock/index.wxml'), 'utf8')
   assert(markup.includes('wx:for="{{detail.monitoringSummaries}}"'))
   assert(markup.includes('data-export-text="{{monitorEntry.ruleText}}"'))
-  assert(markup.includes('data-export-text="{{detail.tradingBanner.label}}"'))
+  assert(markup.includes('wx:for="{{detail.explanation.context}}"'))
   const stockBaseline = { ...detail(a.ts_code), calculationBasisId: 'same-day-before-reset' }
+  stock.renderStockDetail(stockBaseline, { items: [] }, a, stock.detailRequestId)
+  const safeBaseline = { ...stockBaseline, tradeDate: '20261113', nextDayForecast: { available: true, baseTradeDate: '20261113', targetTradeDate: '20261116', rules: [] },
+    warnings: ['3 日偏离', '10 日同向', '10 日偏离', '30 日偏离'].map(title => ({ title, value: '0%', up: 0, down: 0, target: title === '10 日同向' ? '阈值 4次' : '阈值 +100% / -50%' })) }
+  stock.renderStockDetail(safeBaseline, { items: [] }, a, stock.detailRequestId)
+  assert.equal(stock.data.detail.summaryStatus, '安全', 'normal detail is rendered through the unified capsule policy')
   stock.renderStockDetail(stockBaseline, { items: [] }, a, stock.detailRequestId)
   stock.data.inputRows[0].stock = '5'
   stock.renderStockDetail(stockBaseline, { items: [] }, a, stock.detailRequestId)

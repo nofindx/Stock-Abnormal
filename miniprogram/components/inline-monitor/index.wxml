@@ -1,1 +1,1 @@
-<scroll-view class="inline-scroll" scroll-y refresher-enabled="{{true}}" refresher-triggered="{{pullRefreshing}}" bindrefresherrefresh="onInlinePullRefresh"><include src="../../pages/monitor/index.wxml" /></scroll-view>
+<scroll-view class="inline-scroll" scroll-y show-scrollbar="{{false}}" enhanced="{{true}}" refresher-enabled="{{true}}" refresher-triggered="{{pullRefreshing}}" bindrefresherrefresh="onInlinePullRefresh"><include src="../../pages/monitor/index.wxml" /></scroll-view>

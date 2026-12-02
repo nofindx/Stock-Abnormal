@@ -1,11 +1,11 @@
 <page-meta wx:if="{{!inlineComponent}}" page-style="{{watchMenu || secondaryOpen ? 'overflow: hidden;' : ''}}" />
 <view wx:if="{{!nativeDetail}}" class="stock-navigation" style="padding-top: {{navigationStatusHeight}}px;" bindtap="dismissSearch">
   <view class="stock-navigation-row" style="height: {{navigationBarHeight}}px;">
-    <view class="stock-navigation-title">单股计算</view>
+    <view class="stock-navigation-title">{{watchlistItems.length ? '自选股' : '首页'}}</view>
   </view>
 </view>
 <view style="height: {{navigationHeight}}px;" bindtap="dismissSearch" />
-<view class="page stock-page {{!detail && !detailError && !detailLoading && !watchlistItems.length ? 'stock-page-guide' : ''}}" style="--stock-navigation-height: {{navigationHeight}}px;" bindtap="dismissSearch">
+<view class="page stock-page page-footer-layout {{!detail && !detailError && !detailLoading && !watchlistItems.length ? 'stock-page-guide' : ''}}" style="{{pageLayoutStyle}} --stock-navigation-height: {{navigationHeight}}px;" bindtap="dismissSearch">
   <view class="search-wrap {{!selected ? 'home-search-wrap' : ''}}" catchtap="keepSearchOpen">
     <view class="search-box {{searchFocused ? 'focused' : ''}}">
       <view class="search-icon"></view>
@@ -20,8 +20,8 @@
       <view wx:if="{{suggestionHint}}" class="suggestion-hint">匹配到 {{suggestionTotal}} 条，仅显示前 5 条，请继续输入</view>
     </view>
   </view>
-  <view wx:if="{{!nativeDetail}}" class="home-ad-frame" aria-label="首页广告区域">
-    <text wx:if="{{!homeAdLoaded}}" class="home-ad-placeholder">广告位</text>
+  <view wx:if="{{!nativeDetail}}" class="home-ad-frame {{showAdPlaceholders || homeAdLoaded ? 'home-ad-frame-visible' : ''}}" aria-label="首页广告区域">
+    <text wx:if="{{showAdPlaceholders && !homeAdLoaded}}" class="home-ad-placeholder">广告位</text>
     <official-ad placement="home_history_below" compact="{{true}}" allowed="{{!nativeDetail && !secondaryOpen && (!inlineComponent || active)}}" bindvisibility="onHomeAdVisibility"></official-ad>
   </view>
   <block wx:if="{{!detail && !detailError && !detailLoading}}">
@@ -35,8 +35,8 @@
       <view class="watchlist-cards">
       <view wx:for="{{watchlistItems}}" wx:key="ts_code" class="watch-card {{item.triggered ? 'watch-card-triggered' : ''}} {{watchMenu.code === item.ts_code ? 'watch-card-selected' : ''}}" hover-class="{{watchMenu ? 'none' : 'tap-feedback'}}" bindtap="openWatchlistStock" bindlongpress="openWatchActions" data-code="{{item.ts_code}}" aria-role="button" aria-label="{{item.accessibility}}，长按管理自选">
         <view class="watch-top">
-          <view class="watch-identity"><text class="watch-state watch-state-{{item.state}}">{{item.label}}</text><text class="watch-name">{{item.name}}</text><text class="watch-code">{{item.symbol}}</text></view>
-          <view class="watch-quote"><text class="watch-quote-label">当前涨跌</text><text class="watch-change {{item.changeClass}}">{{item.change}}</text></view>
+          <view class="watch-identity"><text class="watch-name">{{item.name}}</text><text class="watch-code">{{item.symbol}}</text><text wx:for="{{item.badges}}" wx:for-item="badge" wx:key="state" class="watch-state watch-state-{{badge.state}}">{{badge.label}}</text></view>
+          <view class="watch-quote"><text class="watch-quote-label">当前涨跌</text><text class="watch-change {{item.changeClass}} {{item.state === 'suspended' || item.state === 'terminated' ? 'watch-change-paused' : ''}}">{{item.change}}</text></view>
         </view>
         <view class="watch-metrics">
           <view wx:for="{{item.metrics}}" wx:for-item="metric" wx:key="label" class="watch-metric watch-tone-{{metric.tone}}">
@@ -45,6 +45,13 @@
             <view wx:else class="watch-track"><view wx:if="{{!metric.unavailable}}" class="watch-fill" style="width: {{metric.progress}}%;" /></view>
           </view>
         </view>
+  <view wx:if="{{watchMenu.code === item.ts_code}}" class="watch-menu-popover" catchtap="preventWatchMenuScroll" catchtouchmove="preventWatchMenuScroll" role="dialog" aria-label="管理{{watchMenu.name}}自选">
+    <view class="watch-menu-actions">
+      <button class="watch-menu-action watch-menu-delete" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="delete" aria-label="将{{watchMenu.name}}移出自选"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-delete.svg" mode="aspectFit" aria-hidden="true" /></view><text>删除</text></button>
+      <button class="watch-menu-action" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="up" disabled="{{watchMenu.first}}" aria-label="将{{watchMenu.name}}上移一位"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-up.svg" mode="aspectFit" aria-hidden="true" /></view><text>上移</text></button>
+      <button class="watch-menu-action" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="down" disabled="{{watchMenu.last}}" aria-label="将{{watchMenu.name}}下移一位"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-down.svg" mode="aspectFit" aria-hidden="true" /></view><text>下移</text></button>
+    </view>
+  </view>
       </view>
       </view>
     </block>
@@ -68,30 +75,29 @@
   <view hidden="{{!detail}}">
     <view class="status-banner card status-{{detail.statusClass}} stock-export-node stock-export-section" data-export-section="status" data-export-kind="box">
       <view class="status-main stock-export-node" data-export-section="status" data-export-kind="box">
-        <view class="summary-top stock-export-node" data-export-section="status" data-export-kind="box"><view class="stock-identity stock-export-node" data-export-section="status" data-export-kind="box"><text class="status-name stock-export-node" data-export-section="status" data-export-text="{{detail.name}}" data-export-kind="text">{{detail.name}}</text><text class="status-symbol stock-export-node" data-export-section="status" data-export-text="{{detail.symbol}}" data-export-kind="text">{{detail.symbol}}</text><button class="watch-toggle {{selectedIsWatched ? 'watch-toggle-selected' : ''}}" aria-label="{{selectedIsWatched ? '移出自选' : '加入自选'}}" hover-class="watch-toggle-pressed" bindtap="toggleWatchlist"><view class="watch-toggle-mark" aria-hidden="true" /><text>自选</text></button></view><view class="quote-line stock-export-node" data-export-section="status" data-export-kind="box"><text class="status-price change {{detail.changeClass}} stock-export-node" data-export-section="status" data-export-text="{{detail.currentPrice}}" data-export-kind="text">{{detail.currentPrice}}</text><text class="change {{detail.changeClass}} stock-export-node" data-export-section="status" data-export-text="{{detail.change}}" data-export-kind="text">{{detail.change}}</text></view></view>
+        <view class="summary-top stock-export-node" data-export-section="status" data-export-kind="box"><view class="stock-identity stock-export-node" data-export-section="status" data-export-kind="box"><text class="status-name stock-export-node" data-export-section="status" data-export-text="{{detail.name}}" data-export-kind="text">{{detail.name}}</text><text class="status-symbol stock-export-node" data-export-section="status" data-export-text="{{detail.symbol}}" data-export-kind="text">{{detail.symbol}}</text><button class="watch-toggle {{selectedIsWatched ? 'watch-toggle-selected' : ''}}" aria-label="{{selectedIsWatched ? '移出自选' : '加入自选'}}" hover-class="watch-toggle-pressed" bindtap="toggleWatchlist"><view class="watch-toggle-mark" aria-hidden="true" /><text>自选</text></button></view><view class="quote-line {{detail.displayState === 'suspended' || detail.displayState === 'terminated' ? 'quote-line-paused' : ''}} stock-export-node" data-export-section="status" data-export-kind="box"><text wx:if="{{detail.displayState === 'suspended' || detail.displayState === 'terminated'}}" class="status-price change neutral quote-placeholder stock-export-node" data-export-section="status" data-export-text="—" data-export-kind="text">—</text><block wx:else><text class="status-price change {{detail.changeClass}} stock-export-node" data-export-section="status" data-export-text="{{detail.currentPrice}}" data-export-kind="text">{{detail.currentPrice}}</text><text class="change {{detail.changeClass}} stock-export-node" data-export-section="status" data-export-text="{{detail.change}}" data-export-kind="text">{{detail.change}}</text></block></view></view>
         <view class="status-label-divider stock-export-node" data-export-section="status" data-export-kind="box"></view>
         <view class="status-stock-line stock-export-node" data-export-section="status" data-export-kind="box">
-          <text class="status-pill status-pill-{{detail.summaryTone}} stock-export-node" data-export-section="status" data-export-text="{{detail.summaryStatus}}" data-export-kind="text">{{detail.summaryStatus}}</text>
-          <view class="next-day-forecast stock-export-node" data-export-section="status" data-export-kind="box">
-            <text wx:if="{{nextDayForecastLine}}" class="next-day-forecast-date stock-export-node" data-export-section="status" data-export-text="{{nextDayForecastLine}}" data-export-kind="text">{{nextDayForecastLine}}</text>
-            <text class="next-day-forecast-result stock-export-node" data-export-section="status" data-export-text="{{nextDayForecastText}}" data-export-kind="text">{{nextDayForecastText}}</text>
-            <text wx:if="{{nextDayForecastNotice}}" class="next-day-forecast-notice stock-export-node" data-export-section="status" data-export-text="{{nextDayForecastNotice}}" data-export-kind="text">{{nextDayForecastNotice}}</text>
-            <view wx:if="{{detail.currentTriggered}}" class="next-day-prediction-extra stock-export-node" data-export-section="status" data-export-kind="box">
-              <text class="next-day-forecast-date stock-export-node" data-export-section="status" data-export-text="{{detail.futureForecastLine}}" data-export-kind="text">{{detail.futureForecastLine}}</text>
-              <text class="next-day-forecast-result stock-export-node" data-export-section="status" data-export-text="{{detail.futureForecastText}}" data-export-kind="text">{{detail.futureForecastText}}</text>
-            </view>
+          <view class="status-badges stock-export-node" data-export-section="status" data-export-kind="box">
+            <text wx:for="{{detail.displayBadges}}" wx:for-item="badge" wx:key="state" class="status-pill status-pill-{{badge.tone}} stock-export-node" data-export-section="status" data-export-text="{{badge.label}}" data-export-kind="text">{{badge.label}}</text>
           </view>
-          <view wx:if="{{detail.tradingBanner}}" class="trading-status stock-export-node" data-export-section="status" data-export-kind="box">
-            <text class="trading-status-label stock-export-node" data-export-section="status" data-export-text="{{detail.tradingBanner.label}}" data-export-kind="text">{{detail.tradingBanner.label}}</text>
-            <text wx:if="{{detail.tradingBanner.reason}}" class="stock-export-node" data-export-section="status" data-export-text="{{detail.tradingBanner.reason}}" data-export-kind="text">{{detail.tradingBanner.reason}}</text>
-          </view>
+          <view wx:for="{{detail.explanation.context}}" wx:key="*this" class="status-description stock-export-node" data-export-section="status" data-export-text="{{item}}" data-export-kind="text">{{item}}</view>
           <view wx:for="{{detail.monitoringSummaries}}" wx:for-item="monitorEntry" wx:key="key" class="monitoring-summary stock-export-node" data-export-section="status" data-export-kind="box">
             <view class="monitoring-divider stock-export-node" data-export-section="status" data-export-kind="box"></view>
-            <text class="monitoring-badge stock-export-node" data-export-section="status" data-export-text="{{monitorEntry.badgeText}}" data-export-kind="text">{{monitorEntry.badgeText}}</text>
-            <view wx:if="{{monitorEntry.pendingStart}}" class="monitoring-meta stock-export-node" data-export-section="status" data-export-text="监管日期：{{monitorEntry.dateText}}" data-export-kind="text">监管日期：{{monitorEntry.dateText}}</view>
-            <view wx:else class="monitoring-meta stock-export-node" data-export-section="status" data-export-kind="box"><text class="stock-export-node" data-export-section="status" data-export-text="监管日期：{{monitorEntry.dateText}} · 剩余" data-export-kind="text">监管日期：{{monitorEntry.dateText}} · 剩余 </text><text class="monitoring-emphasis stock-export-node" data-export-section="status" data-export-text="{{monitorEntry.remainingText}}" data-export-kind="text">{{monitorEntry.remainingText}}</text><text class="stock-export-node" data-export-section="status" data-export-text="天" data-export-kind="text"> 天</text></view>
-            <view class="monitoring-reason stock-export-node" data-export-section="status" data-export-kind="box"><text class="stock-export-node" data-export-section="status" data-export-text="监管原因：" data-export-kind="text">监管原因：</text><text class="stock-export-node" data-export-section="status" data-export-text="{{monitorEntry.ruleText}}" data-export-kind="text">{{monitorEntry.ruleText}}</text></view>
+            <text class="status-section-title stock-export-node" data-export-section="status" data-export-text="{{monitorEntry.title}}" data-export-kind="text">{{monitorEntry.title}}</text>
+            <view class="monitoring-meta stock-export-node" data-export-section="status" data-export-text="{{monitorEntry.periodLabel}}：{{monitorEntry.dateText}}" data-export-kind="text">{{monitorEntry.periodLabel}}：{{monitorEntry.dateText}}</view>
+            <view wx:if="{{!monitorEntry.pendingStart}}" class="monitoring-meta stock-export-node" data-export-section="status" data-export-kind="box"><text class="stock-export-node" data-export-section="status" data-export-text="剩余：" data-export-kind="text">剩余：</text><text class="monitoring-emphasis stock-export-node" data-export-section="status" data-export-text="{{monitorEntry.remainingText}}" data-export-kind="text">{{monitorEntry.remainingText}}</text><text class="stock-export-node" data-export-section="status" data-export-text="个自然日" data-export-kind="text"> 个自然日</text></view>
+            <view class="monitoring-reason stock-export-node" data-export-section="status" data-export-kind="box"><text class="stock-export-node" data-export-section="status" data-export-text="{{monitorEntry.basisLabel}}：" data-export-kind="text">{{monitorEntry.basisLabel}}：</text><text class="stock-export-node" data-export-section="status" data-export-text="{{monitorEntry.ruleText}}" data-export-kind="text">{{monitorEntry.ruleText}}</text></view>
           </view>
+          <view wx:if="{{detail.explanation.calculation.length}}" class="status-description-group stock-export-node" data-export-section="status" data-export-kind="box">
+            <view wx:for="{{detail.explanation.calculation}}" wx:key="*this" class="status-description stock-export-node" data-export-section="status" data-export-text="{{item}}" data-export-kind="text">{{item}}</view>
+          </view>
+          <view wx:if="{{detail.explanation.forecastTitle}}" class="status-description-group stock-export-node" data-export-section="status" data-export-kind="box">
+            <text class="status-section-title stock-export-node" data-export-section="status" data-export-text="{{detail.explanation.forecastTitle}}" data-export-kind="text">{{detail.explanation.forecastTitle}}</text>
+            <text wx:if="{{detail.explanation.forecastLine}}" class="status-description stock-export-node" data-export-section="status" data-export-text="{{detail.explanation.forecastLine}}" data-export-kind="text">{{detail.explanation.forecastLine}}</text>
+            <text class="status-description stock-export-node" data-export-section="status" data-export-text="{{detail.explanation.forecastText}}" data-export-kind="text">{{detail.explanation.forecastText}}</text>
+          </view>
+          <view wx:for="{{detail.explanation.data}}" wx:key="*this" class="status-description stock-export-node" data-export-section="status" data-export-text="{{item}}" data-export-kind="text">{{item}}</view>
         </view>
 
       </view>
@@ -130,13 +136,7 @@
 </view>
 <block wx:if="{{watchMenu}}">
   <view class="watch-menu-mask" catchtap="closeWatchActions" catchtouchmove="preventWatchMenuScroll" aria-label="关闭自选操作窗" />
-  <view class="watch-menu-popover" style="left: {{watchMenu.left}}px; top: {{watchMenu.top}}px; width: {{watchMenu.width}}px;" catchtouchmove="preventWatchMenuScroll" role="dialog" aria-label="管理{{watchMenu.name}}自选">
-    <view class="watch-menu-actions">
-      <button class="watch-menu-action watch-menu-delete" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="delete" aria-label="将{{watchMenu.name}}移出自选"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-delete.svg" mode="aspectFit" aria-hidden="true" /></view><text>删除</text></button>
-      <button class="watch-menu-action" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="up" disabled="{{watchMenu.first}}" aria-label="将{{watchMenu.name}}上移一位"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-up.svg" mode="aspectFit" aria-hidden="true" /></view><text>上移</text></button>
-      <button class="watch-menu-action" hover-class="watch-menu-action-pressed" bindtap="applyWatchAction" data-action="down" disabled="{{watchMenu.last}}" aria-label="将{{watchMenu.name}}下移一位"><view class="watch-menu-icon-box"><image class="watch-menu-icon" src="/assets/watch-down.svg" mode="aspectFit" aria-hidden="true" /></view><text>下移</text></button>
-    </view>
-  </view>
+
 </block>
 
 <main-navigation wx:if="{{nativeDetail && !inlineComponent}}" id="main-navigation" selected="{{-1}}" hide="{{!!watchMenu}}" />

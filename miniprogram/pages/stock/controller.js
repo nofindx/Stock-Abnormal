@@ -2,6 +2,9 @@
 const { businessDateKey: stockBusinessDateKey, businessBoundaryKey, startBoundaryWatch, stopBoundaryWatch } = require('../../utils/business-boundary')
 const { createRewardedAccess } = require('../../utils/rewarded-access')
 const { client: adsConfig } = require('../../utils/ads-config')
+const uiConfig = require('../../ui-config')
+const { stockStatus, stockExplanation, tradingDescription, displayDate, isDelistingPeriod, monitoringRecordsContext } = require('../../utils/stock-status')
+const { contentStyle } = require('../../utils/page-layout')
 const { parseShareEntry } = require('../../utils/share-entry')
 const { captureStockShare, shareMetadata, renderStockShare, saveStockShareImage } = require('../../utils/stock-share')
 const { stockSaveSignature, renderCurrentStockSave } = require('../../utils/stock-save')
@@ -124,7 +127,7 @@ function monitoringRuleLabel(monitoring = {}) {
   if (bases.length) return bases.join('；')
   if (tone === 'severe-10d') return String(monitoring.monitorType || '').includes('同向') ? '同向严重异动，以公告为准' : '10日严重异动，以公告为准'
   if (tone === 'severe-30d') return '30日严重异动，以公告为准'
-  if (tone === 'delisting-warning') return '股票进入退市整理期'
+  if (tone === 'delisting-warning') return isDelistingPeriod(monitoring) ? '股票进入退市整理期' : '退市整理相关风险提示，以公告为准'
   if (tone === 'ordinary') return '交易所将对该证券的异常交易行为进行进一步从严认定'
   const type = String(monitoring.monitorType || '').trim()
   return type || '重点监管'
@@ -174,13 +177,17 @@ function remainingMonitoringDays(monitoring = {}, today = localTodayKey()) {
 
 function formatMonitoringSummary(monitoring, today = localTodayKey()) {
   if (!monitoring || (monitoring.active === false && !monitoring.confirmedPendingStart)) return null
-  const start = monitoring.monitorStartDate || monitoring.monitorStart
-  const end = monitoring.monitorEndDate || monitoring.monitorEnd
+  const dates = (monitoring.monitorDates || []).slice().sort()
+  const start = monitoring.monitorStartDate || monitoring.monitorStart || dates[0]
+  const end = monitoring.monitorEndDate || monitoring.monitorEnd || dates[dates.length - 1]
   return {
     key: monitoring.monitorKey || monitoring.sourceId || [monitoring.riskTone, start, end, monitoring.title, monitoring.ruleText].join('|'),
     pendingStart: Boolean(monitoring.confirmedPendingStart),
-    dateText: `${formatMonthDay(start)}-${formatMonthDay(end)}`,
-    badgeText: monitoring.confirmedPendingStart ? '将进入重点监控' : isDelistingMonitoring(monitoring) ? '退市整理期' : monitoring.riskTone === 'ordinary' ? '风险提示' : '已被重点监管',
+    dateText: `${displayDate(start) || formatMonthDay(start)} ～ ${displayDate(end) || formatMonthDay(end)}`,
+    title: monitoring.confirmedPendingStart ? '待生效严重异动' : isDelistingPeriod(monitoring) ? '退市整理' : monitoring.riskTone === 'delisting-warning' ? '退市风险提示' : monitoring.riskTone === 'ordinary' ? '风险提示' : '严重异动',
+    periodLabel: isDelistingPeriod(monitoring) ? '整理期' : '监控期',
+    basisLabel: monitoring.riskTone === 'ordinary' ? '公告提示' : '公告认定',
+    badgeText: monitoring.confirmedPendingStart ? '将进入重点监控' : isDelistingPeriod(monitoring) ? '退市整理期' : monitoring.riskTone === 'delisting-warning' ? '退市风险提示' : monitoring.riskTone === 'ordinary' ? '风险提示' : '已被重点监管',
     ruleText: monitoringRuleLabel(monitoring),
     remainingText: remainingMonitoringDays(monitoring, today)
   }
@@ -358,19 +365,6 @@ function buildNextDayForecast(forecast = {}, monitoringActive = false, currentSe
 function tradingBanner(state = {}) {
   const label = { suspended: '停牌', terminated: '终止上市', unknown: '交易状态未知' }[state.tradingState]
   return label ? { label, reason: state.tradingStateReason || '' } : null
-}
-
-function resolveStatusBanner(forecast = {}, monitoringSummary = null) {
-  if (forecast.currentTriggered) {
-    return { summaryStatus: forecast.summaryStatus, summaryTone: forecast.summaryTone, statusClass: 'current-triggered' }
-  }
-  // Regulatory monitoring is an independent card state. Keep the forecast
-  // conclusion in the pill, while the card stays red for an active severe
-  // monitoring fact even when the post-reset forecast is safe.
-  const statusClass = monitoringSummary && monitoringSummary.badgeText
-    ? 'monitoring'
-    : forecast.summaryTone
-  return { summaryStatus: forecast.summaryStatus, summaryTone: forecast.summaryTone, statusClass }
 }
 
 function summaryStatus(detail) {
@@ -583,7 +577,11 @@ function presentWarnings(warnings = [], options = {}) {
         const events = Array.isArray(item.pendingEvents) ? item.pendingEvents : []
         const eventDate = events.length === 1 ? dateKey(events[0].eventDate) : ''
         const eventDay = eventDate ? `${eventDate.slice(4, 6)}-${eventDate.slice(6, 8)}` : ''
-        const reason = eventDay ? `${eventDay} 公告方向待核验` : '公告覆盖或方向待核验'
+        const reasons = item.reasons || []
+        const reason = reasons.includes('ANNOUNCEMENT_COVERAGE_UNAVAILABLE') ? '公告采集覆盖不完整'
+          : reasons.includes('ANNOUNCEMENT_BODY_UNVERIFIED') ? '公告正文待核验'
+            : eventDay ? `${eventDay} 公告方向待核验`
+              : reasons.includes('ANNOUNCEMENT_DIRECTION_UNAVAILABLE') ? '公告方向待核验' : '公告覆盖或方向待核验'
         return { ...item, currentText: '待核验', currentNumber: '待核验', currentUnit: '', currentFontSize: 22, target: reason, remainingText: reason, ringText: '--', ringValueClass: '', progress: 0, tone: 'unknown', labelTone: 'unknown', toneColor: colors.unknown, valueClass: '' }
       }
       const up = Number(item.up || 0)
@@ -653,15 +651,16 @@ function presentWarnings(warnings = [], options = {}) {
 function presentStockSignals(detail, stock, monitorItems = []) {
   const stockCode = detail.ts_code || stock.ts_code
   const monitoringDate = stockBusinessDateKey()
-  const records = Array.isArray(detail.monitoringRecords) ? detail.monitoringRecords : [selectStockMonitoring(
+  const monitoringContext = monitoringRecordsContext({ ...detail, ts_code: stockCode, monitoringRecords: Array.isArray(detail.monitoringRecords) ? detail.monitoringRecords : [selectStockMonitoring(
     detail.monitoring, Array.isArray(detail.monitoringFacts) ? detail.monitoringFacts : monitorItems,
     stockCode, detail.symbol || stock.symbol, monitoringDate
-  )].filter(Boolean)
+  )].filter(Boolean) }, {}, true)
+  const records = monitoringContext.records
   const monitoring = records.find(item => item.active !== false && !item.confirmedPendingStart) || null
   const monitoringSummaries = records.map(item => formatMonitoringSummary({
     ...item, ts_code: item.ts_code || stockCode, symbol: item.symbol || detail.symbol || stock.symbol
   }, monitoringDate)).filter(Boolean)
-  const detailWithMonitoring = { ...detail, monitoring,
+  const detailWithMonitoring = { ...detail, monitoring, monitoringRecords: records,
     monitoringStatus: monitoring ? 'active' : 'none',
     monitoringStatusDisplay: monitoring ? '监管中' : '' }
   const ruleFactsStatus = String((detailWithMonitoring.dataQuality && detailWithMonitoring.dataQuality.ruleFacts || {}).status || 'unknown')
@@ -673,7 +672,9 @@ function presentStockSignals(detail, stock, monitorItems = []) {
     nextDayRules: detailWithMonitoring.nextDayForecast && detailWithMonitoring.nextDayForecast.available
       ? (detailWithMonitoring.nextDayForecast.rules || [])
       : [],
-    forceUnknown: !marketDataAvailable
+    // A single fact/count gap must not invalidate other complete metrics.
+    forceUnknown: detailWithMonitoring.stockState?.marketDataState === 'unavailable'
+      || (!detailWithMonitoring.stockState?.marketDataState && detailWithMonitoring.dataQuality?.isComplete === false)
   })
   const currentSevereRules = currentSevereRuleTexts(detailWithMonitoring.warnings || [])
   // Monitoring facts describe regulatory status, not a current-session
@@ -693,7 +694,7 @@ function presentStockSignals(detail, stock, monitorItems = []) {
     forecast.summaryTone = 'unknown'
     forecast.notice = detailWithMonitoring.ruleApplicability.message || '新股无涨跌幅限制期间，四项预警暂不适用'
   }
-  return { stockCode, detailWithMonitoring, monitoring, monitoringSummaries, marketDataAvailable, warnings, forecast }
+  return { stockCode, detailWithMonitoring, monitoring, monitoringUnknown: monitoringContext.unknown, monitoringSummaries, marketDataAvailable, warnings, forecast }
 }
 
 function createStockPage({ nativeDetail = false } = {}) {
@@ -703,7 +704,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       query: '', suggestions: [], suggestionHint: false, suggestionTotal: 0, selected: null, detail: null,
       watchlistItems: [], watchlistLimit: watchlist.LIMIT, watchlistRefreshing: false, selectedIsWatched: false, watchMenu: null,
       navigationStatusHeight: 0, navigationBarHeight: 44, navigationHeight: 44,
-      nativeDetail, showBusinessEntries: !nativeDetail, homeAdLoaded: false,
+      nativeDetail, showBusinessEntries: !nativeDetail, homeAdLoaded: false, showAdPlaceholders: uiConfig.showAdPlaceholders === true,
       detailLoading: false, detailError: '', searchError: '', searchFocused: false, dataUpdatedAt: '',
       futureTradeDates: [], nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日预测…', nextDayForecastNotice: '',
       dayOptions: ['10'], simulationExpanded: false, simulationReady: false, visibleDays: 2, simulationRewarded: false, simulationUnlocking: false,
@@ -762,6 +763,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       startBoundaryWatch(this, this.checkTimeBoundary)
     },
     syncNavigationBar() {
+      this.setData({ pageLayoutStyle: contentStyle() })
       if (this.data.nativeDetail) { this.setData({ navigationHeight: 0 }); return }
       const window = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : {}
       const menu = typeof wx.getMenuButtonBoundingClientRect === 'function' ? wx.getMenuButtonBoundingClientRect() : null
@@ -940,29 +942,12 @@ function createStockPage({ nativeDetail = false } = {}) {
       if (index < 0) return
       this._launchAdNavigationVersion = (this._launchAdNavigationVersion || 0) + 1
       const stock = stocks[index]
-      const intent = this._watchMenuIntent = (this._watchMenuIntent || 0) + 1
+      this._watchMenuIntent = (this._watchMenuIntent || 0) + 1
       this._watchTapAfter = Date.now() + 350
       if (typeof wx.hideKeyboard === 'function') wx.hideKeyboard({ fail() {} })
-      const show = point => {
-        if (this._watchMenuIntent !== intent || this._stockDisposed) return
-        const window = typeof wx.getWindowInfo === 'function' ? wx.getWindowInfo() : {}
-        const position = watchlist.actionMenuPosition(window, point, this.data.navigationHeight)
-        this.setData({ watchMenu: { code, name: stock.name, symbol: stock.symbol, first: index === 0, last: index === stocks.length - 1, ...position } })
-        this.syncTabBar()
-        if (typeof wx.vibrateShort === 'function') wx.vibrateShort({ type: 'light', fail() {} })
-      }
-      const touch = (event.touches || [])[0] || (event.changedTouches || [])[0]
-      const point = touch && Number.isFinite(touch.clientX) && Number.isFinite(touch.clientY)
-        ? { x: touch.clientX, y: touch.clientY } : null
-      if (typeof wx.createSelectorQuery !== 'function') return show(point)
-      wx.createSelectorQuery().selectAll('.watch-card').boundingClientRect(rects => {
-        const rect = (rects || [])[index]
-        // Some native/simulator long presses report (0, 0). Only use the
-        // touch when it actually belongs to this card; otherwise use its center.
-        if (rect && point && point.x >= rect.left && point.x <= rect.left + rect.width
-            && point.y >= rect.top && point.y <= rect.top + rect.height) return show(point)
-        show(rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null)
-      }).exec()
+      this.setData({ watchMenu: { code, name: stock.name, symbol: stock.symbol, first: index === 0, last: index === stocks.length - 1 } })
+      this.syncTabBar()
+      if (typeof wx.vibrateShort === 'function') wx.vibrateShort({ type: 'light', fail() {} })
     },
     closeWatchActions() {
       this._watchMenuIntent = (this._watchMenuIntent || 0) + 1
@@ -1001,8 +986,18 @@ function createStockPage({ nativeDetail = false } = {}) {
       if (!(this._watchlist || []).some(stock => stock.ts_code === code)) return
       this.ensureStockCacheScope()
       const stale = detail.result_state === 'stale' || detail.refresh_state === 'failed'
-      this._watchlistSummaries.set(code, watchlist.summarize(detail, signals, { stale }))
+      const summary = watchlist.summarize(detail, signals, { stale })
+      this._watchlistSummaries.set(code, summary)
       this.syncWatchlist()
+      // Inline details and the Home controller can hold different module/cache
+      // instances after compilation. Publish the confirmed view explicitly;
+      // returning Home must not resurrect an older badge group or metric set.
+      const root = this._secondaryRoot
+      if (root && root !== this && typeof root.ensureStockCacheScope === 'function') {
+        root.ensureStockCacheScope()
+        root._watchlistSummaries.set(code, summary)
+        root.syncWatchlist()
+      }
     },
     loadWatchlist({ manual = false, realtime = true } = {}) {
       if (!(this._watchlist || []).length) return Promise.resolve()
@@ -1208,13 +1203,19 @@ function createStockPage({ nativeDetail = false } = {}) {
           monitoringSummary: monitoringSummaries.find(item => !item.pendingStart) || null,
           tradingBanner: tradingBanner(detailWithMonitoring.stockState)
         }
-        const statusSummary = { text: forecast.summaryStatus, tone: forecast.summaryTone }
         displayDetail.currentTriggered = forecast.currentTriggered
         displayDetail.futureForecastLine = forecast.futureLine || ''
         displayDetail.futureForecastText = forecast.futureText || ''
-        Object.assign(displayDetail, resolveStatusBanner({ ...forecast, summaryStatus: statusSummary.text, summaryTone: statusSummary.tone }, monitoring ? monitoringSummaries[0] : null))
+        const displayStatus = stockStatus(detailWithMonitoring, signals, {
+          stale: detail.result_state === 'stale' || detail.refresh_state === 'failed'
+        })
+        Object.assign(displayDetail, { displayState: displayStatus.state, displayBadges: displayStatus.badges,
+          explanation: stockExplanation(detailWithMonitoring, signals, displayStatus), summaryStatus: displayStatus.label,
+          summaryTone: displayStatus.tone, statusClass: displayStatus.statusClass })
+        const paused = ['suspended', 'terminated'].includes(displayStatus.state)
+        if (paused) { displayDetail.currentPrice = '—'; displayDetail.change = '—'; displayDetail.changeClass = 'neutral'; displayDetail.currentTriggered = false; displayDetail.tradingBanner = null }
         const dataUpdatedAt = formatUpdatedAt((detailWithMonitoring.dataQuality || {}).quoteUpdatedAt || detailWithMonitoring.tradeDate)
-        this.setData({ selected: { ...stock, ...detailWithMonitoring }, detail: displayDetail, detailLoading: false, detailError: '', dataUpdatedAt, futureTradeDates, visibleDays, simulationExpanded: visibleDays === 10, inputRows: rows, matrixGroups: buildMatrixGroups(rows), simulationReady: marketDataAvailable, query: `${detailWithMonitoring.name} ${detailWithMonitoring.symbol}`, nextDayForecastLine: forecast.line, nextDayForecastText: forecast.text, nextDayForecastNotice: forecast.notice || '' })
+        this.setData({ selected: { ...stock, ...detailWithMonitoring }, detail: displayDetail, detailLoading: false, detailError: '', dataUpdatedAt, futureTradeDates, visibleDays, simulationExpanded: visibleDays === 10, inputRows: rows, matrixGroups: buildMatrixGroups(rows), simulationReady: marketDataAvailable, query: `${detailWithMonitoring.name} ${detailWithMonitoring.symbol}`, nextDayForecastLine: paused ? '' : forecast.line, nextDayForecastText: paused ? tradingDescription(detailWithMonitoring.stockState) : forecast.text, nextDayForecastNotice: paused ? '' : forecast.notice || '' })
         this.saveWatchlistSummary(stockCode, detail, signals)
         this.prepareStockShareCover()
     },
@@ -1371,4 +1372,4 @@ function createStockPage({ nativeDetail = false } = {}) {
 }
 
 // 纯计算函数导出给前端回归测试；小程序运行时不影响 Page 注册。
-if (typeof module !== 'undefined') module.exports = { createStockPage, additionalRiseToThreshold, bestDeviation, buildMatrixGroups, buildNextDayForecast, calculateSimulationRows, createInputRows, nearestUpwardThreshold, presentWarnings, summaryStatus, formatMonthDay, monitoringRuleLabel, formatMonitoringSummary, remainingMonitoringDays, findStockMonitoring, selectStockMonitoring, currentSevereRuleTexts, resolveStatusBanner, tradingBanner }
+if (typeof module !== 'undefined') module.exports = { createStockPage, additionalRiseToThreshold, bestDeviation, buildMatrixGroups, buildNextDayForecast, calculateSimulationRows, createInputRows, nearestUpwardThreshold, presentWarnings, summaryStatus, formatMonthDay, monitoringRuleLabel, formatMonitoringSummary, remainingMonitoringDays, findStockMonitoring, selectStockMonitoring, currentSevereRuleTexts, tradingBanner }

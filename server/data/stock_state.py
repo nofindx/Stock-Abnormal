@@ -23,7 +23,8 @@ def build_stock_state(
     trading_reason: str = "",
 ) -> Dict[str, Any]:
     fact_list = list(facts)
-    tones = {str(item.get("riskTone") or item.get("factType") or "") for item in fact_list}
+    tones = {str(item.get("riskTone") or item.get("factType") or "") for item in fact_list
+             if item.get("active") is not False and not item.get("confirmedPendingStart")}
     warnings = (calculation or {}).get("warnings") or []
     severe_rules = {"10 日同向", "10日同向", "10 日偏离", "10日偏离", "30 日偏离", "30日偏离"}
     severe_triggered = any(
@@ -75,7 +76,9 @@ def build_stock_state(
         regulatory_state = "delisting"
     elif any(value in tones for value in ("severe-10d", "severe-30d", "severe-abnormality")):
         regulatory_state = "severe-monitoring"
-    elif "ordinary" in tones or "ordinary-abnormality" in tones:
+    # Ordinary abnormality events belong to the count/reset ledger. They are
+    # not effective strict-risk monitoring notices (riskTone="ordinary").
+    elif "ordinary" in tones:
         regulatory_state = "ordinary-warning"
     else:
         regulatory_state = "none"

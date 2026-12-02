@@ -92,6 +92,36 @@ class MarketVectorTests(unittest.TestCase):
         self.assertIn(reset_meta["ruleFactsQuality"]["status"], {"partial", "unavailable"})
         self.assertIsNone(self.service._active_monitor_for_stock({"symbol": "600825"}))
 
+    def test_recovered_source_coverage_restores_confirmed_count_not_zero(self):
+        service = self.service
+        dates = ["20261014", "20261015"]
+        stock = {"ts_code": "301686.SZ", "symbol": "301686", "name": "测试股票", "board": "创业板", "isST": False}
+        calc = {"latest_close": 20.0, "as_of_trade_date": dates[-1], "data_stage": "formal",
+                "stock_return_vector": [{"date": day, "return": 1.0} for day in dates]}
+        service._calc_repository = SimpleNamespace(get_index=lambda _: {
+            "index_code": "399102.SZ", "latest_close": 100.0, "as_of_trade_date": dates[-1],
+            "index_return_vector": [{"date": day, "return": 0.0} for day in dates]})
+        service._realtime = SimpleNamespace(fetch_many=lambda *_args, **_kwargs: {})
+        service._future_trade_dates = lambda *_args: ["20261016"]
+        snapshot = {"items": [], "unresolvedFacts": [], "resetFacts": [{
+            "sourceId": "confirmed-up-event", "symbol": stock["symbol"], "riskTone": "ordinary-abnormality",
+            "ruleResetConfirmed": True, "ruleResetDate": "20261015", "eventDate": "20261014",
+            "announcementDate": "20261014", "eventDirection": "up", "countsForSameDirection": True,
+            "resetEvidence": reset_evidence("ordinary-abnormality"),
+        }], "dataQuality": {"sourceHealth": {"issuerBackup": "degraded"}}}
+        service.set_monitor_provider(lambda: snapshot)
+        incomplete = service._detail_from_repository(stock, calc, use_realtime=False)
+        count = incomplete["warnings"][1]
+        self.assertEqual(count["availability"], "unavailable")
+        self.assertEqual(count["reasons"], ["ANNOUNCEMENT_COVERAGE_UNAVAILABLE"])
+        self.assertIsNone(count["up"])
+        self.assertEqual(len(count["upEvents"]), 1, "confirmed evidence survives temporary coverage failure")
+        snapshot["dataQuality"]["sourceHealth"]["issuerBackup"] = "available"
+        repaired = service._detail_from_repository(stock, calc, use_realtime=False)["warnings"][1]
+        self.assertEqual(repaired["availability"], "available")
+        self.assertEqual((repaired["up"], repaired["down"], repaired["exact_count"]), ("1", "0", 1))
+        self.assertEqual(repaired["upEvents"][0]["sourceId"], "confirmed-up-event")
+
     def test_single_stock_detail_fails_instead_of_fetching_daily_when_database_unavailable(self):
         service = self.service
         service._stock = lambda _code: self.fail("must fail before querying stock data")

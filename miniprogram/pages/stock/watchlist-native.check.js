@@ -40,6 +40,7 @@ async function run() {
     assert.equal(visible, 1, 'only the current screen may render or receive touches')
     assert.equal((await app.evaluate(() => getCurrentPages().map(p => p.route))).length, 1, 'secondary entries must not invoke native slide routes')
     assert.equal(await (await root.$('page-container')).attribute('duration'), '0')
+    assert.equal(await app.evaluate(() => getCurrentPages().slice(-1)[0].getTabBar().data.hide), false)
   }
   const stack = () => app.evaluate(() => { const p = getCurrentPages().slice(-1)[0]; return [p.route, ...(p._secondaryEntries || []).map(e => e.route)] })
   const view = () => app.evaluate(() => {
@@ -60,18 +61,15 @@ async function run() {
   const back = async () => {
     const before = await stack()
     const root = await physical(), container = await root.$('page-container')
-    const header = await container.$('#secondary-header')
+    const header = await container.$('#secondary-header-' + await root.data('secondaryTopId'))
     await (await header.$('.page-header-back')).tap()
     await waitRoute(before.at(-2))
     assert.equal((await stack()).length, before.length - 1)
   }
   const openMenu = async index => {
-    // Resolve the actual native custom tabbar on roots and the identical explicit
-    // component on secondary pages. Every interaction uses its real handler.
-    if (index === 1) await app.evaluate(() => { const p = getCurrentPages().slice(-1)[0]; (p.data.secondaryOpen ? p.selectComponent('#secondary-navigation') : p.getTabBar()).switchTab({ currentTarget: { dataset: { index: 1 } } }); return true })
-    else if (index === 2) await app.evaluate(() => { const p = getCurrentPages().slice(-1)[0]; (p.data.secondaryOpen ? p.selectComponent('#secondary-navigation') : p.getTabBar()).switchTab({ currentTarget: { dataset: { index: 2 } } }); return true })
-    else await app.evaluate(() => { const p = getCurrentPages().slice(-1)[0]; (p.data.secondaryOpen ? p.selectComponent('#secondary-navigation') : p.getTabBar()).switchTab({ currentTarget: { dataset: { index: 0 } } }); return true })
-    await waitRoute(['pages/stock/index', 'pages/rules/index', 'pages/my/index'][index])
+    // The native root custom-tabbar remains visible on secondary screens.
+    await app.evaluate(index => { const p = getCurrentPages().slice(-1)[0]; p.getTabBar().switchTab({ currentTarget: { dataset: { index } } }); return true }, index)
+    await waitRoute(['pages/stock/index', 'pages/my/index'][index])
   }
   const footerCheck = async (page, showEntries = false) => {
     if (!showEntries) {
@@ -132,13 +130,22 @@ async function run() {
     await app.reLaunch('/pages/stock/index'); let page = await current()
     assert.deepEqual(await app.evaluate(() => getApp().globalData.releaseInfo), require('../../release-info'))
     await page.waitFor('.guide-card')
+    assert.equal(await page.data('showAdPlaceholders'), false)
+    assert.equal(Number((await (await page.$('.home-ad-frame')).size()).height), 0, 'disabled ad preview must not reserve space')
+    assert.equal(await page.$('.home-ad-placeholder'), null)
+    await page.setData({ showAdPlaceholders: true })
+    assert(Number((await (await page.$('.home-ad-frame')).size()).height) > 0)
+    assert.equal(await (await page.$('.home-ad-placeholder')).text(), '广告位')
+    await page.setData({ showAdPlaceholders: false })
     assert.equal(await (await page.$('.guide-line-primary')).text(), '源己异动阈值助手')
     assert.equal(await (await page.$('.guide-rules .rules-heading')).text(), '交易所最新异动规则')
     await footerCheck(page, true)
     await app.screenshot({ path: path.join(shots, 'native-home-secondary-links.png') })
     record('HOME: 原首页卡片保留；Logo/名称 · 重点监控 · 异动预测同一行、同字号/字重/灰色')
     await openMenu(1); page = await current()
-    assert.deepEqual(await stack(), ['pages/rules/index'], 'Rules is a native root without a back arrow')
+    assert.deepEqual(await stack(), ['pages/my/index'])
+    await dispatch('openDocument', 'rules'); await waitRoute('pages/rules/index'); page = await current()
+    assert.deepEqual(await stack(), ['pages/my/index', 'pages/rules/index'], 'Rules is now a secondary view under My')
     await footerCheck(page, false)
     const headings = await Promise.all((await page.$$('.rules-heading')).map(e => e.text()))
     assert.equal(headings[0], '偏离值计算公式')
@@ -153,12 +160,12 @@ async function run() {
     assert.deepEqual(await Promise.all((await page.$$('.formula-denominator')).map(e => e.text())), ['证券期初前收盘价', '对应指数期初点数'])
     assert(headings.includes('偏离值计算公式') && headings.includes('计算口径'))
     await app.screenshot({ path: path.join(shots, 'native-rules-menu.png') })
-    await openMenu(2); page = await current()
+    await back(); page = await current()
     assert.deepEqual(await stack(), ['pages/my/index'], 'My is a native root without a back arrow')
     await footerCheck(page, false)
     assert.equal(await (await page.$('.my-version')).text(), '版本 ' + require('../../release-info').miniProgramVersion)
     assert.equal(await page.$('.my-section-label'), null)
-    assert.deepEqual(await Promise.all((await page.$$('.my-link image')).map(e => e.attribute('src'))), ['/assets/user-agreement.svg', '/assets/privacy-shield.svg', '/assets/feedback.svg'])
+    assert.deepEqual(await Promise.all((await page.$$('.my-link image')).map(e => e.attribute('src'))), ['/assets/rules-info.svg', '/assets/user-agreement.svg', '/assets/privacy-shield.svg', '/assets/feedback.svg'])
     assert.equal(await (await page.$('.my-link[open-type="feedback"]')).attribute('open-type'), 'feedback')
     const cardSize = await (await page.$('.my-links')).size(), rowSize = await (await page.$('.my-link')).size()
     assert(Math.abs(Number(cardSize.width) - Number(rowSize.width)) <= 2)
@@ -176,13 +183,20 @@ async function run() {
     }
     assert(!agreementViews[0].headings.some(text => agreementViews[1].headings.includes(text)))
     assert(!agreementViews[0].copy.some(text => agreementViews[1].copy.includes(text)))
+    assert.equal(agreementViews[1].headings.at(-2), '广告说明')
+    assert(agreementViews[1].copy.includes('本小程序涉及服务器租用，会持续产生费用。广告功能为预留功能，用于展示微信官方广告；部分功能也会通过激励视频来解锁，是否观看由用户决定；整体小程序会尽量考虑用户体验。'))
     await openMenu(0)
-    record('MENU/MY: 三个原生主页面无返回键；仅首页业务入口；同大三图标、双协议去重、版本/反馈正常；协议无侧滑/叠层')
+    record('MENU/MY: 首页/我的两个主页面，规则为我的首项二级入口；仅首页业务入口；同大四图标、双协议去重、版本/反馈正常；协议返回无叠层')
     await app.callWxMethod('setStorageSync', 'stockWatchlist', fixtures)
     await app.reLaunch('/pages/stock/index'); page = await current(); await page.waitFor('.watch-card')
     assert.equal(await page.data('watchlistLimit'), 8)
     await cardGeometry(page, 'watchlist', '.watch-card', '.watchlist-head')
     await (await page.$('.watch-card')).longpress(); await page.waitFor('.watch-menu-popover')
+    const chosenCard = await page.$('.watch-card-selected'), actionBox = await page.$('.watch-menu-popover')
+    const chosenRect = { ...await chosenCard.offset(), ...await chosenCard.size() }, actionRect = { ...await actionBox.offset(), ...await actionBox.size() }
+    assert(Math.abs(chosenRect.top - actionRect.top) <= 1, 'actions share the card top')
+    assert(Math.abs(Number(chosenRect.height) - Number(actionRect.height)) <= 1, 'actions share the card height')
+    assert(Math.abs(chosenRect.left + Number(chosenRect.width) - actionRect.left - Number(actionRect.width)) <= 1, 'actions align to the card right edge')
     assert.equal((await page.$$('.watch-menu-action')).length, 3)
     await (await page.$('.watch-menu-action[data-action="delete"]')).tap(); await delay(200)
     assert.equal((await app.callWxMethod('getStorageSync', 'stockWatchlist')).length, 2)
@@ -208,10 +222,10 @@ async function run() {
     const inputs = (await view()).inputRows
     await dispatch('openDocument', 'privacy')
     await waitRoute('pages/privacy/index'); await back()
-    assert.deepEqual((await view()).inputRows, inputs, 'instant document return preserves inputs')
+    assert.deepEqual((await view()).inputRows, inputs, 'document return preserves inputs')
     await back()
     assert.deepEqual(await stack(), ['pages/stock/index'])
-    record('WATCH/DETAIL: 8只/触点管理保持；首页卡片进入无动画详情，文档往返保留输入，返回恢复自选')
+    record('WATCH/DETAIL: 8只/触点管理保持；首页卡片进入详情，文档往返保留输入，返回恢复自选')
     for (const name of ['monitor', 'prediction']) {
       page = await current()
       await (await page.$(`.business-footer-link[data-page="pages/${name}/index"]`)).tap()
@@ -222,14 +236,14 @@ async function run() {
       if (before.items.length) await dispatch('openStock', { currentTarget: { dataset: { code: before.items[0].ts_code } } })
       else { record(name.toUpperCase() + ': empty list, no card to open'); await back(); continue }
       await waitRoute('pages/detail/index'); await settle(); await exclusiveView()
-      await app.screenshot({ path: path.join(shots, 'no-motion-' + name + '-detail.png') })
+      await app.screenshot({ path: path.join(shots, 'settled-' + name + '-detail.png') })
       assert.deepEqual(await stack(), ['pages/stock/index', `pages/${name}/index`, 'pages/detail/index'])
       await back(); await exclusiveView(); const returned = await view()
       assert.equal(returned.type, before.type); assert.equal(returned.scope, before.scope)
       const identity = item => item.monitorKey || item.predictionKey || item.ts_code
       assert.deepEqual(returned.items.map(identity), before.items.map(identity))
       await back()
-      record(`${name.toUpperCase()}: 二级列表→详情→实际来源，无动画逐层返回保留筛选/列表、无叠层，再返回首页`)
+      record(`${name.toUpperCase()}: 二级列表→详情→实际来源，逐层返回保留筛选/列表、无叠层，再返回首页`)
     }
     for (const entry of ['new', 'legacy']) {
       // A cold-entry forwarder replaces the initial page before its reLaunch
@@ -240,11 +254,11 @@ async function run() {
         await delay(150)
         if (JSON.stringify(await stack()) === JSON.stringify(['pages/stock/index', 'pages/detail/index'])) break
       }
-      assert.deepEqual(await stack(), ['pages/stock/index', 'pages/detail/index'], entry + ' cold share has instant Back to Home')
+      assert.deepEqual(await stack(), ['pages/stock/index', 'pages/detail/index'], entry + ' cold share has Back to Home')
       await delay(500); await settle()
       assert.equal((await view()).inputRows[0].stock, '')
     }
-    await openMenu(2)
+    await openMenu(1)
     assert.deepEqual(await stack(), ['pages/my/index'], 'explicit main menu closes secondary stack')
     await openMenu(0)
     record('SHARE/MENU: 冷分享补首页底栈并恢复默认输入；二级页主菜单切换清理原栈')

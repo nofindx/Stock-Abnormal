@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "executedAtUtc": "2026-12-01T08:28:37.030Z",
+  "screenshotDirectory": "/var/folders/fm/12fn2gyj1gdd6qn1sd_x61qh0000gn/T/stock301-native-wVDnHg",
+  "environment": "WeChat Developer Tools simulator",
+  "release": {
+    "releaseId": "20261201.2",
+    "miniProgramVersion": "3.0.3",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "checks": [
+    "HOME: 原首页卡片保留；Logo/名称 · 重点监控 · 异动预测同一行、同字号/字重/灰色",
+    "MENU/MY: 首页/我的两个主页面，规则为我的首项二级入口；仅首页业务入口；同大四图标、双协议去重、版本/反馈正常；协议返回无叠层",
+    "WATCH/SEARCH: 保留检索词时下拉仍重读自选S1，结束刷新且保留文本",
+    "WATCH/DETAIL: 8只/触点管理保持；首页卡片进入详情，文档往返保留输入，返回恢复自选",
+    "MONITOR: 二级列表→详情→实际来源，逐层返回保留筛选/列表、无叠层，再返回首页",
+    "PREDICTION: 二级列表→详情→实际来源，逐层返回保留筛选/列表、无叠层，再返回首页",
+    "SHARE/MENU: 冷分享补首页底栈并恢复默认输入；二级页主菜单切换清理原栈"
+  ],
+  "geometry": [
+    {
+      "page": "watchlist",
+      "cardHeightRpx": 119.23076923076923,
+      "infoHeightRpx": 46.15384615384615,
+      "gapRpx": 9.615384615384615
+    },
+    {
+      "page": "monitor",
+      "cardHeightRpx": 119.23076923076923,
+      "infoHeightRpx": 46.15384615384615,
+      "gapRpx": 9.615384615384615
+    },
+    {
+      "page": "prediction",
+      "cardHeightRpx": 119.23076923076923,
+      "infoHeightRpx": 46.15384615384615,
+      "gapRpx": 9.615384615384615
+    }
+  ],
+  "passed": true,
+  "productionWrites": false,
+  "notes": [
+    "反馈仅核验原生入口，不代提交；真实发送由用户操作。"
+  ]
+}

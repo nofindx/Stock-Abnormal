@@ -1,4 +1,5 @@
 const secondary = require('./secondary-host')
+const { contentStyle } = require('./page-layout')
 // Adapt an existing page controller to an isolated component. The same WXML,
 // WXSS, quote/auth code and simulated inputs remain authoritative.
 function inlinePage(createPage, route) {
@@ -24,6 +25,7 @@ function inlinePage(createPage, route) {
     },
     lifetimes: {
       attached() {
+        this.setData({ pageLayoutStyle: contentStyle() })
         this.route = route; this._inlineComponent = true
         this._inlineActive = Boolean(this.properties.active)
         this._inlineActivityVersion = 0

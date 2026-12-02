@@ -1,8 +1,7 @@
-const { navigate, openMainPage } = require('./page-navigation')
+const { navigate } = require('./page-navigation')
 function openDocument(eventOrKind) {
   const kind = eventOrKind && eventOrKind.currentTarget ? eventOrKind.currentTarget.dataset.document : eventOrKind
-  if (kind === 'rules') return openMainPage('pages/rules/index')
-  const routes = { privacy: '/pages/privacy/index?kind=privacy', user: '/pages/privacy/index?kind=user' }
+  const routes = { rules: '/pages/rules/index', privacy: '/pages/privacy/index?kind=privacy', user: '/pages/privacy/index?kind=user' }
   if (!routes[kind]) return Promise.resolve(false)
   return navigate('navigateTo', { url: routes[kind] })
 }

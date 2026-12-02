@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "单股计算",
+  "navigationBarTitleText": "首页",
   "navigationBarBackgroundColor": "#FFFFFF",
   "navigationBarTextStyle": "black",
   "enablePullDownRefresh": true,
@@ -10,7 +10,8 @@
     "inline-stock": "/components/inline-stock/index",
     "inline-monitor": "/components/inline-monitor/index",
     "inline-prediction": "/components/inline-prediction/index",
-    "inline-privacy": "/components/inline-privacy/index"
+    "inline-privacy": "/components/inline-privacy/index",
+    "inline-rules": "/components/inline-rules/index"
   },
   "navigationStyle": "custom"
 }

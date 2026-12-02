@@ -45,9 +45,10 @@ function resetPlatform() {
           if (!layout) { fn([{ node: canvas }]); return }
           const section = (key, top, height) => ({ left: 14, top, width: 347, height, dataset: { exportSection: key }, 'margin-top': '10px' })
           fn([{ left: 0, top: 0, width: 375, height: 1200, 'padding-left': '14px' },
-            [section('status', 100, 120), section('warnings', 240, 180), section('simulation', 440, 600)],
-            page.data.inputRows.slice(0, page.data.visibleDays).map((row, i) => ({ left: 80, top: 480 + i * 20, width: 60, height: 20,
+            [section('status', 100, 120), section('warnings', 240, 180), section('simulation', 440, 600), section('brand', 1180, 32)],
+            [...page.data.inputRows.slice(0, page.data.visibleDays).map((row, i) => ({ left: 80, top: 480 + i * 20, width: 60, height: 20,
               'font-size': '12px', 'line-height': '20px', dataset: { exportSection: 'simulation', exportKind: 'input', exportText: row.stock } })),
+              { left: 115, top: 1185, width: 145, height: 20, dataset: { exportSection: 'brand', exportKind: 'text', exportText: '源己异动阈值助手' } }],
             { node: canvas }])
         } }
     },
@@ -113,6 +114,10 @@ async function run() {
   const header = cover.commands.filter(c => c.type === 'text' && c.y < 80)
   assert.deepStrictEqual(header.map(c => c.value), [custom.name, custom.symbol, custom.price, custom.change])
   assert.strictEqual(new Set(header.map(c => c.y + c.size)).size, 1, 'all four quote fields share one row')
+  const pausedCover = share.createShareCoverPlan({ ...custom, quotePaused: true, price: '—', change: '—' }, measure)
+  const pausedQuote = pausedCover.commands.filter(c => c.type === 'text' && c.y < 80 && c.value === '—')
+  assert.equal(pausedQuote.length, 1, 'paused quotes use one placeholder in the friend cover')
+  assert.equal(pausedQuote[0].align, 'center')
   const conclusion = cover.commands.find(c => c.type === 'text' && c.value === custom.status)
   assert(conclusion && conclusion.y > Math.max(...header.map(c => c.y + c.size)) && conclusion.y < 152)
   const coverRings = cover.commands.filter(c => c.type === 'ring')
@@ -142,12 +147,16 @@ async function run() {
     assert(cover.commands.some(c => c.type === 'text' && c.value === w.ring && c.align === 'center'))
   })
   const triggeredCover = share.createShareCoverPlan({ ...custom, status: '当日已触发严重异动',
-    statusClass: 'current-triggered', summaryTone: 'risk' }, measure)
+    statusClass: 'current-triggered', summaryTone: 'risk', badges: [] }, measure)
   assert.strictEqual(triggeredCover.commands.find(c => c.value === '当日已触发严重异动').color, '#C0271E')
-  const unavailableCover = share.createShareCoverPlan({ ...custom, status: '未知状态', summaryTone: 'unknown',
+  const overlapCover = share.createShareCoverPlan({ ...custom, badges: [
+    { label: '监管', tone: 'severe' }, { label: '触发', tone: 'severe' }, { label: '风险', tone: 'warning' }
+  ] }, measure)
+  assert.deepStrictEqual(overlapCover.commands.filter(c => c.type === 'text' && c.y === 111).map(c => c.value), ['监管', '触发', '风险'])
+  const unavailableCover = share.createShareCoverPlan({ ...custom, status: '未知状态', summaryTone: 'unknown', badges: [],
     warnings: custom.warnings.map(w => ({ ...w, value: '待核验', number: '待核验', unit: '', ring: '—', progress: 0, color: '#999999', tone: 'unknown' })) }, measure)
   assert(unavailableCover.commands.filter(c => c.type === 'ring').every(c => c.progress === 0))
-  assert.strictEqual(unavailableCover.commands.find(c => c.value === '未知状态').color, '#8A6D0B')
+  assert.strictEqual(unavailableCover.commands.find(c => c.value === '未知状态').color, '#6B7280')
   const longNameCover = share.createShareCoverPlan({ ...custom, name: '这是一只名称特别长的示例股票用来检验单行布局' }, measure)
   assert(longNameCover.commands.find(c => c.type === 'text').value.endsWith('…'))
   assert.strictEqual(longNameCover.commands.filter(c => c.type === 'text' && c.y < 80).length, 4)
@@ -161,6 +170,7 @@ async function run() {
   assert.strictEqual(p.data.visibleDays, 10)
   assert.strictEqual(p.data.inputRows[0].stock, '99')
   assert(drawLog.includes('99'), 'saving renders the current custom input rather than a default two-day image')
+  assert(drawLog.includes('源己异动阈值助手'), 'saved results include the footer brand name')
   assert.strictEqual(canvas.width, 1, 'release canvas buffer after export')
   assert.strictEqual(saveCalls.length, 1)
   assert.strictEqual(saveCalls[0].filePath, '/tmp/result.png')

@@ -143,6 +143,11 @@ class StockDetail204Tests(TestCase):
                 self.assertEqual(result["stockState"]["tradingState"], expected)
                 self.assertEqual(result["stockState"]["regulatoryState"], "severe-monitoring")
                 self.assertEqual(result["dataQuality"]["quoteAvailable"], False)
+                if expected == "suspended":
+                    self.assertEqual(result["stockState"]["suspension"]["startDate"], "20261120")
+                    self.assertEqual(result["stockState"]["suspension"]["reason"], "")
+                else:
+                    self.assertIsNone(result["stockState"]["suspension"])
                 self.assertEqual(len(result["warnings"]), 4)
         self.calc.update(list_status="D", delist_date="20261120")
         # No index or numeric base must not hide a confirmed termination.

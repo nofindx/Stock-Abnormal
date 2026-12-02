@@ -1,5 +1,6 @@
 """Classify the security independently of realtime quote quality."""
 import re
+from datetime import date
 
 from server.domain.contracts import TradeState
 
@@ -43,3 +44,33 @@ def resolve_trading_state(list_status, delist_date, today, when, rows, *, known_
     if known_recent_trade:
         return TradeState.NORMAL, "有交易记录且未见新的停牌"
     return TradeState.UNKNOWN, "缺少可确认的交易状态证据"
+
+
+def suspension_display_info(state, evidence, facts=()):
+    """Expose existing confirmed evidence only; no network or extra reset rule."""
+    if state != TradeState.SUSPENDED:
+        return None
+    rows = (evidence or {}).get("events") or []
+    resumed = max((day for day, kind, _ in rows if kind == "R"), default="")
+    stopped = sorted((day, timing) for day, kind, timing in rows if kind == "S" and day >= resumed)
+    day, timing = stopped[0] if stopped else ("", "")
+    result = {"startDate": day, "timing": timing, "reason": "", "source": "tushare.suspend_d" if day else "", "sourceUrl": ""}
+    # A risk notice or a title mentioning suspension is not proof of its cause.
+    for fact in facts:
+        if (day and fact.get("riskTone") == "suspension" and fact.get("sourceType") == "issuer-disclosure"
+                and fact.get("suspensionStartDate") == day):
+            result.update(reason=str(fact.get("suspensionReason") or ""), source="issuer-disclosure", sourceUrl=str(fact.get("sourceUrl") or ""))
+            # An explicit announcement estimate is display evidence, never an
+            # automatic resumption decision or a generic three-day default.
+            resume = str(fact.get("expectedResumeDate") or "").replace("-", "")
+            if re.fullmatch(r"\d{8}", resume) and resume >= day:
+                try:
+                    date(int(resume[:4]), int(resume[4:6]), int(resume[6:8]))
+                    result["expectedResumeDate"] = resume
+                except ValueError:
+                    pass
+            duration = fact.get("expectedTradingDays")
+            if type(duration) is int and duration > 0:
+                result["expectedTradingDays"] = duration
+            break
+    return result

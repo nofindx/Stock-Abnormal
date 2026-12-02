@@ -8,26 +8,31 @@ function fixture(days) {
   const status = record('status', 'box', 100, 180, { 'margin-top': '12px' })
   const warnings = record('warnings', 'box', 300, 190, { 'margin-top': '10px' })
   const simulation = record('simulation', 'box', 650, days === 10 ? 650 : 350, { 'margin-top': '10px' })
-  const sections = [status, warnings, simulation]
+  const brand = record('brand', 'box', days === 10 ? 1450 : 1150, 32, { 'margin-top': '0px' })
+  const sections = [status, warnings, simulation, brand]
   const nodes = [...sections, record('status', 'text', 150, 25, { dataset: { exportSection: 'status', exportKind: 'text', exportText: '监管日期及剩余01天' } }),
     record('warnings', 'ring-label', 350, 22, { width: 24, 'font-size': '20px', 'line-height': '26px', 'white-space': 'nowrap', 'text-overflow': 'ellipsis',
       dataset: { exportSection: 'warnings', exportKind: 'ring-label', exportText: '4次' } }),
     ...Array.from({ length: days }, (_, i) => record('simulation', 'input', 700 + i * 22, 20, {
       width: 60, 'font-size': '12px', 'line-height': '20px', dataset: { exportSection: 'simulation', exportKind: 'input', exportText: i === days - 1 ? '-0.24' : i === 0 ? '5.38' : '' } })),
     record('simulation', 'text', 710 + days * 22, 20, { width: 80, dataset: { exportSection: 'simulation', exportKind: 'text', exportText: '已触发' } }),
+    record('brand', 'text', brand.top + 6, 20, { left: 115, width: 145, dataset: { exportSection: 'brand', exportKind: 'text', exportText: '源己异动阈值助手' } }),
+    record('brand', 'image', brand.top + 8, 16, { left: 95, width: 16, dataset: { exportSection: 'brand', exportKind: 'image', exportSrc: '/assets/export-brand.png' } }),
     record('excluded', 'text', 500, 20, { dataset: { exportSection: 'excluded', exportKind: 'text', exportText: '广告、分享和隐私导航均排除' } }),
     record('simulation', 'text', 0, 0, { width: 0 })]
   return { sections, nodes }
 }
 async function run() {
-  const drawn = [], canvas = { width: 0, height: 0 }
+  const drawn = [], drawnImages = [], canvas = { width: 0, height: 0 }
   const ctx = { font: '', scale() {}, translate() {}, fillRect() {}, save() {}, restore() {}, beginPath() {}, closePath() {},
     moveTo() {}, lineTo() {}, quadraticCurveTo() {}, fill() {}, stroke() {}, rect() {}, clip() {}, arc() {},
+    drawImage(...args) { drawnImages.push(args) },
     fillText(value, x, y, maxWidth) { drawn.push({ value, font: this.font, color: this.fillStyle, x, y, maxWidth }) }, measureText(value) {
       const size = Number((this.font.match(/([\d.]+)px/) || [0, 12])[1])
       return { width: String(value).length * size * 1.2 }
     } }
   canvas.getContext = () => ctx
+  canvas.createImage = () => { const image = {}; Object.defineProperty(image, 'src', { set(value) { image.source = value; queueMicrotask(() => image.onload()) } }); return image }
   let current = fixture(10), exported = 0
   const platform = {
     createSelectorQuery() { return { in() { return this }, select() { return this }, selectAll() { return this }, fields() { return this },
@@ -35,9 +40,12 @@ async function run() {
     canvasToTempFilePath(options) { exported++; options.success({ tempFilePath: '/tmp/saved-current.png' }) }
   }
   const layout = await readStockSaveLayout({}, platform)
-  assert.strictEqual(layout.height, 1068, 'three full sections, original margins, no ad gap')
+  assert.strictEqual(layout.height, 1114, 'three result sections plus footer, with outer padding and no ad/share gap')
   assert.strictEqual(layout.records.find(n => n.dataset.exportSection === 'status').y, 14)
   assert.strictEqual(layout.records.find(n => n.dataset.exportSection === 'simulation').y, 404)
+  const brand = layout.records.find(n => n.dataset.exportSection === 'brand')
+  assert.equal(brand.y, 1068, 'brand follows the full simulation with a14px gap')
+  assert.equal(layout.height - brand.y - brand.height, 14, 'brand has the same bottom padding as the top and horizontal content inset')
   assert(!layout.records.some(n => n.dataset.exportSection === 'excluded' || n.width === 0))
   paintStockSave(ctx, layout)
   const drawnValues = drawn.map(item => item.value)
@@ -46,6 +54,7 @@ async function run() {
   assert(Number((drawn.find(item => item.value === '4次').font.match(/([\d.]+)px/) || [0, 30])[1]) < 20,
     'ring count font shrinks to fit its actual content box')
   assert(drawnValues.includes('监管日期及剩余01天'))
+  assert(drawnValues.includes('源己异动阈值助手'))
   assert(!drawnValues.some(t => String(t).includes('默认') || String(t).includes('以正式公告为准')))
   const fitted = { ...record('status', 'text', 120, 20, { width: 60, 'font-size': '15px', 'line-height': '20px', 'white-space': 'nowrap', 'text-overflow': 'ellipsis',
     dataset: { exportSection: 'status', exportKind: 'text', exportText: '九阳股份' } }) }
@@ -98,6 +107,7 @@ async function run() {
   signatureData.inputRows[0].stock = '9.99'
   assert.notStrictEqual(stockSaveSignature(signatureData), signature)
   const result = await renderCurrentStockSave({}, () => true, platform)
+  assert(drawnImages.some(([image]) => image.source === '/assets/export-brand.png'), 'export loads and draws the brand logo')
   assert.strictEqual(result.path, '/tmp/saved-current.png')
   assert.strictEqual(canvas.width, 1)
   assert.strictEqual(canvas.height, 1)
@@ -109,7 +119,7 @@ async function run() {
   assert.strictEqual(canvas.width, 1)
   current = fixture(2)
   const two = await readStockSaveLayout({}, platform)
-  assert.strictEqual(two.height, 768)
+  assert.strictEqual(two.height, 814)
   assert.strictEqual(two.records.filter(n => n.dataset.exportKind === 'input').length, 2)
   current.sections.pop()
   await assert.rejects(() => readStockSaveLayout({}, platform), /完整结果/)
@@ -119,6 +129,9 @@ async function run() {
   assert(wxml.includes('data-export-kind="ring-label"'))
   const exportEnd = wxml.indexOf('class="stock-share-card card"')
   assert(exportEnd > wxml.lastIndexOf('data-export-kind='))
-  console.log('current stock save tests passed: 2/10-day user inputs, live layout, section spacing, exclusion, signatures, stale/export failure cleanup')
+  const footer = fs.readFileSync(path.join(__dirname, '../templates/business-footer.wxml'), 'utf8')
+  assert(footer.includes("nativeDetail ? 'brand' : ''"))
+  assert(footer.includes('data-export-src="/assets/export-brand.png"'))
+  console.log('current stock save tests passed: 2/10-day inputs, actual layout, footer logo/name, outer padding, exclusions, signatures and failure cleanup')
 }
 run().catch(e => { console.error(e); process.exitCode = 1 })

@@ -16,7 +16,7 @@ function perform(kind, o, mutate) {
   if (failed) o.fail(); else Promise.resolve().then(() => { mutate(); o.success() })
 }
 async function run() {
-  for (const route of [HOME_PAGE, 'pages/rules/index', 'pages/my/index']) {
+  for (const route of [HOME_PAGE, 'pages/my/index']) {
     await openMainPage(route)
     assert.deepEqual(stack.map(p => p.route), [route], 'each main destination is a native root without a back arrow')
   }
@@ -64,8 +64,11 @@ async function run() {
   for (const result of [openStockDetail({ ts_code: '../bad' }), openBusinessPage('pages/my/index'), openMainPage('../bad'), openDocument('invalid')]) assert.equal(await result, false)
   assert.equal(calls.length, before)
   failed = true; assert.equal(await openDocument('privacy'), false); failed = false
+  const ruleSource = stack.at(-1)
   await openDocument('rules')
-  assert.deepEqual(stack.map(p => p.route), ['pages/rules/index'], 'rules is always a root destination')
+  assert.equal(stack.at(-1).route, 'pages/rules/index', 'rules is a secondary destination')
+  await backToStockSource()
+  assert.equal(stack.at(-1), ruleSource, 'rules restores its actual source')
   stack = [{ route: 'pages/detail/index', data: {} }]
   await backToStockSource()
   assert.equal(stack[0], roots[HOME_PAGE], 'cold detail has an explicit Home recovery')

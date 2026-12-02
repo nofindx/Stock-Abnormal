@@ -69,7 +69,7 @@ async function run() {
   assert.equal(peak, 2)
   assert.equal(reads.length, 3)
   assert.equal(page.data.watchlistItems[0].change, '+1.20%')
-  assert.equal(page.data.watchlistItems[0].label, '待更新', 'incomplete warnings are not safe')
+  assert.equal(page.data.watchlistItems[0].label, '未知', 'incomplete warnings are not safe')
   await page.loadWatchlist()
   assert.equal(reads.length, 3, 'returning to the list uses its same-session results')
 
@@ -97,6 +97,7 @@ async function run() {
     title, currentText: '+15.00%', progress: 75, tone: 'safe', labelTone: 'base', target: '阈值 +20%'
   }))
   metric[1] = { ...metric[1], count: 2, countLimit: 3, countDirection: 'down', currentText: '2次下跌', target: '阈值 3次' }
+  const currentFact = changes => ({ riskTone: 'ordinary', monitorStartDate: '20200101', monitorEndDate: '20991231', ...changes })
   const signals = { monitoring: null, forecast: { summaryTone: 'safe' }, warnings: metric, marketDataAvailable: true }
   const summary = watchlist.summarize({ change: '−2.31%' }, signals)
   assert.equal(summary.state, 'safe')
@@ -104,49 +105,48 @@ async function run() {
   assert.equal(summary.metrics[1].direction, '跌')
   assert.deepEqual(summary.metrics[1].ticks.map(tick => tick.filled), [true, true, false])
   assert.equal(watchlist.summarize({}, signals, { stale: true }).state, 'unknown')
-  assert.equal(watchlist.summarize({}, { ...signals, monitoring: {} }, { stale: true }).state, 'regulated')
+  assert.equal(watchlist.summarize({}, { ...signals, monitoring: currentFact({}) }, { stale: true }).state, 'regulated')
   const triggerSignals = { ...signals, warnings: metric.map((warning, index) => index === 2 ? { ...warning, tone: 'triggered', upTriggered: true } : warning) }
   const triggered = watchlist.summarize({}, triggerSignals)
   assert.equal(watchlist.card(stock(1), triggered).label, '触发')
   assert.equal(triggered.triggered, true)
   assert.equal(watchlist.summarize({}, { ...signals, forecast: { summaryTone: 'risk' } }).state, 'risk')
-  assert.equal(watchlist.summarize({}, { ...triggerSignals, monitoring: {} }).state, 'regulated')
+  assert.equal(watchlist.summarize({}, { ...triggerSignals, monitoring: currentFact({}) }).state, 'regulated')
   assert.equal(watchlist.summarize({}, triggerSignals, { stale: true }).triggered, false)
 
+  // Separate controller caches must still publish the same complete badge group.
+  const parent = { _watchlist: [stock(1)], _watchlistSummaries: new Map(),
+    ensureStockCacheScope() {}, syncWatchlist() { this.lastSummary = this._watchlistSummaries.get(stock(1).ts_code) } }
+  const previousWatchlist = page._watchlist
+  page._watchlist = [stock(1)]
+  page._secondaryRoot = parent
+  page.saveWatchlistSummary(stock(1).ts_code, { ...stock(1), monitoringRecords: [currentFact({})] }, triggerSignals)
+  assert.deepEqual(parent.lastSummary.badges.map(b => b.label), ['监管', '触发'])
+  assert.notEqual(parent._watchlistSummaries, page._watchlistSummaries, 'controller cache instances are deliberately separate')
+  parent._watchlist = []
+  page.saveWatchlistSummary(stock(1).ts_code, { ...stock(1), monitoringRecords: [currentFact({})] }, triggerSignals)
+  assert.deepEqual(parent._watchlistSummaries.get(stock(1).ts_code).badges.map(b => b.label), ['监管', '触发'], 'a just-added stock publishes before hidden Home reloads its local list')
+  delete page._secondaryRoot
+  page._watchlist = previousWatchlist
+
   const ordinaryOnly = { ...signals, warnings: metric.map((warning, index) => index === 0 ? { ...warning, tone: 'triggered', upTriggered: true } : warning) }
-  assert.equal(watchlist.summarize({}, ordinaryOnly).state, 'risk', 'standalone ordinary 3-day touch is a risk, not a prediction trigger')
-  assert.equal(watchlist.summarize({}, ordinaryOnly).triggered, false)
-  assert.equal(watchlist.summarize({}, { ...ordinaryOnly, monitoring: { riskTone: 'ordinary' } }).triggered, false)
-  assert.equal(watchlist.summarize({}, { ...ordinaryOnly, monitoring: { riskTone: 'severe-10d' } }).triggered, true)
-  const mixedFacts = { monitoringRecords: [{ riskTone: 'ordinary' }, { riskTone: 'severe-30d', active: true }] }
-  assert.equal(watchlist.summarize(mixedFacts, { ...ordinaryOnly, monitoring: { riskTone: 'ordinary' } }).triggered, true, 'another valid severe fact still grants ordinary eligibility')
-  assert.equal(watchlist.summarize({ monitoringRecords: [{ riskTone: 'severe-10d', confirmedPendingStart: true }] }, ordinaryOnly).triggered, false)
-  assert.equal(watchlist.summarize({ monitoringRecords: [{ riskTone: 'severe-10d', active: false }] }, ordinaryOnly).triggered, false)
+  assert.equal(watchlist.summarize({}, ordinaryOnly).state, 'triggered', 'an actual 3-day threshold touch is explicit; only its early warning is ignored outside monitoring')
+  assert.equal(watchlist.summarize({}, ordinaryOnly).triggered, true)
+  assert.equal(watchlist.summarize({}, { ...ordinaryOnly, monitoring: currentFact({}) }).triggered, true)
+  assert.equal(watchlist.summarize({}, { ...ordinaryOnly, monitoring: currentFact({ riskTone: 'severe-10d' }) }).triggered, true)
+  const mixedFacts = { monitoringRecords: [currentFact({}), currentFact({ riskTone: 'severe-30d', active: true })] }
+  assert.equal(watchlist.summarize(mixedFacts, { ...ordinaryOnly, monitoring: currentFact({}) }).triggered, true, 'another valid severe fact still grants ordinary eligibility')
+  assert.equal(watchlist.summarize({ monitoringRecords: [{ riskTone: 'severe-10d', confirmedPendingStart: true }] }, ordinaryOnly).triggered, true)
+  assert.equal(watchlist.summarize({ monitoringRecords: [{ riskTone: 'severe-10d', active: false }] }, ordinaryOnly).triggered, true)
   const downwardOnly = { ...signals, warnings: metric.map((warning, index) => index === 2 ? { ...warning, tone: 'triggered', downTriggered: true } : warning) }
-  assert.equal(watchlist.summarize({}, downwardOnly).triggered, false, 'downward-only touch is not an upward prediction trigger')
+  assert.equal(watchlist.summarize({}, downwardOnly).triggered, true, 'stock status includes actual downward touches independently of upward prediction eligibility')
 
   page._watchlist = [stock(1), stock(2), stock(3)]
   watchlist.save(page._watchlist)
-  const viewport = { windowWidth: 375, windowHeight: 700 }
-  const position = watchlist.actionMenuPosition(viewport, { x: 190, y: 320 }, 88)
-  assert.equal(position.top, 330, 'opens next to the long-press point')
-  assert.equal(position.left + position.width / 2, 190)
-  for (const x of [0, 375]) {
-    const edge = watchlist.actionMenuPosition(viewport, { x, y: 680 }, 88)
-    assert.ok(edge.left >= 12 && edge.left + edge.width <= 363, 'stays inside horizontal viewport')
-    assert.ok(edge.top + 52 < 680, 'near bottom opens above the touch')
-  }
-  assert.ok(watchlist.actionMenuPosition(viewport, { x: 100, y: 0 }, 88).top >= 96, 'avoids navigation bar')
   page.openWatchActions({ currentTarget: { dataset: { code: stock(2).ts_code } }, touches: [{ clientX: 210, clientY: 350 }] })
-  assert.equal(page.data.watchMenu.top, 360)
+  assert.equal(page.data.watchMenu.code, stock(2).ts_code)
+  assert.equal('top' in page.data.watchMenu, false, 'menu is anchored inside its card, with no viewport coordinates')
   page.closeWatchActions()
-  let finishPosition
-  wx.createSelectorQuery = () => ({ selectAll() { return this }, boundingClientRect(callback) { finishPosition = callback; return this }, exec() {} })
-  page.openWatchActions({ currentTarget: { dataset: { code: stock(2).ts_code } } })
-  page.closeWatchActions()
-  finishPosition([{ left: 10, top: 100, width: 300, height: 60 }, { left: 10, top: 170, width: 300, height: 60 }])
-  assert.equal(page.data.watchMenu, null, 'late geometry callback cannot reopen a dismissed menu')
-  delete wx.createSelectorQuery
   const openMenu = code => page.openWatchActions({ currentTarget: { dataset: { code } } })
   const act = action => page.applyWatchAction({ currentTarget: { dataset: { action } } })
   openMenu(stock(1).ts_code)

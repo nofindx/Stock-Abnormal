@@ -7,6 +7,8 @@
     "inline-stock": "/components/inline-stock/index",
     "inline-monitor": "/components/inline-monitor/index",
     "inline-prediction": "/components/inline-prediction/index",
-    "inline-privacy": "/components/inline-privacy/index"
-  }
+    "inline-privacy": "/components/inline-privacy/index",
+    "inline-rules": "/components/inline-rules/index"
+  },
+  "disableScroll": true
 }

@@ -1,6 +1,4 @@
-<page-meta page-style="{{secondaryOpen ? 'overflow: hidden;' : ''}}" />
-<page-header title="规则说明" />
-<view class="rules-page">
+<view class="rules-page page-footer-layout" style="{{pageLayoutStyle}}">
   <view class="rules-updated">更新时间：2026-11-30</view>
 
   <view class="rules-section">
@@ -32,5 +30,3 @@
   </view>
   <include src="../../templates/business-footer.wxml" />
 </view>
-
-<include src="../../templates/secondary-stack.wxml" />

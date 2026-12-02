@@ -1,4 +1,4 @@
-<view class="page monitor-page">
+<view class="page monitor-page page-footer-layout" style="{{pageLayoutStyle}}">
   <view class="filter-row">
     <view class="type-filters">
       <view wx:for="{{types}}" wx:key="key" class="filter-segment filter-segment-{{item.key}} {{type === item.key ? 'active' : ''}}" hover-class="chip-feedback" data-type="{{item.key}}" bindtap="selectType" aria-role="button" aria-label="筛选{{item.label}}">{{item.label}}</view>

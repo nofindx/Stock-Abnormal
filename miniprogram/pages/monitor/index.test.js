@@ -18,8 +18,8 @@ require.cache[apiPath] = {
   }
 }
 const { isVisibleMonitorItem } = require('./index')
-assert.strictEqual(pageDefinition.data.type, 'risk')
-assert.deepStrictEqual(pageDefinition.data.types.map(item => item.label), ['风险提示', '严重异动', '退市整理'])
+assert.strictEqual(pageDefinition.data.type, 'severe')
+assert.deepStrictEqual(pageDefinition.data.types.map(item => item.label), ['严重异动', '风险提示', '退市整理'])
 
 assert.strictEqual(isVisibleMonitorItem({ riskTone: 'ordinary', symbol: '920229', name: '世纪数码' }), true)
 assert.strictEqual(isVisibleMonitorItem({ riskTone: 'ordinary', symbol: '002731', name: '*ST萃华' }), false)

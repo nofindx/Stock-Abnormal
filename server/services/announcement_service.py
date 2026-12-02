@@ -148,6 +148,7 @@ class AnnouncementService:
         found: Dict[str, Dict[str, Any]] = {}
         supporting: Dict[str, Dict[str, Any]] = {}
         errors: List[str] = []
+        recovered_pages: List[Dict[str, Any]] = []
         # 巨潮的 fulltext 查询按交易所栏目分别执行；北交所使用 bse，
         # 否则 8/4/9 开头的北交所股票（例如世纪数码 920229）会漏掉。
         requests_left = self.market_request_budget
@@ -167,6 +168,7 @@ class AnnouncementService:
                     page_limit = self.market_pages_per_day if range_start == range_end else self.market_pages_per_range
                     seen_pages = set()
                     seen_rows = set()
+                    expected_total = 0
                     for page in range(1, page_limit + 1):
                         if requests_left <= 0:
                             errors.append(f"{column}:{keyword}:request_budget_exhausted")
@@ -183,14 +185,12 @@ class AnnouncementService:
                             response = self._request(payload)
                             if not isinstance(response, dict) or "announcements" not in response or "hasMore" not in response or not isinstance(response.get("announcements"), (list, type(None))):
                                 raise ValueError("invalid announcement response")
+                            expected_total = max(expected_total, int(response.get("totalAnnouncement") or 0))
                         except Exception:
                             errors.append(f"{column}:{keyword}:{payload['seDate']}:source_failed")
                             break
                         rows = response.get("announcements") or []
-                        identities = tuple(sorted(
-                            f"{row.get('announcementId', '')}:{row.get('secCode', '')}:" +
-                            str(row.get("adjunctUrl") or json.dumps(row, ensure_ascii=False, sort_keys=True))
-                            for row in rows))
+                        identities = tuple(sorted(self._market_row_id(row) for row in rows))
                         repeated = bool(rows) and identities in seen_pages
                         seen_pages.add(identities)
                         seen_rows.update(identities)
@@ -203,13 +203,22 @@ class AnnouncementService:
                                 errors.append(f"{column}:{keyword}:{payload['seDate']}:pagination_incomplete:repeated_page")
                             break
                         if not response.get("hasMore"):
-                            expected = int(response.get("totalAnnouncement") or 0)
+                            # A drifting/decreasing total on the final page
+                            # cannot erase notices declared on an earlier one.
+                            expected = expected_total
                             if expected > len(seen_rows):
                                 if range_start < range_end:
                                     middle = range_start + timedelta(days=(range_end - range_start).days // 2)
                                     ranges.extend([(middle + timedelta(days=1), range_end), (range_start, middle)])
                                 else:
-                                    errors.append(f"{column}:{keyword}:{payload['seDate']}:pagination_incomplete:total_mismatch")
+                                    recovered, used, recovery = self._reconcile_market_day(
+                                        payload, expected, seen_rows, found, supporting, requests_left,
+                                    )
+                                    requests_left -= used
+                                    if recovered:
+                                        recovered_pages.append(recovery)
+                                    else:
+                                        errors.append(f"{column}:{keyword}:{payload['seDate']}:pagination_incomplete:total_mismatch")
                             break
                         if not rows:
                             errors.append(f"{column}:{keyword}:{payload['seDate']}:empty_page_has_more")
@@ -228,8 +237,54 @@ class AnnouncementService:
             "error": "; ".join(sorted(set(errors))) if errors else "",
             "failedKeywords": sorted(set(errors)), "source": "巨潮资讯", "sourceUrl": self.endpoint,
             "coverage": {"complete": not errors, "requests": self.market_request_budget - requests_left,
-                         "startDate": initial_start.strftime("%Y%m%d"), "endDate": initial_end.strftime("%Y%m%d")},
+                         "startDate": initial_start.strftime("%Y%m%d"), "endDate": initial_end.strftime("%Y%m%d"),
+                         "paginationRecovered": recovered_pages},
         }
+
+    @staticmethod
+    def _market_row_id(row):
+        return (f"{row.get('announcementId', '')}:{row.get('secCode', '')}:"
+                + str(row.get("adjunctUrl") or json.dumps(row, ensure_ascii=False, sort_keys=True)))
+
+    def _reconcile_market_day(self, payload, expected, seen_rows, found, supporting, budget):
+        """Repair overlapping page boundaries without declaring missing rows complete.
+
+        CNINFO's time sort has no stable tie breaker. On 2026-12-02 two pages
+        reported 42 rows but contained only 38 distinct notices. Ascending and
+        descending passes together recovered all 42. This only runs on a
+        failed single-day count, is budget bounded, and still fails closed if
+        distinct identities cannot reach the largest declared total.
+        """
+        used = 0
+        for order in ("asc", "desc"):
+            pass_seen = set()
+            for page in range(1, self.market_pages_per_day + 1):
+                if used >= budget:
+                    return False, used, {}
+                used += 1
+                query = {**payload, "pageNum": page, "sortType": order}
+                try:
+                    result = self._request(query)
+                    if (not isinstance(result, dict) or "announcements" not in result
+                            or "hasMore" not in result or not isinstance(result["announcements"], (list, type(None)))):
+                        break
+                    total = int(result.get("totalAnnouncement") or 0)
+                    expected = max(expected, total)
+                except Exception:
+                    break
+                rows = result.get("announcements") or []
+                identities = tuple(sorted(self._market_row_id(row) for row in rows))
+                seen_rows.update(identities)
+                self._collect_market_rows(rows, payload["column"], found, supporting)
+                if not result["hasMore"]:
+                    if total > 0 and len(seen_rows) >= expected:
+                        return True, used, {"column": payload["column"], "keyword": payload["searchkey"],
+                            "dateRange": payload["seDate"], "expected": expected, "distinct": len(seen_rows), "extraRequests": used}
+                    break
+                if not rows or identities in pass_seen:
+                    break
+                pass_seen.add(identities)
+        return False, used, {}
 
     def _collect_market_rows(self, rows, column, found, supporting):
         """日期分片可能重复返回同一公告，始终按来源 URL 幂等合并。"""

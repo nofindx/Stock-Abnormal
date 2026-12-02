@@ -2,17 +2,7 @@ const assert = require('assert')
 
 let stockPage
 global.Page = definition => { stockPage = definition }
-const { additionalRiseToThreshold, bestDeviation, buildMatrixGroups, buildNextDayForecast, calculateSimulationRows, createInputRows, nearestUpwardThreshold, presentWarnings, summaryStatus, formatMonthDay, monitoringRuleLabel, formatMonitoringSummary, remainingMonitoringDays, findStockMonitoring, selectStockMonitoring, currentSevereRuleTexts, resolveStatusBanner } = require('./index')
-
-assert.deepStrictEqual(resolveStatusBanner({ summaryStatus: '暂无异动风险', summaryTone: 'safe' }, { dateText: '10/26-11/06' }), {
-  summaryStatus: '暂无异动风险', summaryTone: 'safe', statusClass: 'safe'
-})
-assert.deepStrictEqual(resolveStatusBanner({ summaryStatus: '暂无异动风险', summaryTone: 'safe' }, { dateText: '10/26-11/06', badgeText: '已被重点监管' }), {
-  summaryStatus: '暂无异动风险', summaryTone: 'safe', statusClass: 'monitoring'
-})
-assert.deepStrictEqual(resolveStatusBanner({ currentTriggered: true, summaryStatus: '当日已触发严重异动', summaryTone: 'risk' }, { dateText: '10/26-11/06' }), {
-  summaryStatus: '当日已触发严重异动', summaryTone: 'risk', statusClass: 'current-triggered'
-})
+const { additionalRiseToThreshold, bestDeviation, buildMatrixGroups, buildNextDayForecast, calculateSimulationRows, createInputRows, nearestUpwardThreshold, presentWarnings, summaryStatus, formatMonthDay, monitoringRuleLabel, formatMonitoringSummary, remainingMonitoringDays, findStockMonitoring, selectStockMonitoring, currentSevereRuleTexts } = require('./index')
 
 const forecastBase = { baseTradeDate: '20261016', targetTradeDate: '20261019', available: true }
 assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, rules: [] }), {
@@ -102,7 +92,6 @@ const resetTargetForecast = buildNextDayForecast({
   baseTradeDate: '20261023', targetTradeDate: '20261026', available: true, rules: []
 }, false, ['连续10个交易日内收盘价涨幅偏离值累计达到 +100%'], '20261026')
 assert.strictEqual(resetTargetForecast.summaryStatus, '暂无异动风险')
-assert.strictEqual(resolveStatusBanner(resetTargetForecast, { badgeText: '已被重点监管' }).statusClass, 'monitoring')
 const pendingAnnouncementFacts = buildNextDayForecast({
   baseTradeDate: '20261023', targetTradeDate: '20261026', available: true,
   rules: [{ ruleKey: 'severe_30d', rule: '连续30个交易日内收盘价涨幅偏离值累计达到 +200%' }]
@@ -187,13 +176,13 @@ assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-30d', monitorType: '3
 assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', monitorType: '10日严重异动', symbol: '920229' }), '10日严重异动，以公告为准')
 assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', eventDirection: 'down', symbol: '600825' }), '10日严重异动，以公告为准')
 assert.strictEqual(monitoringRuleLabel({ riskTone: 'ordinary' }), '交易所将对该证券的异常交易行为进行进一步从严认定')
-assert.strictEqual(monitoringRuleLabel({ riskTone: 'delisting-warning' }), '股票进入退市整理期')
-assert.strictEqual(formatMonitoringSummary({ active: true, riskTone: 'delisting-warning', monitorStartDate: '2026-09-30', monitorEndDate: '2026-10-27' }, '20261026').badgeText, '退市整理期')
+assert.strictEqual(monitoringRuleLabel({ riskTone: 'delisting-warning' }), '退市整理相关风险提示，以公告为准')
+assert.strictEqual(formatMonitoringSummary({ active: true, riskTone: 'delisting-warning', monitorStartDate: '2026-09-30', monitorEndDate: '2026-10-27' }, '20261026').badgeText, '退市风险提示')
 assert.strictEqual(formatMonitoringSummary({ active: true, monitorType: '退市倒计时', monitorStartDate: '2026-09-30', monitorEndDate: '2026-10-27' }, '20261026').badgeText, '退市整理期')
 assert.strictEqual(formatMonitoringSummary({ active: true, riskTone: 'severe-10d', monitorStartDate: '2026-10-23', monitorEndDate: '2026-11-05' }, '20261026').badgeText, '已被重点监管')
 assert.deepStrictEqual(formatMonitoringSummary({ active: true, monitorStartDate: '2026-10-15', monitorEndDate: '2026-10-22', monitorDates: ['2026-10-16', '2026-10-19', '2026-10-20', '2026-10-21', '2026-10-22'], riskTone: 'severe-10d', days: 4 }, '20261018'), {
   key: 'severe-10d|2026-10-15|2026-10-22||', pendingStart: false,
-  dateText: '20261015-20261022', badgeText: '已被重点监管', ruleText: '10日严重异动，以公告为准', remainingText: '4'
+  dateText: '2026-10-15 ～ 2026-10-22', title: '严重异动', periodLabel: '监控期', basisLabel: '公告认定', badgeText: '已被重点监管', ruleText: '10日严重异动，以公告为准', remainingText: '4'
 })
 assert.strictEqual(remainingMonitoringDays({ monitorDates: ['2026-10-18', '2026-10-19', '2026-10-20'] }, '20261018'), '2')
 assert.strictEqual(remainingMonitoringDays({ monitorDates: ['2026-10-20', '2026-10-21'], monitorEndDate: '2026-10-21' }, '20261017'), '4')
@@ -224,7 +213,7 @@ const yuandaoDelistingFacts = findStockMonitoring([
   { ts_code: '301139.SZ', riskTone: 'severe-10d', monitorEndDate: '2026-11-05' },
   { ts_code: '301139.SZ', riskTone: 'delisting-warning', monitorType: '退市整理风险警示', monitorEndDate: '2026-10-27' }
 ], '301139.SZ')
-assert.strictEqual(formatMonitoringSummary(yuandaoDelistingFacts, '20261026').badgeText, '退市整理期')
+assert.strictEqual(formatMonitoringSummary(yuandaoDelistingFacts, '20261026').badgeText, '退市风险提示')
 const selectedOverlappingMonitoring = selectStockMonitoring(
   { riskTone: 'severe-10d', monitorEndDate: '2026-11-05' },
   [
@@ -250,7 +239,7 @@ const xinhuaMonitoring = selectStockMonitoring(currentRisk('600825'), [expiredSe
 const tianpuMonitoring = selectStockMonitoring(currentRisk('605255'), [currentRisk('605255')], '605255.SH', '605255', '20261115')
 assert.strictEqual(xinhuaMonitoring.riskTone, 'ordinary')
 assert.deepStrictEqual(formatMonitoringSummary(xinhuaMonitoring, '20261115'), formatMonitoringSummary(tianpuMonitoring, '20261115'))
-assert.strictEqual(formatMonitoringSummary(xinhuaMonitoring, '20261115').dateText, '20261113-20261126')
+assert.strictEqual(formatMonitoringSummary(xinhuaMonitoring, '20261115').dateText, '2026-11-13 ～ 2026-11-26')
 assert.strictEqual(formatMonitoringSummary(xinhuaMonitoring, '20261115').remainingText, '11')
 assert.strictEqual(findStockMonitoring([expiredSevere], '600825.SH', '20261115'), null)
 assert.strictEqual(findStockMonitoring([currentRisk('600825')], '600825.SH', '20261126').riskTone, 'ordinary', 'last monitoring day stays valid')
@@ -608,7 +597,6 @@ for (const forceUnknown of [false, true]) {
 const ipoForecast = buildNextDayForecast({ ruleApplicability: ipoApplicability, available: false, rules: [] }, false, [], '', 'unavailable', false)
 assert.strictEqual(ipoForecast.summaryStatus, '暂不适用')
 assert.strictEqual(ipoForecast.text, ipoApplicability.message)
-assert.strictEqual(resolveStatusBanner(ipoForecast, { badgeText: '风险提示' }).statusClass, 'monitoring', '公告状态独立保留')
 const unknownApplicability = { applicable: null, message: '新股交易日历未确认，规则适用日期暂不可用' }
 const unknownWarning = presentWarnings([{ title: '10 日偏离', availability: 'unavailable', applicability: unknownApplicability }])[0]
 assert.strictEqual(unknownWarning.currentText, '暂不可用')
@@ -633,3 +621,12 @@ assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', ruleText: sameD
 assert(!monitoringRuleLabel({ riskTone: 'severe-10d' }).includes('100%'), 'old facts must not invent a price recognition basis')
 const mixedBases = [sameDirectionBasis, { kind: 'price_deviation', text: '公告认定：连续8个交易日收盘价涨幅偏离值达到+117.06%' }]
 assert.strictEqual(monitoringRuleLabel({ riskTone: 'severe-10d', recognitionBasis: mixedBases }), mixedBases.map(x => x.text).join('；'))
+for (const [code, explanation] of [
+  ['ANNOUNCEMENT_COVERAGE_UNAVAILABLE', '公告采集覆盖不完整'],
+  ['ANNOUNCEMENT_BODY_UNVERIFIED', '公告正文待核验'],
+  ['ANNOUNCEMENT_DIRECTION_UNAVAILABLE', '公告方向待核验']
+]) {
+  const result = presentWarnings([{ title: '10 日同向', availability: 'unavailable', exact_count: null, reasons: [code] }])[0]
+  assert.equal(result.currentText, '待核验')
+  assert.equal(result.remainingText, explanation)
+}

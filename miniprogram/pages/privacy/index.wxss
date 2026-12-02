@@ -12,3 +12,5 @@
 .legal-copy { margin-top: 12rpx; color: #636366; font-size: 21rpx; line-height: 34rpx; }
 
 .legal-page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+
+@import "../../styles/footer-layout.wxss";

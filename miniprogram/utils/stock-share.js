@@ -13,10 +13,17 @@ function captureStockShare(data, defaultRows = [], now = new Date()) {
   return {
     code, name: text(d.name), symbol: text(d.symbol || code.split('.')[0]),
     price: text(d.currentPrice == null || d.currentPrice === '' ? '--' : d.currentPrice), change: text(d.change || '--'),
+    quotePaused: ['suspended', 'terminated'].includes(d.displayState),
     status: text(d.summaryStatus), statusClass: text(d.statusClass), summaryTone: text(d.summaryTone),
+    badges: (d.displayBadges || []).map(item => ({ state: item.state, label: text(item.label), tone: item.tone })),
+    explanation: d.explanation || null,
     quoteTime: text(data.dataUpdatedAt || d.tradeDate), generatedAt: now.toISOString(),
-    forecast: [data.nextDayForecastLine, data.nextDayForecastText, data.nextDayForecastNotice,
-      d.currentTriggered ? d.futureForecastLine : '', d.currentTriggered ? d.futureForecastText : ''].filter(Boolean).map(text),
+    forecast: (d.explanation ? [...d.explanation.context, ...d.explanation.calculation,
+      d.explanation.forecastTitle, d.explanation.forecastLine, d.explanation.forecastText, ...d.explanation.data]
+      : [data.nextDayForecastLine, data.nextDayForecastText, data.nextDayForecastNotice,
+        d.currentTriggered ? d.futureForecastLine : '', d.currentTriggered ? d.futureForecastText : '']).filter(Boolean).map(text),
+    monitoringRecords: (d.monitoringSummaries || []).map(item => ({ badge: text(item.title || item.badgeText),
+      dates: text(item.dateText), remaining: text(item.remainingText), rule: text(item.ruleText), pending: item.pendingStart })),
     monitoring: monitor ? { badge: text(monitor.badgeText), dates: text(monitor.dateText),
       remaining: text(monitor.remainingText), rule: text(monitor.ruleText) } : null,
     dataNotice: text(data.detailError),
@@ -77,23 +84,22 @@ function createSharePlan(snapshot, ctx) {
   bodyY += paragraph(`${snapshot.name}  ${snapshot.symbol}`, 48, bodyY, 650, 32, COLORS.ink, 'bold') + 6
   bodyY += paragraph(`${snapshot.price}  ${snapshot.change}`, 48, bodyY, 650, 30,
     snapshot.change.startsWith('-') ? '#16835D' : snapshot.change.startsWith('+') ? '#D94A45' : COLORS.ink, 'bold') + 8
-  bodyY += paragraph(snapshot.status || '状态暂不可用', 48, bodyY, 650, 24,
-    ['severe', 'monitoring', 'risk'].includes(snapshot.statusClass) ? COLORS.severe : snapshot.summaryTone === 'warning' ? COLORS.warning : COLORS.base, 'bold')
+  bodyY += paragraph(snapshot.badges?.length ? snapshot.badges.map(item => item.label).join(' · ') : snapshot.status || '状态暂不可用', 48, bodyY, 650, 24,
+    ['severe', 'monitoring', 'risk', 'current-triggered'].includes(snapshot.statusClass) ? COLORS.severe : snapshot.summaryTone === 'warning' ? COLORS.warning : snapshot.summaryTone === 'safe' ? '#166D4D' : COLORS.base, 'bold')
   snapshot.forecast.forEach(line => {
     // Keep the factual conclusion; the footer carries the source caveat once.
     const compact = line.replace(/[，,；;。\s]*具体以官方公告为准[。]?/g, '').trim()
     if (compact) bodyY += paragraph(compact, 48, bodyY, 650, 22, line.includes('以官方公告为准') ? COLORS.severe : COLORS.ink)
   })
-  if (snapshot.monitoring) {
-    const m = snapshot.monitoring
+  for (const m of snapshot.monitoringRecords?.length ? snapshot.monitoringRecords : snapshot.monitoring ? [snapshot.monitoring] : []) {
     bodyY += 10
-    for (const line of [`监管日期：${m.dates} · 剩余 ${m.remaining} 天`, `监管原因：${m.rule}`]) {
+    for (const line of [m.badge, `监控期：${m.dates}${m.pending ? '' : ` · 剩余 ${m.remaining} 个自然日`}`, `公告依据：${m.rule}`].filter(Boolean)) {
       bodyY += paragraph(line, 48, bodyY, 650, 22, COLORS.severe)
     }
   }
   bodyY += 8
   if (snapshot.dataNotice) bodyY += paragraph(snapshot.dataNotice, 48, bodyY, 650, 20, COLORS.severe)
-  const severe = ['severe', 'monitoring', 'risk'].includes(snapshot.statusClass)
+  const severe = ['severe', 'monitoring', 'risk', 'current-triggered'].includes(snapshot.statusClass)
   commands.splice(start, 0, { type: 'box', x: 24, y, w: 702, h: bodyY - y + 22,
     fill: '#FFFFFF', stroke: '#E5E7EB' })
   if (severe || snapshot.summaryTone === 'warning') commands.splice(start + 1, 0, {
@@ -218,20 +224,27 @@ function createShareCoverPlan(snapshot, ctx) {
     triggered ? '#D93025' : severeCard ? '#E7A8A2' : statusCard.border, 14)
   const changeColor = snapshot.change.startsWith('-') ? '#16835D' : snapshot.change.startsWith('+') ? '#D93025' : '#6B7280'
   const priceWidth = measure(snapshot.price, 40, 'bold'), changeWidth = measure(snapshot.change, 28, 'bold')
-  const quoteX = 704 - priceWidth - 12 - changeWidth
+  const quoteX = snapshot.quotePaused ? 484 : 704 - priceWidth - 12 - changeWidth
   const name = fit(snapshot.name, Math.max(0, quoteX - 46 - measure(snapshot.symbol, 20) - 32), 30, 'bold')
   label(name, 46, 42, 30, '#1A1A1A', 'bold')
   label(snapshot.symbol, 46 + measure(name, 30, 'bold') + 12, 52, 20, '#6B7280')
-  label(snapshot.price, quoteX, 32, 40, changeColor, 'bold')
-  label(snapshot.change, 704 - changeWidth, 44, 28, changeColor, 'bold')
+  if (snapshot.quotePaused) label('—', quoteX + 110, 32, 40, '#6B7280', 'bold', 'center')
+  else {
+    label(snapshot.price, quoteX, 32, 40, changeColor, 'bold')
+    label(snapshot.change, 704 - changeWidth, 44, 28, changeColor, 'bold')
+  }
   box(46, 88, 658, 1, '#F2F2F7', '#F2F2F7', 0)
-  const tone = snapshot.summaryTone
-  const statusPill = ['risk', 'severe'].includes(tone) ? palettes.severe :
-    ['warning', 'unknown'].includes(tone) ? palettes.warning : palettes.base
-  const statusText = fit(snapshot.status || '状态暂不可用', 634, 19, 'bold')
-  const pillWidth = measure(statusText, 19, 'bold') + 24
-  box(46, 104, pillWidth, 34, statusPill.pill, statusPill.pillBorder, 7)
-  label(statusText, 58, 111, 19, statusPill.ink, 'bold')
+  const badges = snapshot.badges?.length ? snapshot.badges : [{ label: snapshot.status || '状态暂不可用', tone: snapshot.summaryTone }]
+  let pillX = 46
+  for (const badge of badges) {
+    const tone = badge.tone
+    const statusPill = ['risk', 'severe'].includes(tone) ? palettes.severe :
+      tone === 'warning' ? palettes.warning : tone === 'unknown' ? palettes.unknown : tone === 'safe' ? { ...palettes.base, pill: '#E9F5EE', pillBorder: '#B8DEC7', ink: '#166D4D' } : palettes.base
+    const statusText = text(badge.label), pillWidth = measure(statusText, 19, 'bold') + 24
+    box(pillX, 104, pillWidth, 34, statusPill.pill, statusPill.pillBorder, 7)
+    label(statusText, pillX + 12, 111, 19, statusPill.ink, 'bold')
+    pillX += pillWidth + 10
+  }
   snapshot.warnings.slice(0, 4).forEach((w, i) => {
     const x = 28 + i % 2 * 357, y = 172 + Math.floor(i / 2) * 196
     const palette = palettes[w.tone] || palettes.base

@@ -151,3 +151,5 @@
   .rule-value { font-size: 19rpx; }
   .refresh-button { padding: 0 14rpx; font-size: 21rpx; }
 }
+
+@import "../../styles/footer-layout.wxss";

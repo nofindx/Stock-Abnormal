@@ -1,0 +1,3 @@
+.page-footer-layout { display: flex; flex-direction: column; min-height: calc(100vh - var(--page-header-height, 0px)); padding-bottom: calc(120rpx + env(safe-area-inset-bottom)); }
+.page-footer-layout > .business-footer { flex: 0 0 auto; margin-top: auto; margin-bottom: 0; padding-top: 12rpx; }
+.page-footer-layout > .business-footer .business-footer-row { min-height: 64rpx; }

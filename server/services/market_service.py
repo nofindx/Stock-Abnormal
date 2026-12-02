@@ -31,7 +31,7 @@ from server.core.abnormal_rules import (
     confirmed_same_direction_event_ledger,
 )
 from server.data.stock_state import build_stock_state
-from server.data.trading_state import resolve_trading_state
+from server.data.trading_state import resolve_trading_state, suspension_display_info
 from server.domain.contracts import TradeState
 from server.rules.listing import listing_applicability
 from server.resets.decisions import (
@@ -2580,7 +2580,14 @@ class MarketService:
         same_available = not metrics.get("unresolved_same_direction_events") and rule_facts_quality.get("status") not in {"partial", "unavailable", "not_configured", "pending_verification"}
         warnings[1].update({"availability": "available" if same_available else "unavailable", "exact_count": same_count if same_available else None})
         if not same_available:
-            warnings[1].update({"up": None, "down": None, "className": "unknown", "reasons": ["ANNOUNCEMENT_COVERAGE_OR_DIRECTION_UNAVAILABLE"]})
+            reasons = []
+            if rule_facts_quality.get("status") in {"partial", "unavailable", "not_configured"}:
+                reasons.append("ANNOUNCEMENT_COVERAGE_UNAVAILABLE")
+            if metrics.get("unresolved_same_direction_events"):
+                reasons.append("ANNOUNCEMENT_DIRECTION_UNAVAILABLE")
+            if rule_facts_quality.get("status") == "pending_verification":
+                reasons.append("ANNOUNCEMENT_BODY_UNVERIFIED")
+            warnings[1].update({"up": None, "down": None, "className": "unknown", "reasons": reasons})
         if applicability.get("applicable") is not True:
             for warning in warnings:
                 warning.update({"applicability": applicability,
@@ -2617,6 +2624,7 @@ class MarketService:
             facts_data_state=facts_status, trading_state=trading[0], trading_reason=trading[1],
         )
         stock_state["tradingEvidence"] = trading[2]
+        stock_state["suspension"] = suspension_display_info(trading[0], trading[2], projection_facts)
         return {
             **stock,
             "ruleApplicability": applicability,
@@ -3393,6 +3401,7 @@ class MarketService:
                                   data_error=reason, market_data_state="unavailable", facts_data_state="unknown",
                                   trading_state=trading[0], trading_reason=trading[1])
         state["tradingEvidence"] = trading[2]
+        state["suspension"] = suspension_display_info(trading[0], trading[2], effective)
         return {**stock, "monitoring": next(iter(effective), None), "monitoringRecords": records,
                 "stockState": state, "currentPrice": f"{float(calc['latest_close']):.2f}" if calc.get("latest_close") else "--",
                 "change": "--", "tradeDate": self._date_key(calc.get("as_of_trade_date")), "warnings": warnings,

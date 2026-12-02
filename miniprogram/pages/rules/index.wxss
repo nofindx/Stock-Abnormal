@@ -1,5 +1,5 @@
 .rules-page {
-  min-height: 100vh;
+  min-height: 0;
   padding: 24rpx 28rpx 120rpx;
   background: #F2F2F7;
   color: #1C1C1E;
@@ -37,3 +37,5 @@
 }
 
 .rules-page { padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+
+@import "../../styles/footer-layout.wxss";

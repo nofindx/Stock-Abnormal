@@ -4,6 +4,18 @@ from server.data.stock_state import build_stock_state
 
 
 class StockStateTests(unittest.TestCase):
+    def test_ordinary_count_reset_facts_do_not_grant_monitoring(self):
+        facts = [{"riskTone": "ordinary-abnormality", "startDate": "20261118", "endDate": "20261118"},
+                 {"riskTone": "ordinary-abnormality", "startDate": "20261127", "endDate": "20261127"}]
+        state = build_stock_state({}, facts)
+        self.assertEqual(state["regulatoryState"], "none")
+        self.assertEqual(state["status"], "safe")
+        self.assertEqual(state["facts"], facts, 'count/reset evidence is retained')
+
+    def test_inactive_or_pending_monitor_does_not_grant_current_regulation(self):
+        for fact in ({"riskTone": "ordinary", "active": False}, {"riskTone": "severe-10d", "confirmedPendingStart": True}):
+            self.assertEqual(build_stock_state({}, [fact])["regulatoryState"], "none")
+
     def test_unavailable_data_never_becomes_safe(self):
         state = build_stock_state(
             {}, data_available=False, market_data_state="unavailable", data_error="公告覆盖不完整"

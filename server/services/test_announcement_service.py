@@ -44,6 +44,80 @@ class PdfBodyExtractionTests(unittest.TestCase):
         self.assertFalse(result["coverage"]["complete"])
         self.assertIn("total_mismatch", result["error"])
 
+    def test_overlapping_time_sort_pages_reconcile_all_distinct_notices(self):
+        service = AnnouncementService()
+        service.keywords = ("股票交易异常波动",)
+        calls = []
+
+        def request(payload):
+            calls.append(dict(payload))
+            # Both pages contain three rows and total six, but one row repeats
+            # across the unstable time-sort boundary. The opposite pass finds
+            # the actual missing row; summing page sizes would conceal it.
+            ids = ({1: [1, 2, 3], 2: [3, 4, 5]} if payload["sortType"] == "desc"
+                   else {1: [6, 5, 4], 2: [4, 3, 2]})[payload["pageNum"]]
+            return {"announcements": [{"announcementId": str(i), "secCode": "002724",
+                "announcementTitle": "股票交易异常波动公告", "adjunctUrl": f"{i}.pdf"} for i in ids],
+                "hasMore": payload["pageNum"] == 1, "totalAnnouncement": 6}
+
+        service._request = request
+        result = service.query_market("20261202", "20261202")
+        self.assertTrue(result["coverage"]["complete"])
+        self.assertEqual(len(result["items"]), 6)
+        self.assertEqual(len(result["coverage"]["paginationRecovered"]), 3)
+        self.assertEqual(result["coverage"]["paginationRecovered"][0]["distinct"], 6)
+        self.assertEqual(len(calls), 12)
+
+    def test_unrecovered_overlap_never_becomes_complete(self):
+        service = AnnouncementService()
+        service.keywords = ("股票交易异常波动",)
+        calls = []
+
+        def request(payload):
+            calls.append(payload)
+            return {"announcements": [{"announcementId": "1", "secCode": "002724",
+                "announcementTitle": "股票交易异常波动公告", "adjunctUrl": "1.pdf"}],
+                "hasMore": False, "totalAnnouncement": 2}
+
+        service._request = request
+        result = service.query_market("20261202", "20261202")
+        self.assertFalse(result["coverage"]["complete"])
+        self.assertIn("total_mismatch", result["error"])
+        self.assertEqual(len(calls), 9, "two bounded recovery passes per failing day, no endless loop")
+
+    def test_recovery_obeys_request_budget_and_growing_totals(self):
+        service = AnnouncementService()
+        service.keywords = ("股票交易异常波动",)
+        service.market_request_budget = 2
+        calls = []
+
+        def request(payload):
+            calls.append(payload)
+            return {"announcements": [{"announcementId": str(len(calls)), "secCode": "002724",
+                "announcementTitle": "股票交易异常波动公告", "adjunctUrl": f"{len(calls)}.pdf"}],
+                "hasMore": False, "totalAnnouncement": len(calls) + 1}
+
+        service._request = request
+        result = service.query_market("20261202", "20261202")
+        self.assertFalse(result["coverage"]["complete"])
+        self.assertEqual(len(calls), 2)
+        self.assertIn("request_budget_exhausted", result["error"])
+
+    def test_later_lower_total_does_not_hide_missing_announcements(self):
+        service = AnnouncementService()
+        service.keywords = ("股票交易异常波动",)
+
+        def request(payload):
+            first = payload["sortType"] == "desc" and payload["pageNum"] == 1
+            return {"announcements": [{"announcementId": str(payload["pageNum"]), "secCode": "002724",
+                "announcementTitle": "股票交易异常波动公告", "adjunctUrl": f"{payload['pageNum']}.pdf"}],
+                "hasMore": first, "totalAnnouncement": 3 if first else 2}
+
+        service._request = request
+        result = service.query_market("20261202", "20261202")
+        self.assertFalse(result["coverage"]["complete"])
+        self.assertIn("total_mismatch", result["error"])
+
     def test_multi_day_total_mismatch_is_retried_as_date_partitions(self):
         service = AnnouncementService()
         service.keywords = ("股票交易异常波动",)

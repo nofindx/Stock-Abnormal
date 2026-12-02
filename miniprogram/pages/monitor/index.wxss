@@ -126,3 +126,5 @@
 .monitor-page .badge-severe-30d { padding: 2rpx 10rpx !important; border: 2rpx solid #D93025 !important; border-radius: 8rpx; background: #FFF5F5 !important; color: #D93025 !important; line-height: 30rpx; }
 .monitor-page .badge-delisting-warning { padding: 2rpx 10rpx !important; border: 2rpx solid #D93025 !important; border-radius: 8rpx; background: #FFF5F5 !important; color: #D93025 !important; line-height: 30rpx; }
 .monitor-page .days-number { color: #D93025 !important; }
+
+@import "../../styles/footer-layout.wxss";

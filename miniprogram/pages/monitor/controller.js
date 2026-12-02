@@ -6,7 +6,7 @@ const { openStockDetail } = require('../../utils/stock-navigation')
 function createMonitorPage() {
   const { getMonitor } = require('../../utils/api')
   return {
-  data: { showBusinessEntries: false, type: 'risk', items: [], rawItems: [], visibleCount: 0, updatedAt: '', loading: false, refreshing: false, error: '', skeletonRows: [0, 1, 2, 3], types: [{ key: 'risk', label: '风险提示' }, { key: 'severe', label: '严重异动' }, { key: 'delisting', label: '退市整理' }] },
+  data: { showBusinessEntries: false, type: 'severe', items: [], rawItems: [], visibleCount: 0, updatedAt: '', loading: false, refreshing: false, error: '', skeletonRows: [0, 1, 2, 3], types: [{ key: 'severe', label: '严重异动' }, { key: 'risk', label: '风险提示' }, { key: 'delisting', label: '退市整理' }] },
   onLoad() { this._monitorDisposed = false; this._monitorBusinessDate = businessDateKey(); return this.loadData() },
   onShow() {
     this._monitorHidden = false

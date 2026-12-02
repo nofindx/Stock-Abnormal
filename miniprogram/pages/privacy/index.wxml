@@ -1,5 +1,5 @@
-<view class="legal-page">
-  <view class="legal-updated">更新日期：2026-11-30</view>
+<view class="legal-page page-footer-layout" style="{{pageLayoutStyle}}">
+  <view class="legal-updated">更新日期：2026-12-01</view>
   <view wx:if="{{documentMode !== 'privacy'}}" class="legal-section">
     <view class="legal-heading">服务说明</view>
     <view class="legal-copy">本程序提供本机自选、股票搜索、单股计算、重点监控、异动预测及主动分享、保存结果图片功能，帮助你按照交易所公开规则和公开数据查看股票异动情况。本工具不要求登录，不提供账户、站内社交或支付功能。</view>
@@ -8,10 +8,6 @@
     <view class="legal-heading">信息处理</view>
     <view class="legal-copy">自选名单和排序仅保存在本机，模拟输入信息不上传。只有主动点击“保存图片”时，才申请相册写入授权并保存当前页面的股票状态；不读取或上传相册内容、图片或模拟输入。</view>
     <view class="legal-copy">本工具不主动采集姓名、手机号、身份证号、位置、通讯录、相册内容、麦克风或其他与功能无关的个人信息，也不建立用户画像。</view>
-  </view>
-  <view wx:if="{{documentMode !== 'privacy'}}" class="legal-section">
-    <view class="legal-heading">官方广告与功能解锁</view>
-    <view class="legal-copy">当前未启用广告。后续如启用，可能展示微信官方广告；激励视频可用于解锁10日计算或次日预测，是否观看由你决定。</view>
   </view>
   <view wx:if="{{documentMode !== 'privacy'}}" class="legal-section">
     <view class="legal-heading">使用规则</view>
@@ -29,6 +25,10 @@
   <view wx:if="{{documentMode !== 'user'}}" class="legal-section">
     <view class="legal-heading">隐私指引更新与授权</view>
     <view class="legal-copy">信息处理方式或授权范围变化时，会更新本隐私指引并标注日期。涉及新增个人信息处理的授权，将按平台要求另行征得你的同意；继续浏览不等于同意新增授权。</view>
+  </view>
+  <view wx:if="{{documentMode !== 'privacy'}}" class="legal-section">
+    <view class="legal-heading">广告说明</view>
+    <view class="legal-copy">本小程序涉及服务器租用，会持续产生费用。广告功能为预留功能，用于展示微信官方广告；部分功能也会通过激励视频来解锁，是否观看由用户决定；整体小程序会尽量考虑用户体验。</view>
   </view>
   <view wx:if="{{documentMode !== 'privacy'}}" class="legal-section">
     <view class="legal-heading">协议变更与生效</view>

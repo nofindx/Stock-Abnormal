@@ -31,12 +31,6 @@
         "selectedIconPath": "assets/home-active.png"
       },
       {
-        "pagePath": "pages/rules/index",
-        "text": "规则说明",
-        "iconPath": "assets/rules.png",
-        "selectedIconPath": "assets/rules-active.png"
-      },
-      {
         "pagePath": "pages/my/index",
         "text": "我的",
         "iconPath": "assets/my.png",

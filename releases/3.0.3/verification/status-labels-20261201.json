@@ -1,0 +1,36 @@
+{
+  "release": {
+    "releaseId": "20261201.2",
+    "miniProgramVersion": "3.0.3",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "documentRevision": "20261201.13",
+  "passed": true,
+  "executedAtUtc": "2026-12-01T08:56:09.815295+00:00",
+  "scope": "Center paused quote placeholders; rename only main capsules to 新股/未知; no calculation/backend changes",
+  "tests": [
+    {
+      "file": "miniprogram/utils/stock-status.test.js",
+      "exitCode": 0,
+      "output": "stock display policy tests passed: ordinary-only safe, severe risk/trigger, facts, suspension/delisting priority, unknown/IPO, quote masking and retained metrics\n"
+    },
+    {
+      "file": "miniprogram/pages/stock/watchlist.test.js",
+      "exitCode": 0,
+      "output": "local watchlist tests passed: cap, menu ordering/removal/detail sync, storage failure, first/manual/boundary/after-close refresh and late quotes\n"
+    },
+    {
+      "file": "miniprogram/pages/stock/share.test.js",
+      "exitCode": 0,
+      "output": "stock share tests passed: current stock cover and empty default simulation, native paths, privacy, warm/cold initialization, races, direct saving, permission refusal, cancel, configuration failures and retry\n"
+    },
+    {
+      "file": "miniprogram/utils/stock-save.test.js",
+      "exitCode": 0,
+      "output": "current stock save tests passed: 2/10-day user inputs, live layout, section spacing, exclusion, signatures, stale/export failure cleanup\n"
+    }
+  ],
+  "productionWrites": false,
+  "uploaded": false,
+  "deployed": false
+}

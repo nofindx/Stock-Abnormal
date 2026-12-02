@@ -1,4 +1,4 @@
-// Save the three rendered result sections using their actual layout and computed styles.
+// Save the rendered result sections plus the actual footer brand with outer padding.
 // Unlike the compact friend cover, this includes current simulation inputs and all visible days.
 const { captureStockShare } = require('./stock-share')
 const STYLE_FIELDS = [
@@ -8,7 +8,7 @@ const STYLE_FIELDS = [
   ...['top', 'right', 'bottom', 'left'].flatMap(side => [`border-${side}-width`, `border-${side}-color`]),
   'border-top-left-radius'
 ]
-const SECTIONS = ['status', 'warnings', 'simulation']
+const SECTIONS = ['status', 'warnings', 'simulation', 'brand']
 const number = value => Number.parseFloat(value) || 0
 const shown = node => node && node.width > 0 && node.height > 0 && node.visibility !== 'hidden'
 
@@ -50,7 +50,8 @@ function readStockSaveLayout(page, platform) {
           let height = padding
           const offsets = new Map()
           groups.forEach((g, i) => {
-            if (i) height += number(g['margin-top'])
+            if (i) height += g.dataset.exportSection === 'brand'
+              ? padding : number(g['margin-top'])
             offsets.set(g.dataset.exportSection, { x: -surface.left, y: height - g.top })
             height += g.height
           })

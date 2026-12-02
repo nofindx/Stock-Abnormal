@@ -1,0 +1,1 @@
+<scroll-view class="inline-scroll" scroll-y="{{true}}" show-scrollbar="{{false}}" enhanced="{{true}}" bounces="{{false}}"><include src="../../pages/rules/index.wxml" /></scroll-view>

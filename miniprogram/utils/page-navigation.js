@@ -1,5 +1,5 @@
 const HOME_PAGE = 'pages/stock/index'
-const MAIN_PAGES = [HOME_PAGE, 'pages/rules/index', 'pages/my/index']
+const MAIN_PAGES = [HOME_PAGE, 'pages/my/index']
 const BUSINESS_PAGES = ['pages/monitor/index', 'pages/prediction/index']
 const secondary = require('./secondary-host')
 

@@ -1,16 +1,19 @@
-<page-container show="{{secondaryOpen}}" duration="{{0}}" overlay="{{false}}" position="right" round="{{false}}" z-index="2000" custom-style="width:100%;height:100vh;display:flex;flex-direction:column;background:#F2F3F5;" bindafterleave="onSecondaryContainerLeave">
-  <page-header id="secondary-header" title="{{secondaryTitle}}" back="{{true}}" bindback="closeSecondary" />
+<!-- Container handles system Back; the same 300ms shell animation handles every
+     logical level, including nested list -> detail and detail -> agreement. -->
+<page-container show="{{secondaryOpen}}" duration="{{0}}" overlay="{{false}}" position="right" round="{{false}}" z-index="2000" custom-style="width:100%;height:100vh;display:flex;flex-direction:column;background:transparent;" bindafterleave="onSecondaryContainerLeave">
   <view class="secondary-stage">
     <block wx:for="{{secondaryViews}}" wx:key="id">
       <!-- Hide a native view, not a custom-component host: hidden on the latter
            does not reliably hide its isolated render tree in WebView. -->
-      <view class="secondary-screen {{item.id === secondaryTopId ? 'secondary-screen-active' : 'secondary-screen-hidden'}}" aria-hidden="{{item.id !== secondaryTopId}}">
+      <view id="screen-{{item.id}}" class="secondary-screen {{item.id === secondaryTopId ? 'secondary-screen-active' : item.id === secondaryOutgoingId ? 'secondary-screen-outgoing' : 'secondary-screen-hidden'}} {{secondaryMotion === 'push' && item.id === secondaryTopId ? 'secondary-screen-enter' : secondaryMotion === 'pop' && item.id === secondaryOutgoingId ? 'secondary-screen-leave' : ''}}" aria-hidden="{{item.id !== secondaryTopId}}" data-entry="{{item.id}}" data-motion="{{secondaryMotionId}}" bindanimationend="onSecondaryMotionEnd">
+        <page-header id="secondary-header-{{item.id}}" title="{{item.title}}" back="{{true}}" bindback="closeSecondary" />
         <inline-stock id="{{item.id}}" wx:if="{{item.kind === 'stock'}}" entry-id="{{item.id}}" entry-options="{{item.options}}" active="{{item.id === secondaryTopId}}" />
         <inline-monitor id="{{item.id}}" wx:elif="{{item.kind === 'monitor'}}" entry-id="{{item.id}}" entry-options="{{item.options}}" active="{{item.id === secondaryTopId}}" />
         <inline-prediction id="{{item.id}}" wx:elif="{{item.kind === 'prediction'}}" entry-id="{{item.id}}" entry-options="{{item.options}}" active="{{item.id === secondaryTopId}}" />
+        <inline-rules id="{{item.id}}" wx:elif="{{item.kind === 'rules'}}" entry-id="{{item.id}}" entry-options="{{item.options}}" active="{{item.id === secondaryTopId}}" />
         <inline-privacy id="{{item.id}}" wx:else entry-id="{{item.id}}" entry-options="{{item.options}}" active="{{item.id === secondaryTopId}}" />
       </view>
     </block>
   </view>
-  <main-navigation id="secondary-navigation" selected="{{secondaryMenuIndex}}" />
+  <view wx:if="{{secondaryBusy}}" class="secondary-motion-guard" catchtap="blockSecondaryTouch" catchtouchmove="blockSecondaryTouch" aria-hidden="{{true}}" />
 </page-container>
