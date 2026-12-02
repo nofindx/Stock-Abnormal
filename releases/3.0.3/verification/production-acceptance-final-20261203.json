@@ -1,0 +1,204 @@
+{
+  "observedAtUtc": "2026-12-02T23:36:15.818184+00:00",
+  "clientDate": "2026-12-03",
+  "release": {
+    "releaseId": "20261203.2",
+    "miniProgramVersion": "3.0.3",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "runtimeSourceCommit": "fa3c2be342e893f9cfd3e5055bd2a3df3522b149",
+  "passed": true,
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "release": {
+        "releaseId": "20261203.2",
+        "miniProgramVersion": "3.0.3",
+        "quoteRefreshPolicy": "latest-available-all-hours"
+      },
+      "mysql": true,
+      "redis": true,
+      "sourcePolicy": "pass",
+      "watchlistBatch": true
+    },
+    {
+      "name": "ad-defaults",
+      "passed": true,
+      "enabled": false,
+      "gates": "free"
+    },
+    {
+      "name": "eight-stock-S1",
+      "passed": true,
+      "count": 8,
+      "milliseconds": 729.3,
+      "itemBytes": 77469,
+      "listScoped": true
+    },
+    {
+      "name": "eight-stock-S2",
+      "passed": true,
+      "milliseconds": 1016.0,
+      "totalMilliseconds": 1745.3,
+      "polls": 0,
+      "resultState": "fresh",
+      "fallbacks": [],
+      "prices": [
+        {
+          "code": "002148.SZ",
+          "date": "20261202",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "002242.SZ",
+          "date": "20261202",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "002685.SZ",
+          "date": "20261202",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "002771.SZ",
+          "date": "20261202",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "301391.SZ",
+          "date": "20261202",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "600410.SH",
+          "date": "20261202",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "603030.SH",
+          "date": "20261202",
+          "quoteAvailable": true,
+          "suspended": true
+        },
+        {
+          "code": "605255.SH",
+          "date": "20261202",
+          "quoteAvailable": true,
+          "suspended": false
+        }
+      ]
+    },
+    {
+      "name": "batch-token-cannot-refresh-single-stock",
+      "passed": true,
+      "httpStatus": 403
+    },
+    {
+      "name": "stock-000158.SZ",
+      "passed": true,
+      "s1Milliseconds": 378.1,
+      "sameDirection": {
+        "up": "3",
+        "down": "0",
+        "exactCount": 3,
+        "availability": "available"
+      },
+      "regulations": 0,
+      "suspension": null
+    },
+    {
+      "name": "stock-600825.SH",
+      "passed": true,
+      "s1Milliseconds": 406.8,
+      "sameDirection": {
+        "up": "0",
+        "down": "0",
+        "exactCount": 0,
+        "availability": "available"
+      },
+      "regulations": 0,
+      "suspension": null
+    },
+    {
+      "name": "stock-603030.SH",
+      "passed": true,
+      "s1Milliseconds": 410.5,
+      "sameDirection": {
+        "up": "2",
+        "down": "0",
+        "exactCount": 2,
+        "availability": "available"
+      },
+      "regulations": 0,
+      "suspension": {
+        "startDate": "20261201",
+        "timing": "",
+        "reason": "公司将就股票交易波动情况进行停牌核查",
+        "source": "issuer-disclosure",
+        "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225698171.PDF"
+      }
+    },
+    {
+      "name": "monitor",
+      "passed": true,
+      "count": 33,
+      "internalFactsTrimmed": true,
+      "ordinaryAlias": true
+    },
+    {
+      "name": "official-suspension-quanzhu",
+      "passed": true,
+      "suspension": {
+        "startDate": "20261201",
+        "timing": "",
+        "reason": "公司将就股票交易波动情况进行停牌核查",
+        "source": "issuer-disclosure",
+        "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225698171.PDF"
+      },
+      "source": "official issuer PDF, production S1 checked"
+    },
+    {
+      "name": "legacy-api-contract",
+      "passed": true,
+      "output": "API contract checks passed"
+    },
+    {
+      "name": "health-alerts",
+      "passed": true,
+      "alertCount": 0
+    }
+  ],
+  "environment": "Production public HTTPS, not real-device timing",
+  "databaseWrites": "Short-lived authorized views/jobs only; no base data/schema edits",
+  "officialSuspensionEnrichmentVerified": true,
+  "backfillJob": {
+    "attempts": 1,
+    "coverage_complete": true,
+    "finished_at": 1796254523.7044315,
+    "job_id": "b1b48f4dac5a4af5802a786fa35b8b03",
+    "monitor_count": 81,
+    "phase": "finished",
+    "requested_at": 1796254006.6620166,
+    "snapshot_id": "20261203072646794081",
+    "snapshot_updated_at": "2026-12-03 07:33",
+    "started_at": 1796254006.7181897,
+    "status": "succeeded",
+    "unread_body_count": 0,
+    "updated_at": 1796254523.7044346
+  },
+  "suspensionNoticeCoverage": {
+    "status": "partial",
+    "searched": 8,
+    "bodiesRead": 4,
+    "suspendedSecurities": 8,
+    "unverifiedSecurities": 4
+  },
+  "remainingSourceLimitation": "4 of8 currently suspended securities have no confirmed official cause in the bounded collector; show unavailable rather than infer. No impact on confirmed Quanzhu or rule counts."
+}

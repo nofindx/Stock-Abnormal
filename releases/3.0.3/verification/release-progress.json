@@ -5,7 +5,7 @@
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
   "documentRevision": "20261203.3",
-  "stage": "Initial release accepted except official suspension enrichment; corrected ongoing-state/latest-issuer query code verified locally, final20261203.2 delivery in progress",
+  "stage": "3.0.3/20261203.2 uploaded and deployed; production batch/announcement/official Quanzhu evidence accepted. Await user phone and platform review",
   "branch": "codex/iteration-3.0.3",
   "baseCommit": "01cd0b6e511954f53dcd40ec9a4d7e408bf45fcb",
   "implemented": [
@@ -44,14 +44,14 @@
   "backendDeployed": true,
   "productionBaseline": {
     "version": "3.0.3",
-    "releaseId": "20261203.1",
-    "source": "838684ec1ad050ae83789ac89ccc4fc76caca874",
-    "container": "not re-read from console; health release confirmed",
-    "evidence": "production-acceptance-20261203.json"
+    "releaseId": "20261203.2",
+    "source": "fa3c2be342e893f9cfd3e5055bd2a3df3522b149",
+    "container": "not re-read from console; three stable health observations",
+    "evidence": "production-acceptance-final-20261203.json"
   },
   "pending": [
-    "Deploy final20261203.2 source and verify corrected official suspension enrichment",
-    "User real-device acceptance and platform review/public release"
+    "User sets latest3.0.3 as trial and performs real-device acceptance",
+    "User submits platform review/public release after acceptance"
   ],
   "ads": {
     "realAdsEnabled": false,
@@ -109,7 +109,12 @@
     "suspension-hotfix-live-20261203.json",
     "initial-suspension-gap-20261203.json",
     "initial-backfill-20261203.json",
-    "upload-confirmation-final-20261203.json"
+    "upload-confirmation-final-20261203.json",
+    "delivery-alignment-final-20261203.json",
+    "backfill-final-20261203.json",
+    "production-acceptance-final-20261203.json",
+    "deployment-observations-final-20261203.json",
+    "health-alerts-final-20261203.json"
   ],
   "validation": {
     "local-validation-20261201.json": true,
@@ -142,12 +147,17 @@
     "watch-card-layout-native-20261203.json": true,
     "watch-card-overlap-native-20261203.json": true,
     "delivery-tests-20261203.json": true,
-    "production-acceptance-20261203.json": true
+    "production-acceptance-20261203.json": true,
+    "delivery-alignment-final-20261203.json": true,
+    "backfill-final-20261203.json": true,
+    "production-acceptance-final-20261203.json": true,
+    "deployment-observations-final-20261203.json": true,
+    "health-alerts-final-20261203.json": true
   },
   "localAcceptancePassed": true,
   "realDeviceAcceptancePassed": false,
-  "updatedAtUtc": "2026-12-02T23:21:47.985346+00:00",
-  "suspensionReasonCoverage": "Local background official-notice collector for confirmed current suspensions; bounded12securities/24bodies, isolated source failures, episode guards, two display lines. Official Quanzhu verified locally. NOT deployed to347.",
+  "updatedAtUtc": "2026-12-02T23:37:04.371953+00:00",
+  "suspensionReasonCoverage": "production-acceptance-final-20261203.json; confirmed Quanzhu restored, 4/8 others unverified and explicit",
   "cancelledFeatures": [
     "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
   ],
@@ -169,8 +179,8 @@
     "failed": 0
   },
   "productionDeployed": true,
-  "productionAnnouncementRepublished": false,
-  "committedSource": "838684ec1ad050ae83789ac89ccc4fc76caca874",
+  "productionAnnouncementRepublished": true,
+  "committedSource": "fa3c2be342e893f9cfd3e5055bd2a3df3522b149",
   "maintenanceSourceCommit": "2e6e960b244b5296aafba5ce740d0765c1f5efe8",
   "maintenanceProductionEnabled": true,
   "operatorReportedConfiguredContainer": "flask-9a5y-347",
@@ -200,26 +210,29 @@
     "localTestsPassed": true,
     "nativeFixturesPassed": true,
     "frontendTests": 29,
-    "backendTests": 541,
-    "evidence": "local-watch-card-20261203.json",
+    "backendTests": 543,
+    "evidence": "delivery-tests-final-20261203.json",
     "syntaxFiles": 51,
     "realDeviceAcceptancePassed": false
   },
-  "backendCandidateDeployed": false,
+  "backendCandidateDeployed": true,
   "frontendUploadEvidence": "upload-confirmation-final-20261203.json",
   "productionBackfillCurrent": {
     "attempts": 1,
     "coverage_complete": true,
-    "finished_at": 1796253382.6111057,
-    "job_id": "1a455968d8b1461a90fc018aa68b767d",
+    "finished_at": 1796254523.7044315,
+    "job_id": "b1b48f4dac5a4af5802a786fa35b8b03",
     "monitor_count": 81,
     "phase": "finished",
-    "requested_at": 1796252867.2107759,
-    "snapshot_id": "20261203070747716099",
-    "snapshot_updated_at": "2026-12-03 07:14",
-    "started_at": 1796252867.5107803,
+    "requested_at": 1796254006.6620166,
+    "snapshot_id": "20261203072646794081",
+    "snapshot_updated_at": "2026-12-03 07:33",
+    "started_at": 1796254006.7181897,
     "status": "succeeded",
     "unread_body_count": 0,
-    "updated_at": 1796253382.6111095
-  }
+    "updated_at": 1796254523.7044346
+  },
+  "dataCoverageNotes": [
+    "Bounded official suspension-cause enrichment confirmed4/8; four remain unverified and retain explicit unavailable cause text. Rule-count/ordinary-coverage complete."
+  ]
 }
