@@ -4,8 +4,8 @@
     "miniProgramVersion": "3.0.3",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261202.2",
-  "stage": "Backend344 recovered and verified; maintenance extension awaiting next deployment/token activation; frontend not uploaded",
+  "documentRevision": "20261202.3",
+  "stage": "347 production backfill succeeded; coverage/body/outbox and five-stock counts plus S1/S2 verified. Frontend not uploaded",
   "branch": "codex/iteration-3.0.3",
   "baseCommit": "51fc8491e1de274b1b3001a057a1ad975ad7abda",
   "implemented": [
@@ -45,11 +45,11 @@
   "productionBaseline": {
     "version": "3.0.3",
     "releaseId": "20261201.2",
-    "container": "flask-9a5y-344",
-    "source": "7a8cad4561f0ab3e4fe3458306ceaa2090d3e60f"
+    "container": "flask-9a5y-347",
+    "source": "2e6e960b244b5296aafba5ce740d0765c1f5efe8",
+    "containerEvidence": "User report; public health confirms release and configured operations"
   },
   "pending": [
-    "One-time OPS_MAINTENANCE_TOKEN activation and maintenance endpoint production execution",
     "User feedback and real-device acceptance for3.0.3",
     "Frontend upload only when user requests"
   ],
@@ -80,7 +80,10 @@
     "announcement-pagination-full-live-20261202.json",
     "same-direction-root-cause-20261202.json",
     "production-backfill-20261202.json",
-    "maintenance-local-20261202.json"
+    "maintenance-local-20261202.json",
+    "maintenance-activation-check-20261202.json",
+    "maintenance-submit-347-20261202.json",
+    "maintenance-production-347-20261202.json"
   ],
   "validation": {
     "local-validation-20261201.json": true,
@@ -97,11 +100,12 @@
     "announcement-pagination-live-20261202.json": true,
     "announcement-pagination-full-live-20261202.json": true,
     "production-backfill-20261202.json": true,
-    "maintenance-local-20261202.json": true
+    "maintenance-local-20261202.json": true,
+    "maintenance-production-347-20261202.json": true
   },
   "localAcceptancePassed": true,
   "realDeviceAcceptancePassed": false,
-  "updatedAtUtc": "2026-12-02T01:45:36.930837+00:00",
+  "updatedAtUtc": "2026-12-02T02:12:30.153495+00:00",
   "suspensionReasonCoverage": "suspend_d supplies dates/timing only; same-episode issuer facts may supply reason and explicit expected resume/date duration; absent evidence stays unspecified, no page PDF scraping.",
   "cancelledFeatures": [
     "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
@@ -112,11 +116,11 @@
     "sourceReadVerifiedLocally": true,
     "fullProductionWindowCoverage": true,
     "productionPublicationPerformed": true,
-    "snapshotUpdatedAt": "2026-12-02 08:36",
+    "snapshotUpdatedAt": "2026-12-02 10:06",
     "sampleStockCount": 5,
-    "evidence": "production-backfill-20261202.json"
+    "evidence": "maintenance-production-347-20261202.json"
   },
-  "validationScope": "Local code tests + WeChat simulator fixtures + live official query recovery. Production deployment/publication and real-device acceptance not performed.",
+  "validationScope": "Local code tests + WeChat simulator fixtures + live official query recovery +347 production maintenance task, five-stock counts and S1/S2. Frontend not uploaded; real-device acceptance not performed.",
   "backendTests": {
     "count": 529,
     "passed": 528,
@@ -124,7 +128,23 @@
   },
   "productionDeployed": true,
   "productionAnnouncementRepublished": true,
-  "committedSource": "7a8cad4561f0ab3e4fe3458306ceaa2090d3e60f",
-  "maintenanceSourceCommit": "d8e21e2b1b1b164adbe1875048f1afd2876e5162",
-  "maintenanceProductionEnabled": false
+  "committedSource": "2e6e960b244b5296aafba5ce740d0765c1f5efe8",
+  "maintenanceSourceCommit": "2e6e960b244b5296aafba5ce740d0765c1f5efe8",
+  "maintenanceProductionEnabled": true,
+  "operatorReportedConfiguredContainer": "flask-9a5y-347",
+  "maintenanceActivationObservation": {
+    "configuredObserved": true,
+    "unauthorizedHttpStatus": 401,
+    "authorizedHttpStatus": 202,
+    "taskCreated": true,
+    "jobId": "8c1b2338d492419a9e0436ce8083925b",
+    "duplicateMerged": true,
+    "evidence": "maintenance-submit-347-20261202.json",
+    "status": "succeeded",
+    "coverageComplete": true,
+    "unreadBodyCount": 0,
+    "publishedSnapshotId": "20261202100009738543",
+    "derivedPublicationDelivered": true,
+    "verificationEvidence": "maintenance-production-347-20261202.json"
+  }
 }

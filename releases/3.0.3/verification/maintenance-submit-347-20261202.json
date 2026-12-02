@@ -1,0 +1,12 @@
+{
+  "executedAtUtc": "2026-12-02T02:00:48.020764+00:00",
+  "operatorReportedContainer": "flask-9a5y-347",
+  "healthConfigured": true,
+  "unauthorizedHttpStatus": 401,
+  "authorizedRetryStatus": 202,
+  "idempotentJobId": "8c1b2338d492419a9e0436ce8083925b",
+  "repeatedRequestMerged": true,
+  "status": "running",
+  "secretRecorded": false,
+  "frontendUploaded": false
+}
