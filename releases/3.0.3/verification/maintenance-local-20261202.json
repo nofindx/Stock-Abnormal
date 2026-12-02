@@ -1,5 +1,5 @@
 {
-  "executedAtUtc": "2026-12-02T01:41:09.531291+00:00",
+  "executedAtUtc": "2026-12-02T01:45:36.930837+00:00",
   "documentRevision": "20261202.2",
   "release": {
     "releaseId": "20261201.2",
@@ -8,10 +8,10 @@
   },
   "backend": {
     "command": "python -m unittest discover -s server -t .",
-    "output": "...............................................s..................................................................................................................../Users/wuhy/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=18035) is multi-threaded, use of fork() may lead to deadlocks in the child.\n  self.pid = os.fork()\n............................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 528 tests in 16.018s\n\nOK (skipped=1)\n",
+    "output": "...............................................s...................................................................................................................../Users/wuhy/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=19358) is multi-threaded, use of fork() may lead to deadlocks in the child.\n  self.pid = os.fork()\n............................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 529 tests in 21.039s\n\nOK (skipped=1)\n",
     "passed": true
   },
-  "maintenanceCases": 9,
+  "maintenanceCases": 10,
   "productionBackfillRecovered": true,
   "maintenanceProductionEndpointTested": false,
   "credentialValueRecorded": false

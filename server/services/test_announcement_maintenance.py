@@ -141,6 +141,20 @@ class AnnouncementMaintenanceTests(unittest.TestCase):
                 self.assertFalse(authorized(value))
         for value in ['short', 'x' * 97, 'bad/request-id', None, 42]:
             with self.assertRaises(ValueError): self.jobs.request(value)
+        with patch.dict(os.environ, {'OPS_MAINTENANCE_TOKEN': SECRET + '\n'}):
+            self.assertTrue(authorized('Bearer ' + SECRET), 'clipboard trailing newline is normalized')
+
+    def test_retained_unread_fact_cannot_be_masked_by_successful_current_body_reads(self):
+        refresh = self.monitor._refresh_owned
+        def with_retained_pending():
+            result = refresh()
+            self.snapshot['unresolvedFacts'] = [{'sourceId': 'old-unread', 'symbol': '600825'}]
+            return result
+        self.monitor._refresh_owned = with_retained_pending
+        self.jobs.request('retained-pending')
+        self.jobs.run_once()
+        self.assertEqual(self.jobs.status()['status'], 'partial')
+        self.assertEqual(self.jobs.status()['unread_body_count'], 1)
 
     def test_coverage_alert_is_not_masked_by_successful_monitor_read(self):
         alerts = collect_alerts({'monitor': {'available': True, 'lastStatus': 'success', 'dataQuality': {

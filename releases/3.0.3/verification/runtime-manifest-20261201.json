@@ -4,7 +4,7 @@
     "miniProgramVersion": "3.0.3",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "executedAtUtc": "2026-12-02T01:41:09.531291+00:00",
+  "executedAtUtc": "2026-12-02T01:45:36.930837+00:00",
   "state": "Backend344 source7a8cad4 deployed; additional maintenance source pending next deployment; frontend not uploaded",
   "sha256": {
     "miniprogram/app.js": "ef2ee56fa162b6937031171513da1d3e770c4e26300d5bb36de4ab2ddd26d6da",
@@ -183,7 +183,7 @@
     "server/rules/test_vnext_replay.py": "aee74c354290ff7445761dfe587f106569582b650e8dc818c2b57e473275645d",
     "server/rules/vnext_replay.py": "f92a11a9210fbd5cdf74d9a38245292232839da82fe4b39bcb5779590c4d2882",
     "server/services/__init__.py": "a4be06a324e21663ccdcd3d622295c9f5a741250671f819a06740b6a2689bb42",
-    "server/services/announcement_maintenance.py": "577861b25e5e97a955838b6b2078b7f28740e91387eb9fbeb1d3491a73e39fc4",
+    "server/services/announcement_maintenance.py": "94a71d52d53154de8c2f178094544f71d4b6d235279701ce66932d16355e46f3",
     "server/services/announcement_service.py": "367bbaaa6db9fb80341cdf6bf4d818eb94744699bd5addcc87ab39f976b5340a",
     "server/services/background_work.py": "40478e709e870192d9111b853fc991488c242af3bc17455deed84afa3b761014",
     "server/services/context_service.py": "99279d24e82dfab354b1d4952a08009ea426ef214d64b56be9c85dbeccf50350",

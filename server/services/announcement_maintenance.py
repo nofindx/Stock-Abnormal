@@ -17,11 +17,11 @@ TOKEN_ENV = "OPS_MAINTENANCE_TOKEN"
 
 
 def maintenance_enabled():
-    return len(os.environ.get(TOKEN_ENV, "").encode()) >= 32
+    return len(os.environ.get(TOKEN_ENV, "").strip().encode()) >= 32
 
 
 def authorized(header):
-    secret = os.environ.get(TOKEN_ENV, "")
+    secret = os.environ.get(TOKEN_ENV, "").strip()
     supplied = str(header or "")
     return maintenance_enabled() and len(supplied) <= 1024 and hmac.compare_digest(
         supplied.encode(), ("Bearer " + secret).encode())
@@ -97,10 +97,12 @@ class AnnouncementMaintenance:
                 snapshot = self.monitor.repository.active_snapshot() or {}
                 quality = snapshot.get("dataQuality") or {}
                 coverage = (quality.get("sourceHealth") or {}).get("issuerCoverage") or {}
+                body_quality = quality.get("issuerBodyVerification") or {}
                 self._save(job, status="rebuilding", phase="updating_derived_datasets",
                            snapshot_id=snapshot["snapshotId"], snapshot_updated_at=snapshot.get("updatedAt", ""),
                            coverage_complete=coverage.get("complete") is True,
-                           unread_body_count=int((quality.get("issuerBodyVerification") or {}).get("bodyUnavailable") or 0),
+                           unread_body_count=max(int(body_quality.get("bodyUnavailable") or 0),
+                                                 len(snapshot.get("unresolvedFacts") or body_quality.get("unreadFacts") or [])),
                            monitor_count=len(snapshot.get("items") or []))
                 self._complete_rebuild(job)
         except (BackgroundBusy, PublicationBusy):

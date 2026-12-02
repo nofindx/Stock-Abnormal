@@ -49,7 +49,7 @@
     "source": "7a8cad4561f0ab3e4fe3458306ceaa2090d3e60f"
   },
   "pending": [
-    "Maintenance extension backend deployment and one-time OPS_MAINTENANCE_TOKEN activation/production verification",
+    "One-time OPS_MAINTENANCE_TOKEN activation and maintenance endpoint production execution",
     "User feedback and real-device acceptance for3.0.3",
     "Frontend upload only when user requests"
   ],
@@ -101,7 +101,7 @@
   },
   "localAcceptancePassed": true,
   "realDeviceAcceptancePassed": false,
-  "updatedAtUtc": "2026-12-02T01:41:09.531291+00:00",
+  "updatedAtUtc": "2026-12-02T01:45:36.930837+00:00",
   "suspensionReasonCoverage": "suspend_d supplies dates/timing only; same-episode issuer facts may supply reason and explicit expected resume/date duration; absent evidence stays unspecified, no page PDF scraping.",
   "cancelledFeatures": [
     "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
@@ -118,11 +118,13 @@
   },
   "validationScope": "Local code tests + WeChat simulator fixtures + live official query recovery. Production deployment/publication and real-device acceptance not performed.",
   "backendTests": {
-    "count": 528,
-    "passed": 527,
+    "count": 529,
+    "passed": 528,
     "skipped": 1
   },
   "productionDeployed": true,
   "productionAnnouncementRepublished": true,
-  "committedSource": "7a8cad4561f0ab3e4fe3458306ceaa2090d3e60f"
+  "committedSource": "7a8cad4561f0ab3e4fe3458306ceaa2090d3e60f",
+  "maintenanceSourceCommit": "d8e21e2b1b1b164adbe1875048f1afd2876e5162",
+  "maintenanceProductionEnabled": false
 }
