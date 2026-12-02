@@ -4,8 +4,8 @@
     "miniProgramVersion": "3.0.3",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261202.1",
-  "stage": "local iteration; not finalized or delivered",
+  "documentRevision": "20261202.2",
+  "stage": "Backend344 recovered and verified; maintenance extension awaiting next deployment/token activation; frontend not uploaded",
   "branch": "codex/iteration-3.0.3",
   "baseCommit": "51fc8491e1de274b1b3001a057a1ad975ad7abda",
   "implemented": [
@@ -38,21 +38,20 @@
     "CNINFO unstable daily pagination repaired with bounded unique-count verified reverse-order recovery",
     "Same-direction unavailable reasons distinguish coverage, unread body and unresolved direction"
   ],
-  "committed": false,
-  "pushed": false,
+  "committed": true,
+  "pushed": true,
   "uploaded": false,
-  "backendDeployed": false,
+  "backendDeployed": true,
   "productionBaseline": {
-    "version": "3.0.2",
-    "releaseId": "20261201.1",
-    "container": "flask-9a5y-343",
-    "source": "44267ba681320ee94c673c0ac4e474aeaf213f06",
-    "frozenTag": "freeze/v3.0.2-20261201"
+    "version": "3.0.3",
+    "releaseId": "20261201.2",
+    "container": "flask-9a5y-344",
+    "source": "7a8cad4561f0ab3e4fe3458306ceaa2090d3e60f"
   },
   "pending": [
+    "Maintenance extension backend deployment and one-time OPS_MAINTENANCE_TOKEN activation/production verification",
     "User feedback and real-device acceptance for3.0.3",
-    "Delivery only after user requests",
-    "After backend delivery, original monitor retry must publish complete issuer coverage before production same-direction recovery is accepted"
+    "Frontend upload only when user requests"
   ],
   "ads": {
     "realAdsEnabled": false,
@@ -79,7 +78,9 @@
     "status-overlap-native-20261202.json",
     "announcement-pagination-live-20261202.json",
     "announcement-pagination-full-live-20261202.json",
-    "same-direction-root-cause-20261202.json"
+    "same-direction-root-cause-20261202.json",
+    "production-backfill-20261202.json",
+    "maintenance-local-20261202.json"
   ],
   "validation": {
     "local-validation-20261201.json": true,
@@ -94,28 +95,34 @@
     "local-validation-20261202.json": true,
     "status-overlap-native-20261202.json": true,
     "announcement-pagination-live-20261202.json": true,
-    "announcement-pagination-full-live-20261202.json": true
+    "announcement-pagination-full-live-20261202.json": true,
+    "production-backfill-20261202.json": true,
+    "maintenance-local-20261202.json": true
   },
   "localAcceptancePassed": true,
   "realDeviceAcceptancePassed": false,
-  "updatedAtUtc": "2026-12-02T00:05:51.734500+00:00",
+  "updatedAtUtc": "2026-12-02T01:41:09.531291+00:00",
   "suspensionReasonCoverage": "suspend_d supplies dates/timing only; same-episode issuer facts may supply reason and explicit expected resume/date duration; absent evidence stays unspecified, no page PDF scraping.",
   "cancelledFeatures": [
     "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
   ],
   "regulationFixEvidence": "huasheng-regulation-20261201.json",
   "productionSameDirectionRecovery": {
-    "deployed": false,
+    "deployed": true,
     "sourceReadVerifiedLocally": true,
     "fullProductionWindowCoverage": true,
-    "productionPublicationPerformed": false
+    "productionPublicationPerformed": true,
+    "snapshotUpdatedAt": "2026-12-02 08:36",
+    "sampleStockCount": 5,
+    "evidence": "production-backfill-20261202.json"
   },
   "validationScope": "Local code tests + WeChat simulator fixtures + live official query recovery. Production deployment/publication and real-device acceptance not performed.",
   "backendTests": {
-    "count": 518,
-    "passed": 517,
+    "count": 528,
+    "passed": 527,
     "skipped": 1
   },
-  "productionDeployed": false,
-  "productionAnnouncementRepublished": false
+  "productionDeployed": true,
+  "productionAnnouncementRepublished": true,
+  "committedSource": "7a8cad4561f0ab3e4fe3458306ceaa2090d3e60f"
 }

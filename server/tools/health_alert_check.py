@@ -38,6 +38,15 @@ def collect_alerts(data: dict) -> list[dict]:
     migration = market.get("predictionMigration") or {}
     if migration.get("compatReadEnabled") and int(migration.get("predictionCacheRows") or 0) > 0:
         alerts.append({"severity": "warning", "key": "prediction_cache_migration", "message": "旧预测表仍有记录，迁移兼容读取尚未关闭"})
+    monitor = data.get("monitor") or {}
+    quality = monitor.get("dataQuality") or {}
+    issuer = (quality.get("sourceHealth") or {}).get("issuerCoverage") or {}
+    if issuer.get("complete") is False:
+        alerts.append({"severity": "critical", "key": "announcement_coverage", "message": "公告采集覆盖不完整，同向计次可能不可判定"})
+    if int((quality.get("issuerBodyVerification") or {}).get("bodyUnavailable") or 0) > 0:
+        alerts.append({"severity": "warning", "key": "announcement_bodies", "message": "部分公告正文尚不可读"})
+    if monitor.get("lastError"):
+        alerts.append({"severity": "warning", "key": "announcement_background", "message": "公告采集或派生更新待重试"})
     for scope in ("today", "next_day"):
         state = (data.get("prediction") or {}).get(scope) or {}
         if state.get("status") in {"failed", "missing", "incomplete", "rule_version_mismatch"} or state.get("stale"):

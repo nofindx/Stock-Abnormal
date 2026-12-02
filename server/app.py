@@ -30,6 +30,7 @@ from .services.tushare_client import TushareUnavailable
 from .services.realtime import RealtimeCoordinator
 from .services.source_policy import load_source_policies, source_policy_gate
 from .services.context_service import ContextService, ContextExpired, IdempotencyConflict
+from .services.announcement_maintenance import AnnouncementMaintenance, authorized, maintenance_enabled
 
 
 SERVICE = MarketService()
@@ -44,6 +45,8 @@ PUBLICATIONS = PublicationStore(SERVICE._calc_repository)
 CONTEXTS = ContextService(_CONTEXT_SECRET, store=PUBLICATIONS) if len(_CONTEXT_SECRET.encode("utf-8")) >= 32 else None
 READS = ReadPublications(SERVICE, PUBLICATIONS)
 READ_JOBS = ReadRefreshJobs(READS, PUBLICATIONS)
+MAINTENANCE = AnnouncementMaintenance(OFFICIAL_MONITOR, PUBLICATIONS)
+OFFICIAL_MONITOR.maintenance_jobs = MAINTENANCE
 RELEASE_INFO = json.loads(Path(__file__).with_name("release_info.json").read_text(encoding="utf-8"))
 
 
@@ -111,6 +114,11 @@ def _health_ui(payload: dict) -> str:
         issues.append(market.get("lastError") or "基础行情任务失败")
     if coverage and coverage.get("complete") is False:
         issues.append("股票基础资料不完整")
+    issuer_coverage = ((monitor.get("dataQuality") or {}).get("sourceHealth") or {}).get("issuerCoverage") or {}
+    if issuer_coverage.get("complete") is False:
+        issues.append("公告采集覆盖不完整，同向计次可能不可判定")
+    if monitor.get("lastError"):
+        issues.append("公告后台任务异常，请检查补采与派生重建")
     for scope, label in (("today", "当日"), ("next_day", "次日")):
         state = prediction.get(scope) or {}
         if state.get("status") in {"failed", "missing", "incomplete", "rule_version_mismatch"} or state.get("stale"):
@@ -189,9 +197,10 @@ class ApiHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Vary", "Accept")
-        if urlparse(self.path).path.startswith("/api/v2/") or urlparse(self.path).path in ("/api/client-config", "/api/launch-ad-config", "/api/predictions/next-status"):
+        if urlparse(self.path).path.startswith(("/api/v2/", "/api/ops/")) or urlparse(self.path).path in ("/api/client-config", "/api/launch-ad-config", "/api/predictions/next-status"):
             self.send_header("Cache-Control", "no-store")
-        self.send_header("Access-Control-Allow-Origin", "*")
+        if not urlparse(self.path).path.startswith("/api/ops/"):
+            self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(body)
 
@@ -279,6 +288,19 @@ class ApiHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         query = parse_qs(parsed.query)
         try:
+            if parsed.path.startswith("/api/ops/"):
+                self._require_maintenance_auth()
+                if parsed.query:
+                    raise ApiError(40001, "运维接口不接受URL参数", 400)
+                prefix = "/api/ops/announcements/jobs/"
+                if not parsed.path.startswith(prefix) or not re.fullmatch(r"[a-f0-9]{32}", parsed.path[len(prefix):]):
+                    raise ApiError(40401, "运维接口不存在", 404)
+                try:
+                    job = MAINTENANCE.status(parsed.path[len(prefix):])
+                except LookupError:
+                    raise ApiError(40401, "任务不存在或已被后续任务替代", 404)
+                self._respond({"code": 0, "data": job, "message": "ok"})
+                return
             if parsed.path == "/api/launch-ad-config":
                 try:
                     data = load_launch_ad_config()
@@ -333,6 +355,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                 health_payload = {"code": 0, "data": {
                     "service": "ok",
                     "release": RELEASE_INFO,
+                    "operations": {"announcementBackfill": {"supported": True, "configured": maintenance_enabled()}},
                     "tushareConfigured": SERVICE.client.available,
                     "marketCalc": {
                         "available": market_calc_available,
@@ -541,10 +564,44 @@ class ApiHandler(BaseHTTPRequestHandler):
             # 不把上游响应、token 或堆栈泄漏给小程序。
             self._respond({"code": 50001, "data": None, "message": "服务暂时不可用，请稍后重试"}, status=500)
 
+    def _require_maintenance_auth(self):
+        if not maintenance_enabled():
+            raise ApiError(50306, "运维补采接口尚未配置", 503)
+        if not authorized(self.headers.get("Authorization")):
+            raise ApiError(40101, "运维鉴权失败", 401)
+
+    def _maintenance_post(self, parsed):
+        try:
+            self._require_maintenance_auth()
+            if parsed.path != "/api/ops/announcements/backfill":
+                raise ApiError(40401, "运维接口不存在", 404)
+            if parsed.query:
+                raise ApiError(40001, "运维接口不接受URL参数", 400)
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 1 or length > 1024:
+                raise ApiError(40001, "补采请求体必须为1～1024字节", 400)
+            payload = json.loads(self.rfile.read(length))
+            if not isinstance(payload, dict) or set(payload) != {"request_id"}:
+                raise ApiError(40001, "仅接受request_id，不接受SQL、来源URL或历史清库参数", 400)
+            job = MAINTENANCE.request(payload["request_id"])
+            status = 202 if job["status"] in {"queued", "running", "rebuilding"} else 200
+            self._respond({"code": 0, "data": job, "message": "accepted" if status == 202 else "ok"}, status=status)
+        except ApiError as exc:
+            self._respond({"code": exc.code, "data": None, "message": str(exc)}, status=exc.status)
+        except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+            self._respond({"code": 40001, "data": None, "message": "补采参数格式错误"}, status=400)
+        except PublicationBusy:
+            self._respond({"code": 40903, "data": None, "message": "运维队列忙，请用相同request_id重试"}, status=409)
+        except Exception:
+            self._respond({"code": 50306, "data": None, "message": "运维补采暂不可用"}, status=503)
+
     def do_POST(self):
         """处理不落盘的盘中行情透传和已有预测池刷新。"""
 
         parsed = urlparse(self.path)
+        if parsed.path.startswith("/api/ops/"):
+            self._maintenance_post(parsed)
+            return
         if parsed.path not in ("/api/predictions/refresh", "/api/quotes/realtime", "/api/v2/realtime/refresh", "/api/v2/context"):
             self._respond({"code": 40401, "data": None, "message": "接口不存在"}, status=404)
             return

@@ -96,6 +96,43 @@ class PublicationStore:
         with self.connection() as db:
             return dict(self.execute(db, "SELECT state_key,state_value FROM publication_state").fetchall())
 
+    def announcement_maintenance(self, request_id=None):
+        """One durable operator job; duplicates join it across API instances.
+
+        Uses the existing state table, no schema or market-data migration.
+        Only the latest job is retained; callers reuse request_id on retry.
+        """
+        key = "ops_announcement_job"
+        if request_id is None:
+            with self.connection() as db:
+                row = self.execute(db, "SELECT state_value FROM publication_state WHERE state_key=%s", (key,)).fetchone()
+            return json.loads(row[0]) if row else None
+        with self.locked("sa:ops:announcements", wait_seconds=0) as db:
+            row = self.execute(db, "SELECT state_value FROM publication_state WHERE state_key=%s", (key,)).fetchone()
+            current = json.loads(row[0]) if row else None
+            active = current and current["status"] in {"queued", "running", "rebuilding"}
+            if current and (active or current["request_id"] == request_id or self.clock() - current["requested_at"] < 60):
+                db.rollback()
+                return current
+            job = {"job_id": uuid.uuid4().hex, "request_id": request_id, "status": "queued",
+                   "requested_at": self.clock(), "attempts": 0, "phase": "waiting_for_background_slot"}
+            self._set_state(db, key, canonical(job))
+            db.commit()
+            return job
+
+    def update_announcement_maintenance(self, job):
+        with self.locked("sa:ops:announcements", wait_seconds=0) as db:
+            row = self.execute(db, "SELECT state_value FROM publication_state WHERE state_key='ops_announcement_job'").fetchone()
+            if not row or json.loads(row[0])["job_id"] != job["job_id"]:
+                raise PublicationUnavailable("maintenance job has changed")
+            self._set_state(db, "ops_announcement_job", canonical(job))
+            db.commit()
+
+    def monitor_publication_delivered(self, snapshot_id):
+        with self.connection() as db:
+            row = self.execute(db, "SELECT delivered FROM publication_outbox WHERE publication_id=%s", (snapshot_id,)).fetchone()
+        return bool(row and row[0])
+
     @contextmanager
     def locked(self, name, wait_seconds=1):
         with self.connection() as db:

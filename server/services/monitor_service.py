@@ -233,6 +233,7 @@ class OfficialMonitorService:
         self._lock = Lock()
         self._scheduler_stop = Event()
         self._scheduler: Optional[Thread] = None
+        self.maintenance_jobs = None
 
     def start_scheduler(self) -> None:
         """启动后台定时器；HTTP 请求永远不会调用 refresh。"""
@@ -286,6 +287,7 @@ class OfficialMonitorService:
             "itemCount": len(active_items),
             "dataQuality": (snapshot or {}).get("dataQuality") or {},
             "refreshing": bool(self.refreshing),
+            "coverageRetryAfter": state.get("coverage_retry_after", ""),
             "lastStatus": state.get("last_status", ""),
             "lastFailureDate": state.get("last_failure_date", ""),
             "lastError": self.last_error[:160] if self.last_error else "",
@@ -302,6 +304,8 @@ class OfficialMonitorService:
                 self.repository.dispatch(self._snapshot_published_callback)
                 if hasattr(self.repository, "prune_expired_reads"):
                     self.repository.prune_expired_reads()
+                if self.maintenance_jobs:
+                    self.maintenance_jobs.run_once()
                 last_attempt_date = state.get("last_attempt_date", "")
                 coverage_retry = state.get("coverage_retry_after", "")
                 # 无当前快照时冷启动立即补采；有当前快照时每天 00:00 后只尝试一次。
