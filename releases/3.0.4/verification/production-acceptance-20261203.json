@@ -1,0 +1,158 @@
+{
+  "observedAtUtc": "2026-12-03T09:17:57.533160+00:00",
+  "clientDate": "2026-12-03",
+  "release": {
+    "releaseId": "20261203.3",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "runtimeSourceCommit": "96dd9b590dd230a40d233ea5fff53496e365c2c6",
+  "passed": true,
+  "checks": [
+    {
+      "name": "health",
+      "passed": true,
+      "release": {
+        "releaseId": "20261203.3",
+        "miniProgramVersion": "3.0.4",
+        "quoteRefreshPolicy": "latest-available-all-hours"
+      },
+      "mysql": true,
+      "redis": true,
+      "sourcePolicy": "pass",
+      "watchlistBatch": true
+    },
+    {
+      "name": "ad-defaults",
+      "passed": true,
+      "enabled": false,
+      "gates": "free"
+    },
+    {
+      "name": "eight-stock-S1",
+      "passed": true,
+      "count": 8,
+      "milliseconds": 1590.4,
+      "itemBytes": 77458,
+      "listScoped": true
+    },
+    {
+      "name": "eight-stock-S2",
+      "passed": true,
+      "milliseconds": 1061.8,
+      "totalMilliseconds": 2652.2,
+      "polls": 0,
+      "resultState": "fresh",
+      "fallbacks": [],
+      "prices": [
+        {
+          "code": "002148.SZ",
+          "date": "20261203",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "002242.SZ",
+          "date": "20261203",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "002685.SZ",
+          "date": "20261203",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "002771.SZ",
+          "date": "20261203",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "301391.SZ",
+          "date": "20261203",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "600410.SH",
+          "date": "20261203",
+          "quoteAvailable": true,
+          "suspended": false
+        },
+        {
+          "code": "603030.SH",
+          "date": "20261203",
+          "quoteAvailable": true,
+          "suspended": true
+        },
+        {
+          "code": "605255.SH",
+          "date": "20261203",
+          "quoteAvailable": true,
+          "suspended": false
+        }
+      ]
+    },
+    {
+      "name": "batch-token-cannot-refresh-single-stock",
+      "passed": true,
+      "httpStatus": 403
+    },
+    {
+      "name": "stock-000158.SZ",
+      "passed": true,
+      "s1Milliseconds": 364.7,
+      "sameDirection": {
+        "up": "2",
+        "down": "0",
+        "exactCount": 2,
+        "availability": "available"
+      },
+      "regulations": 0,
+      "suspension": null
+    },
+    {
+      "name": "stock-600825.SH",
+      "passed": true,
+      "s1Milliseconds": 403.8,
+      "sameDirection": {
+        "up": "0",
+        "down": "0",
+        "exactCount": 0,
+        "availability": "available"
+      },
+      "regulations": 0,
+      "suspension": null
+    },
+    {
+      "name": "stock-603030.SH",
+      "passed": true,
+      "s1Milliseconds": 358.9,
+      "sameDirection": {
+        "up": "2",
+        "down": "0",
+        "exactCount": 2,
+        "availability": "available"
+      },
+      "regulations": 0,
+      "suspension": {
+        "startDate": "20261201",
+        "timing": "",
+        "reason": "公司将就股票交易波动情况进行停牌核查",
+        "source": "issuer-disclosure",
+        "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225698171.PDF"
+      }
+    },
+    {
+      "name": "monitor",
+      "passed": true,
+      "count": 33,
+      "internalFactsTrimmed": true,
+      "ordinaryAlias": true
+    }
+  ],
+  "environment": "Production public HTTPS, not real-device timing",
+  "databaseWrites": "Short-lived authorized views/jobs only; no base data/schema edits"
+}
