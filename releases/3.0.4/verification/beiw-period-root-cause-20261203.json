@@ -48,5 +48,12 @@
     "severeBytes": 194510,
     "magic": "%PDF-"
   },
-  "trialPdfFix": "Use shared request routing with wx.cloud.callContainer arraybuffer and native openDocument, no wx.downloadFile or separate download allowlist. Actual native transport tested; phone viewer awaits user."
+  "trialPdfFix": "Use shared request routing with wx.cloud.callContainer arraybuffer and native openDocument, no wx.downloadFile or separate download allowlist. Actual native transport tested; phone viewer awaits user.",
+  "pdfFailureDiagnosis": {
+    "confirmed": "Direct public proxy PDF returns HTTP200 and valid PDF; old mini-program used wx.downloadFile while other APIs use cloud.callContainer",
+    "inferredTrialRisk": "Download-domain verification or public download transport can fail in trial despite business APIs succeeding",
+    "phoneErrorText": "User error text not received; do not claim a specific native errno was reproduced",
+    "verifiedFix": "Actual wx.cloud.callContainer retrieved177183-byte PDF in simulator; native viewer callback mocked, actual phone reader awaits acceptance"
+  },
+  "productionRegression": "See beiw-period-regression-20261203.json; expected05 first observed, then06 overwritten. Stable production acceptance remains open."
 }

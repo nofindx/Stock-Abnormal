@@ -1,0 +1,28 @@
+{
+  "observedAtUtc": "2026-12-03T12:46:07.575815+00:00",
+  "version": "3.0.4",
+  "releaseId": "20261203.4",
+  "documentRevision": "20261203.9",
+  "runtimeSource": "6a45f5a29bf1be4ea20f0532da35bb282bec10a8",
+  "packageBytes": 365469,
+  "developmentAndProductionRuntimeSynced": true,
+  "latestUploadedFrontendHashesMatch": true,
+  "deployedReleaseObserved": true,
+  "announcementTransportNativePassed": true,
+  "searchNativePassed": true,
+  "backendTests": {
+    "total": 545,
+    "passed": 544,
+    "skipped": 1
+  },
+  "frontendTestFiles": 30,
+  "syntaxFiles": 51,
+  "ingestionJobSucceeded": true,
+  "regulatoryPeriodStableInProduction": false,
+  "writerInstanceVerificationRequired": true,
+  "cloudConsoleUnavailable": true,
+  "cloudCliAuthenticated": false,
+  "realDeviceAccepted": false,
+  "reviewSubmitted": false,
+  "publicReleasePerformed": false
+}

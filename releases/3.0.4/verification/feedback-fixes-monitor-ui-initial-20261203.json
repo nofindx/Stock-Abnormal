@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-03T12:27:31.410Z",
+  "environment": "WeChat Developer Tools simulator with actual production monitor response",
+  "realDevice": false,
+  "productionWrites": false,
+  "security": "002148.SZ",
+  "displayed": "北纬科技00214820261125 至 20261208一般异动↗公告剩余05天",
+  "period": {
+    "start": "20261125",
+    "end": "20261208",
+    "days": "05"
+  }
+}

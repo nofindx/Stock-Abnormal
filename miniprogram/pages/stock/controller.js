@@ -1258,7 +1258,7 @@ function createStockPage({ nativeDetail = false } = {}) {
         const paused = ['suspended', 'terminated'].includes(displayStatus.state)
         if (paused) { displayDetail.currentPrice = '—'; displayDetail.change = '—'; displayDetail.changeClass = 'neutral'; displayDetail.currentTriggered = false; displayDetail.tradingBanner = null }
         const dataUpdatedAt = formatUpdatedAt((detailWithMonitoring.dataQuality || {}).quoteUpdatedAt || detailWithMonitoring.tradeDate)
-        this.setData({ selected: { ...stock, ...detailWithMonitoring }, detail: displayDetail, detailLoading: false, detailError: '', dataUpdatedAt, futureTradeDates, visibleDays, simulationExpanded: visibleDays === 10, inputRows: rows, matrixGroups: buildMatrixGroups(rows), simulationReady: marketDataAvailable, query: `${detailWithMonitoring.name} ${detailWithMonitoring.symbol}`, nextDayForecastLine: paused ? '' : forecast.line, nextDayForecastText: paused ? tradingDescription(detailWithMonitoring.stockState) : forecast.text, nextDayForecastNotice: paused ? '' : forecast.notice || '' })
+        this.setData({ selected: { ...stock, ...detailWithMonitoring }, detail: displayDetail, detailLoading: false, detailError: '', dataUpdatedAt, futureTradeDates, visibleDays, simulationExpanded: visibleDays === 10, inputRows: rows, matrixGroups: buildMatrixGroups(rows), simulationReady: marketDataAvailable, query: '', nextDayForecastLine: paused ? '' : forecast.line, nextDayForecastText: paused ? tradingDescription(detailWithMonitoring.stockState) : forecast.text, nextDayForecastNotice: paused ? '' : forecast.notice || '' })
         this.saveWatchlistSummary(stockCode, detail, signals)
         this.prepareStockShareCover()
     },

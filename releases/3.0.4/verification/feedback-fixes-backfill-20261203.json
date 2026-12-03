@@ -1,0 +1,20 @@
+{
+  "job": {
+    "attempts": 1,
+    "coverage_complete": true,
+    "finished_at": 1796301414.0045195,
+    "job_id": "5692facc274748759b3dd05c4a8fbe8e",
+    "monitor_count": 83,
+    "phase": "finished",
+    "requested_at": 1796300605.6443622,
+    "snapshot_id": "20261203202825408497",
+    "snapshot_updated_at": "2026-12-03 20:34",
+    "started_at": 1796300905.3817925,
+    "status": "succeeded",
+    "unread_body_count": 0,
+    "updated_at": 1796301414.004523
+  },
+  "ingestionSucceeded": true,
+  "regulatoryBusinessAcceptance": false,
+  "evidence": "beiw-period-regression-20261203.json"
+}

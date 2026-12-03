@@ -31,6 +31,7 @@ async function run() {
   const stock = page('./stock/index'); stock.onLoad({})
   const a = { ts_code: '600825.SH', name: '新华传媒' }, b = { ts_code: '002724.SZ', name: '海洋王' }
   await stock.chooseStock(a); await stock.chooseStock(b)
+  assert.equal(stock.data.query, '', 'S1/S2 rendering cannot repopulate a cleared search')
   assert.deepStrictEqual([reads, quotes], [2, 2])
   await stock.chooseStock(a)
   assert.deepStrictEqual([reads, quotes], [2, 2], 'returning to a stock does not repeat S1/S2')
