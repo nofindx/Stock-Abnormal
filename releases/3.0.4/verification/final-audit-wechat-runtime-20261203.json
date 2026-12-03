@@ -1,0 +1,20 @@
+{
+  "executedAtUtc": "2026-12-03T15:52:19.590Z",
+  "passed": true,
+  "environment": "WeChat Developer Tools actual mini-program runtime; UI code unchanged from accepted build",
+  "realDevice": false,
+  "actual": {
+    "release": {
+      "releaseId": "20261203.5",
+      "miniProgramVersion": "3.0.4",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "localDevelopmentOnly": false,
+    "cloudEnv": "prod-d1g25zvvkd79d524b",
+    "cloudService": "flask-9a5y",
+    "apiBaseUrl": "",
+    "devApiBaseUrl": "https://flask-9a5y-319926-10-1496305218.sh.run.tcloudbase.com",
+    "page": "pages/my/index",
+    "displayVersion": "3.0.4"
+  }
+}

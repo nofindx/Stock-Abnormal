@@ -1,0 +1,21 @@
+{
+  "observedAtUtc": "2026-12-03T15:53:17.895344+00:00",
+  "version": "3.0.4",
+  "documentRevision": "20261203.14",
+  "candidateReleaseId": "20261203.5",
+  "candidateParserVersion": "20261203-product-policy-v38",
+  "runtimeSource": "152691628ddeeee360fec90e9f33d8473c09b4ef",
+  "gitProductionBranchSource": "152691628ddeeee360fec90e9f33d8473c09b4ef",
+  "localFrontendMatchesUploaded": true,
+  "localBackendMatchesProductionGit": true,
+  "miniProgramUploaded": true,
+  "packageBytes": 367178,
+  "localWechatRuntimeRelease": "20261203.5",
+  "onlineObservedRelease": "20261203.4",
+  "allLocalOnlineAligned": false,
+  "remainingRequiredAction": "Publish production branch Stock-Abnormal commit1526916 using existing settings; then verify v38 announcement snapshot, derived views and stable intervals",
+  "pendingUserQuestionAlreadySent": true,
+  "noNewUiBehaviorChangesFromUserAcceptedBuild": true,
+  "publicWechatVersionNotIndependentlyQueried": true,
+  "reviewSubmittedNotConfirmed": true
+}

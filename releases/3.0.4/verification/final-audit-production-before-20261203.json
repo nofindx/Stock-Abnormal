@@ -1,0 +1,68 @@
+{
+  "observedAtUtc": "2026-12-03T15:53:17.895056+00:00",
+  "stage": "Before requested backend deployment; no new code production acceptance claimed",
+  "release": {
+    "releaseId": "20261203.4",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "lastKnownContainer": "flask-9a5y-352 (user screenshot, not a newly fetched console inventory)",
+  "backendSourceLastKnown": "6a45f5a",
+  "snapshotId": "20261203203753103968",
+  "snapshotUpdatedAt": "2026-12-03 20:44",
+  "snapshotParserVersion": null,
+  "beiwRows": [
+    {
+      "symbol": "002148",
+      "riskTone": "severe-10d",
+      "monitorStartDate": "20261125",
+      "monitorEndDate": "20261208",
+      "monitorDates": [
+        "20261125",
+        "20261126",
+        "20261127",
+        "20261130",
+        "20261201",
+        "20261202",
+        "20261203",
+        "20261204",
+        "20261207",
+        "20261208"
+      ],
+      "days": 5,
+      "sourceId": "abd6dbd503b8d92611cec333",
+      "sourceType": "issuer-disclosure"
+    },
+    {
+      "symbol": "002148",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261125",
+      "monitorEndDate": "20261208",
+      "monitorDates": [
+        "20261125",
+        "20261126",
+        "20261127",
+        "20261130",
+        "20261201",
+        "20261202",
+        "20261203",
+        "20261204",
+        "20261207",
+        "20261208"
+      ],
+      "days": 5,
+      "sourceId": "cd3acf3083cb3d6c4672a478",
+      "sourceType": "zts-risk-alert"
+    }
+  ],
+  "ordinaryAndSevereCurrentlyCorrect": true,
+  "mysqlAvailable": true,
+  "redisPing": true,
+  "sourcePolicyGate": "pass",
+  "adsDisabled": true,
+  "featureGatesFree": true,
+  "launchAdDisabled": true,
+  "newCandidateDeploymentAccepted": false,
+  "historicalWriterIdentified": false,
+  "productionBaseDataWrites": false
+}

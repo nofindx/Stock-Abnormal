@@ -1,5 +1,5 @@
 {
-  "executedAtUtc": "2026-12-03T15:46:42.314152+00:00",
+  "executedAtUtc": "2026-12-03T15:51:23.605296+00:00",
   "passed": true,
   "checks": [
     {
@@ -57,5 +57,50 @@
     }
   ],
   "scope": "Current canonical docs/runtime/config and local Git files; historical release receipts are immutable evidence, not current runtime",
-  "productionAligned": false
+  "productionAligned": false,
+  "currentDocsInspected": [
+    "README.md",
+    "docs/01-产品需求PRD.md",
+    "docs/3.0.1-自选股设计稿.md",
+    "docs/05-正式上线清单.md",
+    "docs/02-架构与开发设计.md",
+    "docs/README.md",
+    "docs/03-测试规范与用例.md",
+    "docs/3.0.1-自选股效果稿检查记录.md",
+    "docs/04-生产操作手册.md",
+    "releases/README.md",
+    "releases/版本发布记录.md",
+    "releases/3.0.4/README.md"
+  ],
+  "documentFindingsFixed": [
+    "PRD scope described next-day only despite today/next tabs",
+    "Architecture local configuration still named an older release and parser version",
+    "Operations manual mixed historical deployment results into current steps",
+    "Subsection numbering and multiple latest-upload narratives consolidated into current header/checklist with historical receipts retained"
+  ],
+  "documentLinksAndAnchorsValid": true,
+  "runtimeByteIdenticalToUploaded": true,
+  "documentedLiteralHttpRoutes": [
+    "/api/client-config",
+    "/api/launch-ad-config",
+    "/api/market/calculation-bases",
+    "/api/market/dataset-status",
+    "/api/market/history-coverage",
+    "/api/market/jobs",
+    "/api/market/status",
+    "/api/monitor",
+    "/api/monitor/announcement",
+    "/api/predictions",
+    "/api/predictions/next-status",
+    "/api/quotes/realtime",
+    "/api/stocks/announcements",
+    "/api/stocks/detail",
+    "/api/stocks/search",
+    "/api/v2/context",
+    "/api/v2/predictions",
+    "/api/v2/realtime/refresh",
+    "/api/v2/stocks/detail",
+    "/health",
+    "/health/ui"
+  ]
 }
