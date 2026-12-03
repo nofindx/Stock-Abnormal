@@ -97,6 +97,7 @@ function pop(delta = 1) {
 function clear(root = currentHost()) {
   if (!root || !root._secondaryEntries || (!root._secondaryEntries.length && !root._secondaryMotion)) return
   finishMotion(root, false, false)
+  root._secondarySystemEntry = null
   root._secondaryEntries = []
   update(root)
 }
@@ -115,6 +116,7 @@ function withSecondaryHost(definition) {
     onLoad(options) {
       this._secondaryHostReady = true; this._secondaryEntries = []; this._secondaryControllers = new Map()
       this._secondaryProgrammaticLeaves = 0
+      this._secondarySystemEntry = null
       this._secondaryRootShow = definition.onShow; this._secondaryRootHide = definition.onHide
       const result = definition.onLoad && definition.onLoad.call(this, options)
       if (this.route !== HOME_PAGE) {
@@ -182,9 +184,28 @@ function withSecondaryHost(definition) {
       // level. Align show=false before pop opens the parent; toggling a newly
       // reopened container false/true would emit another leave and pop twice.
       if (this._secondaryProgrammaticLeaves > 0) { this._secondaryProgrammaticLeaves--; return }
-      if (!this._secondaryEntries.length) { finishMotion(this); return }
-      finishMotion(this, true, false)
-      this.setData({ secondaryOpen: false }, () => pop(1))
+      if (!this._secondaryEntries.length) { this._secondarySystemEntry = null; finishMotion(this); return }
+      const top = this._secondaryEntries.slice(-1)[0]
+      if (this._secondarySystemEntry !== top.id) { this._secondarySystemEntry = null; return }
+      this._secondarySystemEntry = null
+      // The native gesture has already moved the departing container offscreen.
+      // Remove that shell now; replaying pop() remounts and slides it a second
+      // time, producing a ghost of the page the user has just dismissed.
+      const motion = this._secondaryMotion
+      if (motion) { clearTimeout(motion.timer); this._secondaryMotion = null; motion.resolve(true) }
+      this._secondaryEntries = this._secondaryEntries.slice(0, -1)
+      const parent = this._secondaryEntries.slice(-1)[0]
+      this.setData({ secondaryOpen: false, secondaryViews: this._secondaryEntries,
+        secondaryTopId: parent ? parent.id : '', secondaryMotion: '', secondaryMotionId: '',
+        secondaryOutgoingId: '', secondaryBusy: false }, () => {
+        update(this)
+        if (!parent && !this._secondaryHostHidden && this._secondaryRootShow) this._secondaryRootShow.call(this)
+      })
+    },
+    onSecondaryContainerBeforeLeave() {
+      if (this._secondaryProgrammaticLeaves > 0) return
+      const top = this._secondaryEntries.slice(-1)[0]
+      this._secondarySystemEntry = top ? top.id : null
     },
     onShareAppMessage() {
       const active = this._secondaryEntries.length && this._secondaryControllers.get(this._secondaryEntries.slice(-1)[0].id)

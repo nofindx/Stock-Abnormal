@@ -62,3 +62,11 @@
 [最终前端上传](verification/feedback-fixes-upload-final-20261203.json)；未把未闭环的监管问题写入最终成功描述。
 
 用户截图补充：线上flask-9a5y-352为1实例，351/350均0实例；不能再把这两版后台仍写入当作原因，当前不需要用户删版本或重部署。20:44最新读取恢复北纬一般11月25日至12月8日/05天，但之前20:34回归仍未解释，继续核查新版本重采及合并路径。用户可先验最新体验包公告阅读、选股/切页清空；监管稳定性未闭环前暂不提审。见[截图版本证据](verification/cloud-version-user-confirmation-20261203.json)。
+
+## PDF阅读与系统返回补修（20261203.10）
+
+真机反馈“已过期或被清理”，原因是上一实现把openDocument成功误当阅读结束并立即unlink；本轮保留成功文件供阅读器后续读取，失败仍清理，自有过期24小时且非本会话的文件在后续启动/读取时清理。系统右滑afterleave不再调用pop重播退出，直接恢复父层；匹配beforeleave的页面ID拦截迟到/重复事件，按钮300ms及来源状态保持。
+
+[旧实现红测](verification/pdf-return-red-check-20261203.json) · [30组前端/51语法](verification/pdf-return-frontend-20261203.json) · [实际PDF文件/官方容器事件](verification/pdf-return-native-20261203.json) · [原300ms动画](verification/pdf-return-motion-native-20261203.json)。微信模拟器194510字节PDF成功回调后1秒仍可读，官方容器返回后无退出残留层；真实PDF阅读器及iOS/Android右滑待用户复验，不再用mock成功冒充真机通过。
+
+前端版本仍3.0.4/20261203.4，后端与352的6a45f5a一致，不部署、不补采。当前按既有授权提交推送并重新上传，最终包大小及源提交另以pdf-return-upload回执记录。北纬日期曾05后06回归未解释；截图351/350均0，不能再归因这两旧版后台。

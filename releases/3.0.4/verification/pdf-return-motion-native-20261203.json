@@ -1,0 +1,109 @@
+{
+  "version": {
+    "releaseId": "20261203.4",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "passed": true,
+  "executedAtUtc": "2026-12-03T13:51:05.260Z",
+  "environment": "WeChat Developer Tools WebView",
+  "realDevice": false,
+  "productionWrites": false,
+  "frames": [
+    {
+      "rect": {
+        "left": 124.35437774658203,
+        "top": 0,
+        "width": 390,
+        "height": 844,
+        "animation-duration": "0.3s",
+        "transform": "matrix(1, 0, 0, 1, 124.354, 0)"
+      },
+      "motion": "push",
+      "busy": true,
+      "elapsed": 97,
+      "logicalDepth": 1,
+      "renderedDepth": 1
+    },
+    {
+      "rect": {
+        "left": 122.4352035522461,
+        "top": 0,
+        "width": 389.9999694824219,
+        "height": 844,
+        "animation-duration": "0.3s",
+        "transform": "matrix(1, 0, 0, 1, 122.435, 0)"
+      },
+      "motion": "push",
+      "busy": true,
+      "elapsed": 84,
+      "logicalDepth": 2,
+      "renderedDepth": 2
+    },
+    {
+      "rect": {
+        "left": 265.97210693359375,
+        "top": 0,
+        "width": 390.0000305175781,
+        "height": 844,
+        "animation-duration": "0.3s",
+        "transform": "matrix(1, 0, 0, 1, 282.241, 0)"
+      },
+      "motion": "pop",
+      "busy": true,
+      "elapsed": 87,
+      "logicalDepth": 1,
+      "renderedDepth": 2
+    },
+    {
+      "rect": {
+        "left": 265.5938720703125,
+        "top": 0,
+        "width": 390,
+        "height": 844,
+        "animation-duration": "0.3s",
+        "transform": "matrix(1, 0, 0, 1, 265.594, 0)"
+      },
+      "motion": "pop",
+      "busy": true,
+      "elapsed": 87,
+      "logicalDepth": 0,
+      "renderedDepth": 1
+    },
+    {
+      "rect": {
+        "left": 124.34967803955078,
+        "top": 0,
+        "width": 390,
+        "height": 844,
+        "animation-duration": "0.3s",
+        "transform": "matrix(1, 0, 0, 1, 124.35, 0)"
+      },
+      "motion": "push",
+      "busy": true,
+      "elapsed": 92,
+      "logicalDepth": 1,
+      "renderedDepth": 1
+    },
+    {
+      "rect": {
+        "left": 124.57572174072266,
+        "top": 0,
+        "width": 390.0000305175781,
+        "height": 844,
+        "animation-duration": "0.3s",
+        "transform": "matrix(1, 0, 0, 1, 124.576, 0)"
+      },
+      "motion": "push",
+      "busy": true,
+      "elapsed": 94,
+      "logicalDepth": 2,
+      "renderedDepth": 2
+    }
+  ],
+  "checks": [
+    "First/nested push and nested pop translate in the real renderer for300ms; closing shell is then removed",
+    "Last pop returns to the original native tab, without a residual overlay or controller",
+    "Actual official-container afterleave restores exactly one parent; hardware/gesture behavior still requires a real device"
+  ]
+}

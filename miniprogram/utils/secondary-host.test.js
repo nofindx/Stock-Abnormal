@@ -97,8 +97,16 @@ async function run() {
     if ('secondaryOpen' in values) visibility.push(values.secondaryOpen)
     return originalSetData.call(this, values, callback)
   }
+  root.onSecondaryContainerBeforeLeave()
   root.onSecondaryContainerLeave()
-  await new Promise(resolve => setTimeout(resolve, 370))
+  assert.equal(root.data.secondaryMotion, '', 'native Back must not replay the departing CSS animation')
+  assert.equal(root.data.secondaryBusy, false, 'native Back completes directly instead of starting a second transition')
+  assert.equal(root.data.secondaryOutgoingId, '')
+  assert.equal(root.data.secondaryViews.length, 1, 'the dismissed shell is removed before reopening its parent')
+  assert.equal(root._secondaryControllers.has(privacy.properties.entryId), false)
+  const restoredDepth = root._secondaryEntries.length
+  root.onSecondaryContainerLeave()
+  assert.equal(root._secondaryEntries.length, restoredDepth, 'a duplicate afterleave cannot pop the restored parent')
   root.setData = originalSetData
   assert.deepEqual(visibility.filter((value, index) => !index || value !== visibility[index - 1]), [false, true], 'reopen parent only once; another false transition would dismiss it again')
   assert.equal(secondary.logicalPages().at(-1), monitor, 'system container back pops one logical level')

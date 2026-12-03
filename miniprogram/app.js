@@ -25,6 +25,7 @@ App({
     }
   },
   onLaunch() {
+    require('./utils/open-pdf').cleanupPdfFiles()
     this._launchAd = createLaunchAd({ version: releaseInfo.miniProgramVersion,
       fetchConfig: () => request({ url: '/api/launch-ad-config', timeout: 1500, retry: 0 }).then(result => result.data) })
     let envVersion = ''

@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-03T13:52:03.566Z",
+  "release": {
+    "releaseId": "20261203.4",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "environment": "WeChat Developer Tools simulator; actual HTTP PDF and filesystem, viewer callback mocked; actual page-container beforeleave/afterleave",
+  "realDevice": false,
+  "productionWrites": false,
+  "reader": {
+    "openedBytes": 194510,
+    "delayedReadAfterSuccess": {
+      "bytes": 194510,
+      "magic": [
+        37,
+        80,
+        68,
+        70,
+        45
+      ]
+    },
+    "retainedDuringCleanup": true
+  },
+  "nativeReturn": {
+    "parent": {
+      "depth": 1,
+      "rendered": 1,
+      "mounted": 1,
+      "observations": [
+        {
+          "motion": "",
+          "outgoing": "",
+          "busy": false,
+          "depth": 1,
+          "rendered": 1
+        }
+      ],
+      "busy": false,
+      "motion": "",
+      "open": true
+    },
+    "finalRoot": {
+      "depth": 0,
+      "rendered": 0,
+      "mounted": 0,
+      "open": false,
+      "busy": false
+    },
+    "screenshot": "/tmp/stock304-pdf-back-20261203/restored-parent.png"
+  },
+  "limitations": [
+    "Physical iOS/Android swipe compositor and native PDF viewer still need user device verification"
+  ]
+}
