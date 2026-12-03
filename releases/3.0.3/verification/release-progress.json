@@ -5,7 +5,7 @@
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
   "documentRevision": "20261203.6",
-  "stage": "Refresh-stability fix official3.0.3 upload succeeded572342bytes; Git sync in progress. Backend unchanged/healthy, no redeploy required.",
+  "stage": "Watchlist refresh-stability fix3.0.3 uploaded572342bytes; runtimea619c33 synced dev/production. Backend byte-identical to verifiedfa3c2be; healthy, no manual redeploy needed",
   "branch": "codex/iteration-3.0.3",
   "baseCommit": "01cd0b6e511954f53dcd40ec9a4d7e408bf45fcb",
   "implemented": [
@@ -121,7 +121,8 @@
     "watchlist-refresh-stability-20261203.json",
     "watchlist-refresh-native-20261203.json",
     "upload-refresh-fix-20261203.json",
-    "refresh-fix-delivery-tests-20261203.json"
+    "refresh-fix-delivery-tests-20261203.json",
+    "refresh-fix-delivery-alignment-20261203.json"
   ],
   "validation": {
     "local-validation-20261201.json": true,
@@ -164,11 +165,12 @@
     "watchlist-refresh-stability-20261203.json": true,
     "watchlist-refresh-native-20261203.json": true,
     "upload-refresh-fix-20261203.json": true,
-    "refresh-fix-delivery-tests-20261203.json": true
+    "refresh-fix-delivery-tests-20261203.json": true,
+    "refresh-fix-delivery-alignment-20261203.json": true
   },
   "localAcceptancePassed": true,
   "realDeviceAcceptancePassed": false,
-  "updatedAtUtc": "2026-12-03T02:04:29.759881+00:00",
+  "updatedAtUtc": "2026-12-03T02:07:07.966191+00:00",
   "suspensionReasonCoverage": "production-acceptance-final-20261203.json; confirmed Quanzhu restored, 4/8 others unverified and explicit",
   "cancelledFeatures": [
     "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
@@ -183,7 +185,7 @@
     "sampleStockCount": 5,
     "evidence": "maintenance-production-347-20261202.json"
   },
-  "validationScope": "Current3.0.3/20261203.2 runtimefa3c2be deployed and uploaded,188 runtime files match.543backend(1intentional skip)/29frontend/51syntax and actual production S1/S2 accepted. Latest real-device, console-instance and platform acceptance remain explicitly pending.",
+  "validationScope": "Latest watchlist frontenda619c33 uploaded572342bytes and source synced.29frontend/51syntax and live native8-stock no-S1-repaint checks passed; backend byte-identical to543-test/production-verifiedfa3c2be. Latest phone acceptance and platform actions remain pending.",
   "backendTests": {
     "count": 543,
     "passed": 542,
@@ -192,7 +194,7 @@
   },
   "productionDeployed": true,
   "productionAnnouncementRepublished": true,
-  "committedSource": "fa3c2be342e893f9cfd3e5055bd2a3df3522b149",
+  "committedSource": "a619c335a78c512010d6cae8694145afc15350b6",
   "maintenanceSourceCommit": "fa3c2be342e893f9cfd3e5055bd2a3df3522b149",
   "maintenanceProductionEnabled": true,
   "maintenanceActivationObservation": {
@@ -252,8 +254,8 @@
   "latestReview": "alignment-review-20261203.json",
   "localRefreshFix": {
     "scope": "Watchlist existing-card S1 close-price repaint prevented; latest-S1/S2 network/authorization unchanged, first/only-S1/new members/failure retain correct semantics",
-    "committed": false,
-    "pushed": false,
+    "committed": true,
+    "pushed": true,
     "frontendUploaded": true,
     "backendDeploymentRequired": false,
     "frontendTests": 29,
@@ -262,6 +264,9 @@
     "realDevice": false,
     "evidence": "watchlist-refresh-stability-20261203.json",
     "deliveryAuthorized": true,
-    "uploadEvidence": "upload-refresh-fix-20261203.json"
-  }
+    "uploadEvidence": "upload-refresh-fix-20261203.json",
+    "sourceCommit": "a619c335a78c512010d6cae8694145afc15350b6",
+    "deliveryEvidence": "refresh-fix-delivery-alignment-20261203.json"
+  },
+  "productionBranchSource": "a619c335a78c512010d6cae8694145afc15350b6"
 }
