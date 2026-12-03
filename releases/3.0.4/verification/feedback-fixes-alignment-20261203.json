@@ -19,7 +19,7 @@
   "syntaxFiles": 51,
   "ingestionJobSucceeded": true,
   "regulatoryPeriodStableInProduction": false,
-  "writerInstanceVerificationRequired": true,
+  "writerInstanceVerificationRequired": false,
   "cloudConsoleUnavailable": true,
   "cloudCliAuthenticated": false,
   "realDeviceAccepted": false,
@@ -28,5 +28,8 @@
   "frontendRuntimeSource": "e0b23d6c892a9679d645641cddb4f678d746bb4a",
   "backendRuntimeSource": "6a45f5a",
   "backendByteIdenticalToProduction": true,
-  "currentUploadReceipt": "feedback-fixes-upload-final-20261203.json"
+  "currentUploadReceipt": "feedback-fixes-upload-final-20261203.json",
+  "userConfirmedContainerVersions": "cloud-version-user-confirmation-20261203.json",
+  "shownOldVersionsHaveNoInstances": true,
+  "regulatoryRepeatRefreshRootCausePending": true
 }
