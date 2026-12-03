@@ -4,8 +4,8 @@
     "miniProgramVersion": "3.0.3",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261203.4",
-  "stage": "3.0.3/20261203.2 uploaded and deployed; production batch/announcement/official Quanzhu evidence accepted. Await user phone and platform review",
+  "documentRevision": "20261203.6",
+  "stage": "Refresh-stability fix official3.0.3 upload succeeded572342bytes; Git sync in progress. Backend unchanged/healthy, no redeploy required.",
   "branch": "codex/iteration-3.0.3",
   "baseCommit": "01cd0b6e511954f53dcd40ec9a4d7e408bf45fcb",
   "implemented": [
@@ -52,7 +52,7 @@
   "pending": [
     "Developer: identify and attribute the4 unresolved official suspension-cause records; no fabricated reasons",
     "Console: verify current service traffic/instances and whether old container background workers remain",
-    "User: latest3.0.3 trial real-device acceptance including cache,8-stock timing and real share/save",
+    "User: latest3.0.3 refresh-fix trial real-device acceptance including cache,8-stock timing and real share/save",
     "User: resolve prior category/subject review issue as required, then submit3.0.3 review and publish"
   ],
   "ads": {
@@ -117,7 +117,11 @@
     "production-acceptance-final-20261203.json",
     "deployment-observations-final-20261203.json",
     "health-alerts-final-20261203.json",
-    "alignment-review-20261203.json"
+    "alignment-review-20261203.json",
+    "watchlist-refresh-stability-20261203.json",
+    "watchlist-refresh-native-20261203.json",
+    "upload-refresh-fix-20261203.json",
+    "refresh-fix-delivery-tests-20261203.json"
   ],
   "validation": {
     "local-validation-20261201.json": true,
@@ -156,11 +160,15 @@
     "production-acceptance-final-20261203.json": true,
     "deployment-observations-final-20261203.json": true,
     "health-alerts-final-20261203.json": true,
-    "alignment-review-20261203.json": true
+    "alignment-review-20261203.json": true,
+    "watchlist-refresh-stability-20261203.json": true,
+    "watchlist-refresh-native-20261203.json": true,
+    "upload-refresh-fix-20261203.json": true,
+    "refresh-fix-delivery-tests-20261203.json": true
   },
   "localAcceptancePassed": true,
   "realDeviceAcceptancePassed": false,
-  "updatedAtUtc": "2026-12-03T00:04:54.652081+00:00",
+  "updatedAtUtc": "2026-12-03T02:04:29.759881+00:00",
   "suspensionReasonCoverage": "production-acceptance-final-20261203.json; confirmed Quanzhu restored, 4/8 others unverified and explicit",
   "cancelledFeatures": [
     "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
@@ -219,7 +227,7 @@
     "realDeviceAcceptancePassed": false
   },
   "backendCandidateDeployed": true,
-  "frontendUploadEvidence": "upload-confirmation-final-20261203.json",
+  "frontendUploadEvidence": "upload-refresh-fix-20261203.json",
   "productionBackfillCurrent": {
     "attempts": 1,
     "coverage_complete": true,
@@ -241,5 +249,19 @@
   "historicalOperatorContainer": "flask-9a5y-347",
   "currentContainerIdIndependentlyVerified": false,
   "advertisingFutureOnly": "Qualification, real unit IDs, native ad/reward testing and actual privacy disclosure when enabling; not a3.0.3 release blocker while all gates are free/off.",
-  "latestReview": "alignment-review-20261203.json"
+  "latestReview": "alignment-review-20261203.json",
+  "localRefreshFix": {
+    "scope": "Watchlist existing-card S1 close-price repaint prevented; latest-S1/S2 network/authorization unchanged, first/only-S1/new members/failure retain correct semantics",
+    "committed": false,
+    "pushed": false,
+    "frontendUploaded": true,
+    "backendDeploymentRequired": false,
+    "frontendTests": 29,
+    "syntaxFiles": 51,
+    "nativePassed": true,
+    "realDevice": false,
+    "evidence": "watchlist-refresh-stability-20261203.json",
+    "deliveryAuthorized": true,
+    "uploadEvidence": "upload-refresh-fix-20261203.json"
+  }
 }

@@ -209,12 +209,22 @@ async function run() {
   const refreshing = page.refreshWatchlist()
   await new Promise(resolve => setImmediate(resolve))
   assert.equal(reads.length, readCount, 'manual uses the shared refresh helper without a duplicate S1 request')
-  assert.equal(page.data.watchlistItems[0].change, '+2.00%', 'new S1 displays while S2 is pending')
+  assert.equal(page.data.watchlistItems[0].change, '+1.20%', 'manual refresh retains the previous display instead of flashing the S1 close while S2 is pending')
   assert.equal(page.data.watchlistRefreshing, true)
   finishQuote({ ts_code: stock(1).ts_code, warnings: [], change: '+3.00%' })
   await refreshing
   assert.equal(page.data.watchlistItems[0].change, '+3.00%')
   assert.equal(page.data.watchlistRefreshing, false)
+
+  // A failed quote request returns the new S1, not an indefinitely old live
+  // card. Rendering waits for that final outcome in the compatibility path too.
+  const failureRun = page.refreshWatchlist()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(page.data.watchlistItems[0].change, '+3.00%')
+  finishQuote({ ts_code: stock(1).ts_code, warnings: [], change: '+2.00%', refresh_state: 'failed', result_state: 'stale' })
+  await failureRun
+  assert.equal(page.data.watchlistItems[0].change, '+2.00%')
+  assert.equal(page.data.watchlistItems[0].state, 'unknown')
 
   // Backend availability decides whether S2 runs, including after close.
   await page.checkTimeBoundary()

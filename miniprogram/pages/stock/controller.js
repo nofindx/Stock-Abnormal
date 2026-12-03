@@ -1018,8 +1018,11 @@ function createStockPage({ nativeDetail = false } = {}) {
           const stock = stocks[next++]
           const code = stock.ts_code
           let previous = summaries.get(code)
-          const publish = detail => {
+          const publish = (detail, intermediate = false) => {
             if (!detail || !isCurrent() || summaries.get(code) !== previous || !this._watchlist.some(item => item.ts_code === code)) return
+            // Latest S1 still authorizes S2. Do not repaint an existing live
+            // card with a close-price intermediate before that S2 completes.
+            if (intermediate && previous && realtime && detail.realtimeRefreshAllowed !== false) return
             this.saveWatchlistSummary(code, detail, presentStockSignals(detail, stock))
             this.saveStockView(detail, '')
             previous = summaries.get(code)
@@ -1029,11 +1032,11 @@ function createStockPage({ nativeDetail = false } = {}) {
             // shared API helper; first-open S2 reuses the S1 just displayed.
             let detail
             if (manual) {
-              detail = await refreshStockDetail(code, this._stockViews.get(code)?.detail, { onS1: publish })
+              detail = await refreshStockDetail(code, this._stockViews.get(code)?.detail, { onS1: value => publish(value, true) })
             } else {
               detail = await getStockDetail(code)
               if (!detail) throw new Error('行情暂不可用')
-              publish(detail)
+              publish(detail, true)
               if (isCurrent() && realtime && detail.realtimeRefreshAllowed && summaries.get(code) === previous && this._watchlist.some(item => item.ts_code === code)) {
                 detail = await refreshStockDetail(code, detail, { reuseContext: true })
               }
@@ -1054,12 +1057,15 @@ function createStockPage({ nativeDetail = false } = {}) {
       const run = Promise.resolve().then(async () => {
         if (stocks.length > 1 && typeof refreshWatchlistDetails === 'function') {
           const previous = new Map(stocks.map(stock => [stock.ts_code, summaries.get(stock.ts_code)]))
-          const publish = batch => {
+          const publish = (batch, intermediate = false) => {
+            let changed = false
             for (const detail of batch.items || []) {
               const code = detail.ts_code
               if (!isCurrent() || !previous.has(code) || summaries.get(code) !== previous.get(code)
                 || !this._watchlist.some(item => item.ts_code === code)) continue
               if (detail.readError) { failed = true; continue }
+              if (intermediate && previous.get(code) && realtime
+                && batch.realtimeRefreshAllowed !== false && detail.realtimeRefreshAllowed !== false) continue
               // A batch token is never put in a single-stock cached view.
               // Opening detail still obtains its own authorized stock context.
               if (detail.refresh_state === 'failed' || detail.result_state === 'stale' || batch.refresh_state === 'failed') failed = true
@@ -1069,11 +1075,12 @@ function createStockPage({ nativeDetail = false } = {}) {
                 stale: result.result_state === 'stale' || result.refresh_state === 'failed'
               }))
               previous.set(code, summaries.get(code))
+              changed = true
             }
-            if (isCurrent()) this.syncWatchlist()
+            if (changed && isCurrent()) this.syncWatchlist()
           }
           try {
-            const result = await refreshWatchlistDetails(stocks.map(stock => stock.ts_code), { realtime, onS1: publish })
+            const result = await refreshWatchlistDetails(stocks.map(stock => stock.ts_code), { realtime, onS1: value => publish(value, true) })
             publish(result)
             return
           } catch (error) {
