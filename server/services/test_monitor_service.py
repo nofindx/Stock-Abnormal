@@ -214,6 +214,35 @@ class MonitorWindowTests(unittest.TestCase):
         self.assertEqual(self.service._remaining_natural_days("2026-10-14", "2026-09-27"), 17)
         self.assertTrue(self.service._is_expired("2026-09-28", "2026-09-29"))
 
+    def test_same_day_ordinary_sources_do_not_delay_an_already_effective_period(self):
+        # Live case: 18.cn11/25 uses11/26; ZTS11/25 confirms the same
+        # stock/category already effective11/25. It must end12/08, not12/09.
+        broker = self.event("2026-11-26", "2026-12-09")
+        broker.update(symbol="002148", name="北纬科技", sourceId="beiw-broker",
+                      announcementDate="2026-11-25", sourcePriority=1)
+        zts = {**broker, "sourceId": "beiw-zts", "sourceType": "zts-risk-alert",
+               "monitorStartDate": "2026-11-25", "monitorEndDate": "2026-12-08",
+               "sourceUrl": "https://www.zts.com.cn/news/business/announce?articleId=68526"}
+        for rows in ([broker, zts], [zts, broker]):
+            result = self.service._collapse_by_stock(rows, "2026-12-03")
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0]["sourceType"], "zts-risk-alert")
+            self.assertEqual(result[0]["monitorStartDate"], "2026-11-25")
+            self.assertEqual(result[0]["monitorEndDate"], "2026-12-08")
+            self.assertEqual(self.service._remaining_natural_days(result[0]["monitorEndDate"], "2026-12-03"), 5)
+        # Refreshing a previously collapsed broker row cannot restore the
+        # erroneous late interval. A separate serious fact is not merged.
+        severe = {**self.event("2026-11-25", "2026-12-08", "severe-10d"),
+                  "symbol": "002148", "announcementDate": "2026-11-25"}
+        result = self.service._collapse_by_stock([broker, zts, severe], "2026-12-03")
+        self.assertEqual({x["riskTone"] for x in result}, {"ordinary", "severe-10d"})
+
+    def test_ordinary_newer_notice_still_supersedes_prior_overlapping_period(self):
+        older = {**self.event("2026-11-25", "2026-12-08"), "sourceType": "zts-risk-alert"}
+        newer = {**self.event("2026-11-27", "2026-12-10"), "announcementDate": "2026-11-26"}
+        result = self.service._collapse_by_stock([older, newer], "2026-12-03")
+        self.assertEqual(result[0]["monitorEndDate"], "2026-12-10")
+
     def test_fantuo_expiry_is_applied_when_reading_same_snapshot_across_midnight(self):
         event = self.event("2026-10-23", "2026-11-06", "severe-10d")
         event.update(symbol="301313", name="凡拓数创", monitorStartDate="2026-10-26")
@@ -875,7 +904,7 @@ class MonitorWindowTests(unittest.TestCase):
         self.assertEqual(OfficialMonitorService._severe_event_direction("严重异常波动，未披露方向"), "")
 
     def test_monitor_rule_version_requires_refresh_after_official_notice_identity_fix(self):
-        self.assertEqual("20261129-product-policy-v36", MONITOR_RULE_VERSION)
+        self.assertEqual("20261203-product-policy-v37", MONITOR_RULE_VERSION)
 
     def test_zts_risk_period_starts_on_announcement_date(self):
         dates = [

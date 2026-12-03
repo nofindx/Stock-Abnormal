@@ -1,52 +1,28 @@
-// 公告 PDF 打开工具：只使用临时文件，不写入小程序永久存储。
-function openPdf(url, options = {}) {
-  if (!url) return Promise.reject(new Error('公告地址为空'))
-
-  const showError = typeof options.onError === 'function' ? options.onError : () => {}
-  if (typeof wx.downloadFile !== 'function' || typeof wx.openDocument !== 'function') {
-    const error = new Error('当前基础库不支持 PDF 打开')
-    showError(error)
-    return Promise.reject(error)
+// Proxy documents use the same cloud transport as business APIs, not a separate
+// download-domain allowlist. The file is removed after the native reader opens.
+const { requestBinary } = require('./request')
+let sequence = 0
+async function openPdf(url, options = {}) {
+  const onError = typeof options.onError === 'function' ? options.onError : () => {}
+  let filePath = '', fs
+  try {
+    const path = String(url || '').match(/^(?:https:\/\/[^/?#]+)?(\/api\/monitor\/announcement\?[^#]+)$/)
+    if (!path) throw new Error('公告地址无效')
+    if (typeof wx.openDocument !== 'function' || typeof wx.getFileSystemManager !== 'function' || !wx.env || !wx.env.USER_DATA_PATH) throw new Error('当前基础库不支持 PDF 打开')
+    wx.showLoading({ title: '正在打开', mask: true })
+    const buffer = await requestBinary({ url: path[1], timeout: 30000, retry: 0 })
+    const bytes = new Uint8Array(buffer)
+    if (bytes.length < 5 || bytes.length > 20 * 1024 * 1024 || [37, 80, 68, 70, 45].some((value, i) => bytes[i] !== value)) throw new Error('公告 PDF 下载失败')
+    fs = wx.getFileSystemManager()
+    filePath = `${wx.env.USER_DATA_PATH}/announcement-${Date.now()}-${++sequence}.pdf`
+    await new Promise((resolve, reject) => fs.writeFile({ filePath, data: buffer, success: resolve, fail: reject }))
+    await new Promise((resolve, reject) => wx.openDocument({ filePath, fileType: 'pdf', showMenu: true, success: resolve, fail: reject }))
+  } catch (error) {
+    onError(error)
+    throw error
+  } finally {
+    if (filePath && fs) fs.unlink({ filePath, fail() {} })
+    wx.hideLoading()
   }
-
-  wx.showLoading({ title: '正在打开', mask: true })
-  const finish = () => wx.hideLoading()
-  const fail = (error) => {
-    finish()
-    showError(error instanceof Error ? error : new Error('公告暂时无法打开'))
-  }
-
-  return new Promise((resolve, reject) => {
-    wx.downloadFile({
-      url,
-      timeout: 30000,
-      success: (response) => {
-        if (!response || (response.statusCode && response.statusCode !== 200) || !response.tempFilePath) {
-          const error = new Error('公告 PDF 下载失败')
-          fail(error)
-          reject(error)
-          return
-        }
-        wx.openDocument({
-          filePath: response.tempFilePath,
-          fileType: 'pdf',
-          showMenu: true,
-          success: () => {
-            finish()
-            resolve()
-          },
-          fail: (error) => {
-            fail(error)
-            reject(error)
-          }
-        })
-      },
-      fail: (error) => {
-        fail(error)
-        reject(error)
-      }
-    })
-  })
 }
-
 module.exports = { openPdf }

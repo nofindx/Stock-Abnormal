@@ -1,0 +1,7 @@
+{
+  "priorRuntimeSource": "96dd9b5",
+  "expectedFailureOnPriorImplementation": true,
+  "tests": 1,
+  "failure": "Traceback (most recent call last):\n  File \"/Users/AI Agent/Projects/Wechat_Applet/Stock-Abnormal/server/services/test_monitor_service.py\", line 229, in test_same_day_ordinary_sources_do_not_delay_an_already_effective_period\n    self.assertEqual(result[0][\"sourceType\"], \"zts-risk-alert\")\nAssertionError: 'broker-risk-alert' != 'zts-risk-alert'\n- broker-risk-alert\n+ zts-risk-alert\n\n",
+  "fixedImplementationSuite": "545 tests,544 passed,1 existing skip"
+}

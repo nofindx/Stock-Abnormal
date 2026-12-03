@@ -807,7 +807,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       const stock = eventOrStock && eventOrStock.currentTarget
         ? this.data.suggestions[eventOrStock.currentTarget.dataset.index]
         : eventOrStock
-      if (stock) this.dismissSearch()
+      if (stock) this.dismissSearch({ clearQuery: true })
       return openStockDetail(stock)
     },
     onQueryInput(event) {
@@ -856,12 +856,12 @@ function createStockPage({ nativeDetail = false } = {}) {
     onSearchBlur() { this.setData({ searchFocused: false }) },
     keepSearchOpen() {},
     dismissSearch(options = {}) {
-      if (!this._searchActive && !this.data.suggestions.length && !this.data.suggestionHint && !this.data.searchError && !this.searchTimer) return
+      if (!options.clearQuery && !this._searchActive && !this.data.suggestions.length && !this.data.suggestionHint && !this.data.searchError && !this.searchTimer) return
       this._searchActive = false
       if (this.searchTimer) clearTimeout(this.searchTimer)
       this.searchTimer = null
       this.searchRequestId = (this.searchRequestId || 0) + 1
-      this.setData({ searchFocused: false, suggestions: [], suggestionHint: false, suggestionTotal: 0, searchError: '' })
+      this.setData({ ...(options.clearQuery ? { query: '' } : {}), searchFocused: false, suggestions: [], suggestionHint: false, suggestionTotal: 0, searchError: '' })
       if (options.hideKeyboard !== false && typeof wx.hideKeyboard === 'function') wx.hideKeyboard({ fail() {} })
     },
     clearQuery(options = {}) {
@@ -1121,6 +1121,7 @@ function createStockPage({ nativeDetail = false } = {}) {
         ? this.data.suggestions[eventOrStock.currentTarget.dataset.index]
         : eventOrStock
       if (!stock || !stock.ts_code) return
+      this.dismissSearch({ clearQuery: true })
       this.closeWatchActions()
       this.invalidateSimulationAccess()
       this._stockBusinessDate = stockBusinessDateKey()
@@ -1131,7 +1132,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       const inputRows = createInputRows(2, this.data.futureTradeDates)
       this.detailRequestId = (this.detailRequestId || 0) + 1
       const requestId = this.detailRequestId
-      this.setData({ selected: stock, detail: null, detailLoading: true, detailError: '', dataUpdatedAt: '', nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日预测…', nextDayForecastNotice: '', query: stock.name === '正在加载' ? stock.ts_code : `${stock.name} ${stock.symbol}`, suggestions: [], suggestionHint: false, inputRows, matrixGroups: buildMatrixGroups(inputRows), simulationExpanded: false, simulationReady: false, visibleDays: 2 })
+      this.setData({ selected: stock, detail: null, detailLoading: true, detailError: '', dataUpdatedAt: '', nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日预测…', nextDayForecastNotice: '', query: '', suggestions: [], suggestionHint: false, inputRows, matrixGroups: buildMatrixGroups(inputRows), simulationExpanded: false, simulationReady: false, visibleDays: 2 })
       this.syncWatchlist()
       const render = detail => {
         if (requestId !== this.detailRequestId || initialBoundary !== businessBoundaryKey()) return detail
@@ -1396,7 +1397,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       return { query, imageUrl }
     },
     onHide() {
-      this.dismissSearch({ hideKeyboard: false })
+      this.dismissSearch({ hideKeyboard: false, clearQuery: true })
       this.closeWatchActions()
       stopBoundaryWatch(this)
     },

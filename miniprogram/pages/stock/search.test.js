@@ -33,14 +33,15 @@ async function run() {
  assert.deepEqual(p.data.suggestions, before, 'blur from tapping a suggestion cannot remove the row before its tap')
  await p.openStockDetail({ currentTarget: { dataset: { index: 0 } } })
  assert(app.opened.includes('ts_code=002771.SZ')); assert.deepEqual(p.data.suggestions, [])
+ assert.equal(p.data.query, '', 'selecting a suggestion clears the stock search')
  const h = hidden, rows = [{ stock: '5', index: '1' }]
  p.data.selected = stock; p.data.detail = { ts_code: stock.ts_code }; p.data.inputRows = rows
  p.dismissSearch()
  assert.equal(hidden, h, 'normal simulation taps must not dismiss their keyboard')
  assert.equal(p.data.selected, stock); assert.equal(p.data.inputRows, rows)
  p.onSearchFocus(); assert.equal(timers.size, 0, 'refocus selected stock cannot clear detail or simulation')
- p.onHide(); assert.deepEqual(p.data.suggestions, [])
- assert.equal(p.data.query, 'zst')
+ p.data.query = '新华'; p.onHide(); assert.deepEqual(p.data.suggestions, [])
+ assert.equal(p.data.query, '', 'hiding a page clears the stock search')
  // Empty native input must never receive an asynchronous handler return.
  const editing = page(); let listReads = 0
  editing.loadWatchlist = () => { listReads++; return Promise.resolve() }

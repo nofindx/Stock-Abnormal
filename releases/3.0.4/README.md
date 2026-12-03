@@ -38,3 +38,11 @@
 [正式上传](verification/upload-confirmation-20261203.json) · [生产验收](verification/production-acceptance-20261203.json) · [部署观察](verification/deployment-observations-20261203.json) · [API契约](verification/api-contract-20261203.json) · [交付对齐](verification/delivery-alignment-20261203.json)。用户仍需最新体验包真机验收、提审及公开发布；旧实例与停牌数据待办保持。
 
 健康检查补充：部署后首个并行健康请求10秒超时，顺序复查通过、0告警；已保留[检查尝试](verification/health-check-attempts-20261203.json)，不据最终通过声称不存在冷启动/并发延迟。
+
+## 同版反馈修正（20261203.9，交付执行中）
+
+北纬同日一般监管合并误把已生效期推迟1天，修正后11月25日至12月8日，12月3日为05天。体验版PDF改为与业务API共用云托管二进制通道；搜索选中/切页清空，保留在途响应失效保护。版本仍3.0.4，发布标识20261203.4、公告v37。
+
+30组前端/51语法、545后端（544通过/1既定跳过）、实际云通道PDF与搜索模拟器验证通过。官方preview364879字节；正在重新上传部署，最终成功以修正轮次回执为准。此前364361字节上传和20261203.3生产结果为首轮历史，不能作为这次修正已交付证据。
+
+[北纬根因](verification/beiw-period-root-cause-20261203.json) · [旧实现红测](verification/period-red-test-20261203.json) · [前端](verification/feedback-fixes-frontend-20261203.json) · [后端](verification/feedback-fixes-backend-20261203.json) · [实际云通道/搜索](verification/feedback-fixes-native-20261203.json)。

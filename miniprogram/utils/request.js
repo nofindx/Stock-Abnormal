@@ -1,6 +1,6 @@
 // 统一请求层：生产使用微信云托管，本地开发可切换到 wx.request。
 
-function request(options) {
+function sendRequest(options, binary = false) {
   const { url, method = 'GET', data = {}, timeout = 8000, retry = 1 } = options
   const app = getApp()
   const globalData = (app && app.globalData) || {}
@@ -36,6 +36,10 @@ function request(options) {
       const requestPath = `${url}${query}`
       const handleSuccess = (response) => {
         recordTiming(response.statusCode)
+        if (binary && response.statusCode === 200 && response.data instanceof ArrayBuffer) {
+          resolve(response.data)
+          return
+        }
         if (response.statusCode >= 200 && response.statusCode < 300 && response.data && response.data.code === 0) {
           resolve(response.data)
           return
@@ -61,6 +65,7 @@ function request(options) {
           method,
           data,
           timeout,
+          ...(binary ? { dataType: 'other', responseType: 'arraybuffer' } : {}),
           success: handleSuccess,
           fail: handleFail
         })
@@ -81,6 +86,7 @@ function request(options) {
         method,
         data: method === 'GET' ? {} : data,
         timeout,
+        ...(binary ? { dataType: 'other', responseType: 'arraybuffer' } : {}),
         success: handleSuccess,
         fail: handleFail
       })
@@ -89,4 +95,6 @@ function request(options) {
   })
 }
 
-module.exports = { request }
+function request(options) { return sendRequest(options) }
+function requestBinary(options) { return sendRequest(options, true) }
+module.exports = { request, requestBinary }

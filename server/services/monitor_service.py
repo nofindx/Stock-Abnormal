@@ -49,7 +49,7 @@ MONITOR_PERIOD_TRADING_DAYS = {
 MONITOR_WINDOW_TRADING_DAYS = MONITOR_PERIOD_TRADING_DAYS
 # 公告分类口径变化时，启动任务主动重采一次当前快照；避免必须等到次日
 # 00:00 才让修复后的北交所严重异动进入重点监控。
-MONITOR_RULE_VERSION = "20261129-product-policy-v36"
+MONITOR_RULE_VERSION = "20261203-product-policy-v37"
 
 # 只有官方披露平台上的发行人/交易所事实，才有资格改变行情累计基线。
 # 可读正文优先；普通异动正文短时不可读时，官方标题只能作为待行情核验
@@ -1099,8 +1099,15 @@ class OfficialMonitorService:
 
         selected_items: List[Dict[str, Any]] = []
         for group in grouped.values():
-            # 日期倒序、同日来源优先级升序：18.cn 优先于巨潮作为主链接。
-            ordered = sorted(group, key=lambda item: (item.get("announcementDate", ""), -int(item.get("sourcePriority", 99))), reverse=True)
+            # 同日同类提示是同一轮监管，不能因18.cn次日起算的兼容规则，
+            # 把已经由中泰当日提示确认生效的监管整体推迟一天。选择最早
+            # 已确认生效的完整区间，不拼接起止日；日期相同才按来源选链。
+            def order(item):
+                start = str(item.get("monitorStartDate") or "").replace("-", "")
+                period = -int(start) if item.get("riskTone") == "ordinary" and re.fullmatch(r"\d{8}", start) else -99999999
+                return (item.get("announcementDate", ""), period, -int(item.get("sourcePriority", 99)))
+
+            ordered = sorted(group, key=order, reverse=True)
             for item in ordered:
                 same_date = next((chosen for chosen in selected_items
                                   if chosen["symbol"] == item["symbol"]
