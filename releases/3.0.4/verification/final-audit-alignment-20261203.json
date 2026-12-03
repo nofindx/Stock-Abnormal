@@ -1,5 +1,5 @@
 {
-  "observedAtUtc": "2026-12-03T15:53:17.895344+00:00",
+  "observedAtUtc": "2026-12-03T16:16:47.354522+00:00",
   "version": "3.0.4",
   "documentRevision": "20261203.14",
   "candidateReleaseId": "20261203.5",
@@ -11,11 +11,20 @@
   "miniProgramUploaded": true,
   "packageBytes": 367178,
   "localWechatRuntimeRelease": "20261203.5",
-  "onlineObservedRelease": "20261203.4",
+  "onlineObservedRelease": "20261203.5",
   "allLocalOnlineAligned": false,
-  "remainingRequiredAction": "Publish production branch Stock-Abnormal commit1526916 using existing settings; then verify v38 announcement snapshot, derived views and stable intervals",
+  "remainingRequiredAction": "Identify running old-version instances in the CloudRun console and scale only the confirmed old code to zero. Then allow v38 publication/derived rebuild and verify repeated snapshots. Do not repeat deployment, enqueue more backfills or delete an unverified version.",
   "pendingUserQuestionAlreadySent": true,
   "noNewUiBehaviorChangesFromUserAcceptedBuild": true,
   "publicWechatVersionNotIndependentlyQueried": true,
-  "reviewSubmittedNotConfirmed": true
+  "reviewSubmittedNotConfirmed": true,
+  "newParserPublicationObserved": true,
+  "subsequentPublicationLostV38Marker": true,
+  "oldImplementationWriterConfirmed": true,
+  "specificOldContainerNotIndependentlyIdentified": true,
+  "operatorJobId": "2f4651623af940d0a831abd092e52d7e",
+  "operatorJobLastObservedStatus": "running",
+  "cloudrunCliHasValidIdentity": false,
+  "coreApiChecksPassed": 10,
+  "healthAlertCountAtCoreCheck": 0
 }

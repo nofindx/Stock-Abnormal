@@ -1,0 +1,12 @@
+{
+  "observedAtUtc": "2026-12-03T16:15:07.463663+00:00",
+  "job": {
+    "attempts": 1,
+    "job_id": "2f4651623af940d0a831abd092e52d7e",
+    "phase": "collecting_announcements",
+    "requested_at": 1796313400.1766176,
+    "started_at": 1796313930.3192875,
+    "status": "running",
+    "updated_at": 1796313930.3192918
+  }
+}

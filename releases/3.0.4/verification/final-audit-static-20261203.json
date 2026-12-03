@@ -76,7 +76,9 @@
     "PRD scope described next-day only despite today/next tabs",
     "Architecture local configuration still named an older release and parser version",
     "Operations manual mixed historical deployment results into current steps",
-    "Subsection numbering and multiple latest-upload narratives consolidated into current header/checklist with historical receipts retained"
+    "Subsection numbering and multiple latest-upload narratives consolidated into current header/checklist with historical receipts retained",
+    "Search specification now distinguishes blank-tap keep text from stock selection/page-hide clear text",
+    "Obsolete native-container return algorithms replaced by a single current navigation specification; historical receipts retained in releases"
   ],
   "documentLinksAndAnchorsValid": true,
   "runtimeByteIdenticalToUploaded": true,
@@ -102,5 +104,8 @@
     "/api/v2/stocks/detail",
     "/health",
     "/health/ui"
-  ]
+  ],
+  "lastDocumentCheckAtUtc": "2026-12-03T16:17:49.198857+00:00",
+  "allLocalDocumentLinksAndAnchorsValid": true,
+  "productionDifferenceEvidence": "final-audit-writer-regression-20261203.json"
 }

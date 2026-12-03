@@ -1,0 +1,38 @@
+{
+  "observedAtUtc": "2026-12-03T16:04:33.776514+00:00",
+  "firstV38Publication": {
+    "observedAtUtc": "2026-12-03T16:03:44.454852+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203235605535437",
+    "updatedAt": "2026-12-04 00:03",
+    "parser": "20261203-product-policy-v38",
+    "refreshing": true,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 1,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  "productionBaseDataManuallyPatched": false,
+  "businessIntervalsCorrect": true,
+  "derivedDeliveryCompleteAtThisObservation": false,
+  "notFinalAcceptance": true
+}

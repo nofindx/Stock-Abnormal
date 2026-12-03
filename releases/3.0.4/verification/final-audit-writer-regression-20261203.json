@@ -1,0 +1,66 @@
+{
+  "observedAtUtc": "2026-12-03T16:13:22.795368+00:00",
+  "newReleaseObserved": "20261203.5",
+  "newCodeAlwaysWritesParserVersion": "20261203-product-policy-v38",
+  "firstNewParserPublication": {
+    "snapshotId": "20261203235605535437",
+    "updatedAt": "2026-12-04 00:03",
+    "parserVersion": "20261203-product-policy-v38",
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "sourceId": "abd6dbd503b8d92611cec333",
+        "sourceType": "issuer-disclosure",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4
+      },
+      {
+        "riskTone": "ordinary",
+        "sourceId": "cd3acf3083cb3d6c4672a478",
+        "sourceType": "zts-risk-alert",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4
+      }
+    ]
+  },
+  "subsequentPublication": {
+    "snapshotId": "20261204000530342845",
+    "updatedAt": "2026-12-04 00:12",
+    "parserVersion": null,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "sourceId": "abd6dbd503b8d92611cec333",
+        "sourceType": "issuer-disclosure",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4
+      },
+      {
+        "riskTone": "ordinary",
+        "sourceId": "cd3acf3083cb3d6c4672a478",
+        "sourceType": "zts-risk-alert",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4
+      }
+    ]
+  },
+  "durableMaintenanceJob": {
+    "attempts": 1,
+    "job_id": "2f4651623af940d0a831abd092e52d7e",
+    "phase": "collecting_announcements",
+    "requested_at": 1796313400.1766176,
+    "started_at": 1796313930.3192875,
+    "status": "running",
+    "updated_at": 1796313930.3192918
+  },
+  "oldImplementationWriterConfirmed": true,
+  "specificContainerVersionNotIndependentlyIdentified": true,
+  "historical2034WriterNotIndependentlyIdentified": true,
+  "businessDatesCurrentlyStillCorrect": true,
+  "stableProductionAcceptance": false,
+  "requiredAction": "Identify the old-version worker and reduce its running instances to zero; then replay once with v38 and verify snapshot marker and periods remain stable. Do not delete a guessed version."
+}

@@ -1,0 +1,374 @@
+[
+  {
+    "observedAtUtc": "2026-12-03T15:55:05.949809+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203203753103968",
+    "updatedAt": "2026-12-03 20:44",
+    "parser": null,
+    "refreshing": false,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 5,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 5,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T15:56:23.188221+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203203753103968",
+    "updatedAt": "2026-12-03 20:44",
+    "parser": null,
+    "refreshing": true,
+    "healthRefresh": true,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 5,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 5,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:00:19.018949+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203203753103968",
+    "updatedAt": "2026-12-03 20:44",
+    "parser": null,
+    "refreshing": false,
+    "healthRefresh": true,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:00:44.794867+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203203753103968",
+    "updatedAt": "2026-12-03 20:44",
+    "parser": null,
+    "refreshing": true,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:01:32.932693+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203203753103968",
+    "updatedAt": "2026-12-03 20:44",
+    "parser": null,
+    "refreshing": false,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:01:57.183263+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203203753103968",
+    "updatedAt": "2026-12-03 20:44",
+    "parser": null,
+    "refreshing": true,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:02:28.933854+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203203753103968",
+    "updatedAt": "2026-12-03 20:44",
+    "parser": null,
+    "refreshing": true,
+    "healthRefresh": true,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:02:53.568325+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203203753103968",
+    "updatedAt": "2026-12-03 20:44",
+    "parser": null,
+    "refreshing": true,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:03:44.454852+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203235605535437",
+    "updatedAt": "2026-12-04 00:03",
+    "parser": "20261203-product-policy-v38",
+    "refreshing": true,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 1,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:05:05.098720+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203235605535437",
+    "updatedAt": "2026-12-04 00:03",
+    "parser": "20261203-product-policy-v38",
+    "refreshing": true,
+    "healthRefresh": true,
+    "lastError": "",
+    "outboxPending": 1,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:05:28.685187+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203235605535437",
+    "updatedAt": "2026-12-04 00:03",
+    "parser": "20261203-product-policy-v38",
+    "refreshing": false,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 1,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  },
+  {
+    "observedAtUtc": "2026-12-03T16:05:52.445720+00:00",
+    "release": "20261203.5",
+    "snapshotId": "20261203235605535437",
+    "updatedAt": "2026-12-04 00:03",
+    "parser": "20261203-product-policy-v38",
+    "refreshing": false,
+    "healthRefresh": false,
+    "lastError": "",
+    "outboxPending": 0,
+    "complete": true,
+    "unread": 0,
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "issuer-disclosure",
+        "sourceId": "abd6dbd503b8d92611cec333"
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4,
+        "sourceType": "zts-risk-alert",
+        "sourceId": "cd3acf3083cb3d6c4672a478"
+      }
+    ]
+  }
+]
