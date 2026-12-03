@@ -4,7 +4,7 @@
   "releaseId": "20261203.4",
   "documentRevision": "20261203.9",
   "runtimeSource": "6a45f5a29bf1be4ea20f0532da35bb282bec10a8",
-  "packageBytes": 365469,
+  "packageBytes": 365433,
   "developmentAndProductionRuntimeSynced": true,
   "latestUploadedFrontendHashesMatch": true,
   "deployedReleaseObserved": true,
@@ -24,5 +24,9 @@
   "cloudCliAuthenticated": false,
   "realDeviceAccepted": false,
   "reviewSubmitted": false,
-  "publicReleasePerformed": false
+  "publicReleasePerformed": false,
+  "frontendRuntimeSource": "e0b23d6c892a9679d645641cddb4f678d746bb4a",
+  "backendRuntimeSource": "6a45f5a",
+  "backendByteIdenticalToProduction": true,
+  "currentUploadReceipt": "feedback-fixes-upload-final-20261203.json"
 }
