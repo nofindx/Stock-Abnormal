@@ -77,4 +77,6 @@
 
 用户确认PDF正常，同时报告右滑无动画。根因为上一轮去掉CSS重播后，官方容器仍固定duration=0；本轮稳定时启用原生300ms，首次打开/重开父层为0并在afterenter重新启用300，显式CSS pop后关闭也为0。系统与按钮各自只播一次，保留旧事件/多退保护，系统退出中不接受新导航；PDF及后台不改。
 
-[30组前端/51语法](verification/swipe-animation-frontend-20261203.json) · [上一实现红测](verification/swipe-animation-red-check-20261203.json)。真实容器约75ms时横移约110/390px，二级/一级退出、父层重新启用和按钮收尾均验；手机手势动效仍待最新体验包。保持3.0.4/20261203.4，仅开发分支和小程序上传，后端352不重部署。上传源和包大小另记。
+[30组前端/51语法](verification/swipe-animation-frontend-20261203.json) · [上一实现红测](verification/swipe-animation-red-check-20261203.json)。真实容器约75ms时横移约110/390px，二级/一级退出、父层重新启用和按钮收尾均验；手机手势动效仍待最新体验包。保持3.0.4/20261203.4，仅开发分支和小程序上传，后端352不重部署。最终上传源和包大小见末节。
+
+右滑动效最新版上传成功：3.0.4/20261203.4、前端332a23c、包367379字节，说明“恢复右滑返回动画，优化页面返回体验。”；[上传与哈希](verification/swipe-animation-upload-20261203.json)、[实际原生退出位移](verification/swipe-animation-native-20261203.json)。PDF用户已确认，本轮不改；后端仍352/6a45f5a，无须重部署。手机复验连续逐层右滑及顶部按钮返回，北纬问题独立未闭环。
