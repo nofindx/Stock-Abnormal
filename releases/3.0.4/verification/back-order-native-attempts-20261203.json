@@ -1,0 +1,24 @@
+{
+  "executedAtUtc": "2026-12-03T14:48:24.131887+00:00",
+  "passed": true,
+  "attempts": [
+    {
+      "result": {
+        "passed": false,
+        "executedAtUtc": "2026-12-03T14:42:56.491Z",
+        "checks": [],
+        "frames": [],
+        "error": "Error: Navigation did not settle: {\"root\":\"pages/stock/index\",\"ready\":true,\"routes\":[\"pages/detail/index\"],\"ids\":[\"secondary-66\"],\"views\":[{\"id\":\"secondary-66\",\"route\":\"pages/detail/index\"}],\"top\":\"secondary-66\",\"busy\":false,\"motion\":\"\",\"mounted\":0,\"epoch\":1,\"backOpen\":true,\"nativeDepth\":1}"
+      },
+      "context": "Attempt began while local sources had been edited/hot-recompiled; timeout preserved, not reported as a pass."
+    },
+    {
+      "resultFile": "back-order-native-20261203.json",
+      "passed": true,
+      "paths": 20,
+      "movingFrames": 30,
+      "context": "Reinitialized official CLI auto and waited for renderer readiness before each relaunch."
+    }
+  ],
+  "realDevice": false
+}

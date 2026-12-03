@@ -39,14 +39,21 @@ function update(root, motion = root._secondaryMotion) {
   const top = entries[entries.length - 1]
   const rootIndex = ['pages/stock/index', 'pages/my/index'].indexOf(root.route)
   const show = Boolean(top || motion)
-  // CSS owns explicit push/pop. The official container owns system Back.
-  // Open/reopen instantly around CSS or restored parents, but keep its native
-  // leave animation armed while idle instead of leaving duration at zero.
-  const containerDuration = !show || !root.data.secondaryOpen ? 0 : MOTION_MS
-  // A final programmatic pop can enqueue afterleave. If a new screen opens
-  // before that event arrives, it must not be mistaken for a fresh system Back.
-  if (root.data.secondaryOpen && !show) root._secondaryProgrammaticLeaves = (root._secondaryProgrammaticLeaves || 0) + 1
-  root.setData({ secondaryOpen: show, secondaryContainerDuration: containerDuration, secondaryViews: motion ? motion.views : entries,
+  // One empty official container intercepts system Back. Visible screens live
+  // outside it: moving a container that encloses the whole stack exposes Home
+  // before the source list. Every exit now animates only the outgoing shell.
+  let backOpen = root._secondaryBackPhase === 'opening' || root._secondaryBackPhase === 'open'
+  if (show && root._secondaryBackPhase === 'closed') {
+    root._secondaryBackPhase = 'opening'
+    root._secondaryBackEpoch++
+    backOpen = true
+  } else if (!show && backOpen) {
+    // Mark this BEFORE setData: beforeleave may arrive after another view opens.
+    root._secondaryBackPhase = 'closing'
+    backOpen = false
+  }
+  root.setData({ secondaryOpen: show, secondaryBackOpen: backOpen, secondaryBackEpoch: root._secondaryBackEpoch,
+    secondaryViews: motion ? motion.views : entries,
     secondaryTitle: top ? top.title : '', secondaryTopId: top ? top.id : '', secondaryMenuIndex: rootIndex,
     secondaryMotion: motion ? motion.kind : '', secondaryOutgoingId: motion ? motion.outgoingId : '',
     secondaryMotionId: motion ? motion.id : '', secondaryBusy: Boolean(motion) })
@@ -77,7 +84,7 @@ function animate(root, kind, views, outgoingId, animatedId) {
 function open(url) {
   const root = currentHost(), target = parseUrl(url)
   if (!root || !target) return null
-  if (root._secondaryMotion || root._secondarySystemEntry) return Promise.resolve(false)
+  if (root._secondaryMotion) return Promise.resolve(false)
   if ((root._secondaryEntries || []).length >= 8) { wx.showToast({ title: '请先返回上一级页面', icon: 'none' }); return Promise.resolve(false) }
   if (!root._secondaryEntries.length && root._secondaryRootHide) root._secondaryRootHide.call(root)
   root._launchAdNavigationVersion = (root._launchAdNavigationVersion || 0) + 1
@@ -91,7 +98,7 @@ function open(url) {
 function pop(delta = 1) {
   const root = currentHost()
   if (!root || !root._secondaryEntries.length) return null
-  if (root._secondaryMotion || root._secondarySystemEntry) return Promise.resolve(false)
+  if (root._secondaryMotion) return Promise.resolve(false)
   const views = root._secondaryEntries
   const outgoing = views[views.length - 1]
   root._secondaryEntries = root._secondaryEntries.slice(0, Math.max(0, root._secondaryEntries.length - delta))
@@ -101,7 +108,6 @@ function pop(delta = 1) {
 function clear(root = currentHost()) {
   if (!root || !root._secondaryEntries || (!root._secondaryEntries.length && !root._secondaryMotion)) return
   finishMotion(root, false, false)
-  root._secondarySystemEntry = null
   root._secondaryEntries = []
   update(root)
 }
@@ -112,15 +118,18 @@ function registerController(id, controller) {
   return root
 }
 function removeController(root, id) { if (root && root._secondaryControllers) root._secondaryControllers.delete(id) }
+function isCurrentBackEvent(root, event) {
+  const epoch = event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.epoch
+  return epoch === undefined || Number(epoch) === root._secondaryBackEpoch
+}
 function withSecondaryHost(definition) {
   return {
     ...definition,
-    data: { ...definition.data, secondaryOpen: false, secondaryContainerDuration: 0, secondaryViews: [], secondaryTitle: '', secondaryTopId: '', secondaryMenuIndex: 0,
+    data: { ...definition.data, secondaryOpen: false, secondaryBackOpen: false, secondaryBackEpoch: 0, secondaryViews: [], secondaryTitle: '', secondaryTopId: '', secondaryMenuIndex: 0,
       secondaryMotion: '', secondaryOutgoingId: '', secondaryMotionId: '', secondaryBusy: false },
     onLoad(options) {
       this._secondaryHostReady = true; this._secondaryEntries = []; this._secondaryControllers = new Map()
-      this._secondaryProgrammaticLeaves = 0
-      this._secondarySystemEntry = null
+      this._secondaryBackPhase = 'closed'; this._secondaryBackEpoch = 0
       this._secondaryRootShow = definition.onShow; this._secondaryRootHide = definition.onHide
       const result = definition.onLoad && definition.onLoad.call(this, options)
       if (this.route !== HOME_PAGE) {
@@ -183,38 +192,26 @@ function withSecondaryHost(definition) {
       }
       if (definition.onPullDownRefresh) return definition.onPullDownRefresh.call(this)
     },
-    onSecondaryContainerLeave() {
-      // A system/hardware back dismisses the container. Return one logical
-      // level. Align show=false before pop opens the parent; toggling a newly
-      // reopened container false/true would emit another leave and pop twice.
-      if (this._secondaryProgrammaticLeaves > 0) { this._secondaryProgrammaticLeaves--; return }
-      if (!this._secondaryEntries.length) { this._secondarySystemEntry = null; finishMotion(this); return }
-      const top = this._secondaryEntries.slice(-1)[0]
-      if (this._secondarySystemEntry !== top.id) { this._secondarySystemEntry = null; return }
-      this._secondarySystemEntry = null
-      // The native gesture has already moved the departing container offscreen.
-      // Remove that shell now; replaying pop() remounts and slides it a second
-      // time, producing a ghost of the page the user has just dismissed.
-      const motion = this._secondaryMotion
-      if (motion) { clearTimeout(motion.timer); this._secondaryMotion = null; motion.resolve(true) }
-      this._secondaryEntries = this._secondaryEntries.slice(0, -1)
-      const parent = this._secondaryEntries.slice(-1)[0]
-      this.setData({ secondaryOpen: false, secondaryContainerDuration: 0, secondaryViews: this._secondaryEntries,
-        secondaryTopId: parent ? parent.id : '', secondaryMotion: '', secondaryMotionId: '',
-        secondaryOutgoingId: '', secondaryBusy: false }, () => {
-        update(this)
-        if (!parent && !this._secondaryHostHidden && this._secondaryRootShow) this._secondaryRootShow.call(this)
-      })
+    onSecondaryContainerLeave(event) {
+      if (!isCurrentBackEvent(this, event) || this._secondaryBackPhase !== 'closing') return
+      // afterleave never pops. It only rearms the singleton interceptor; a late
+      // or duplicate callback cannot dismiss a newly opened logical page.
+      this._secondaryBackPhase = 'closed'
+      update(this)
     },
-    onSecondaryContainerBeforeLeave() {
-      if (this._secondaryProgrammaticLeaves > 0) return
-      const top = this._secondaryEntries.slice(-1)[0]
-      this._secondarySystemEntry = top ? top.id : null
+    onSecondaryContainerBeforeLeave(event) {
+      if (!isCurrentBackEvent(this, event) || !['open', 'opening'].includes(this._secondaryBackPhase)) return
+      this._secondaryBackPhase = 'closing'
+      this.setData({ secondaryBackOpen: false })
+      // A header pop has already selected its parent. System Back during that
+      // motion must not select a grandparent. A push can safely settle first.
+      if (this._secondaryMotion && this._secondaryMotion.kind === 'pop') return
+      if (currentHost() !== this || this._secondaryHostHidden) return
+      finishMotion(this, true, false)
+      if (this._secondaryEntries.length) pop(1)
     },
-    onSecondaryContainerEnter() {
-      if (this.data.secondaryOpen && !this._secondarySystemEntry && this.data.secondaryContainerDuration !== MOTION_MS) {
-        this.setData({ secondaryContainerDuration: MOTION_MS })
-      }
+    onSecondaryContainerEnter(event) {
+      if (isCurrentBackEvent(this, event) && this._secondaryBackPhase === 'opening') this._secondaryBackPhase = 'open'
     },
     onShareAppMessage() {
       const active = this._secondaryEntries.length && this._secondaryControllers.get(this._secondaryEntries.slice(-1)[0].id)

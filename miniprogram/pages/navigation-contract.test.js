@@ -18,8 +18,11 @@ for (const name of ['monitor', 'prediction', 'privacy', 'detail', 'rules']) {
   assert.equal(json.navigationStyle, 'custom', name + ' legacy entries forward to the inline stack')
 }
 const stack = read('templates/secondary-stack.wxml')
-assert(stack.includes('duration="{{secondaryContainerDuration}}"') && stack.includes('overlay="{{false}}"'))
-assert(stack.includes('bindafterenter="onSecondaryContainerEnter"'), 'system Back must be rearmed after a zero-duration container open')
+assert.equal((stack.match(/<page-container\b/g) || []).length, 1, 'WeChat permits only one official container per WebView')
+assert(stack.includes('show="{{secondaryBackOpen}}"') && stack.includes('duration="{{0}}"'))
+assert(stack.includes('overlay="{{false}}"') && stack.includes('pointer-events:none;'))
+assert(stack.indexOf('/>') < stack.indexOf('class="secondary-overlay"'), 'visible screens must be OUTSIDE the interceptor so a nested Back never exposes Home')
+assert(stack.includes('bindafterenter="onSecondaryContainerEnter"') && stack.includes('data-epoch="{{secondaryBackEpoch}}"'))
 assert(stack.includes('class="secondary-screen {{item.id === secondaryTopId'))
 assert(stack.includes('secondary-screen-enter') && stack.includes('secondary-screen-leave'))
 assert(stack.includes('secondary-motion-guard') && stack.includes('bindanimationend="onSecondaryMotionEnd"'))

@@ -157,6 +157,7 @@ button::after { border: 0; }
 .business-footer-link { display: flex; flex: 0 0 auto; min-height: 64rpx; align-items: center; }
 .business-footer-separator { flex: 0 0 auto; font-size: 32rpx; }
 
+.secondary-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; height: 100vh; }
 .secondary-stage { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; }
 .secondary-screen { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; width: 100%; height: 100%; background: #F2F3F5; }
 .secondary-screen > inline-stock, .secondary-screen > inline-monitor, .secondary-screen > inline-prediction, .secondary-screen > inline-privacy, .secondary-screen > inline-rules { flex: 1; min-height: 0; }

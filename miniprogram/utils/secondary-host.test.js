@@ -23,7 +23,15 @@ const rootDefinition = secondary.withSecondaryHost({
 const root = { ...rootDefinition, route: 'pages/stock/index', data: { ...rootDefinition.data },
   getTabBar() { return { setData(values) { Object.assign(menuState, values) } } },
   setData(values, callback) {
+    const backWasOpen = this.data.secondaryBackOpen
     Object.assign(this.data, values)
+    if ('secondaryBackOpen' in values && values.secondaryBackOpen !== backWasOpen) {
+      const event = { currentTarget: { dataset: { epoch: this.data.secondaryBackEpoch } } }
+      queueMicrotask(() => {
+        if (values.secondaryBackOpen) this.onSecondaryContainerEnter(event)
+        else { this.onSecondaryContainerBeforeLeave(event); this.onSecondaryContainerLeave(event) }
+      })
+    }
     for (const [id, controller] of [...(this._secondaryControllers || new Map())]) {
       const entry = this.data.secondaryViews.find(entry => entry.id === id)
       if (!entry) { controller._definition.lifetimes.detached.call(controller); continue }
@@ -60,7 +68,7 @@ async function run() {
   assert.equal(await secondary.open('/pages/prediction/index'), false, 'unrelated taps are ignored while moving')
   await firstOpen
   assert.equal(root.data.secondaryBusy, false)
-  assert.equal(root.data.secondaryContainerDuration, 300, 'the idle container keeps official system Back animation enabled')
+  assert.equal(root.data.secondaryBackOpen, true, 'the singleton interceptor is armed independently of the visible stack')
   assert.equal(menuState.hide, false, 'secondary screens keep the actual native menu visible')
   const monitor = mount('pages/monitor/index')
   monitor.data.rows = [{ ts_code: '600825.SH' }]; monitor.scrollTop = 152
@@ -93,43 +101,39 @@ async function run() {
   await openBusinessPage('pages/monitor/index')
   assert.equal(secondary.logicalPages().at(-1), monitor, 'existing list is reused without another mount')
   await openDocument('user'); mount('pages/privacy/index')
-  const visibility = [], originalSetData = root.setData
-  root.setData = function(values, callback) {
-    if ('secondaryOpen' in values) visibility.push(values.secondaryOpen)
-    return originalSetData.call(this, values, callback)
-  }
-  root.onSecondaryContainerBeforeLeave()
-  assert.equal(await secondary.open('/pages/prediction/index'), false, 'native Back cannot accept another navigation mid-transition')
-  assert.equal(await secondary.pop(), false, 'native Back cannot start a second button exit')
-  root.onSecondaryContainerLeave()
-  assert.equal(root.data.secondaryMotion, '', 'native Back must not replay the departing CSS animation')
-  assert.equal(root.data.secondaryBusy, false, 'native Back completes directly instead of starting a second transition')
-  assert.equal(root.data.secondaryOutgoingId, '')
-  assert.equal(root.data.secondaryViews.length, 1, 'the dismissed shell is removed before reopening its parent')
-  assert.equal(root._secondaryControllers.has(privacy.properties.entryId), false)
+  const epoch = root._secondaryBackEpoch
+  const backEvent = { currentTarget: { dataset: { epoch } } }
+  root.onSecondaryContainerBeforeLeave(backEvent)
+  assert.equal(root.data.secondaryMotion, 'pop', 'system Back starts the same single shell transition as header Back')
+  assert.equal(root.data.secondaryTopId, monitor.properties.entryId, 'source is visible from the FIRST exit frame')
+  assert.equal(root.data.secondaryOpen, true, 'the visual stack never closes between detail and source')
+  assert.equal(root.data.secondaryViews.length, 2, 'only the outgoing shell and the source remain visible during exit')
+  assert.equal(await secondary.open('/pages/prediction/index'), false)
+  assert.equal(await secondary.pop(), false, 'another Back cannot pop twice during exit')
+  root.onSecondaryContainerLeave(backEvent)
+  assert.equal(root.data.secondaryMotion, 'pop', 'native afterleave must not finish or replay the independent visual transition')
   const restoredDepth = root._secondaryEntries.length
-  root.onSecondaryContainerLeave()
-  assert.equal(root._secondaryEntries.length, restoredDepth, 'a duplicate afterleave cannot pop the restored parent')
-  root.setData = originalSetData
-  assert.deepEqual(visibility.filter((value, index) => !index || value !== visibility[index - 1]), [false, true], 'reopen parent only once; another false transition would dismiss it again')
-  assert.equal(secondary.logicalPages().at(-1), monitor, 'system container back pops one logical level')
-  assert.equal(root.data.secondaryOpen, true)
-  assert.equal(root.data.secondaryContainerDuration, 0, 'restoring a parent must not play a second native entrance')
-  root.onSecondaryContainerEnter()
-  assert.equal(root.data.secondaryContainerDuration, 300, 'the restored parent must still animate its next system Back')
+  root.onSecondaryContainerLeave(backEvent)
+  assert.equal(root._secondaryEntries.length, restoredDepth)
+  await new Promise(resolve => setTimeout(resolve, 370))
+  assert.equal(root.data.secondaryViews.length, 1)
+  assert.equal(secondary.logicalPages().at(-1), monitor)
+  assert.equal(root.data.secondaryBackOpen, true)
+  assert.equal(root._secondaryControllers.size, 1)
+  root.onSecondaryContainerBeforeLeave(backEvent)
+  assert.equal(root._secondaryEntries.length, 1, 'a stale interceptor epoch cannot pop a newer level')
   await root.closeSecondary()
-  assert.equal(root.data.secondaryContainerDuration, 0, 'after CSS button Back the container must close instantly, not animate twice')
-  root.onSecondaryContainerLeave()
   assert.deepEqual(secondary.logicalPages(), [root]); assert.equal(root.data.secondaryOpen, false)
   assert.equal(root._secondaryControllers.size, 0)
-  // A queued leave from the last pop may arrive after a new page starts opening.
+  // A delayed callback from the last programmatic close cannot dismiss a new page.
   await openDocument('user'); mount('pages/privacy/index')
+  const oldEpoch = root._secondaryBackEpoch
   await root.closeSecondary()
   const reopening = openDocument('privacy')
-  root.onSecondaryContainerLeave()
+  root.onSecondaryContainerLeave({ currentTarget: { dataset: { epoch: oldEpoch } } })
   await reopening
-  assert.equal(root._secondaryEntries.length, 1, 'old programmatic afterleave cannot close the newly opened agreement')
-  await root.closeSecondary(); root.onSecondaryContainerLeave()
+  assert.equal(root._secondaryEntries.length, 1)
+  await root.closeSecondary()
   await root.onPullDownRefresh(); assert.equal(pullCount, 1)
   await openBusinessPage('pages/prediction/index'); mount('pages/prediction/index')
   await openMainPage('pages/stock/index')
@@ -146,6 +150,28 @@ async function run() {
   assert.equal(root._secondaryMotion, null)
   await new Promise(resolve => setTimeout(resolve, 370))
   assert.deepEqual(secondary.logicalPages(), [root], 'cancelled timer cannot reopen a removed screen')
+  // Every supported secondary route uses the same source-preserving exit.
+  for (const route of ['pages/monitor/index', 'pages/prediction/index']) {
+    await openBusinessPage(route); const source = mount(route)
+    source.data.rows = [{ retained: true }]; source.scrollTop = 240
+    await openStockDetail({ ts_code: '600825.SH' }); mount('pages/detail/index')
+    const event = { currentTarget: { dataset: { epoch: root._secondaryBackEpoch } } }
+    root.onSecondaryContainerBeforeLeave(event)
+    assert.equal(root.data.secondaryTopId, source.properties.entryId)
+    assert.equal(source._secondaryShown, true)
+    root.onSecondaryContainerLeave(event)
+    await new Promise(resolve => setTimeout(resolve, 370))
+    assert.equal(secondary.logicalPages().at(-1), source)
+    assert.equal(source.scrollTop, 240); assert.deepEqual(source.data.rows, [{ retained: true }])
+    await root.closeSecondary()
+  }
+  for (const kind of ['rules', 'user', 'privacy']) {
+    await openDocument(kind); mount(kind === 'rules' ? 'pages/rules/index' : 'pages/privacy/index')
+    const event = { currentTarget: { dataset: { epoch: root._secondaryBackEpoch } } }
+    root.onSecondaryContainerBeforeLeave(event); root.onSecondaryContainerLeave(event)
+    await new Promise(resolve => setTimeout(resolve, 370))
+    assert.deepEqual(secondary.logicalPages(), [root]); assert.equal(root.data.secondaryOpen, false)
+  }
   // Historical/cold URLs establish a root, then use the same in-page flow.
   const legacy = secondary.legacyEntry({ onLoad() { throw Error('forwarded legacy controller must not initialize') },
     onShow() { throw Error('forwarded legacy controller must not start timers') } }, 'pages/detail/index')
@@ -161,8 +187,7 @@ async function run() {
   physical = [oldRules]; oldRules.onLoad({})
   assert.equal(root._secondaryEntries.at(-1).route, 'pages/rules/index', 'direct Rules URL remains a secondary view')
   secondary.clear(root)
-  assert.equal(lifecycle.filter(v => v === 'pages/monitor/index:load').length, 1)
-  assert.equal(lifecycle.filter(v => v === 'pages/monitor/index:unload').length, 1)
+  assert.equal(lifecycle.filter(v => v === 'pages/monitor/index:load').length, lifecycle.filter(v => v === 'pages/monitor/index:unload').length)
   console.log('secondary stack tests passed: 300ms push/pop, rapid taps, cancellation, nested/system back, state/lifecycle retention, cleanup and legacy entry')
 }
 run().catch(error => { console.error(error); process.exitCode = 1 })

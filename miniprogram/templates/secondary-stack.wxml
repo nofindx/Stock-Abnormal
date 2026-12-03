@@ -1,6 +1,8 @@
-<!-- Container handles system Back; the same 300ms shell animation handles every
-     logical level, including nested list -> detail and detail -> agreement. -->
-<page-container show="{{secondaryOpen}}" duration="{{secondaryContainerDuration}}" overlay="{{false}}" position="right" round="{{false}}" z-index="2000" custom-style="width:100%;height:100vh;display:flex;flex-direction:column;background:#F2F3F5;" bindafterenter="onSecondaryContainerEnter" bindbeforeleave="onSecondaryContainerBeforeLeave" bindafterleave="onSecondaryContainerLeave">
+<!-- A WebView permits ONE page-container. Keep it empty and transparent:
+     it intercepts system Back, while the independent stack preserves the
+     visible parent beneath the only shell that moves. -->
+<page-container id="secondary-back-interceptor" show="{{secondaryBackOpen}}" duration="{{0}}" overlay="{{false}}" position="right" round="{{false}}" z-index="1999" custom-style="width:0;height:0;background:transparent;pointer-events:none;" data-epoch="{{secondaryBackEpoch}}" bindafterenter="onSecondaryContainerEnter" bindbeforeleave="onSecondaryContainerBeforeLeave" bindafterleave="onSecondaryContainerLeave" />
+<view class="secondary-overlay" hidden="{{!secondaryOpen}}">
   <view class="secondary-stage">
     <block wx:for="{{secondaryViews}}" wx:key="id">
       <!-- Hide a native view, not a custom-component host: hidden on the latter
@@ -16,4 +18,4 @@
     </block>
   </view>
   <view wx:if="{{secondaryBusy}}" class="secondary-motion-guard" catchtap="blockSecondaryTouch" catchtouchmove="blockSecondaryTouch" aria-hidden="{{true}}" />
-</page-container>
+</view>
