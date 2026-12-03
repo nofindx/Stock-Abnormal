@@ -1,0 +1,191 @@
+{
+  "executedAtUtc": "2026-12-03T15:47:01.263251+00:00",
+  "version": "3.0.4",
+  "releaseId": "20261203.5",
+  "documentRevision": "20261203.14",
+  "monitorRuleVersion": "20261203-product-policy-v38",
+  "passed": true,
+  "backend": {
+    "tests": 549,
+    "passed": 548,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "output": "....................................................s....................................................................................................................../Users/wuhy/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=83651) is multi-threaded, use of fork() may lead to deadlocks in the child.\n  self.pid = os.fork()\n..........................................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 549 tests in 19.157s\n\nOK (skipped=1)\n"
+  },
+  "frontend": {
+    "executedAtUtc": "2026-12-03T15:42:12.344915+00:00",
+    "release": {
+      "releaseId": "20261203.5",
+      "miniProgramVersion": "3.0.4",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "documentRevision": "20261203.14",
+    "frontend": [
+      {
+        "file": "miniprogram/app.test.js",
+        "exitCode": 0,
+        "output": "mini-program JS-only App startup tests passed (develop/trial/release)\n"
+      },
+      {
+        "file": "miniprogram/components/official-ad/index.test.js",
+        "exitCode": 0,
+        "output": "official ad component tests passed: visibility, one mount, config shutdown, late load/error/config, content\n"
+      },
+      {
+        "file": "miniprogram/custom-tab-bar/index.test.js",
+        "exitCode": 0,
+        "output": "bottom menu tests passed: new entries, Home reset, duplicate-tap prevention and pending cleanup\n"
+      },
+      {
+        "file": "miniprogram/pages/ads-inline-navigation.test.js",
+        "exitCode": 0,
+        "output": "inline ad navigation tests passed: Home-only placement, hidden/returned pending launch, simulation, native video hide and retained grants\n"
+      },
+      {
+        "file": "miniprogram/pages/ads-integration.test.js",
+        "exitCode": 0,
+        "output": "ad page integration tests passed: input/refresh/reset, IPO, next readiness/target, retry, S2 isolation, free defaults\n"
+      },
+      {
+        "file": "miniprogram/pages/business-boundary.test.js",
+        "exitCode": 0,
+        "output": "business boundary tests passed: visible edges, resume, same-stock, availability, races, timer cleanup, Shanghai timezone\n"
+      },
+      {
+        "file": "miniprogram/pages/local-view-cache.test.js",
+        "exitCode": 0,
+        "output": "local page cache tests passed: stock reuse/LRU/manual/date/quality; monitor local filters/unified countdown/PDF renewal/date\n"
+      },
+      {
+        "file": "miniprogram/pages/monitor/index.test.js",
+        "exitCode": 0,
+        "output": "monitor display-filter tests passed\nmonitor tab-switch freshness tests passed\n"
+      },
+      {
+        "file": "miniprogram/pages/navigation-contract.test.js",
+        "exitCode": 0,
+        "output": "navigation contract tests passed: main roots, uniform secondary motion, exclusive settled views, shared footer/menu, typography and version\n"
+      },
+      {
+        "file": "miniprogram/pages/prediction/index.test.js",
+        "exitCode": 0,
+        "output": "prediction page tests passed\n"
+      },
+      {
+        "file": "miniprogram/pages/prediction/prediction.test.js",
+        "exitCode": 0,
+        "output": "prediction first-open tests passed\n"
+      },
+      {
+        "file": "miniprogram/pages/prediction/scope-cache.test.js",
+        "exitCode": 0,
+        "output": "prediction scope cache tests passed: zero-read revisits, per-tab tokens, latest S2, failure warning, late response, boundary, unavailable, unload\n"
+      },
+      {
+        "file": "miniprogram/pages/refresh-lifecycle.test.js",
+        "exitCode": 0,
+        "output": "page refresh lifecycle tests passed\n"
+      },
+      {
+        "file": "miniprogram/pages/stock/search.test.js",
+        "exitCode": 0,
+        "output": "search input tests passed: Chinese/pinyin/delete/retype, synchronous native return, absent composition values, dismissal/races/selection and simulation keyboard\n"
+      },
+      {
+        "file": "miniprogram/pages/stock/share.test.js",
+        "exitCode": 0,
+        "output": "stock share tests passed: current stock cover and empty default simulation, native paths, privacy, warm/cold initialization, races, direct saving, permission refusal, cancel, configuration failures and retry\n"
+      },
+      {
+        "file": "miniprogram/pages/stock/simulation.test.js",
+        "exitCode": 0,
+        "output": "stock simulation tests passed\n"
+      },
+      {
+        "file": "miniprogram/pages/stock/watchlist-batch.test.js",
+        "exitCode": 0,
+        "output": "batch watchlist tests passed: one8-stock request, two bridge updates, cache reuse, no S1 flash, final facts/failure, new members, late removal and no single-stock token pollution\n"
+      },
+      {
+        "file": "miniprogram/pages/stock/watchlist.test.js",
+        "exitCode": 0,
+        "output": "local watchlist tests passed: cap, menu ordering/removal/detail sync, storage failure, first/manual/boundary/after-close refresh and late quotes\n"
+      },
+      {
+        "file": "miniprogram/utils/ads-config.test.js",
+        "exitCode": 0,
+        "output": "ad config tests passed: cache, single-flight, backoff, fail-closed known gates, defaults, malformed/version\n"
+      },
+      {
+        "file": "miniprogram/utils/api.test.js",
+        "exitCode": 0,
+        "output": "API context reuse and expiry recovery tests passed\n"
+      },
+      {
+        "file": "miniprogram/utils/launch-ad.test.js",
+        "exitCode": 0,
+        "output": "launch ad tests passed: off by default, native user close, one cold attempt, startup/no-fill rejection, no retry, stale navigation/background, unsupported\n"
+      },
+      {
+        "file": "miniprogram/utils/open-pdf.test.js",
+        "exitCode": 0,
+        "output": "PDF tests passed: cloud binary, native reader retains file after success, deferred expiry cleanup, error cleanup and local routing\n"
+      },
+      {
+        "file": "miniprogram/utils/request-local.test.js",
+        "exitCode": 0,
+        "output": "request route tests passed: explicit loopback isolation; actual App defaults use cloud HTTPS in develop and callContainer in trial\n"
+      },
+      {
+        "file": "miniprogram/utils/rewarded-access.test.js",
+        "exitCode": 0,
+        "output": "rewarded access tests passed: full/partial, duplicate, failures, reset/dispose, independent scopes, compatibility\n"
+      },
+      {
+        "file": "miniprogram/utils/secondary-host.test.js",
+        "exitCode": 0,
+        "output": "secondary stack tests passed: 300ms push/pop, rapid taps, cancellation, nested/system back, state/lifecycle retention, cleanup and legacy entry\n"
+      },
+      {
+        "file": "miniprogram/utils/status-reported-stocks.test.js",
+        "exitCode": 0,
+        "output": "six real reported stocks passed:奥雅/中京/华胜/常山/荣联 safe,九阳 regulated; detail/watchlist parity and immutable four metrics\nChangshan refreshed3/4 sample passed: no invented count capsule, real candidate/4-of4 preserved, immutable metrics\n"
+      },
+      {
+        "file": "miniprogram/utils/stock-navigation.test.js",
+        "exitCode": 0,
+        "output": "navigation tests passed: native tab roots, all detail sources, duplicate prevention, real source retention, footer recovery, protocol return, failures\n"
+      },
+      {
+        "file": "miniprogram/utils/stock-save.test.js",
+        "exitCode": 0,
+        "output": "current stock save tests passed: 2/10-day inputs, actual layout, footer logo/name, outer padding, exclusions, signatures and failure cleanup\n"
+      },
+      {
+        "file": "miniprogram/utils/stock-status.test.js",
+        "exitCode": 0,
+        "output": "stock display policy tests passed: ordinary-only safe, severe risk/trigger, facts, suspension/delisting priority, unknown/IPO, quote masking and retained metrics\noverlap matrix tests passed: regulation/trigger/risk coexist, ordinary threshold touch, unknown fallback only, suspension history, IPO and card parity\nlocal acceptance display corrections passed: upward-only, watchlist ignores3d, compact two-line forecasts and immutable four metrics\n"
+      },
+      {
+        "file": "miniprogram/utils/watchlist-api.test.js",
+        "exitCode": 0,
+        "output": "watchlist API tests passed: bounded batch S1/S2, scope binding, S1-only boundary, partial failure, immutable membership and347 fallback\n"
+      }
+    ],
+    "syntax": {
+      "count": 51,
+      "failures": []
+    },
+    "passed": true,
+    "productionDeployed": false,
+    "frontendUploaded": false,
+    "realDevice": false
+  },
+  "newRegressionCases": 4,
+  "redEvidence": "final-audit-red-check-20261203.json",
+  "sharedStoreReplayEvidence": "final-audit-regulatory-replay-20261203.json",
+  "staticAuditEvidence": "final-audit-static-20261203.json",
+  "productionDeployed": false,
+  "frontendUploaded": false
+}

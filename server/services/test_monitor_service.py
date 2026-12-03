@@ -243,6 +243,58 @@ class MonitorWindowTests(unittest.TestCase):
         result = self.service._collapse_by_stock([older, newer], "2026-12-03")
         self.assertEqual(result[0]["monitorEndDate"], "2026-12-10")
 
+    def test_same_day_period_selection_accepts_mixed_persisted_date_formats(self):
+        broker = self.event("2026-11-26", "2026-12-09")
+        broker.update(symbol="002148", announcementDate="20261125", sourceId="broker")
+        zts = {**broker, "sourceId": "zts", "sourceType": "zts-risk-alert",
+               "announcementDate": "2026-11-25", "monitorStartDate": "2026-11-25",
+               "monitorEndDate": "2026-12-08"}
+        # The legacy row can use either accepted date representation. Do not
+        # mutate it: it may still be part of an authorized immutable read.
+        from copy import deepcopy
+        for compact in (broker, zts):
+            rows = deepcopy([broker, zts])
+            row = rows[0 if compact is broker else 1]
+            for key in ("announcementDate", "monitorStartDate", "monitorEndDate"):
+                row[key] = row[key].replace("-", "")
+            for ordered in (rows, rows[::-1]):
+                before = deepcopy(ordered)
+                result = self.service._collapse_by_stock(ordered, "2026-12-03")
+                self.assertEqual(len(result), 1)
+                self.assertEqual(result[0]["sourceId"], "zts")
+                self.assertEqual(result[0]["monitorEndDate"].replace("-", ""), "20261208")
+                self.assertEqual(ordered, before)
+
+    def test_newer_period_supersedes_legacy_compact_date_without_duplicate(self):
+        older = self.event("20261125", "20261208")
+        newer = self.event("2026-11-27", "2026-12-10")
+        newer["announcementDate"] = "2026-11-26"
+        result = self.service._collapse_by_stock([older, newer], "2026-12-03")
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["sourceId"], newer["sourceId"])
+
+    def test_expiry_and_natural_countdown_accept_both_date_formats(self):
+        for end in ("2026-12-08", "20261208"):
+            for today in ("2026-12-03", "20261203"):
+                self.assertEqual(self.service._remaining_natural_days(end, today), 5)
+                self.assertFalse(self.service._is_expired(end, today))
+            self.assertFalse(self.service._is_expired(end, "20261208"))
+            self.assertTrue(self.service._is_expired(end, "2026-12-09"))
+
+    def test_pdf_attachment_cannot_replace_selected_regulatory_source_identity(self):
+        zts = self.event("2026-11-25", "2026-12-08")
+        zts.update(sourceId="zts-regulation", sourceType="zts-risk-alert",
+                   source="中泰证券", sourceUrl="https://www.zts.com.cn/news/business/announce?articleId=68526")
+        issuer = {**zts, "sourceId": "issuer-evidence", "sourceType": "issuer-disclosure",
+                  "source": "巨潮资讯", "title": "股票交易异常波动公告",
+                  "sourceUrl": "https://static.cninfo.com.cn/notice.PDF"}
+        result = self.service._collapse_by_stock([zts, issuer], "2026-12-03")
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["sourceId"], zts["sourceId"])
+        self.assertEqual(result[0]["sourceType"], zts["sourceType"])
+        self.assertEqual(result[0]["sourceUrl"], zts["sourceUrl"])
+        self.assertEqual(self.service._trusted_pdf_url(result[0]), issuer["sourceUrl"])
+
     def test_fantuo_expiry_is_applied_when_reading_same_snapshot_across_midnight(self):
         event = self.event("2026-10-23", "2026-11-06", "severe-10d")
         event.update(symbol="301313", name="凡拓数创", monitorStartDate="2026-10-26")
@@ -506,7 +558,9 @@ class MonitorWindowTests(unittest.TestCase):
         collapsed = self.service._collapse_by_stock(items, "2026-10-29")
         by_symbol = {item["symbol"]: item for item in collapsed}
 
-        self.assertEqual(by_symbol["600825"]["sourceUrl"], "https://static.cninfo.com.cn/ordinary.pdf")
+        self.assertEqual(by_symbol["600825"]["sourceId"], "ordinary-primary")
+        self.assertEqual(by_symbol["600825"]["sourceType"], "broker-risk-alert")
+        self.assertEqual(self.service._trusted_pdf_url(by_symbol["600825"]), "https://static.cninfo.com.cn/ordinary.pdf")
         self.assertEqual(by_symbol["002731"]["sourceUrl"], "https://static.cninfo.com.cn/delisting.pdf")
         self.assertEqual(by_symbol["600826"]["sourceUrl"], "")
 
@@ -904,7 +958,7 @@ class MonitorWindowTests(unittest.TestCase):
         self.assertEqual(OfficialMonitorService._severe_event_direction("严重异常波动，未披露方向"), "")
 
     def test_monitor_rule_version_requires_refresh_after_official_notice_identity_fix(self):
-        self.assertEqual("20261203-product-policy-v37", MONITOR_RULE_VERSION)
+        self.assertEqual("20261203-product-policy-v38", MONITOR_RULE_VERSION)
 
     def test_zts_risk_period_starts_on_announcement_date(self):
         dates = [

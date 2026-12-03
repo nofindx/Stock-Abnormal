@@ -1,0 +1,489 @@
+{
+  "executedAtUtc": "2026-12-03T15:45:31.431647+00:00",
+  "realSourceText": true,
+  "productionWrites": false,
+  "priorSource": "96dd9b5",
+  "fixedBackendSource": "6a45f5a",
+  "sequences": [
+    {
+      "implementation": "prior",
+      "sharedPublicationAdapter": "PublicationStore using explicit SQLite test DB; production MySQL not accessed",
+      "processCacheResetBetweenPublications": false,
+      "runs": [
+        {
+          "mode": "both",
+          "result": {
+            "started": true,
+            "refreshing": false,
+            "count": 2
+          },
+          "rows": [
+            {
+              "riskTone": "severe-10d",
+              "sourceType": "issuer-disclosure",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "abd6dbd503b8d92611cec333",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            },
+            {
+              "riskTone": "ordinary",
+              "sourceType": "broker-risk-alert",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-26",
+              "monitorEndDate": "2026-12-09",
+              "sourceId": "7bcddec4c6b44d4a6c8f27b4",
+              "monitorDates": [
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09"
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "both",
+          "result": {
+            "started": true,
+            "refreshing": false,
+            "count": 2
+          },
+          "rows": [
+            {
+              "riskTone": "severe-10d",
+              "sourceType": "issuer-disclosure",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "abd6dbd503b8d92611cec333",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            },
+            {
+              "riskTone": "ordinary",
+              "sourceType": "broker-risk-alert",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-26",
+              "monitorEndDate": "2026-12-09",
+              "sourceId": "7bcddec4c6b44d4a6c8f27b4",
+              "monitorDates": [
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09"
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "broker-only",
+          "result": {
+            "started": true,
+            "refreshing": false,
+            "count": 2
+          },
+          "rows": [
+            {
+              "riskTone": "severe-10d",
+              "sourceType": "issuer-disclosure",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "abd6dbd503b8d92611cec333",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            },
+            {
+              "riskTone": "ordinary",
+              "sourceType": "broker-risk-alert",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-26",
+              "monitorEndDate": "2026-12-09",
+              "sourceId": "7bcddec4c6b44d4a6c8f27b4",
+              "monitorDates": [
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09"
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "sources-unavailable",
+          "result": {
+            "started": true,
+            "refreshing": false,
+            "count": 2
+          },
+          "rows": [
+            {
+              "riskTone": "severe-10d",
+              "sourceType": "issuer-disclosure",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "abd6dbd503b8d92611cec333",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            },
+            {
+              "riskTone": "ordinary",
+              "sourceType": "broker-risk-alert",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-26",
+              "monitorEndDate": "2026-12-09",
+              "sourceId": "7bcddec4c6b44d4a6c8f27b4",
+              "monitorDates": [
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "implementation": "current",
+      "sharedPublicationAdapter": "PublicationStore using explicit SQLite test DB; production MySQL not accessed",
+      "processCacheResetBetweenPublications": true,
+      "runs": [
+        {
+          "mode": "both",
+          "result": {
+            "started": true,
+            "refreshing": false,
+            "count": 2
+          },
+          "rows": [
+            {
+              "riskTone": "severe-10d",
+              "sourceType": "issuer-disclosure",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "abd6dbd503b8d92611cec333",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            },
+            {
+              "riskTone": "ordinary",
+              "sourceType": "zts-risk-alert",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "cd3acf3083cb3d6c4672a478",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "both",
+          "result": {
+            "started": true,
+            "refreshing": false,
+            "count": 2
+          },
+          "rows": [
+            {
+              "riskTone": "severe-10d",
+              "sourceType": "issuer-disclosure",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "abd6dbd503b8d92611cec333",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            },
+            {
+              "riskTone": "ordinary",
+              "sourceType": "zts-risk-alert",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "cd3acf3083cb3d6c4672a478",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "broker-only",
+          "result": {
+            "started": true,
+            "refreshing": false,
+            "count": 2
+          },
+          "rows": [
+            {
+              "riskTone": "severe-10d",
+              "sourceType": "issuer-disclosure",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "abd6dbd503b8d92611cec333",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            },
+            {
+              "riskTone": "ordinary",
+              "sourceType": "zts-risk-alert",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "cd3acf3083cb3d6c4672a478",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "sources-unavailable",
+          "result": {
+            "started": true,
+            "refreshing": false,
+            "count": 2
+          },
+          "rows": [
+            {
+              "riskTone": "severe-10d",
+              "sourceType": "issuer-disclosure",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "abd6dbd503b8d92611cec333",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            },
+            {
+              "riskTone": "ordinary",
+              "sourceType": "zts-risk-alert",
+              "announcementDate": "2026-11-25",
+              "monitorStartDate": "2026-11-25",
+              "monitorEndDate": "2026-12-08",
+              "sourceId": "cd3acf3083cb3d6c4672a478",
+              "monitorDates": [
+                "2026-11-25",
+                "2026-11-26",
+                "2026-11-27",
+                "2026-11-30",
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-07",
+                "2026-12-08"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mixedDateProbe": {
+    "persistedCompactBroker": {
+      "riskTone": "ordinary",
+      "sourceType": "broker-risk-alert",
+      "announcementDate": "20261125",
+      "monitorStartDate": "20261126",
+      "monitorEndDate": "20261209",
+      "sourceId": "7bcddec4c6b44d4a6c8f27b4",
+      "monitorDates": [
+        "20261126",
+        "20261127",
+        "20261130",
+        "20261201",
+        "20261202",
+        "20261203",
+        "20261204",
+        "20261207",
+        "20261208",
+        "20261209"
+      ]
+    },
+    "freshIsoZts": {
+      "riskTone": "ordinary",
+      "sourceType": "zts-risk-alert",
+      "announcementDate": "2026-11-25",
+      "monitorStartDate": "2026-11-25",
+      "monitorEndDate": "2026-12-08",
+      "sourceId": "zts",
+      "monitorDates": [
+        "20261125",
+        "20261126",
+        "20261127",
+        "20261130",
+        "20261201",
+        "20261202",
+        "20261203",
+        "20261204",
+        "20261207",
+        "20261208"
+      ]
+    },
+    "output": [
+      {
+        "riskTone": "ordinary",
+        "sourceType": "zts-risk-alert",
+        "announcementDate": "2026-11-25",
+        "monitorStartDate": "2026-11-25",
+        "monitorEndDate": "2026-12-08",
+        "sourceId": "zts",
+        "monitorDates": [
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261207",
+          "20261208"
+        ]
+      }
+    ],
+    "correct": true
+  },
+  "passed": true
+}

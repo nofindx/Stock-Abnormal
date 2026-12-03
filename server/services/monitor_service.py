@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 import base64
@@ -24,6 +25,7 @@ from urllib.request import Request, urlopen
 
 from .announcement_service import AnnouncementService
 from server.data.fact_ledger import FactLedger
+from server.domain.contracts import validate_trade_date
 from server.data.publication_store import PublicationStore, PublicationBusy
 from .market_calc_repository import MarketCalcRepository
 from .background_work import heavy_work, BackgroundBusy
@@ -49,7 +51,7 @@ MONITOR_PERIOD_TRADING_DAYS = {
 MONITOR_WINDOW_TRADING_DAYS = MONITOR_PERIOD_TRADING_DAYS
 # 公告分类口径变化时，启动任务主动重采一次当前快照；避免必须等到次日
 # 00:00 才让修复后的北交所严重异动进入重点监控。
-MONITOR_RULE_VERSION = "20261203-product-policy-v37"
+MONITOR_RULE_VERSION = "20261203-product-policy-v38"
 
 # 只有官方披露平台上的发行人/交易所事实，才有资格改变行情累计基线。
 # 可读正文优先；普通异动正文短时不可读时，官方标题只能作为待行情核验
@@ -67,6 +69,17 @@ PDF_CONNECT_TIMEOUT = 5
 PDF_READ_IDLE_TIMEOUT = 10
 PDF_TOTAL_TIMEOUT = 30
 PDF_ALLOWED_HOSTS = frozenset({"static.cninfo.com.cn", "www.cninfo.com.cn", "www.sse.com.cn", "www.szse.cn", "www.bse.cn"})
+
+
+def _monitor_date_key(value: Any) -> str:
+    """Compare stored ISO/compact dates by one validated business-date key."""
+    text = str(value or "")
+    if not re.fullmatch(r"(?:\d{8}|\d{4}-\d{2}-\d{2})", text):
+        return ""
+    try:
+        return validate_trade_date(text.replace("-", ""))
+    except ValueError:
+        return ""
 
 
 class MonitorRepository:
@@ -928,7 +941,7 @@ class OfficialMonitorService:
             if not self._pdf_eligible(item):
                 continue
             end_date = str(item.get("monitorEndDate") or "")
-            if end_date and end_date < today:
+            if self._is_expired(end_date, today):
                 continue
             monitor_key = str(item.get("monitorKey") or "")
             source_url = self._trusted_pdf_url(item)
@@ -1061,6 +1074,8 @@ class OfficialMonitorService:
         """同股同类型重叠时只保留最新记录；同日不同来源仅作为佐证链接附加。"""
 
         del snapshot_date  # 当前状态在 read 阶段按自然日判定。
+        items = deepcopy(items)
+        confirmed_facts = deepcopy(confirmed_facts or [])
         # A broker risk prompt can carry the issuer's official PDF as evidence.
         # If it points to the exact confirmed severe event, it is not a second
         # event and must not restart the monitoring window on the prompt date.
@@ -1103,30 +1118,28 @@ class OfficialMonitorService:
             # 把已经由中泰当日提示确认生效的监管整体推迟一天。选择最早
             # 已确认生效的完整区间，不拼接起止日；日期相同才按来源选链。
             def order(item):
-                start = str(item.get("monitorStartDate") or "").replace("-", "")
-                period = -int(start) if item.get("riskTone") == "ordinary" and re.fullmatch(r"\d{8}", start) else -99999999
-                return (item.get("announcementDate", ""), period, -int(item.get("sourcePriority", 99)))
+                start = _monitor_date_key(item.get("monitorStartDate"))
+                end = _monitor_date_key(item.get("monitorEndDate"))
+                period = -int(start) if item.get("riskTone") == "ordinary" and start and end and start <= end else -99999999
+                return (_monitor_date_key(item.get("announcementDate")), period, -int(item.get("sourcePriority", 99)))
 
             ordered = sorted(group, key=order, reverse=True)
             for item in ordered:
                 same_date = next((chosen for chosen in selected_items
                                   if chosen["symbol"] == item["symbol"]
                                   and chosen["riskTone"] == item["riskTone"]
-                                  and chosen["announcementDate"] == item["announcementDate"]), None)
+                                  and _monitor_date_key(chosen.get("announcementDate")) == _monitor_date_key(item.get("announcementDate"))), None)
                 if same_date:
                     urls = set(same_date.get("sourceUrls", []))
                     if item.get("sourceUrl"):
                         urls.add(item["sourceUrl"])
                     same_date["sourceUrls"] = sorted(urls)
                     same_date["sourceCount"] = len(urls)
-                    # 同日主源可能只有摘要；若巨潮提供了正式普通异动公告，
-                    # 提升其为 PDF 主来源，保持冻结链路仍由后端代理下载。
+                    # PDF reading evidence is separate from the regulation's
+                    # identity and period. Keep the selected sourceId/type/URL
+                    # together instead of relabeling it as the PDF issuer.
                     if self._pdf_eligible(item) and not self._pdf_eligible(same_date):
-                        for field in ("title", "source", "sourceUrl", "sourceType", "sourceRole",
-                                      "sourcePriority", "sourceLabel", "confirmationStatus",
-                                      "contentHash", "bodyReadMethod", "bodyReadConfidence"):
-                            if field in item:
-                                same_date[field] = item[field]
+                        same_date["pdfEvidence"] = deepcopy(item.get("pdfEvidence") or item)
                     if item.get("ruleResetConfirmed"):
                         same_date["ruleResetConfirmed"] = True
                         same_date["ruleResetDate"] = item.get("ruleResetDate") or same_date.get("ruleResetDate", "")
@@ -1148,8 +1161,8 @@ class OfficialMonitorService:
                 overlaps = any(
                     chosen["symbol"] == item["symbol"]
                     and chosen["riskTone"] == item["riskTone"]
-                    and item.get("monitorStartDate", "") <= chosen.get("monitorEndDate", "")
-                    and item.get("monitorEndDate", "") >= chosen.get("monitorStartDate", "")
+                    and _monitor_date_key(item.get("monitorStartDate")) <= _monitor_date_key(chosen.get("monitorEndDate"))
+                    and _monitor_date_key(item.get("monitorEndDate")) >= _monitor_date_key(chosen.get("monitorStartDate"))
                     for chosen in selected_items
                 )
                 if overlaps:
@@ -1180,7 +1193,7 @@ class OfficialMonitorService:
                     candidate for candidate in merged_items
                     if candidate.get("symbol") == item.get("symbol")
                     and candidate.get("riskTone") in ("severe-10d", "severe-30d")
-                    and candidate.get("announcementDate") == item.get("announcementDate")
+                    and _monitor_date_key(candidate.get("announcementDate")) == _monitor_date_key(item.get("announcementDate"))
                 ),
                 None,
             )
@@ -1655,7 +1668,7 @@ class OfficialMonitorService:
             )
             previous_items = [
                 item for item in previous_snapshot.get("items", [])
-                if str(item.get("monitorEndDate") or "") >= (now - timedelta(days=30)).strftime("%Y-%m-%d")
+                if _monitor_date_key(item.get("monitorEndDate")) >= (now - timedelta(days=30)).strftime("%Y%m%d")
             ]
             # 源站滚动、单条详情失败或短时不可用时，保留尚未到期的旧记录；
             # 新公告按同股同类型的最新记录覆盖旧记录。这样不会因为一次
@@ -1676,10 +1689,10 @@ class OfficialMonitorService:
                                  or (item.get("riskTone") == "ordinary" and fact.get("riskTone") == "ordinary-abnormality"))
                             and fact.get("sourceType") in PDF_ORDINARY_SOURCE_TYPES
                             and fact.get("sourceUrl")
-                            and str(fact.get("announcementDate") or "") <= str(item.get("monitorEndDate") or "9999-12-31")[:10]
-                            and str(fact.get("ruleResetDate") or fact.get("announcementDate") or "") >= str(item.get("announcementDate") or item.get("monitorStartDate") or "")[:10]]
+                            and _monitor_date_key(fact.get("announcementDate")) <= (_monitor_date_key(item.get("monitorEndDate")) or "99991231")
+                            and _monitor_date_key(fact.get("ruleResetDate") or fact.get("announcementDate")) >= _monitor_date_key(item.get("announcementDate") or item.get("monitorStartDate"))]
                 if eligible:
-                    candidate = max(eligible, key=lambda fact: str(fact.get("announcementDate") or ""))
+                    candidate = max(eligible, key=lambda fact: _monitor_date_key(fact.get("announcementDate")))
                     evidence = {**candidate, "riskTone": item.get("riskTone")}
                     if self._trusted_pdf_url(evidence):
                         item["pdfEvidence"] = evidence
@@ -1701,6 +1714,7 @@ class OfficialMonitorService:
                 "startedAt": started_at, "updatedAt": updated_at, "items": parsed,
                 "refreshing": False, "error": "",
                 "dataQuality": {
+                    "monitorRuleVersion": MONITOR_RULE_VERSION,
                     "source": source_label,
                     "announcementStatus": "source-specific",
                     "verifiedSources": ["东方财富证券 18.cn", "巨潮资讯", "中泰证券"],
@@ -1850,15 +1864,17 @@ class OfficialMonitorService:
     def _is_expired(end_date: str, today: str) -> bool:
         """结束日期当天仍为当前监控，次日才从当前列表移除。"""
 
-        return bool(end_date and end_date < today)
+        end, current = _monitor_date_key(end_date), _monitor_date_key(today)
+        return bool(end and current and end < current)
 
     @staticmethod
     def _remaining_natural_days(end_date: str, today: str) -> Optional[int]:
         """按自然日倒计时；来源未给结束日期时不生成猜测值。"""
 
-        if not end_date:
+        end, current = _monitor_date_key(end_date), _monitor_date_key(today)
+        if not end or not current:
             return None
-        return max(0, (datetime.strptime(end_date, "%Y-%m-%d") - datetime.strptime(today, "%Y-%m-%d")).days)
+        return max(0, (datetime.strptime(end, "%Y%m%d") - datetime.strptime(current, "%Y%m%d")).days)
 
     @staticmethod
     def _remaining_trading_days(monitor_dates: Any, today: str) -> Optional[int]:
@@ -1866,4 +1882,5 @@ class OfficialMonitorService:
 
         if not isinstance(monitor_dates, list) or not monitor_dates:
             return None
-        return sum(1 for value in monitor_dates if str(value) >= today)
+        current = _monitor_date_key(today)
+        return sum(1 for value in monitor_dates if current and _monitor_date_key(value) >= current)

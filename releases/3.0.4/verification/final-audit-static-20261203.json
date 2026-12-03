@@ -1,0 +1,61 @@
+{
+  "executedAtUtc": "2026-12-03T15:46:42.314152+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "release-metadata",
+      "passed": true,
+      "release": {
+        "releaseId": "20261203.5",
+        "miniProgramVersion": "3.0.4",
+        "quoteRefreshPolicy": "latest-available-all-hours"
+      }
+    },
+    {
+      "name": "python-syntax",
+      "passed": true,
+      "files": 89,
+      "failures": []
+    },
+    {
+      "name": "wechat-config",
+      "passed": true,
+      "library": "3.17.3",
+      "appid": "wxfcc1de5372046e6c",
+      "compression": "JS/WXML/WXSS"
+    },
+    {
+      "name": "native-tabs-and-secondary-stack",
+      "passed": true
+    },
+    {
+      "name": "watchlist-local-limit",
+      "passed": true
+    },
+    {
+      "name": "local-secret-exclusion",
+      "passed": true,
+      "trackedSecretPaths": []
+    },
+    {
+      "name": "single-dockerfile",
+      "passed": true
+    },
+    {
+      "name": "canonical-document-metadata",
+      "passed": true
+    },
+    {
+      "name": "current-document-local-links",
+      "passed": true,
+      "documents": 12,
+      "missing": []
+    },
+    {
+      "name": "frontend-runtime-only-metadata-changed",
+      "passed": true
+    }
+  ],
+  "scope": "Current canonical docs/runtime/config and local Git files; historical release receipts are immutable evidence, not current runtime",
+  "productionAligned": false
+}
