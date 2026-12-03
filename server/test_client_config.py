@@ -13,7 +13,7 @@ from server.client_config import default_config, load_client_config, load_launch
 class ClientConfigTests(unittest.TestCase):
     def test_launch_ad_defaults_off_and_does_not_expand_existing_strict_config(self):
         value = load_launch_ad_config({})
-        self.assertEqual(value, {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2', '3.0.3']})
+        self.assertEqual(value, {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2', '3.0.3', '3.0.4']})
         self.assertEqual(set(default_config()), {'configVersion', 'ads', 'featureGates'})
 
     def test_launch_ad_accepts_own_unit_and_rejects_invalid_values_without_echo(self):

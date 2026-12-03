@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-03T02:50:04.128Z",
+  "environment": "WeChat Developer Tools simulator",
+  "realDevice": false,
+  "route": "pages/stock/index",
+  "release": {
+    "releaseId": "20261203.3",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  }
+}

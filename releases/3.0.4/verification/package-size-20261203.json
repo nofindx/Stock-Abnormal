@@ -1,0 +1,620 @@
+{
+  "executedAtUtc": "2026-12-03T02:49:01.319480+00:00",
+  "version": "3.0.4",
+  "release": {
+    "releaseId": "20261203.3",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "documentRevision": "20261203.7",
+  "baseCommit": "b85dc94f5eb488960974b6abc064f2aa8ad381fa",
+  "branch": "codex/iteration-3.0.4",
+  "compiler": {
+    "cli": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli",
+    "appBundleShortVersion": "36.6.0",
+    "appBundleBuild": "36.6.0",
+    "libVersion": "3.17.3"
+  },
+  "measurements": {
+    "baseline": {
+      "packageBytes": 571752,
+      "method": "Official WeChat Developer Tools CLI preview; not developer-version upload",
+      "confirmation": "✔ preview",
+      "sizeLine": "│ TOTAL   │ '558.4 KB' │ 571752      │",
+      "logSha256": "26e3712d454a90474eacfada4dae6f141eca91e3a94875c2068ec974342d35f2",
+      "logFileModifiedAtUtc": "2026-12-03T02:13:26.475286+00:00"
+    },
+    "minified": {
+      "packageBytes": 374159,
+      "method": "Official WeChat Developer Tools CLI preview; not developer-version upload",
+      "confirmation": "✔ preview",
+      "sizeLine": "│ TOTAL   │ '365.4 KB' │ 374159      │",
+      "logSha256": "48310dda008100cc33ead7762a9b85e9185707d400a9c25d4e59612596fe6471",
+      "logFileModifiedAtUtc": "2026-12-03T02:18:24.112473+00:00"
+    },
+    "final": {
+      "packageBytes": 363771,
+      "method": "Official WeChat Developer Tools CLI preview; not developer-version upload",
+      "confirmation": "✔ preview",
+      "sizeLine": "│ TOTAL   │ '355.2 KB' │ 363771      │",
+      "logSha256": "ba5477057978d446bdff1ab02864d99dee3c894207dd2e0ed977995f321b0992",
+      "logFileModifiedAtUtc": "2026-12-03T02:48:18.818990+00:00"
+    }
+  },
+  "comparableReductionBytes": 207981,
+  "comparableReductionPercent": 36.38,
+  "previousDeveloperUpload": {
+    "version": "3.0.3",
+    "packageBytes": 572342,
+    "reference": "../../3.0.3/verification/upload-refresh-fix-20261203.json",
+    "note": "Different compilation operation; shown as reference, not strict preview comparison"
+  },
+  "publicProjectConfig": {
+    "description": "源己异动阈值助手微信小程序开发配置",
+    "packOptions": {
+      "ignore": [
+        {
+          "type": "suffix",
+          "value": ".test.js"
+        },
+        {
+          "type": "suffix",
+          "value": ".check.js"
+        }
+      ],
+      "include": []
+    },
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "enhance": true,
+      "postcss": true,
+      "minified": true,
+      "compileHotReLoad": true,
+      "coverView": true,
+      "lazyloadPlaceholderEnable": false,
+      "useApiHook": true,
+      "useCompilerPlugins": false,
+      "compileWorklet": false,
+      "uglifyFileName": false,
+      "uploadWithSourceMap": true,
+      "packNpmManually": false,
+      "packNpmRelationList": [],
+      "minifyWXSS": true,
+      "minifyWXML": true,
+      "localPlugins": false,
+      "disableUseStrict": false,
+      "condition": false,
+      "babelSetting": {
+        "ignore": [],
+        "disablePlugins": [],
+        "outputPath": ""
+      }
+    },
+    "compileType": "miniprogram",
+    "libVersion": "3.17.3",
+    "appid": "wxfcc1de5372046e6c",
+    "projectname": "stock-abnormal",
+    "miniprogramRoot": "./",
+    "simulatorType": "wechat",
+    "simulatorPluginLibVersion": {},
+    "condition": {},
+    "editorSetting": {}
+  },
+  "onlyCompilationSettingChanged": "setting.minified false -> true",
+  "changedCodeScope": [
+    "miniprogram/assets/export-clear.png",
+    "miniprogram/assets/monitor-active.png",
+    "miniprogram/assets/monitor.png",
+    "miniprogram/assets/prediction-active.png",
+    "miniprogram/assets/prediction.png",
+    "miniprogram/assets/query-active.png",
+    "miniprogram/assets/query.png",
+    "miniprogram/assets/rules-active.png",
+    "miniprogram/assets/rules.png",
+    "miniprogram/assets/share-stock.png",
+    "miniprogram/pages/navigation-contract.test.js",
+    "miniprogram/project.config.json",
+    "miniprogram/release-info.js",
+    "miniprogram/release-info.json",
+    "server/client_config.py",
+    "server/release_info.json",
+    "server/test_client_config.py"
+  ],
+  "frontendManifest": [
+    {
+      "path": "miniprogram/app.js",
+      "sha256": "ef2ee56fa162b6937031171513da1d3e770c4e26300d5bb36de4ab2ddd26d6da"
+    },
+    {
+      "path": "miniprogram/app.json",
+      "sha256": "243b90a941edf018079408e8d49b4335bd3a9e54ac33a2ab588fe7b7189ed501"
+    },
+    {
+      "path": "miniprogram/app.wxss",
+      "sha256": "e04db8db9ec2e5e1d366f272771dbecd7c633740c3fb53927266619fa811f161"
+    },
+    {
+      "path": "miniprogram/assets/brand-mark.svg",
+      "sha256": "77ef49a555a878a04296fe82241d246ba01bb40c77f5e7f76f4604ed88fc54a6"
+    },
+    {
+      "path": "miniprogram/assets/clear-history.svg",
+      "sha256": "ccdb1c1eecd0a686b951cfc76d6f2fb32a0c4cf8460301aec3239349943d4a79"
+    },
+    {
+      "path": "miniprogram/assets/export-brand.png",
+      "sha256": "03eb51d14a8641d8228f00877363104baf6f72c718cc36ff668fb04493763570"
+    },
+    {
+      "path": "miniprogram/assets/export-clear.png",
+      "sha256": "95beee0d439773113be9783a161b4062cd2fa345a737a34b1ee619bddfd8946b"
+    },
+    {
+      "path": "miniprogram/assets/feedback.svg",
+      "sha256": "3c6ea761a0fb3bfd12895776756660c918b16b2f239e554a5a2c9867260c6e0c"
+    },
+    {
+      "path": "miniprogram/assets/home-active.png",
+      "sha256": "f1ff7696b62bce95b59b4a66c1723d14e7e951c9b6e0e194ed61dd473c76962c"
+    },
+    {
+      "path": "miniprogram/assets/home.png",
+      "sha256": "1bc5afe44e15489d79c1b38246010faf58f7eec6d34d34b014bbd309874fd4d7"
+    },
+    {
+      "path": "miniprogram/assets/my-active.png",
+      "sha256": "086c80c8fa4fdc81b359c9df6cb053879eecee4956ec8559e61ff7eb8d0b6572"
+    },
+    {
+      "path": "miniprogram/assets/my.png",
+      "sha256": "8693975ad062e609f21bad9f11a72c3818823bc3e3fecab3c64d5b900843c9dc"
+    },
+    {
+      "path": "miniprogram/assets/privacy-shield.svg",
+      "sha256": "61cefec13da555618a4eef3063101eee42cf45245b47a3f29e073fb51a34ff64"
+    },
+    {
+      "path": "miniprogram/assets/refresh.svg",
+      "sha256": "056d4553133e2f41fc3568b0e2712a56359a507875f4a4c32e4d5042e70c919f"
+    },
+    {
+      "path": "miniprogram/assets/rules-info.svg",
+      "sha256": "182e64a72bd97efae9997caceae5898691a99524e510ef5a00712091f7beeb46"
+    },
+    {
+      "path": "miniprogram/assets/share-stock.png",
+      "sha256": "5124570830a996285316b0f3ad98c672195ef8c97d527a1f07d22556f8db4441"
+    },
+    {
+      "path": "miniprogram/assets/user-agreement.svg",
+      "sha256": "58c4838e9a98852e1536d2ded99043c2165aabaec4ea20f42e7d54e7310442e0"
+    },
+    {
+      "path": "miniprogram/assets/watch-delete.svg",
+      "sha256": "2a570a3ef32b7f05716f295d89eb2ea9e157efff1ffda2db04b3f8c54d4d39d4"
+    },
+    {
+      "path": "miniprogram/assets/watch-down.svg",
+      "sha256": "4fb0dc576c26bce2565d74b6a5c554865bc881d0faa1fac63e013499a079181d"
+    },
+    {
+      "path": "miniprogram/assets/watch-up.svg",
+      "sha256": "251324c698354c4b9bc6f72924b03936f64b639ef87a1d33aa5676e750be1183"
+    },
+    {
+      "path": "miniprogram/assets/weui-share/LICENSE.txt",
+      "sha256": "5b1971606a17fb62f39f3d8c3f09232cafd7c7e66677f1e7b3062e01571b713b"
+    },
+    {
+      "path": "miniprogram/assets/weui-share/SOURCE.md",
+      "sha256": "05b0f9a9650ad77284fd5929a1434b360277d452cdf759c4e7310134eaf2b908"
+    },
+    {
+      "path": "miniprogram/assets/weui-share/friend.svg",
+      "sha256": "db8f5477499600c692b7de85b3fde83f4cfe9efacfce8a275af8c239b03ea433"
+    },
+    {
+      "path": "miniprogram/assets/weui-share/save.svg",
+      "sha256": "b754fc0306cab133c6d19995b4ad694278bc3ce81c52c9fec9668429e18b15d5"
+    },
+    {
+      "path": "miniprogram/components/inline-monitor/index.js",
+      "sha256": "390a0a491c073729fcd32d5dd2fa27893bcd78600486cd812d2a656c5e069b13"
+    },
+    {
+      "path": "miniprogram/components/inline-monitor/index.json",
+      "sha256": "64f100c0378e3ec8ac0283777fe69de799de395878e9d856b4c13a7db4eddd30"
+    },
+    {
+      "path": "miniprogram/components/inline-monitor/index.wxml",
+      "sha256": "0ca0809587a16b100d561fd2d38a6d62f714f66ff7f269badcf5d03fa254f1c7"
+    },
+    {
+      "path": "miniprogram/components/inline-monitor/index.wxss",
+      "sha256": "e29600112f29fb0800c82a99583dfe51160da1ac2e98af1f02cb7b3f17cb0e10"
+    },
+    {
+      "path": "miniprogram/components/inline-prediction/index.js",
+      "sha256": "5cd8ecc968f199f70241e1c8f6cfac31e6c6938d627db6b37a9697ea58cdeba5"
+    },
+    {
+      "path": "miniprogram/components/inline-prediction/index.json",
+      "sha256": "64f100c0378e3ec8ac0283777fe69de799de395878e9d856b4c13a7db4eddd30"
+    },
+    {
+      "path": "miniprogram/components/inline-prediction/index.wxml",
+      "sha256": "3fc2a5ae5b0401de55fdd6c1d77c57489816a035bddf3052ec4d13e8aa3098dd"
+    },
+    {
+      "path": "miniprogram/components/inline-prediction/index.wxss",
+      "sha256": "a9e0b81fd6e689690058ea73635800308a86fe1c35562d23cdf62d5a7f720efc"
+    },
+    {
+      "path": "miniprogram/components/inline-privacy/index.js",
+      "sha256": "877ba64b3c60fff5a25db4944046c6b7bd28150495f77145306024f211eea719"
+    },
+    {
+      "path": "miniprogram/components/inline-privacy/index.json",
+      "sha256": "64f100c0378e3ec8ac0283777fe69de799de395878e9d856b4c13a7db4eddd30"
+    },
+    {
+      "path": "miniprogram/components/inline-privacy/index.wxml",
+      "sha256": "995c1be395e8703bda1ee35b4119f4b1445bdafe836b1fffe70a655c2574071d"
+    },
+    {
+      "path": "miniprogram/components/inline-privacy/index.wxss",
+      "sha256": "5353dded20687f3fd1c586e64cd20e9af7850655775033733b7be8ba2fbea980"
+    },
+    {
+      "path": "miniprogram/components/inline-rules/index.js",
+      "sha256": "aef7c37ef7a48ebd5fd507ea13b01394450b0bc8f64ae34db8b83d1911c34203"
+    },
+    {
+      "path": "miniprogram/components/inline-rules/index.json",
+      "sha256": "6bcc2e9e536384851fcfbdd823aee8ae4331243636adc4a656a64a44d9cf9318"
+    },
+    {
+      "path": "miniprogram/components/inline-rules/index.wxml",
+      "sha256": "6bb497e7ef53b06cae3437956bbe4091fe950e3bdd65bf4dbf46dde374743ceb"
+    },
+    {
+      "path": "miniprogram/components/inline-rules/index.wxss",
+      "sha256": "1f364ac5c2a0eadac66293fa9843565467ccab38ed56923407dbb75c5630b263"
+    },
+    {
+      "path": "miniprogram/components/inline-stock/index.js",
+      "sha256": "e3219b1e287c4dcbba8e97d5abf6d8562233fb3d7241e936667008d053d7f77e"
+    },
+    {
+      "path": "miniprogram/components/inline-stock/index.json",
+      "sha256": "64f100c0378e3ec8ac0283777fe69de799de395878e9d856b4c13a7db4eddd30"
+    },
+    {
+      "path": "miniprogram/components/inline-stock/index.wxml",
+      "sha256": "ab19d89bd9e49508a9b51d56bad47707cb0ef143c15cc9c8320581ceda02b7b5"
+    },
+    {
+      "path": "miniprogram/components/inline-stock/index.wxss",
+      "sha256": "70f1d55edbff0a6cad3cf67492d3feac239953797d3b5356782123ee3877e02f"
+    },
+    {
+      "path": "miniprogram/components/official-ad/index.js",
+      "sha256": "40245b7641fa04df4e2c46ea6eac04879d92bda859f86542778d17eda3d1b84d"
+    },
+    {
+      "path": "miniprogram/components/official-ad/index.json",
+      "sha256": "6bcc2e9e536384851fcfbdd823aee8ae4331243636adc4a656a64a44d9cf9318"
+    },
+    {
+      "path": "miniprogram/components/official-ad/index.wxml",
+      "sha256": "26b3909e03676d8e59636763e8a82194ce771ac1343de306193642fdd6e924b6"
+    },
+    {
+      "path": "miniprogram/components/official-ad/index.wxss",
+      "sha256": "75a206c357fc27fd5f2f95f91e716b65d632034db9b946feff1c24b6765b112a"
+    },
+    {
+      "path": "miniprogram/components/page-header/index.js",
+      "sha256": "7fd1d18ce2e34446687de2b08e9efa6d33df9e435f9b1440f113f792cce6cd76"
+    },
+    {
+      "path": "miniprogram/components/page-header/index.json",
+      "sha256": "6bcc2e9e536384851fcfbdd823aee8ae4331243636adc4a656a64a44d9cf9318"
+    },
+    {
+      "path": "miniprogram/components/page-header/index.wxml",
+      "sha256": "3eb313955179baea09f27a0024ba53559f5eeb8d454ac589c8fdb89e270afaa9"
+    },
+    {
+      "path": "miniprogram/components/page-header/index.wxss",
+      "sha256": "854a5800fce9b307c5a2d3d86e0ccbb60444d951946e3f3265dde6b3ce4807cf"
+    },
+    {
+      "path": "miniprogram/custom-tab-bar/index.js",
+      "sha256": "ff11985b4ea869974d9f4db389fbf8a9e5955e45e41db1a5829a05a84ab2391b"
+    },
+    {
+      "path": "miniprogram/custom-tab-bar/index.json",
+      "sha256": "3cac147888c7f1804ca5c8fd5aeca071cc29e1a776c6c7c6d52d823c4f568ef3"
+    },
+    {
+      "path": "miniprogram/custom-tab-bar/index.wxml",
+      "sha256": "6512a177c07655a92afb6e0330a34c710e77e0cbf051301513194b0d508f0ac2"
+    },
+    {
+      "path": "miniprogram/custom-tab-bar/index.wxss",
+      "sha256": "fa95828bd0f4a4229011403f0b4a7afb607504934cadc14e8632062a25f4cda1"
+    },
+    {
+      "path": "miniprogram/pages/detail/index.js",
+      "sha256": "1107af8b0070b50aea73a3e76eaa7242f9a55fb5a1ae9bc3acccaf1a5b9b3d0f"
+    },
+    {
+      "path": "miniprogram/pages/detail/index.json",
+      "sha256": "174e24903cdb59eccff34629769362ea0622c0bb643b2e2041c2c7e9ba9850de"
+    },
+    {
+      "path": "miniprogram/pages/detail/index.wxml",
+      "sha256": "8d885a1337d6f73e2f2057511cc608bf5527f32cbf0a6b42198d8b0118dbe209"
+    },
+    {
+      "path": "miniprogram/pages/detail/index.wxss",
+      "sha256": "43723cc9f9fb052b85df68cf0a64cb0bdade1011567ab9867837d4e9a7efd564"
+    },
+    {
+      "path": "miniprogram/pages/monitor/controller.js",
+      "sha256": "ccfc3b149ce3e3376138a7bf16c45dd858de0898bd125b4553b8fbc81ad98d7f"
+    },
+    {
+      "path": "miniprogram/pages/monitor/index.js",
+      "sha256": "6bc9e930fe40b89188c32e8cedede1f193252c94737bf7a49ca4aa99a0399e8a"
+    },
+    {
+      "path": "miniprogram/pages/monitor/index.json",
+      "sha256": "e946bc08da4063a1e0d59d3ab555a4a5759616fb218d9ce83d14e96e7b57f46f"
+    },
+    {
+      "path": "miniprogram/pages/monitor/index.wxml",
+      "sha256": "ed0afc89c6d0ee62e4ddd4e131d8faccdc6d6310cdea5f22dbed14bcedff16b2"
+    },
+    {
+      "path": "miniprogram/pages/monitor/index.wxss",
+      "sha256": "ae353ad0f3b8ee3c65ad700570212b2d4fd0acd910809da13549142c5f548c8a"
+    },
+    {
+      "path": "miniprogram/pages/my/index.js",
+      "sha256": "9959abc436b0f6af6255d9fb91728a4959ed7742dd4bd791211c1184f621667c"
+    },
+    {
+      "path": "miniprogram/pages/my/index.json",
+      "sha256": "0f3420b53ab8c8912ed9f0d22ef61aeb4eb15e5469972266b8b8618807245902"
+    },
+    {
+      "path": "miniprogram/pages/my/index.wxml",
+      "sha256": "b4c3fda7d2dae422895a819deebd173e4ae074ace02920a725f40381ae52a32d"
+    },
+    {
+      "path": "miniprogram/pages/my/index.wxss",
+      "sha256": "dbb4e2aa64102dd78a975609be5c2b5adb652328deff8393b2173549a2b2334c"
+    },
+    {
+      "path": "miniprogram/pages/prediction/controller.js",
+      "sha256": "8e3c4ad876dcdaaf5eeb2ab36a322ae3022cfc7c632c2fa5117452e1989a6c2e"
+    },
+    {
+      "path": "miniprogram/pages/prediction/index.js",
+      "sha256": "aee659f3a4696f60b786684fcb432bf6f4d5bf21b75638e501c34eda126a7ceb"
+    },
+    {
+      "path": "miniprogram/pages/prediction/index.json",
+      "sha256": "0fa63d6c499f73fcb56d94e05ac13dd18b6cdfa803da0441de5784cd00360b73"
+    },
+    {
+      "path": "miniprogram/pages/prediction/index.wxml",
+      "sha256": "091fd4fde1db3c768b0ed889d8dfd43ef0b1cc0b30b2eb926001b200dbe84c84"
+    },
+    {
+      "path": "miniprogram/pages/prediction/index.wxss",
+      "sha256": "6a9990e58a52e0a8370bcf488d6f5670b39a2a1b0dd6779041057dff28960037"
+    },
+    {
+      "path": "miniprogram/pages/privacy/controller.js",
+      "sha256": "7ec562190f742ff9008a2333608fdec5279b91e67290a62cbfc719d8033e11f2"
+    },
+    {
+      "path": "miniprogram/pages/privacy/index.js",
+      "sha256": "cef5873bcf0985b44871ce3b8fcc83d1fa835dae0ac30eeb8289c4d38dd8a82a"
+    },
+    {
+      "path": "miniprogram/pages/privacy/index.json",
+      "sha256": "dc306d3cffaf0ca62e85edb8d9f2d9f7169e1a602246138c872c0086f6ecc6dd"
+    },
+    {
+      "path": "miniprogram/pages/privacy/index.wxml",
+      "sha256": "76ffb103acebda29c48f09eb0f27b11417e0ec2b56e28b129a3ec6e171fc3154"
+    },
+    {
+      "path": "miniprogram/pages/privacy/index.wxss",
+      "sha256": "d3fd84cf271bfacbc265160be5676df06a8761fe1eb5c39e9be8ca47d70cdc26"
+    },
+    {
+      "path": "miniprogram/pages/rules/controller.js",
+      "sha256": "d8341f0e33e436d6c0052ca7d6bef3ed3b27bdd55365ca4cad28ae27e40cda84"
+    },
+    {
+      "path": "miniprogram/pages/rules/index.js",
+      "sha256": "7d7fb1a64526412579371d85728090ce1d47da82aa0622eb5e6d5827976f9805"
+    },
+    {
+      "path": "miniprogram/pages/rules/index.json",
+      "sha256": "f3a87a45ed4599609c5f9285c4227a67aae866613d15f25b26ad05e39305d6df"
+    },
+    {
+      "path": "miniprogram/pages/rules/index.wxml",
+      "sha256": "74b204d54c744d95b49cef5fafe7b1c3aad0f4258f534e7c56a51bae00b12e97"
+    },
+    {
+      "path": "miniprogram/pages/rules/index.wxss",
+      "sha256": "823f331d403c80e41f532dff5570a54fddcbfdea4b692604e0839704486c9573"
+    },
+    {
+      "path": "miniprogram/pages/rules/threshold-table.wxml",
+      "sha256": "74bf7dda67e5a1e555d8e99193061a5a02a74bf60fcee247db8793149343ca52"
+    },
+    {
+      "path": "miniprogram/pages/stock/controller.js",
+      "sha256": "fac8ef107d576a95dd08080ec93fa56d0de232b95079da892702d879474a8b0a"
+    },
+    {
+      "path": "miniprogram/pages/stock/index.js",
+      "sha256": "548f9dfd1bb40a909e15fc0bec36207f3c6bdb733cf169f7ff48743d81f916b3"
+    },
+    {
+      "path": "miniprogram/pages/stock/index.json",
+      "sha256": "a9a840263f9b52d3c4c67eba422bc8cf6e9bca1f59f21bbdac68778a7c0e8bed"
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxml",
+      "sha256": "87c0a909bb99e0abf22d80001d2656b2914b902e6691a44b7bfca2c10f6f5491"
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxss",
+      "sha256": "09f840e802f1a7c9de2629a294eac3fc3c60cd50f7bc3118b8d4b3ac86414f74"
+    },
+    {
+      "path": "miniprogram/project.config.json",
+      "sha256": "d588b26ab12f953a7dae0a3fb956d8a0c0c1e0c348d86f1198ff64ec8ea80b91"
+    },
+    {
+      "path": "miniprogram/project.private.config.json",
+      "sha256": "0758dc2dbac70bca797964f4fa69b3a0708420369f2ac0af564a8d09e8a517b9"
+    },
+    {
+      "path": "miniprogram/release-info.js",
+      "sha256": "5292101b152b8d7c74a9dcd56c3f73f74da354babb16f88f5668ac92d93882c5"
+    },
+    {
+      "path": "miniprogram/release-info.json",
+      "sha256": "e0695c74d2551c72c65e469dd1b03c4b92cbb07bf437daab6c796d012f113fb5"
+    },
+    {
+      "path": "miniprogram/sitemap.json",
+      "sha256": "fd17155e54cc124f0bf1531ab8768c7fe3df545b525be836cd747b1b7f1f923d"
+    },
+    {
+      "path": "miniprogram/styles/footer-layout.wxss",
+      "sha256": "eaed65fa611ae38d5ede30e94578a6e7f00bddd8c1a8bb86febc86308d893a3c"
+    },
+    {
+      "path": "miniprogram/styles/guide-brand.wxss",
+      "sha256": "1b7cb1baa73e46ddcfdd60fd5d13dd54cbc1e3aebb22142ea65291f0afae9412"
+    },
+    {
+      "path": "miniprogram/templates/business-footer.wxml",
+      "sha256": "d89b37b8bb9b38d45cd71a90385378ac95dac588a8869254691a4670d8edf8db"
+    },
+    {
+      "path": "miniprogram/templates/guide-brand.wxml",
+      "sha256": "81f5de530d167325a5687824e531c33e4ed8c543d3ee7922e4fb8b72140a2ad0"
+    },
+    {
+      "path": "miniprogram/templates/secondary-stack.wxml",
+      "sha256": "eb16e131803f866f7f543a1423d26cc4a6a46e1fc4f15fdcadc8ad15613521bc"
+    },
+    {
+      "path": "miniprogram/ui-config.js",
+      "sha256": "a4af0ab8b5c275555b95b33584efbc23c894e6b1d32913593af22142ff6b870e"
+    },
+    {
+      "path": "miniprogram/utils/ads-config.js",
+      "sha256": "9c2407030256cd1cbb92a00e6c64973e74f17a0a39e36eae203cf5f6d5ecaac6"
+    },
+    {
+      "path": "miniprogram/utils/api.js",
+      "sha256": "9668853f7ca1e7edaacbb3c699cbc00afb8292263619d2000aedeb1c1df86995"
+    },
+    {
+      "path": "miniprogram/utils/business-boundary.js",
+      "sha256": "28ffd8114383f942a3f73ce83bf1825ed0616c1136b9b81803106310d4bf1d11"
+    },
+    {
+      "path": "miniprogram/utils/document-navigation.js",
+      "sha256": "663e4763580a63ce16589eca566c61e35821591ba8faa2d4bfe9c12acf9437e1"
+    },
+    {
+      "path": "miniprogram/utils/inline-page-component.js",
+      "sha256": "cb7243c9cce37ae4b0dbef80ccb76a632846beacf8b68aaaf2fca6734976fbf0"
+    },
+    {
+      "path": "miniprogram/utils/launch-ad.js",
+      "sha256": "401bd84414f78b9496052b1cd51d6e4a6115516512271414f62a6677ab7a8f0a"
+    },
+    {
+      "path": "miniprogram/utils/open-pdf.js",
+      "sha256": "95dde84aa8114b345d7605dd320f810823aa088b15ccec6e9ad418bda6ab92f0"
+    },
+    {
+      "path": "miniprogram/utils/page-layout.js",
+      "sha256": "66efe02fdfb5e29722e39044741c434d62e73bb3d5ae4e7c83044742202e052d"
+    },
+    {
+      "path": "miniprogram/utils/page-navigation.js",
+      "sha256": "f51dc71799b784f7d3526748f76bfec13f4c6427e0761f8a86316b5d1eb8f20d"
+    },
+    {
+      "path": "miniprogram/utils/request.js",
+      "sha256": "f4fe3ba6b0e1e1d2baeefeb47f17a8d33e5a4a494a51a85e13e1884a5b84db33"
+    },
+    {
+      "path": "miniprogram/utils/rewarded-access.js",
+      "sha256": "3b904498933fa6c5da4b1c633f89c038c24bfb9dbc3911be51f1e74482e0afec"
+    },
+    {
+      "path": "miniprogram/utils/secondary-host.js",
+      "sha256": "d23c65d871b385563df174d326c8b3d2f6340870ee22c03ba943372d0d5a166e"
+    },
+    {
+      "path": "miniprogram/utils/share-entry.js",
+      "sha256": "79fb108d6e37051c76ed1924444444101918d16b8960988ab1509e5fc2d13cbb"
+    },
+    {
+      "path": "miniprogram/utils/stock-navigation.js",
+      "sha256": "5e76d2ab0d5485991f4bdf12b5bfb599fe1dc45f1dfce99dcd72517b5415fc0c"
+    },
+    {
+      "path": "miniprogram/utils/stock-save.js",
+      "sha256": "62c05835e61a3b35db0f714cfb608893c3698b314b58d6ab5c41bdbd0f9e8ec2"
+    },
+    {
+      "path": "miniprogram/utils/stock-share.js",
+      "sha256": "37e02d20969c295fe3f84ac02f16b0b9ddd915c57e3b85263829db977c5c1a6a"
+    },
+    {
+      "path": "miniprogram/utils/stock-status.js",
+      "sha256": "4ff72ae83f49e0ec3ca2ca80ec91b8bbbdb5d10ebd1e165a8573583d06d1a53b"
+    },
+    {
+      "path": "miniprogram/utils/watchlist.js",
+      "sha256": "9b1409560ab8b0e4b3084fcdbe6dbdda38e073a056f40661b1cee53191fcc5d2"
+    }
+  ],
+  "checks": {
+    "businessCodeChanged": false,
+    "assetPixelsIdentical": true,
+    "defaultAdsDisabled": true,
+    "es6CompatibilityRetained": true,
+    "sourceMapsRetained": true,
+    "licensesRetained": true
+  },
+  "gitCommitted": false,
+  "gitPushed": false,
+  "developerVersionUploaded": false,
+  "backendDeployed": false,
+  "realDeviceAccepted": false,
+  "limitations": [
+    "Preview compilation size can differ from developer-version upload size",
+    "No phone download/start timing is asserted",
+    "Production remains last verified 3.0.3; inherited DATA-303-01 and OPS-303-01 remain tracked"
+  ]
+}
