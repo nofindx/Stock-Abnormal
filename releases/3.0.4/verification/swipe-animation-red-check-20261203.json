@@ -1,0 +1,7 @@
+{
+  "executedAtUtc": "2026-12-03T14:14:57.529Z",
+  "passed": true,
+  "priorSource": "0a9be05",
+  "expectedFailure": "the idle container keeps official system Back animation enabled",
+  "priorRuntimeFailedAsExpected": true
+}

@@ -39,10 +39,14 @@ function update(root, motion = root._secondaryMotion) {
   const top = entries[entries.length - 1]
   const rootIndex = ['pages/stock/index', 'pages/my/index'].indexOf(root.route)
   const show = Boolean(top || motion)
+  // CSS owns explicit push/pop. The official container owns system Back.
+  // Open/reopen instantly around CSS or restored parents, but keep its native
+  // leave animation armed while idle instead of leaving duration at zero.
+  const containerDuration = !show || !root.data.secondaryOpen ? 0 : MOTION_MS
   // A final programmatic pop can enqueue afterleave. If a new screen opens
   // before that event arrives, it must not be mistaken for a fresh system Back.
   if (root.data.secondaryOpen && !show) root._secondaryProgrammaticLeaves = (root._secondaryProgrammaticLeaves || 0) + 1
-  root.setData({ secondaryOpen: show, secondaryViews: motion ? motion.views : entries,
+  root.setData({ secondaryOpen: show, secondaryContainerDuration: containerDuration, secondaryViews: motion ? motion.views : entries,
     secondaryTitle: top ? top.title : '', secondaryTopId: top ? top.id : '', secondaryMenuIndex: rootIndex,
     secondaryMotion: motion ? motion.kind : '', secondaryOutgoingId: motion ? motion.outgoingId : '',
     secondaryMotionId: motion ? motion.id : '', secondaryBusy: Boolean(motion) })
@@ -73,7 +77,7 @@ function animate(root, kind, views, outgoingId, animatedId) {
 function open(url) {
   const root = currentHost(), target = parseUrl(url)
   if (!root || !target) return null
-  if (root._secondaryMotion) return Promise.resolve(false)
+  if (root._secondaryMotion || root._secondarySystemEntry) return Promise.resolve(false)
   if ((root._secondaryEntries || []).length >= 8) { wx.showToast({ title: '请先返回上一级页面', icon: 'none' }); return Promise.resolve(false) }
   if (!root._secondaryEntries.length && root._secondaryRootHide) root._secondaryRootHide.call(root)
   root._launchAdNavigationVersion = (root._launchAdNavigationVersion || 0) + 1
@@ -87,7 +91,7 @@ function open(url) {
 function pop(delta = 1) {
   const root = currentHost()
   if (!root || !root._secondaryEntries.length) return null
-  if (root._secondaryMotion) return Promise.resolve(false)
+  if (root._secondaryMotion || root._secondarySystemEntry) return Promise.resolve(false)
   const views = root._secondaryEntries
   const outgoing = views[views.length - 1]
   root._secondaryEntries = root._secondaryEntries.slice(0, Math.max(0, root._secondaryEntries.length - delta))
@@ -111,7 +115,7 @@ function removeController(root, id) { if (root && root._secondaryControllers) ro
 function withSecondaryHost(definition) {
   return {
     ...definition,
-    data: { ...definition.data, secondaryOpen: false, secondaryViews: [], secondaryTitle: '', secondaryTopId: '', secondaryMenuIndex: 0,
+    data: { ...definition.data, secondaryOpen: false, secondaryContainerDuration: 0, secondaryViews: [], secondaryTitle: '', secondaryTopId: '', secondaryMenuIndex: 0,
       secondaryMotion: '', secondaryOutgoingId: '', secondaryMotionId: '', secondaryBusy: false },
     onLoad(options) {
       this._secondaryHostReady = true; this._secondaryEntries = []; this._secondaryControllers = new Map()
@@ -195,7 +199,7 @@ function withSecondaryHost(definition) {
       if (motion) { clearTimeout(motion.timer); this._secondaryMotion = null; motion.resolve(true) }
       this._secondaryEntries = this._secondaryEntries.slice(0, -1)
       const parent = this._secondaryEntries.slice(-1)[0]
-      this.setData({ secondaryOpen: false, secondaryViews: this._secondaryEntries,
+      this.setData({ secondaryOpen: false, secondaryContainerDuration: 0, secondaryViews: this._secondaryEntries,
         secondaryTopId: parent ? parent.id : '', secondaryMotion: '', secondaryMotionId: '',
         secondaryOutgoingId: '', secondaryBusy: false }, () => {
         update(this)
@@ -206,6 +210,11 @@ function withSecondaryHost(definition) {
       if (this._secondaryProgrammaticLeaves > 0) return
       const top = this._secondaryEntries.slice(-1)[0]
       this._secondarySystemEntry = top ? top.id : null
+    },
+    onSecondaryContainerEnter() {
+      if (this.data.secondaryOpen && !this._secondarySystemEntry && this.data.secondaryContainerDuration !== MOTION_MS) {
+        this.setData({ secondaryContainerDuration: MOTION_MS })
+      }
     },
     onShareAppMessage() {
       const active = this._secondaryEntries.length && this._secondaryControllers.get(this._secondaryEntries.slice(-1)[0].id)

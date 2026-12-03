@@ -18,7 +18,8 @@ for (const name of ['monitor', 'prediction', 'privacy', 'detail', 'rules']) {
   assert.equal(json.navigationStyle, 'custom', name + ' legacy entries forward to the inline stack')
 }
 const stack = read('templates/secondary-stack.wxml')
-assert(stack.includes('duration="{{0}}"') && stack.includes('overlay="{{false}}"'))
+assert(stack.includes('duration="{{secondaryContainerDuration}}"') && stack.includes('overlay="{{false}}"'))
+assert(stack.includes('bindafterenter="onSecondaryContainerEnter"'), 'system Back must be rearmed after a zero-duration container open')
 assert(stack.includes('class="secondary-screen {{item.id === secondaryTopId'))
 assert(stack.includes('secondary-screen-enter') && stack.includes('secondary-screen-leave'))
 assert(stack.includes('secondary-motion-guard') && stack.includes('bindanimationend="onSecondaryMotionEnd"'))

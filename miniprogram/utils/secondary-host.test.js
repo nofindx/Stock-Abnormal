@@ -60,6 +60,7 @@ async function run() {
   assert.equal(await secondary.open('/pages/prediction/index'), false, 'unrelated taps are ignored while moving')
   await firstOpen
   assert.equal(root.data.secondaryBusy, false)
+  assert.equal(root.data.secondaryContainerDuration, 300, 'the idle container keeps official system Back animation enabled')
   assert.equal(menuState.hide, false, 'secondary screens keep the actual native menu visible')
   const monitor = mount('pages/monitor/index')
   monitor.data.rows = [{ ts_code: '600825.SH' }]; monitor.scrollTop = 152
@@ -98,6 +99,8 @@ async function run() {
     return originalSetData.call(this, values, callback)
   }
   root.onSecondaryContainerBeforeLeave()
+  assert.equal(await secondary.open('/pages/prediction/index'), false, 'native Back cannot accept another navigation mid-transition')
+  assert.equal(await secondary.pop(), false, 'native Back cannot start a second button exit')
   root.onSecondaryContainerLeave()
   assert.equal(root.data.secondaryMotion, '', 'native Back must not replay the departing CSS animation')
   assert.equal(root.data.secondaryBusy, false, 'native Back completes directly instead of starting a second transition')
@@ -111,7 +114,11 @@ async function run() {
   assert.deepEqual(visibility.filter((value, index) => !index || value !== visibility[index - 1]), [false, true], 'reopen parent only once; another false transition would dismiss it again')
   assert.equal(secondary.logicalPages().at(-1), monitor, 'system container back pops one logical level')
   assert.equal(root.data.secondaryOpen, true)
+  assert.equal(root.data.secondaryContainerDuration, 0, 'restoring a parent must not play a second native entrance')
+  root.onSecondaryContainerEnter()
+  assert.equal(root.data.secondaryContainerDuration, 300, 'the restored parent must still animate its next system Back')
   await root.closeSecondary()
+  assert.equal(root.data.secondaryContainerDuration, 0, 'after CSS button Back the container must close instantly, not animate twice')
   root.onSecondaryContainerLeave()
   assert.deepEqual(secondary.logicalPages(), [root]); assert.equal(root.data.secondaryOpen, false)
   assert.equal(root._secondaryControllers.size, 0)

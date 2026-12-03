@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-03T14:16:18.313Z",
+  "release": {
+    "releaseId": "20261203.4",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "environment": "WeChat Developer Tools simulator; real official page-container leave transition and element coordinates",
+  "realDevice": false,
+  "productionWrites": false,
+  "samples": [
+    {
+      "level": 2,
+      "elapsed": 75,
+      "nativeFrame": {
+        "left": 110.27371978759766,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "during": {
+        "duration": 300,
+        "motion": "",
+        "depth": 2,
+        "busy": false
+      },
+      "after": {
+        "duration": 300,
+        "motion": "",
+        "depth": 1,
+        "rendered": 1,
+        "busy": false,
+        "open": true,
+        "mounted": 1
+      }
+    },
+    {
+      "level": 1,
+      "elapsed": 76,
+      "nativeFrame": {
+        "left": 110.07276153564453,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "during": {
+        "duration": 300,
+        "motion": "",
+        "depth": 1,
+        "busy": false
+      },
+      "after": {
+        "duration": 0,
+        "motion": "",
+        "depth": 0,
+        "rendered": 0,
+        "busy": false,
+        "open": false,
+        "mounted": 0
+      }
+    }
+  ],
+  "headerButton": {
+    "during": {
+      "motion": "pop",
+      "duration": 300
+    },
+    "after": {
+      "duration": 0,
+      "depth": 0,
+      "busy": false,
+      "open": false
+    }
+  },
+  "limitations": [
+    "Actual iOS/Android finger-following swipe must be rechecked on the latest trial package"
+  ]
+}
