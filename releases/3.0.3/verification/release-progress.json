@@ -4,7 +4,7 @@
     "miniProgramVersion": "3.0.3",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "documentRevision": "20261203.3",
+  "documentRevision": "20261203.4",
   "stage": "3.0.3/20261203.2 uploaded and deployed; production batch/announcement/official Quanzhu evidence accepted. Await user phone and platform review",
   "branch": "codex/iteration-3.0.3",
   "baseCommit": "01cd0b6e511954f53dcd40ec9a4d7e408bf45fcb",
@@ -23,7 +23,7 @@
     "Suspension quote masking, confirmed event date and optional evidence-backed reason; retained metrics/reset rules",
     "Centered single paused quote placeholder in detail/cover and centered watchlist value; gray main labels 新股/未知",
     "Saved image includes actual footer logo/name and uniform outer padding",
-    "3.0.2 frozen ad placeholder confirmed; no3.0.3 upload yet; normal details use安全",
+    "3.0.2 retains old placeholder; current3.0.3 is uploaded, preview/real ads off; normal details use安全",
     "Ignore stale programmatic container leave when a new secondary screen opens",
     "Huasheng ordinary count/reset facts separated from current regulatory facts on backend and frontend",
     "Regulation requires same-security valid-period typed monitoring records; malformed periods are unknown",
@@ -50,8 +50,10 @@
     "evidence": "production-acceptance-final-20261203.json"
   },
   "pending": [
-    "User sets latest3.0.3 as trial and performs real-device acceptance",
-    "User submits platform review/public release after acceptance"
+    "Developer: identify and attribute the4 unresolved official suspension-cause records; no fabricated reasons",
+    "Console: verify current service traffic/instances and whether old container background workers remain",
+    "User: latest3.0.3 trial real-device acceptance including cache,8-stock timing and real share/save",
+    "User: resolve prior category/subject review issue as required, then submit3.0.3 review and publish"
   ],
   "ads": {
     "realAdsEnabled": false,
@@ -114,7 +116,8 @@
     "backfill-final-20261203.json",
     "production-acceptance-final-20261203.json",
     "deployment-observations-final-20261203.json",
-    "health-alerts-final-20261203.json"
+    "health-alerts-final-20261203.json",
+    "alignment-review-20261203.json"
   ],
   "validation": {
     "local-validation-20261201.json": true,
@@ -152,11 +155,12 @@
     "backfill-final-20261203.json": true,
     "production-acceptance-final-20261203.json": true,
     "deployment-observations-final-20261203.json": true,
-    "health-alerts-final-20261203.json": true
+    "health-alerts-final-20261203.json": true,
+    "alignment-review-20261203.json": true
   },
   "localAcceptancePassed": true,
   "realDeviceAcceptancePassed": false,
-  "updatedAtUtc": "2026-12-02T23:37:04.371953+00:00",
+  "updatedAtUtc": "2026-12-03T00:04:54.652081+00:00",
   "suspensionReasonCoverage": "production-acceptance-final-20261203.json; confirmed Quanzhu restored, 4/8 others unverified and explicit",
   "cancelledFeatures": [
     "Suspension statistics tab/list API (user cancelled); stock-level suspension display retained"
@@ -171,7 +175,7 @@
     "sampleStockCount": 5,
     "evidence": "maintenance-production-347-20261202.json"
   },
-  "validationScope": "347 ops acceptance remains valid for deployed2e6e960. Eight-item fixes, compact batch, official suspension enrichment and local native tests are distinct undeployed candidates; no real-device timing claim.",
+  "validationScope": "Current3.0.3/20261203.2 runtimefa3c2be deployed and uploaded,188 runtime files match.543backend(1intentional skip)/29frontend/51syntax and actual production S1/S2 accepted. Latest real-device, console-instance and platform acceptance remain explicitly pending.",
   "backendTests": {
     "count": 543,
     "passed": 542,
@@ -181,9 +185,8 @@
   "productionDeployed": true,
   "productionAnnouncementRepublished": true,
   "committedSource": "fa3c2be342e893f9cfd3e5055bd2a3df3522b149",
-  "maintenanceSourceCommit": "2e6e960b244b5296aafba5ce740d0765c1f5efe8",
+  "maintenanceSourceCommit": "fa3c2be342e893f9cfd3e5055bd2a3df3522b149",
   "maintenanceProductionEnabled": true,
-  "operatorReportedConfiguredContainer": "flask-9a5y-347",
   "maintenanceActivationObservation": {
     "configuredObserved": true,
     "unauthorizedHttpStatus": 401,
@@ -234,5 +237,9 @@
   },
   "dataCoverageNotes": [
     "Bounded official suspension-cause enrichment confirmed4/8; four remain unverified and retain explicit unavailable cause text. Rule-count/ordinary-coverage complete."
-  ]
+  ],
+  "historicalOperatorContainer": "flask-9a5y-347",
+  "currentContainerIdIndependentlyVerified": false,
+  "advertisingFutureOnly": "Qualification, real unit IDs, native ad/reward testing and actual privacy disclosure when enabling; not a3.0.3 release blocker while all gates are free/off.",
+  "latestReview": "alignment-review-20261203.json"
 }
