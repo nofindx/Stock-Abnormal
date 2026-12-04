@@ -1,0 +1,156 @@
+{
+  "observedAtUtc": "2026-12-04T02:13:14.802668+00:00",
+  "version": "3.0.4",
+  "documentRevision": "20261204.2",
+  "runtimeSource": "152691628ddeeee360fec90e9f33d8473c09b4ef",
+  "auditedHeadBeforeDocumentationChanges": "5ad493729281464244f8d936c1d045540966f9ae",
+  "release": {
+    "releaseId": "20261203.5",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "calculationVersion": "v76",
+  "monitorRuleVersion": "20261203-product-policy-v38",
+  "runtimeChanges": false,
+  "runtimeFilesChecked": 226,
+  "runtimeMatchesUploadedManifests": true,
+  "runtimeMatchesProductionGit": true,
+  "productionGitCommit": "152691628ddeeee360fec90e9f33d8473c09b4ef",
+  "remoteContainerFilesystemIndependentlyHashed": false,
+  "uploadedPackageBytes": 367178,
+  "newUploadOrDeployment": false,
+  "productionBaseDataOrConfigurationWrites": false,
+  "tests": {
+    "backend": {
+      "total": 549,
+      "passed": 548,
+      "skipped": 1,
+      "skipReason": "User-cancelled isolated real MySQL recovery drill (T2_RUN_MYSQL_DRILL is not enabled)",
+      "failures": 0,
+      "errors": 0
+    },
+    "frontendTestFiles": 30,
+    "frontendPassed": true,
+    "syntaxFiles": 51,
+    "syntaxFailures": 0,
+    "additionalUtcAndTemporalChecksPassed": true
+  },
+  "newDefectDiagnostics": {
+    "reproduced": 2,
+    "severity": "P2",
+    "areProductPassingTests": false,
+    "ids": [
+      "AUDIT-304-01",
+      "AUDIT-304-02"
+    ],
+    "fixed": false,
+    "evidence": "iteration-review-edge-reproduction-20261204.json"
+  },
+  "documentation": {
+    "canonicalFiles": 6,
+    "revisionConsistent": true,
+    "localFileLinksChecked": 159,
+    "missingLocalFileLinks": [],
+    "localAnchorsValidatedSeparately": true,
+    "corrected": [
+      "search-clear-on-select-and-leave",
+      "ordinary3d-regulation-scope",
+      "specific-rule-badge-colors",
+      "existing-watchlist-S1-render-timing",
+      "release-index-stale-latest-narratives",
+      "legacy-market-window-flag-semantics",
+      "invalid-section-reference-5.10-to16.4"
+    ],
+    "codeDefectsNotHiddenByChangedRequirements": true,
+    "localAnchorsChecked": 4,
+    "brokenAnchors": [],
+    "canonicalManifest": [
+      {
+        "path": "docs/01-产品需求PRD.md",
+        "sha256": "c647ed74c73d1a62404da3d06b072e9ea99392eff3a832e510920aa7fb8bef14"
+      },
+      {
+        "path": "docs/02-架构与开发设计.md",
+        "sha256": "337b705851c1cf5645272b88c27a830e3fdcce3efffcb16a39958f246a259867"
+      },
+      {
+        "path": "docs/03-测试规范与用例.md",
+        "sha256": "7bd7a9b63befa0baddc6cb7e86779742b5ed76083b8672966fb4e0b343c93f20"
+      },
+      {
+        "path": "docs/04-生产操作手册.md",
+        "sha256": "4cf9cd041457e7536c515ecd471237095f0b16b157d3439bc327d346d45cde7d"
+      },
+      {
+        "path": "docs/05-正式上线清单.md",
+        "sha256": "2de956ad3a9f652fe7667e37d949f591c61b911e226b50cf04e59c32c37608ba"
+      },
+      {
+        "path": "docs/README.md",
+        "sha256": "10d52adbec1929e82b970716a7e299cc3acc5acbb308694e7ebe501ccc761c53"
+      }
+    ]
+  },
+  "production": {
+    "healthRelease": {
+      "releaseId": "20261203.5",
+      "miniProgramVersion": "3.0.4",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "monitorRuleVersion": "20261203-product-policy-v38",
+    "beiw": [
+      {
+        "riskTone": "severe-10d",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4
+      },
+      {
+        "riskTone": "ordinary",
+        "monitorStartDate": "20261125",
+        "monitorEndDate": "20261208",
+        "days": 4
+      }
+    ],
+    "currentQuoteSamples": "iteration-review-production-read-20261204.json",
+    "normalUserS1S2RequestsOnly": true,
+    "faultInjection": false,
+    "healthAlertCount": 0
+  },
+  "remaining": [
+    {
+      "id": "AUDIT-304-01",
+      "status": "unfixed",
+      "kind": "frontend-race"
+    },
+    {
+      "id": "AUDIT-304-02",
+      "status": "unfixed",
+      "kind": "frontend-failure-consistency"
+    },
+    {
+      "id": "DATA-303-01",
+      "status": "source-limitation",
+      "currentSuspended": 5,
+      "currentUnverifiedReasons": 3,
+      "individualResolutionNotEstablishedByAggregateCount": true
+    },
+    {
+      "id": "ads-real-delivery",
+      "status": "await-eligibility-and-units",
+      "currentEnabled": false
+    },
+    {
+      "id": "wechat-review-public-release",
+      "status": "not-confirmed"
+    }
+  ],
+  "allIssuesClosed": false,
+  "productionBeiwIssueReopened": false,
+  "cancelledOperationalDrillsReopened": false,
+  "limits": [
+    "No new real-device test was claimed. Existing user PDF/navigation acceptance retained.",
+    "One public HTTPS latency sample per route is not a device or availability SLO.",
+    "Historical missing version marker does not identify the writer or prove a current legacy container."
+  ]
+}

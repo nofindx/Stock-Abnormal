@@ -1,0 +1,33 @@
+{
+  "observedAtUtc": "2026-12-04T02:06:48.037Z",
+  "runtimeChanged": false,
+  "productionWrites": false,
+  "results": [
+    {
+      "id": "AUDIT-304-01",
+      "reproduced": true,
+      "scenario": "Leave monitor while its expired PDF authority is being renewed",
+      "expected": "No PDF opens after logical navigation",
+      "actual": {
+        "monitorHidden": true,
+        "openedAfterHide": 1
+      }
+    },
+    {
+      "id": "AUDIT-304-02",
+      "reproduced": true,
+      "scenario": "A one-stock watchlist manual S1 request rejects before any new baseline",
+      "expected": "Quote, badges and triggered border use one consistent fallback policy",
+      "actual": {
+        "state": "unknown",
+        "displayedBadges": [
+          "触发"
+        ],
+        "redTriggeredBorder": false,
+        "change": "+9.00%",
+        "toast": "部分自选股刷新失败，请重试"
+      },
+      "scope": "One-stock path is current; multi-stock uses same worker only on legacy backend fallback"
+    }
+  ]
+}
