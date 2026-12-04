@@ -1,0 +1,237 @@
+{
+  "observedAtUtc": "2026-12-04T00:07:30.727834+00:00",
+  "passed": true,
+  "cacheBypassedSamples": [
+    {
+      "observedAtUtc": "2026-12-04T00:06:13.823246+00:00",
+      "asOfShanghaiDate": "2026-12-04",
+      "snapshotId": "20261204001526642403",
+      "updatedAtShanghai": "2026-12-04 00:21",
+      "snapshotAgeSeconds": 27914,
+      "monitorRuleVersion": "20261203-product-policy-v38",
+      "refreshing": false,
+      "responseCacheControl": "no-store, no-cache, must-revalidate, max-age=0",
+      "beiwRows": [
+        {
+          "sourceId": "abd6dbd503b8d92611cec333",
+          "sourceType": "issuer-disclosure",
+          "riskTone": "severe-10d",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "monitorDates": [
+            "20261125",
+            "20261126",
+            "20261127",
+            "20261130",
+            "20261201",
+            "20261202",
+            "20261203",
+            "20261204",
+            "20261207",
+            "20261208"
+          ],
+          "days": 4
+        },
+        {
+          "sourceId": "cd3acf3083cb3d6c4672a478",
+          "sourceType": "zts-risk-alert",
+          "riskTone": "ordinary",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "monitorDates": [
+            "20261125",
+            "20261126",
+            "20261127",
+            "20261130",
+            "20261201",
+            "20261202",
+            "20261203",
+            "20261204",
+            "20261207",
+            "20261208"
+          ],
+          "days": 4
+        }
+      ]
+    },
+    {
+      "observedAtUtc": "2026-12-04T00:06:39.677332+00:00",
+      "asOfShanghaiDate": "2026-12-04",
+      "snapshotId": "20261204001526642403",
+      "updatedAtShanghai": "2026-12-04 00:21",
+      "snapshotAgeSeconds": 27940,
+      "monitorRuleVersion": "20261203-product-policy-v38",
+      "refreshing": false,
+      "responseCacheControl": "no-store, no-cache, must-revalidate, max-age=0",
+      "beiwRows": [
+        {
+          "sourceId": "abd6dbd503b8d92611cec333",
+          "sourceType": "issuer-disclosure",
+          "riskTone": "severe-10d",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "monitorDates": [
+            "20261125",
+            "20261126",
+            "20261127",
+            "20261130",
+            "20261201",
+            "20261202",
+            "20261203",
+            "20261204",
+            "20261207",
+            "20261208"
+          ],
+          "days": 4
+        },
+        {
+          "sourceId": "cd3acf3083cb3d6c4672a478",
+          "sourceType": "zts-risk-alert",
+          "riskTone": "ordinary",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "monitorDates": [
+            "20261125",
+            "20261126",
+            "20261127",
+            "20261130",
+            "20261201",
+            "20261202",
+            "20261203",
+            "20261204",
+            "20261207",
+            "20261208"
+          ],
+          "days": 4
+        }
+      ]
+    },
+    {
+      "observedAtUtc": "2026-12-04T00:07:04.956102+00:00",
+      "asOfShanghaiDate": "2026-12-04",
+      "snapshotId": "20261204001526642403",
+      "updatedAtShanghai": "2026-12-04 00:21",
+      "snapshotAgeSeconds": 27965,
+      "monitorRuleVersion": "20261203-product-policy-v38",
+      "refreshing": false,
+      "responseCacheControl": "no-store, no-cache, must-revalidate, max-age=0",
+      "beiwRows": [
+        {
+          "sourceId": "abd6dbd503b8d92611cec333",
+          "sourceType": "issuer-disclosure",
+          "riskTone": "severe-10d",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "monitorDates": [
+            "20261125",
+            "20261126",
+            "20261127",
+            "20261130",
+            "20261201",
+            "20261202",
+            "20261203",
+            "20261204",
+            "20261207",
+            "20261208"
+          ],
+          "days": 4
+        },
+        {
+          "sourceId": "cd3acf3083cb3d6c4672a478",
+          "sourceType": "zts-risk-alert",
+          "riskTone": "ordinary",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "monitorDates": [
+            "20261125",
+            "20261126",
+            "20261127",
+            "20261130",
+            "20261201",
+            "20261202",
+            "20261203",
+            "20261204",
+            "20261207",
+            "20261208"
+          ],
+          "days": 4
+        }
+      ]
+    },
+    {
+      "observedAtUtc": "2026-12-04T00:07:30.255319+00:00",
+      "asOfShanghaiDate": "2026-12-04",
+      "snapshotId": "20261204001526642403",
+      "updatedAtShanghai": "2026-12-04 00:21",
+      "snapshotAgeSeconds": 27990,
+      "monitorRuleVersion": "20261203-product-policy-v38",
+      "refreshing": false,
+      "responseCacheControl": "no-store, no-cache, must-revalidate, max-age=0",
+      "beiwRows": [
+        {
+          "sourceId": "abd6dbd503b8d92611cec333",
+          "sourceType": "issuer-disclosure",
+          "riskTone": "severe-10d",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "monitorDates": [
+            "20261125",
+            "20261126",
+            "20261127",
+            "20261130",
+            "20261201",
+            "20261202",
+            "20261203",
+            "20261204",
+            "20261207",
+            "20261208"
+          ],
+          "days": 4
+        },
+        {
+          "sourceId": "cd3acf3083cb3d6c4672a478",
+          "sourceType": "zts-risk-alert",
+          "riskTone": "ordinary",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "monitorDates": [
+            "20261125",
+            "20261126",
+            "20261127",
+            "20261130",
+            "20261201",
+            "20261202",
+            "20261203",
+            "20261204",
+            "20261207",
+            "20261208"
+          ],
+          "days": 4
+        }
+      ]
+    }
+  ],
+  "finalTask": {
+    "attempts": 2,
+    "coverage_complete": true,
+    "finished_at": 1796315037.7733023,
+    "job_id": "2f4651623af940d0a831abd092e52d7e",
+    "monitor_count": 82,
+    "phase": "finished",
+    "requested_at": 1796313400.1766176,
+    "snapshot_id": "20261204001526642403",
+    "snapshot_updated_at": "2026-12-04 00:21",
+    "started_at": 1796313930.3192875,
+    "status": "succeeded",
+    "unread_body_count": 0,
+    "updated_at": 1796315037.7733052
+  },
+  "snapshotMatchedTask": true,
+  "newBackfillsSubmitted": 0,
+  "productionBaseDataManuallyWritten": false,
+  "earlierNewCodePublication": "20261203235605535437",
+  "laterFinalNewCodePublication": "20261204001526642403",
+  "atLeastTwoV38PublicationsObservedAcrossOriginalVerificationAndFinalRecovery": true,
+  "historicalMarkerlessPublicationWriterIdentityStillUnknown": true,
+  "doesNotProveAllFutureUpdates": true
+}

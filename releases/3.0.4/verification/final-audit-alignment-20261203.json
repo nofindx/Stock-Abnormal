@@ -26,5 +26,6 @@
   "operatorJobLastObservedStatus": "running",
   "cloudrunCliHasValidIdentity": false,
   "coreApiChecksPassed": 10,
-  "healthAlertCountAtCoreCheck": 0
+  "healthAlertCountAtCoreCheck": 0,
+  "historicalStateSupersededBy": "closure-alignment-20261204.json"
 }

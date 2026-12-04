@@ -1,0 +1,36 @@
+{
+  "recordedAtUtc": "2026-12-04T00:10:01.620151+00:00",
+  "supersedesInterpretationIn": "final-audit-writer-regression-20261203.json",
+  "retainsOriginalHistoricalObservations": true,
+  "historicalMarkerlessSnapshot": "20261204000530342845",
+  "historicalWriterIdentityStillUnknown": true,
+  "originalClaim": "A missing parser marker was treated as proof that a legacy worker was still currently running and needed to be stopped.",
+  "correctedConclusion": "The marker mismatch is a historical publication anomaly. It does not establish current container occupancy or identify a writer. Current screenshot shows353online1/3520/3510; the durable task has since finished on a v38 snapshot, and cache-bypassed current reads retain that snapshot and correct periods. No ongoing legacy writer is currently established.",
+  "ongoingLegacyWriterConfirmed": false,
+  "currentContainer": "flask-9a5y-353",
+  "finalTask": {
+    "attempts": 2,
+    "coverage_complete": true,
+    "finished_at": 1796315037.7733023,
+    "job_id": "2f4651623af940d0a831abd092e52d7e",
+    "monitor_count": 82,
+    "phase": "finished",
+    "requested_at": 1796313400.1766176,
+    "snapshot_id": "20261204001526642403",
+    "snapshot_updated_at": "2026-12-04 00:21",
+    "started_at": 1796313930.3192875,
+    "status": "succeeded",
+    "unread_body_count": 0,
+    "updated_at": 1796315037.7733052
+  },
+  "finalMonitor": {
+    "snapshotId": "20261204001526642403",
+    "updatedAtShanghai": "2026-12-04 00:21",
+    "monitorRuleVersion": "20261203-product-policy-v38"
+  },
+  "snapshotHeldAtLeastSeconds": 27914,
+  "snapshotCacheBypassedSamples": 4,
+  "beiwIssueClosedForCurrentRelease": true,
+  "noGuaranteeOfEveryFuturePublication": true,
+  "noNewBackfillOrDeploymentOrContainerDeletionPerformed": true
+}

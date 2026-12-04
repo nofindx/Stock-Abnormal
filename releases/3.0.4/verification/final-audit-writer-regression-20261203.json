@@ -62,5 +62,8 @@
   "historical2034WriterNotIndependentlyIdentified": true,
   "businessDatesCurrentlyStillCorrect": true,
   "stableProductionAcceptance": false,
-  "requiredAction": "Identify the old-version worker and reduce its running instances to zero; then replay once with v38 and verify snapshot marker and periods remain stable. Do not delete a guessed version."
+  "requiredAction": "Identify the old-version worker and reduce its running instances to zero; then replay once with v38 and verify snapshot marker and periods remain stable. Do not delete a guessed version.",
+  "interpretationSuperseded": true,
+  "supersededBy": "closure-interpretation-correction-20261204.json",
+  "currentOperationalAction": "No deletion/scaling required; current353online1/3520/3510 and finalv38 succeeded task accepted. Original inference only reflects that historical audit, not current instance status."
 }

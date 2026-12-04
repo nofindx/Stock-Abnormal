@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-04T00:10:01.692Z",
+  "source": "Final succeeded-task production S1 rendered with unchanged actual frontend functions",
+  "rawFactCount": 2,
+  "visibleSummaryCount": 1,
+  "records": [
+    {
+      "type": "severe-10d",
+      "key": "2dd851c107fe2aa120a67eeb",
+      "pendingStart": false,
+      "dateText": "2026-11-25 ～ 2026-12-08",
+      "title": "",
+      "periodLabel": "监管日期",
+      "basisLabel": "公告提示",
+      "badgeText": "已被重点监管",
+      "ruleText": "连续10个交易日收盘价涨幅偏离值达到+100.09%",
+      "remainingText": "04",
+      "remainingUnit": "天"
+    },
+    {
+      "type": "ordinary",
+      "key": "ecb783bed365c87e81415ce1",
+      "pendingStart": false,
+      "dateText": "2026-11-25 ～ 2026-12-08",
+      "title": "",
+      "periodLabel": "监管日期",
+      "basisLabel": "公告提示",
+      "badgeText": "一般异动",
+      "ruleText": "交易所将对该证券的异常交易行为进行进一步从严认定",
+      "remainingText": "04",
+      "remainingUnit": "天"
+    }
+  ],
+  "visibleSummary": [
+    {
+      "key": "2dd851c107fe2aa120a67eeb",
+      "pendingStart": false,
+      "dateText": "2026-11-25 ～ 2026-12-08",
+      "title": "",
+      "periodLabel": "监管日期",
+      "basisLabel": "公告提示",
+      "badgeText": "已被重点监管",
+      "ruleText": "连续10个交易日收盘价涨幅偏离值达到+100.09%",
+      "remainingText": "04",
+      "remainingUnit": "天"
+    }
+  ],
+  "realDevice": false
+}

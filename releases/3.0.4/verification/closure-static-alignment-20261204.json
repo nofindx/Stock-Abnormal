@@ -1,0 +1,31 @@
+{
+  "executedAtUtc": "2026-12-04T00:10:38.591519+00:00",
+  "passed": true,
+  "canonicalDocs": [
+    "docs/README.md",
+    "docs/01-产品需求PRD.md",
+    "docs/02-架构与开发设计.md",
+    "docs/03-测试规范与用例.md",
+    "docs/04-生产操作手册.md",
+    "docs/05-正式上线清单.md"
+  ],
+  "documentRevision": "20261204.1",
+  "localLinksAndAnchorsValid": true,
+  "documentationRuntimeMetadataMatches": true,
+  "release": {
+    "releaseId": "20261203.5",
+    "miniProgramVersion": "3.0.4",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "unchangedRuntimeComparedToUploadedSource": "1526916",
+  "runtimeManifestFilesVerified": 226,
+  "localRuntimeByteIdenticalToUploadedManifest": true,
+  "localRuntimeByteIdenticalToProductionGit": true,
+  "remoteFilesystemNotIndependentlyHashed": true,
+  "productionVersionAndFunctionalAcceptanceMatch": true,
+  "productionAcceptance": "closure-production-acceptance-20261204.json",
+  "runtimeTestsNotRepeatedReason": "No runtime changes since the549 backend/30 frontend/51syntax full regression; existing test manifest still matches code. Current production acceptance was rerun.",
+  "runtimeChangesDuringClosure": false,
+  "newDeploymentOrUploadDuringClosure": false,
+  "inferenceCorrectionDocumented": true
+}
