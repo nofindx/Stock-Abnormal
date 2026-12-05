@@ -31,12 +31,14 @@
   "platformNameChange": "源自异动助手 in review",
   "publicVersion": "3.0.1",
   "pending": [
-    "commit and push local source",
     "backend deployment and live version/ad allowlist acceptance",
     "official mini-program upload",
     "device acceptance for renamed version",
     "code review and public release",
     "confirm minimum supported base-library target (platform currently1.0.0; native tested3.17.3)"
   ],
-  "ads": "disabled/free"
+  "ads": "disabled/free",
+  "runtimeSource": "017db2e7529ae79770fed81fcdb5033c54b39a4b",
+  "gitPushed": true,
+  "gitBranch": "codex/iteration-3.0.8"
 }
