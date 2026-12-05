@@ -6,7 +6,7 @@
     "announcementParser": "20261203-product-policy-v38"
   },
   "documentRevision": "20261205.5",
-  "stage": "3.0.5 lossless optimized package377777 uploaded/trial, Git runtime4696cea synchronized, equivalent backend355 deployed; user doing final real-device acceptance",
+  "stage": "3.0.5 real-device acceptance passed by user; WeChat code review submitted; awaiting platform result",
   "workingTree": {
     "branch": "codex/iteration-3.0.5",
     "baseCommit": "cecd204",
@@ -56,7 +56,7 @@
   },
   "wechat": {
     "compiledAndUploaded": true,
-    "submittedForReview": false,
+    "submittedForReview": true,
     "publicRelease": false,
     "previewCompiled": true,
     "previewBytes": 377187,
@@ -67,10 +67,11 @@
     "uploadEvidence": "verification/upload-optimized-confirmation-20261205.json",
     "officialPublishedVersion": "3.0.1",
     "officialPublishedAt": "2026-12-01 15:21:49",
-    "reviewQueueEmpty": true,
-    "realDeviceAcceptance": "User performing final acceptance on trial; no result yet",
+    "reviewQueueEmpty": false,
+    "realDeviceAcceptance": "passed by user",
     "runtimeSourceCommit": "4696ceaec14069a13cdb28f7cad50c296ef57f9f",
-    "platformUploadedAt": "2026-12-05 12:41:28"
+    "platformUploadedAt": "2026-12-05 12:41:28",
+    "reviewSubmittedAt": "2026-12-05"
   },
   "cloud": {
     "deployed": true,
@@ -93,8 +94,7 @@
     "oldVersionAction": "No deletion;353 automatically0;354 just after cutover pending scale-down recheck"
   },
   "remaining": [
-    "User final real-device acceptance in progress",
-    "WeChat code review after acceptance; publication after approval",
+    "Await WeChat code-review result; publish 3.0.5 only after approval",
     "Recheck old354 idle scale-down;353 already0, deletion request superseded",
     "Inherited DATA-303-01 stock-specific suspension cause attribution"
   ],
@@ -106,7 +106,7 @@
   "databaseMigrationRequired": false,
   "redisClearRequired": false,
   "deliveryAuthorizedByUser": true,
-  "updatedAtUtc": "2026-12-05T04:49:45.089908+00:00",
+  "updatedAtUtc": "2026-12-05T05:29:42.825999+00:00",
   "git": {
     "developmentBranch": "codex/iteration-3.0.5",
     "productionBranch": "Stock-Abnormal",
