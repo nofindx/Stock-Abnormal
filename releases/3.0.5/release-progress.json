@@ -5,7 +5,7 @@
     "calculationVersion": "v76",
     "announcementParser": "20261203-product-policy-v38"
   },
-  "documentRevision": "20261205.5",
+  "documentRevision": "20261205.6",
   "stage": "3.0.5 real-device acceptance passed by user; WeChat code review submitted; awaiting platform result",
   "workingTree": {
     "branch": "codex/iteration-3.0.5",
@@ -48,7 +48,7 @@
       "artworkPixelTestPassed": true
     },
     "documents": {
-      "revision": "20261205.5",
+      "revision": "20261205.6",
       "brokenRelativeLinks": 0,
       "markdownFiles": 18,
       "relativeLinksChecked": 173
@@ -71,7 +71,13 @@
     "realDeviceAcceptance": "passed by user",
     "runtimeSourceCommit": "4696ceaec14069a13cdb28f7cad50c296ef57f9f",
     "platformUploadedAt": "2026-12-05 12:41:28",
-    "reviewSubmittedAt": "2026-12-05"
+    "reviewSubmittedAt": "2026-12-05",
+    "reviewStatus": "submitted; awaiting platform result per user report",
+    "reviewSubmissionSource": "direct user report",
+    "reviewEvidence": "verification/user-acceptance-review-20261205.json",
+    "reviewSubmissionIndependentlyVerified": false,
+    "realDeviceEvidence": "verification/user-acceptance-review-20261205.json",
+    "itemizedRealDeviceResultsAvailable": false
   },
   "cloud": {
     "deployed": true,
@@ -106,7 +112,7 @@
   "databaseMigrationRequired": false,
   "redisClearRequired": false,
   "deliveryAuthorizedByUser": true,
-  "updatedAtUtc": "2026-12-05T05:29:42.825999+00:00",
+  "updatedAtUtc": "2026-12-05T05:33:25.450852+00:00",
   "git": {
     "developmentBranch": "codex/iteration-3.0.5",
     "productionBranch": "Stock-Abnormal",
