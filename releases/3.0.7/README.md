@@ -1,6 +1,6 @@
 # 3.0.7 交付记录
 
-2026-12-05，发布标识20261205.2，计算v76/公告v38保持。继承未发布3.0.6的背景、语录数量、内容维护与版本页脚，本轮只新增经用户确认的展示改动。整体复核通过，用户已授权提交推送、上传体验版及部署后端，现执行交付；本轮不提交微信审核或发布公众正式版。3.0.5既有审核状态仍依据用户反馈，平台状态待独立核对。
+2026-12-05，发布标识20261205.2，计算v76/公告v38保持。继承未发布3.0.6的背景、语录数量、内容维护与版本页脚，本轮只新增经用户确认的展示改动。整体复核及技术交付完成：49fafe4已推开发/生产分支，官方体验包385613字节，后端356已上线并验收。待用户真机，本轮未提交微信审核或发布公众正式版。平台重读确认公众版3.0.1、3.0.5审核因个人主体未开放金融相关类目被驳回。
 
 版本更新说明：**明确小程序工具属性，完善规则测算及使用说明。**
 
@@ -43,7 +43,7 @@
 | 原生文案/声明 | 首页、当日/次日标签、监控尾部、详情无异动及两行测算、自选标题检查通过；免责声明位于品牌上方 |
 | 实际保存图 | 原生stock-save画布导出含完整声明/品牌，图片已目视核对；相册API模拟，不写真实相册/生产库 |
 | 包内源码 | 相比3.0.6本地基线454678→457415字节，净增2737字节，约2.7 KiB；不增加图片/字体或运行依赖 |
-| 官方压缩包 | 官方preview385023字节，较3.0.5同口径增加7836字节（2.08%）；upload待交付完成后另记。使用已登录开发者工具CLI，未改CI白名单 |
+| 官方压缩包 | 官方preview385023字节，较3.0.5同口径增加7836字节（2.08%）；官方upload385613字节，较3.0.5正式包增加7836字节（2.07%），已确认为3.0.7体验版。使用已登录开发者工具CLI，未改CI白名单 |
 
 [前端](verification/frontend-tests.json) · [语法](verification/syntax.json) · [后端](verification/backend-tests.txt) · [本版源码增量](verification/package-vs-local-3.0.6.json) · [相对Git基线](verification/package-source.json) · [原生页面](verification/native/native-check.json) · [文案/声明/存图](verification/native/tool-native.json)。
 
@@ -52,9 +52,22 @@
 ## 待办
 
 - 用户本地/手机核验新文字、免责声明大小和位置、长胶囊以及分享/保存效果；桌面自动化不替代手机验收。
-- 用户已授权提交推送、上传3.0.7及发布后端；当前交付中，完成后记录实际Git/包/线上版本，不自动提审或发布公众版。
-- 依据最新驳回原文与已选类目核实平台要求。工具定位及免责声明不代替主体/类目资质；不做审核差异页面或隐藏功能。
+- Git、官方上传及后端发布已完成；3.0.7待用户真机验收、独立安排提审与公众发布。
+- 平台已确认3.0.5驳回原文及个人主体/金融相关类目原因，后续核实实际功能对应主体及类目要求。工具定位及免责声明不代替主体/类目资质；不做审核差异页面或隐藏功能。
 
 同版页脚位置补验：免责声明全部统一为重点监控的公共品牌行上方，首页从引导卡内移出、自选列表也显示；原生4页与保存图检查通过，声明到品牌行间距均为5 CSS px（当前设备比例下约10rpx）。[位置回执](verification/disclaimer-position.json)。
 
 本轮最终复核：[37前端/48语法](verification/final-frontend-tests.json)、[后端全量及维护](verification/final-backend-tests.txt)、[最终页面与保存图](verification/final-native/tool-native.json)、[最终语录与图片](verification/final-quotes-native/native-check.json)、[官方预览](verification/preview-delivery.json)。
+
+## 实际交付与线上验收
+
+- 运行源码：49fafe4f13825f116cda5f782d849e454e6db266，已推codex/iteration-3.0.7及Stock-Abnormal；前端137文件及后端53项运行清单与该提交一致。纯文档/证据收尾只推开发分支，不为台账再构建生产镜像。
+- 官方体验包：385613字节，公众平台确认3.0.7；平台显示上传时间2026-12-05 23:10:31。该时间保留平台原显示值，具体观察采用UTC；用户所在时区不由平台值推断。
+- 后端：flask-9a5y-356正常1实例，3.0.7/20261205.2；MySQL/Redis、来源门禁、v76/v38、API契约和健康0告警通过。广告展示/激励/启动均关闭，10日模拟/次日测算free，3.0.7在版本白名单内。
+- 普通短期单股/8股自选/测算S1→S2均fresh，跨股403和原S1不变通过；后续顺序公网样本864/1299/919毫秒。初期检查有超时和5861/8393/1356毫秒样本；保留initial-*证据，后续通过不能证明真机永远3秒内。
+- 语录manifest/全文与本机活动库一致，1752条/55人、242028个UTF-8字节及SHA-256校验通过；真实wx.cloud.callContainer同样通过。本机测试语录缓存已恢复，无自选名单、相册、消息或基础数据写入，无公告补采。
+- 切流初期旧355仍1实例；未执行删除，最终状态以控制台回执为准。公众版仍3.0.1，3.0.5因个人主体未开放金融相关类目驳回；未发送审核反馈或提交3.0.7审核。
+
+[上传及哈希](verification/upload-confirmation.json) · [云托管控制台](verification/cloud-console-online.json) · [线上健康](verification/production-after.json) · [API契约](verification/production-api-contract.txt) · [0告警](verification/production-health-alert.json) · [S1/S2及授权](verification/production-read-contract.json) · [广告/语录](verification/production-content-config.json) · [微信云通道](verification/native-production-cloud.json) · [平台状态](verification/platform-version-observation.json)。
+
+手机重点：新文字和单行声明是否完整；搜索/自选与当日/次日测算刷新；监控→详情→返回及公告PDF；语录左右滑动/下拉数量、发给朋友和保存图；冷启动及再次进入时延。用户反馈通过后再记录deviceAccepted，不由桌面结果代填。

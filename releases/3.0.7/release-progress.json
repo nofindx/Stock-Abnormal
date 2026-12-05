@@ -1,7 +1,7 @@
 {
   "version": "3.0.7",
   "releaseId": "20261205.2",
-  "observedAtUtc": "2026-12-05T15:07:10.018296+00:00",
+  "observedAtUtc": "2026-12-05T15:19:52.159288+00:00",
   "localAuditPassed": true,
   "frontendTestFiles": 37,
   "runtimeSyntaxFiles": 48,
@@ -12,11 +12,33 @@
   "nativeChecksPassed": true,
   "previewBytes": 385023,
   "uploadDescription": "明确小程序工具属性，完善规则测算及使用说明。",
-  "gitPushed": false,
-  "miniProgramUploaded": false,
-  "backendDeployed": false,
-  "trialConfirmed": false,
+  "gitPushed": true,
+  "miniProgramUploaded": true,
+  "backendDeployed": true,
+  "trialConfirmed": true,
   "reviewSubmitted": false,
   "publicReleased": false,
-  "deviceAccepted": false
+  "deviceAccepted": false,
+  "runtimeSource": "49fafe4f13825f116cda5f782d849e454e6db266",
+  "packageBytes": 385613,
+  "cloudContainer": "flask-9a5y-356",
+  "productionVerified": true,
+  "cloudTransportVerified": true,
+  "docRevision": "20261205.15",
+  "healthAlertCount": 0,
+  "publicVersion": "3.0.1",
+  "previousReview": {
+    "version": "3.0.5",
+    "status": "rejected",
+    "reason": "个人主体未开放金融相关类目"
+  },
+  "docsOnlyFollowup": true,
+  "pending": [
+    "user device acceptance",
+    "WeChat review submission and approval",
+    "public release",
+    "old355 currently one instance; scale-down unconfirmed",
+    "inherited suspension-reason evidence gaps and advertising eligibility; neutral fallback and disabled ads remain"
+  ],
+  "oldContainerCleanupComplete": false
 }

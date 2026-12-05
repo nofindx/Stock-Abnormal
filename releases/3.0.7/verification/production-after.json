@@ -1,0 +1,323 @@
+{
+  "code": 0,
+  "data": {
+    "service": "ok",
+    "release": {
+      "releaseId": "20261205.2",
+      "miniProgramVersion": "3.0.7",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "operations": {
+      "announcementBackfill": {
+        "supported": true,
+        "configured": true
+      },
+      "watchlistBatch": {
+        "supported": true,
+        "maxSecurities": 8
+      }
+    },
+    "tushareConfigured": true,
+    "marketCalc": {
+      "available": true,
+      "configured": {
+        "host": true,
+        "user": true,
+        "database": true,
+        "driver": true
+      },
+      "today": "20261205",
+      "todayIsTradeDay": false,
+      "lastSuccessDate": "20261204",
+      "latestDataDate": "20261204",
+      "dataStage": "formal",
+      "lastError": "",
+      "lastFailureDate": "",
+      "lastErrorActive": false,
+      "stockBasicCoverage": {
+        "total": 5584,
+        "active": 5582,
+        "activeWithListDate": 5582,
+        "activeWithPriceLimit": 5582,
+        "activeWithStFlag": 5582,
+        "complete": true
+      },
+      "predictionMigration": {
+        "compatReadEnabled": false,
+        "fallbackReadsSinceProcessStart": 0,
+        "predictionDatasetRows": 54,
+        "predictionCacheRows": 0,
+        "predictionCacheTableExists": true,
+        "legacyReadFree": true,
+        "legacyReadAudit": []
+      }
+    },
+    "dataSources": {
+      "tushare": {
+        "configured": true,
+        "totals": {
+          "requests": 4,
+          "successes": 4,
+          "failures": 0,
+          "successRate": 1.0
+        },
+        "methods": {
+          "stock_basic": {
+            "requests": 1,
+            "successes": 1,
+            "failures": 0,
+            "lastLatencyMs": 183.6,
+            "lastRequestAt": "2026-12-05T15:14:26+00:00",
+            "lastSuccessAt": "2026-12-05T15:14:26+00:00",
+            "lastFailureAt": "",
+            "lastError": ""
+          },
+          "trade_cal": {
+            "requests": 3,
+            "successes": 3,
+            "failures": 0,
+            "lastLatencyMs": 68.0,
+            "lastRequestAt": "2026-12-05T15:15:06+00:00",
+            "lastSuccessAt": "2026-12-05T15:15:06+00:00",
+            "lastFailureAt": "",
+            "lastError": ""
+          }
+        }
+      },
+      "realtime": {
+        "totals": {
+          "requests": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null
+        },
+        "sources": {}
+      }
+    },
+    "readPerformance": {},
+    "realtimeCoordination": {
+      "redisEnabled": true,
+      "redisPing": true,
+      "sourcePolicyGate": {
+        "gateId": "G26",
+        "status": "pass",
+        "count": 3,
+        "errors": [],
+        "reason": "启用来源/交易阶段的版本与配置哈希须匹配",
+        "quotePairing": {
+          "maxSkewSeconds": 60,
+          "timezone": "Asia/Shanghai",
+          "requireSameSource": true,
+          "maxQuoteAgeSeconds": null
+        },
+        "retiredTimingKeys": [
+          "freshness_seconds",
+          "stale_seconds",
+          "max_quote_skew_seconds"
+        ]
+      }
+    },
+    "vnext": {
+      "contextSigningConfigured": true,
+      "pdfSigningConfigured": true,
+      "publications": {
+        "available": true,
+        "backend": "mysql",
+        "factCount": 1674,
+        "outboxPending": 0
+      }
+    },
+    "prediction": {
+      "today": {
+        "available": true,
+        "phaseAvailable": true,
+        "tradeDate": "20261203",
+        "targetTradeDate": "20261204",
+        "updatedAt": "2026-12-05 00:37",
+        "ageSeconds": 81452,
+        "stale": false,
+        "effectiveScope": "today",
+        "phase": "rest_day",
+        "itemCount": 5,
+        "datasetQuoteUpdatedAt": "2026-12-04 16:14",
+        "datasetQuoteComplete": true,
+        "exclusionStats": {
+          "excludedByLimit": 10233,
+          "excludedByMonitor": 0,
+          "excludedByTriggered": 0,
+          "excludedByDataQuality": 539,
+          "excludedBySpecialStock": 196
+        },
+        "status": "ready",
+        "dataStage": "formal",
+        "dataQuality": "confirmed",
+        "ruleVersion": "v76",
+        "lastError": ""
+      },
+      "next_day": {
+        "available": true,
+        "phaseAvailable": true,
+        "tradeDate": "20261204",
+        "targetTradeDate": "20261207",
+        "updatedAt": "2026-12-05 00:38",
+        "ageSeconds": 81406,
+        "stale": false,
+        "effectiveScope": "next_day",
+        "phase": "rest_day",
+        "itemCount": 3,
+        "datasetQuoteUpdatedAt": "2026-12-04 16:14",
+        "datasetQuoteComplete": true,
+        "exclusionStats": {
+          "excludedByLimit": 9104,
+          "excludedByMonitor": 0,
+          "excludedByTriggered": 0,
+          "excludedByDataQuality": 1671,
+          "excludedBySpecialStock": 195
+        },
+        "status": "ready",
+        "dataStage": "formal",
+        "dataQuality": "confirmed",
+        "ruleVersion": "v76",
+        "lastError": ""
+      }
+    },
+    "monitor": {
+      "available": true,
+      "snapshotDate": "20261205",
+      "updatedAt": "2026-12-05 00:36",
+      "ageSeconds": 81546,
+      "stale": false,
+      "itemCount": 37,
+      "dataQuality": {
+        "source": "18.cn 主源",
+        "coverage": "18.cn 与中泰公告独立采集，巨潮资讯为发行人备源；同源记录按股票和风险类型取最新；退市整理风险警示独立保留",
+        "resetPolicy": {
+          "evidenceCodes": [
+            "official_severe_abnormality_body",
+            "official_ordinary_abnormality_body",
+            "official_ordinary_abnormality_title_market"
+          ],
+          "severeResetScope": [
+            "3d_baseline",
+            "10d",
+            "30d",
+            "same_direction_10d"
+          ],
+          "ordinaryResetScope": [
+            "3d_baseline"
+          ],
+          "authorizedSourceTypes": [
+            "exchange-disclosure",
+            "issuer-disclosure"
+          ],
+          "ordinaryRiskAlertsReset": false,
+          "sameDirectionEventPolicy": "product-inference: formal-ledger-counts-idempotent-cninfo-confirmed-ordinary-3d-notices; market-windows-only-supply-direction-candidates; distinct-confirmed-notices-count-separately",
+          "ordinaryTitleMarketFallback": true,
+          "requiresOfficialBodyForSevere": true,
+          "overlappingThreeDayWindowsCountSeparately": false,
+          "ordinaryThreeDayNoticeAddsOneDirectionalEvent": true,
+          "severeRequiresBoardThresholdOrSameDirectionEvidence": true,
+          "ordinaryRequiresThreeDayThresholdOrTurnoverCondition": true
+        },
+        "activeSource": "broker_primary",
+        "sourceHealth": {
+          "zts": "available",
+          "ztsError": "",
+          "ztsSource": "available",
+          "brokerError": "",
+          "issuerError": "",
+          "issuerBackup": "available",
+          "issuerStatus": "available",
+          "brokerPrimary": "available",
+          "issuerCoverage": {
+            "endDate": "20261206",
+            "complete": true,
+            "requests": 233,
+            "startDate": "20261026",
+            "paginationRecovered": [
+              {
+                "column": "szse",
+                "keyword": "股票交易异常波动",
+                "distinct": 31,
+                "expected": 31,
+                "dateRange": "2026-11-18~2026-11-18",
+                "extraRequests": 2
+              },
+              {
+                "column": "szse",
+                "keyword": "股票交易异常波动",
+                "distinct": 32,
+                "expected": 32,
+                "dateRange": "2026-11-20~2026-11-20",
+                "extraRequests": 2
+              },
+              {
+                "column": "szse",
+                "keyword": "股票交易异常波动",
+                "distinct": 44,
+                "expected": 44,
+                "dateRange": "2026-12-02~2026-12-02",
+                "extraRequests": 2
+              }
+            ]
+          }
+        },
+        "sourcePolicy": [
+          {
+            "role": "broker_primary",
+            "label": "18.cn 主源",
+            "status": "available",
+            "priority": 1
+          },
+          {
+            "role": "issuer_disclosure_backup",
+            "label": "巨潮资讯备源",
+            "status": "available",
+            "priority": 2
+          },
+          {
+            "role": "zts_primary",
+            "label": "中泰证券公告",
+            "status": "available",
+            "priority": 1
+          }
+        ],
+        "verifiedSources": [
+          "东方财富证券 18.cn",
+          "巨潮资讯",
+          "中泰证券"
+        ],
+        "periodCalculation": "监管期按交易日计算并将起点计为第1日；3日普通异动不进入重点监控，10日和30日严重异动触发后均监管10个交易日；30日仅是判定回看窗口",
+        "suspensionNotices": {
+          "status": "partial",
+          "searched": 5,
+          "bodiesRead": 4,
+          "suspendedSecurities": 6,
+          "unverifiedSecurities": 4
+        },
+        "announcementStatus": "source-specific",
+        "monitorRuleVersion": "20261203-product-policy-v38",
+        "issuerBodyVerification": {
+          "status": "verified",
+          "checked": 688,
+          "ocrUsed": 0,
+          "ocrFailed": 0,
+          "unreadFacts": [],
+          "bodyAvailable": 688,
+          "bodyUnavailable": 0,
+          "resetFactsCount": 643,
+          "resetEvidenceVerified": 605
+        },
+        "isOfficialMonitorPeriod": false
+      },
+      "refreshing": false,
+      "coverageRetryAfter": "",
+      "lastStatus": "success",
+      "lastFailureDate": "",
+      "lastError": ""
+    },
+    "monitorSnapshot": true,
+    "monitorRefreshing": false
+  },
+  "message": "ok"
+}
