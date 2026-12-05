@@ -1,5 +1,6 @@
 // Local-only rendering of displayed results. No market requests, persistent inputs or ads.
 const { stockCode, shareEntry } = require('./share-entry')
+const { statusLabel } = require('./tool-copy')
 const WIDTH = 750
 const LIMIT = 4096
 const COLORS = { ink: '#1C1C1E', muted: '#636366', base: '#185A96', severe: '#C83A36', warning: '#8A6D0B' }
@@ -14,8 +15,8 @@ function captureStockShare(data, defaultRows = [], now = new Date()) {
     code, name: text(d.name), symbol: text(d.symbol || code.split('.')[0]),
     price: text(d.currentPrice == null || d.currentPrice === '' ? '--' : d.currentPrice), change: text(d.change || '--'),
     quotePaused: ['suspended', 'terminated'].includes(d.displayState),
-    status: text(d.summaryStatus), statusClass: text(d.statusClass), summaryTone: text(d.summaryTone),
-    badges: (d.displayBadges || []).map(item => ({ state: item.state, label: text(item.label), tone: item.tone })),
+    status: text(statusLabel(d.summaryStatus)), statusClass: text(d.statusClass), summaryTone: text(d.summaryTone),
+    badges: (d.displayBadges || []).map(item => ({ state: item.state, label: text(item.state === 'safe' ? statusLabel(item.label) : item.label), tone: item.tone })),
     explanation: d.explanation || null,
     quoteTime: text(data.dataUpdatedAt || d.tradeDate), generatedAt: now.toISOString(),
     forecast: (d.explanation ? [...d.explanation.context, ...d.explanation.calculation,

@@ -12,7 +12,7 @@ global.getApp = () => app
 const dates = ['20261116', '20261117', '20261118', '20261119', '20261120', '20261123', '20261124', '20261125', '20261126', '20261127']
 function detail(code = '301313.SZ') {
   return { ts_code: code, symbol: code.split('.')[0], name: '凡拓数创', tradeDate: '20261113',
-    currentPrice: '32.51', change: '+2.37%', summaryStatus: '暂无异动风险', statusClass: 'safe',
+    currentPrice: '32.51', change: '+2.37%', summaryStatus: '无异动', statusClass: 'safe',
     simulationApplicability: { applicable: true }, futureTradeDates: dates,
     stockState: { marketDataState: 'complete' }, dataQuality: { isComplete: true, ruleFacts: { status: 'complete' } },
     simulationBase: { stock: Array(29).fill(1), index: Array(29).fill(0), dates: [] },

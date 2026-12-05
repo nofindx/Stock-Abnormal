@@ -78,7 +78,7 @@ async function run() {
       assert.equal(await (await page.$('.business-footer-title')).text(), '源己异动阈值助手')
       return
     }
-    assert.deepEqual(await Promise.all((await page.$$('.business-footer-link')).map(e => e.text())), ['重点监控', '异动预测'])
+    assert.deepEqual(await Promise.all((await page.$$('.business-footer-link')).map(e => e.text())), ['重点监控', '规则测算'])
     assert.deepEqual(await Promise.all((await page.$$('.business-footer-separator')).map(e => e.text())), ['·', '·'])
     const name = await page.$('.business-footer-title')
     for (const separator of await page.$$('.business-footer-separator')) {
@@ -141,7 +141,7 @@ async function run() {
     assert.equal(await page.$('.threshold-table'), null, 'threshold rules have moved into the first Rules card')
     await footerCheck(page, true)
     await app.screenshot({ path: path.join(shots, 'native-home-secondary-links.png') })
-    record('HOME: 原首页卡片保留；Logo/名称 · 重点监控 · 异动预测同一行、同字号/字重/灰色')
+    record('HOME: 原首页卡片保留；Logo/名称 · 重点监控 · 规则测算同一行、同字号/字重/灰色')
     await openMenu(2); page = await current()
     assert.deepEqual(await stack(), ['pages/my/index'])
     await dispatch('openDocument', 'rules'); await waitRoute('pages/rules/index'); page = await current()

@@ -12,7 +12,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms)), rootDir=require('node:path').r
   const fixtures=JSON.parse(fs.readFileSync(rootDir+'/server/fixtures/display_reported_20261202.json','utf8')).items
   for(const fixture of fixtures){
    const observed=await app.evaluate(f=>{const r=getCurrentPages().slice(-1)[0],p=r._secondaryControllers.get(r.data.secondaryTopId),base={...p.stockReadResult,...f,monitoring:null,monitoringFacts:[],currentPrice:p.stockReadResult.currentPrice};p.renderStockDetail(base,{items:[]},{ts_code:f.ts_code,name:f.name,symbol:f.symbol},p.detailRequestId);return {name:f.name,badges:p.data.detail.displayBadges.map(b=>b.label),summary:p.data.detail.monitoringSummaries}},fixture)
-   assert.deepEqual(observed.badges,fixture.symbol==='002242'?['监管中']:['安全']);checks.push(observed)
+   assert.deepEqual(observed.badges,fixture.symbol==='002242'?['监管中']:['无异动']);checks.push(observed)
   }
   const d=await current(),line=await d.$('.monitoring-period-line'),count=await d.$('.monitoring-countdown')
   assert.match(await line.text(),/监管日期：2026-12-01 ～ 2026-12-14.*剩余.*12.*天/)

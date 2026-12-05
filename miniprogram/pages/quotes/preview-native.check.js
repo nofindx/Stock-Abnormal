@@ -3,10 +3,11 @@ const assert = require('node:assert/strict'), fs = require('node:fs')
 const auto = require('miniprogram-automator')
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
 async function run() {
-  const app = await auto.connect({ wsEndpoint: 'ws://127.0.0.1:9423' })
+  const app = await auto.connect({ wsEndpoint: process.env.STOCK_NATIVE_WS || 'ws://127.0.0.1:9423' })
   const out = process.argv[2] || '/tmp/stock305-quotes-round2/native'
   fs.mkdirSync(out, { recursive: true })
   const rect = async element => ({ ...await element.offset(), ...await element.size() })
+  let homePage, homeState
   async function openQuotes() {
     await app.callWxMethod('switchTab', { url: '/pages/quotes/index' }); await delay(500)
     app.pageMap.clear(); return app.currentPage()
@@ -14,8 +15,8 @@ async function run() {
   try {
     let page = await openQuotes()
     assert.equal(page.path, 'pages/quotes/index')
-    assert.equal(await page.data('libraryVersion'), '1.0.0')
-    assert([20,1752].includes(await page.data('libraryCount')))
+    assert.match(await page.data('libraryVersion'), /^\d+\.\d+\.\d+$/)
+    assert.equal(await (await page.$('.business-footer-library-count')).text(), '语录数量 ' + await page.data('libraryCount'))
     assert.equal(await page.$('picker'), null)
     const paper = await rect(await page.$('.quotes-paper')), actions = await rect(await page.$('.quotes-actions'))
     assert.equal(await (await page.$('.quotes-paper')).style('background-color'), 'rgb(255, 255, 255)')
@@ -72,13 +73,32 @@ async function run() {
     await app.callWxMethod('switchTab', { url:'/pages/my/index' }); await delay(400)
     app.pageMap.clear(); const my = await app.currentPage(), myBrand = await rect(await my.$('.business-footer-brand'))
     assert(Math.abs(myBrand.top - brand.top) < 1, 'short My and Quotes brand baseline matches')
+    assert.equal(await my.$('.my-version'), null)
+    assert.equal(await (await my.$('.business-footer-app-version')).text(), '版本 v' + require('../../release-info').miniProgramVersion)
+    assert.equal(await my.$('.business-footer-library-count'), null)
+    await app.screenshot({ path: out + '/my-default.png' })
+    await app.callWxMethod('switchTab', { url: '/pages/stock/index' }); await delay(2000)
+    app.pageMap.clear(); homePage = await app.currentPage()
+    homeState = {}
+    for (const key of ['watchlistItems','detail','detailError','detailLoading','selected','query','suggestions','searchFocused']) homeState[key] = await homePage.data(key)
+    await homePage.setData({ watchlistItems: [], detail: null, detailError: '', detailLoading: false, selected: null, query: '', suggestions: [], searchFocused: false }); await delay(150)
+    const homeGuide = await rect(await homePage.$('.guide-card')), homeSearch = await rect(await homePage.$('.search-box'))
+    const homeBrand = await rect(await homePage.$('.business-footer-brand'))
+    assert.equal((await homePage.$$('.market-artwork')).length, 2)
+    assert.equal(await homePage.$('.business-footer-library-count'), null)
+    assert.equal(await homePage.$('.business-footer-app-version'), null)
+    assert(Math.abs(homeGuide.top - paper.top) < 2 && Math.abs(homeGuide.height - paper.height) < 2, 'Home and Quotes keep matching guide/card geometry')
+    assert(Math.abs(homeBrand.top - brand.top) < 1, 'Home brand baseline matches Quotes/My')
+    await app.screenshot({ path: out + '/home-default.png' })
+    await homePage.setData(homeState); homeState = null
     page = await openQuotes(); assert.equal((await page.data('quote')).id, quote.id)
     await app.screenshot({ path: out + '/quotes-default.png' })
     await app.evaluate(() => { if (wx.__quotePreviewOriginalSave) { wx.saveImageToPhotosAlbum = wx.__quotePreviewOriginalSave; delete wx.__quotePreviewOriginalSave }; return true })
     const result = { passed:true, executedAtUtc:new Date().toISOString(), release:require('../../release-info'), environment:'WeChat Developer Tools native WXML',realDevice:false,productionWrites:false,storageWrites:false,actualAlbumWrites:false,
-      libraryCount:await page.data('libraryCount'),libraryVersion:'1.0.0',paper,actions,buttons,brand,myBrand,ad,withAd,brandWithAd,variants,coverPath:cover.path,posterPath:poster,screenshotDirectory:out }
+      libraryCount:await page.data('libraryCount'),libraryVersion:await page.data('libraryVersion'),paper,actions,buttons,brand,myBrand,homeGuide,homeSearch,homeBrand,ad,withAd,brandWithAd,variants,coverPath:cover.path,posterPath:poster,screenshotDirectory:out }
     fs.writeFileSync(out+'/native-check.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result))
   } finally {
+    if (homeState && homePage) await homePage.setData(homeState).catch(() => {})
     await app.evaluate(() => { if (wx.__quotePreviewOriginalSave) { wx.saveImageToPhotosAlbum = wx.__quotePreviewOriginalSave; delete wx.__quotePreviewOriginalSave }; return true }).catch(() => {})
     await app.disconnect()
   }

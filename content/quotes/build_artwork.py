@@ -88,6 +88,10 @@ def build():
     draw = ImageDraw.Draw(scene)
     draw.ellipse((632*SCALE, 12*SCALE, 652*SCALE, 32*SCALE), fill='#E8C7C2')
     draw.ellipse((637*SCALE, 17*SCALE, 647*SCALE, 27*SCALE), fill='#EBD0CC')
+    # The river's lower edge also carries quiet market-volume marks. Keep all
+    # marks neutral and below the reading field; they are decorative, not data.
+    for x, height in zip(range(562, 670, 18), (10, 19, 14, 28, 23, 36)):
+        draw.rectangle((x*SCALE, (705-height)*SCALE, (x+5)*SCALE, 705*SCALE), fill='#E6E6E6')
     # Quantize the master once so the two slices share exactly the same colours.
     scene = scene.quantize(colors=96).convert('RGB')
     finish(scene.crop((0, 0, 694*SCALE, 72*SCALE)), 'banner.png')

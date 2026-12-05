@@ -1,0 +1,22 @@
+{
+  "version": "3.0.7",
+  "releaseId": "20261205.2",
+  "observedAtUtc": "2026-12-05T15:07:10.018296+00:00",
+  "localAuditPassed": true,
+  "frontendTestFiles": 37,
+  "runtimeSyntaxFiles": 48,
+  "backendTests": 553,
+  "backendPassed": 552,
+  "backendSkipped": 1,
+  "contentMaintenanceTests": 3,
+  "nativeChecksPassed": true,
+  "previewBytes": 385023,
+  "uploadDescription": "明确小程序工具属性，完善规则测算及使用说明。",
+  "gitPushed": false,
+  "miniProgramUploaded": false,
+  "backendDeployed": false,
+  "trialConfirmed": false,
+  "reviewSubmitted": false,
+  "publicReleased": false,
+  "deviceAccepted": false
+}

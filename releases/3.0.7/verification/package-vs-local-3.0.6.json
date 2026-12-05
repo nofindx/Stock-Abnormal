@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "metric": "uncompressed local package-source bytes; not official upload bytes",
+  "baselineVersion": "3.0.6 local uncommitted baseline",
+  "candidateVersion": "3.0.7",
+  "baselineBytes": 454678,
+  "candidateBytes": 457415,
+  "changes": [
+    {
+      "path": "miniprogram/app.json",
+      "beforeBytes": 1216,
+      "afterBytes": 1301
+    },
+    {
+      "path": "miniprogram/app.wxss",
+      "beforeBytes": 6737,
+      "afterBytes": 6946
+    },
+    {
+      "path": "miniprogram/components/disclaimer-bar/index.js",
+      "beforeBytes": 0,
+      "afterBytes": 108
+    },
+    {
+      "path": "miniprogram/components/disclaimer-bar/index.json",
+      "beforeBytes": 0,
+      "afterBytes": 22
+    },
+    {
+      "path": "miniprogram/components/disclaimer-bar/index.wxml",
+      "beforeBytes": 0,
+      "afterBytes": 62
+    },
+    {
+      "path": "miniprogram/components/disclaimer-bar/index.wxss",
+      "beforeBytes": 0,
+      "afterBytes": 185
+    },
+    {
+      "path": "miniprogram/pages/monitor/controller.js",
+      "beforeBytes": 9347,
+      "afterBytes": 9467
+    },
+    {
+      "path": "miniprogram/pages/prediction/controller.js",
+      "beforeBytes": 16922,
+      "afterBytes": 17165
+    },
+    {
+      "path": "miniprogram/pages/prediction/index.json",
+      "beforeBytes": 320,
+      "afterBytes": 320
+    },
+    {
+      "path": "miniprogram/pages/prediction/index.wxml",
+      "beforeBytes": 4183,
+      "afterBytes": 4183
+    },
+    {
+      "path": "miniprogram/pages/privacy/index.wxml",
+      "beforeBytes": 3813,
+      "afterBytes": 3852
+    },
+    {
+      "path": "miniprogram/pages/rules/index.wxml",
+      "beforeBytes": 2239,
+      "afterBytes": 2465
+    },
+    {
+      "path": "miniprogram/pages/stock/controller.js",
+      "beforeBytes": 80378,
+      "afterBytes": 80554
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxml",
+      "beforeBytes": 23228,
+      "afterBytes": 23222
+    },
+    {
+      "path": "miniprogram/release-info.js",
+      "beforeBytes": 224,
+      "afterBytes": 236
+    },
+    {
+      "path": "miniprogram/release-info.json",
+      "beforeBytes": 119,
+      "afterBytes": 119
+    },
+    {
+      "path": "miniprogram/templates/business-footer.wxml",
+      "beforeBytes": 1913,
+      "afterBytes": 2197
+    },
+    {
+      "path": "miniprogram/utils/rewarded-access.js",
+      "beforeBytes": 4903,
+      "afterBytes": 4903
+    },
+    {
+      "path": "miniprogram/utils/secondary-host.js",
+      "beforeBytes": 13344,
+      "afterBytes": 13344
+    },
+    {
+      "path": "miniprogram/utils/stock-share.js",
+      "beforeBytes": 19687,
+      "afterBytes": 19797
+    },
+    {
+      "path": "miniprogram/utils/stock-status.js",
+      "beforeBytes": 14348,
+      "afterBytes": 14439
+    },
+    {
+      "path": "miniprogram/utils/tool-copy.js",
+      "beforeBytes": 0,
+      "afterBytes": 592
+    },
+    {
+      "path": "miniprogram/utils/watchlist.js",
+      "beforeBytes": 4283,
+      "afterBytes": 4462
+    }
+  ],
+  "newImageOrFontFiles": false,
+  "officialPackageBytes": null,
+  "deltaBytes": 2737
+}

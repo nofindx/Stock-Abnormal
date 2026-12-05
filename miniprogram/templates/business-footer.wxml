@@ -1,12 +1,14 @@
 <view class="business-footer {{nativeDetail ? 'stock-export-node stock-export-section' : ''}}" data-export-section="{{nativeDetail ? 'brand' : ''}}" data-export-kind="box">
+  <view wx:if="{{showToolDisclaimer}}" class="business-footer-disclaimer {{nativeDetail ? 'stock-export-node stock-disclaimer-export' : ''}}" data-export-section="{{nativeDetail ? 'brand' : ''}}" data-export-kind="text" data-export-text="{{toolDisclaimer}}"><disclaimer-bar /></view>
   <view class="business-footer-row">
     <view class="business-footer-brand {{nativeDetail ? 'stock-export-node' : ''}}" data-export-section="{{nativeDetail ? 'brand' : ''}}" data-export-kind="box"><image class="business-footer-logo {{nativeDetail ? 'stock-export-node' : ''}}" src="/assets/brand-mark.svg" mode="aspectFit" aria-hidden="true" data-export-section="{{nativeDetail ? 'brand' : ''}}" data-export-kind="image" data-export-src="/assets/export-brand.png" /><text class="business-footer-title {{nativeDetail ? 'stock-export-node' : ''}}" data-export-section="{{nativeDetail ? 'brand' : ''}}" data-export-kind="text" data-export-text="源己异动阈值助手">源己异动阈值助手</text></view>
-    <block wx:if="{{showQuoteLibraryVersion}}"><text class="business-footer-separator">·</text><text class="business-footer-library-version">语录 {{libraryVersionLabel}}</text></block>
+    <block wx:if="{{showQuoteLibraryCount}}"><text class="business-footer-separator">·</text><text class="business-footer-meta business-footer-library-count">语录数量 {{libraryCount}}</text></block>
+    <block wx:if="{{showAppVersion}}"><text class="business-footer-separator">·</text><text class="business-footer-meta business-footer-app-version">版本 {{appVersionLabel}}</text></block>
     <block wx:if="{{showBusinessEntries}}">
       <text class="business-footer-separator">·</text>
       <view class="business-footer-link" data-page="pages/monitor/index" bindtap="openBusinessPage" hover-class="tap-feedback" aria-role="link"><view class="business-footer-chevron" aria-hidden="true" />重点监控</view>
       <text class="business-footer-separator">·</text>
-      <view class="business-footer-link" data-page="pages/prediction/index" bindtap="openBusinessPage" hover-class="tap-feedback" aria-role="link"><view class="business-footer-chevron" aria-hidden="true" />异动预测</view>
+      <view class="business-footer-link" data-page="pages/prediction/index" bindtap="openBusinessPage" hover-class="tap-feedback" aria-role="link"><view class="business-footer-chevron" aria-hidden="true" />规则测算</view>
     </block>
   </view>
 </view>

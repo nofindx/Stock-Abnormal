@@ -5,7 +5,7 @@ const HOME_PAGE = 'pages/stock/index'
 const ROUTES = {
   'pages/rules/index': { kind: 'rules', title: '规则说明' },
   'pages/monitor/index': { kind: 'monitor', title: '重点监控' },
-  'pages/prediction/index': { kind: 'prediction', title: '异动预测' },
+  'pages/prediction/index': { kind: 'prediction', title: '规则测算' },
   'pages/detail/index': { kind: 'stock', title: '个股详情' },
   'pages/privacy/index': { kind: 'privacy', title: '隐私与用户协议' }
 }

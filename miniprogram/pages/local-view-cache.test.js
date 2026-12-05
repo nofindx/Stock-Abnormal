@@ -107,7 +107,7 @@ async function run() {
   const safeBaseline = { ...stockBaseline, tradeDate: '20261113', nextDayForecast: { available: true, baseTradeDate: '20261113', targetTradeDate: '20261116', rules: [] },
     warnings: ['3 日偏离', '10 日同向', '10 日偏离', '30 日偏离'].map(title => ({ title, value: '0%', up: 0, down: 0, target: title === '10 日同向' ? '阈值 4次' : '阈值 +100% / -50%' })) }
   stock.renderStockDetail(safeBaseline, { items: [] }, a, stock.detailRequestId)
-  assert.equal(stock.data.detail.summaryStatus, '安全', 'normal detail is rendered through the unified capsule policy')
+  assert.equal(stock.data.detail.summaryStatus, '无异动', 'normal detail is rendered through the unified capsule policy')
   stock.renderStockDetail(stockBaseline, { items: [] }, a, stock.detailRequestId)
   stock.data.inputRows[0].stock = '5'
   stock.renderStockDetail(stockBaseline, { items: [] }, a, stock.detailRequestId)

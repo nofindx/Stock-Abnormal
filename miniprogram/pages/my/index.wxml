@@ -6,7 +6,6 @@
   <view class="my-brand">
     <image class="my-logo" src="/assets/brand-mark.svg" mode="aspectFit" aria-hidden="true" />
     <view class="my-name">源己异动阈值助手</view>
-    <view class="my-version">版本 {{version}}</view>
   </view>
   <view class="my-links card">
     <button class="my-link" data-document="rules" bindtap="openDocument" hover-class="my-link-pressed" aria-label="查看规则说明"><image class="my-row-icon" src="/assets/rules-info.svg" mode="aspectFit" aria-hidden="true" /><text>规则说明</text><view class="my-chevron" aria-hidden="true" /></button>

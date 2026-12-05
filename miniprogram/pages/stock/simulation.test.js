@@ -6,9 +6,9 @@ const { additionalRiseToThreshold, bestDeviation, buildMatrixGroups, buildNextDa
 
 const forecastBase = { baseTradeDate: '20261016', targetTradeDate: '20261019', available: true }
 assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, rules: [] }), {
-  line: '按 20261016 收盘数据预测 20261019',
-  text: '未发现下一交易日可触发的异动规则',
-  summaryStatus: '暂无异动风险',
+  line: '按 20261016 收盘数据测算 20261019',
+  text: '未发现下一交易日可达到阈值的规则',
+  summaryStatus: '无异动',
   summaryTone: 'safe'
 })
 assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, rules: [
@@ -17,8 +17,8 @@ assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, rules: [
   { ruleKey: 'severe_10d', direction: 'up', rule: '连续10个交易日内收盘价涨幅偏离值累计达到 +100%' },
   { ruleKey: 'severe_30d', direction: 'up', rule: '连续30个交易日内收盘价涨幅偏离值累计达到 +200%' }
 ] }), {
-  line: '按 20261016 收盘数据预测 20261019',
-  text: '次日可能触发：10个交易日内出现4次下跌同向普通异动；连续10个交易日内收盘价涨幅偏离值累计达到 +100%；连续30个交易日内收盘价涨幅偏离值累计达到 +200%',
+  line: '按 20261016 收盘数据测算 20261019',
+  text: '次日可能达到阈值：10个交易日内出现4次下跌同向普通异动；连续10个交易日内收盘价涨幅偏离值累计达到 +100%；连续30个交易日内收盘价涨幅偏离值累计达到 +200%',
   summaryStatus: '存在异动风险',
   summaryTone: 'risk'
 })
@@ -32,11 +32,11 @@ assert.deepStrictEqual(currentSevereRuleTexts([
 assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, rules: [] }, false, [
   '连续10个交易日内收盘价涨幅偏离值累计达到 +100%'
 ], '20261016'), {
-  line: '按 20261016 收盘数据预测',
+  line: '按 20261016 收盘数据测算',
   text: '已触发：连续10个交易日内收盘价涨幅偏离值累计达到 +100%',
   notice: '将进入重点监控池，具体以官方公告为准。',
-  futureLine: '次日预测（按 20261016 收盘数据预测 20261019）',
-  futureText: '未发现下一交易日可触发的异动规则',
+  futureLine: '次日测算（按 20261016 收盘数据测算 20261019）',
+  futureText: '未发现下一交易日可达到阈值的规则',
   summaryStatus: '当日已触发严重异动',
   summaryTone: 'risk',
   currentTriggered: true
@@ -46,11 +46,11 @@ const currentTriggerWithThirtyDayCandidate = buildNextDayForecast({
   rules: [{ ruleKey: 'severe_30d', rule: '连续30个交易日偏离达到 +200%' }]
 }, false, ['连续10个交易日内收盘价涨幅偏离值累计达到 +100%'], '20261016')
 assert.strictEqual(currentTriggerWithThirtyDayCandidate.text, '已触发：连续10个交易日内收盘价涨幅偏离值累计达到 +100%')
-assert.strictEqual(currentTriggerWithThirtyDayCandidate.futureText, '次日可能触发：连续30个交易日偏离达到 +200%')
+assert.strictEqual(currentTriggerWithThirtyDayCandidate.futureText, '次日可能达到阈值：连续30个交易日偏离达到 +200%')
 const predictionTargetIsCurrentSession = buildNextDayForecast({
   baseTradeDate: '20261023', targetTradeDate: '20261026', available: true, rules: []
 }, false, ['连续10个交易日内收盘价涨幅偏离值累计达到 +100%'], '20261026')
-assert.strictEqual(predictionTargetIsCurrentSession.summaryStatus, '暂无异动风险')
+assert.strictEqual(predictionTargetIsCurrentSession.summaryStatus, '无异动')
 assert.strictEqual(predictionTargetIsCurrentSession.summaryTone, 'safe')
 assert.strictEqual(predictionTargetIsCurrentSession.currentTriggered, undefined)
 const predictionTargetIsCurrentRisk = buildNextDayForecast({
@@ -58,62 +58,62 @@ const predictionTargetIsCurrentRisk = buildNextDayForecast({
   rules: [{ ruleKey: 'severe_30d', rule: '连续30个交易日内收盘价涨幅偏离值累计达到 +200%' }]
 }, false, ['连续10个交易日内收盘价涨幅偏离值累计达到 +100%'], '20261026')
 assert.strictEqual(predictionTargetIsCurrentRisk.summaryStatus, '存在异动风险')
-assert.strictEqual(predictionTargetIsCurrentRisk.text, '次日可能触发：连续30个交易日内收盘价涨幅偏离值累计达到 +200%')
+assert.strictEqual(predictionTargetIsCurrentRisk.text, '次日可能达到阈值：连续30个交易日内收盘价涨幅偏离值累计达到 +200%')
 const stalePredictionTarget = buildNextDayForecast({
   baseTradeDate: '20261022', targetTradeDate: '20261023', available: true, rules: []
 }, false, [], '20261026')
 assert.deepStrictEqual(stalePredictionTarget, {
-  line: '', text: '次日预测暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
+  line: '', text: '次日测算暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
 })
 const currentTargetMissingDate = buildNextDayForecast({
   baseTradeDate: '20261023', targetTradeDate: '', available: true, rules: []
 }, false, ['连续10个交易日内收盘价涨幅偏离值累计达到 +100%'], '20261026')
 assert.deepStrictEqual(currentTargetMissingDate, {
-  line: '', text: '次日预测暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
+  line: '', text: '次日测算暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
 })
 const currentTargetMissingCurrentDate = buildNextDayForecast({
   baseTradeDate: '20261023', targetTradeDate: '20261026', available: true, rules: []
 }, false, ['连续10个交易日内收盘价涨幅偏离值累计达到 +100%'])
 assert.deepStrictEqual(currentTargetMissingCurrentDate, {
-  line: '', text: '次日预测暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
+  line: '', text: '次日测算暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
 })
 assert.strictEqual(currentTargetMissingCurrentDate.currentTriggered, undefined)
 const predictionWithoutCurrentDateOrTrigger = buildNextDayForecast({
   baseTradeDate: '20261023', targetTradeDate: '20261026', available: true, rules: []
 })
-assert.strictEqual(predictionWithoutCurrentDateOrTrigger.summaryStatus, '暂无异动风险')
+assert.strictEqual(predictionWithoutCurrentDateOrTrigger.summaryStatus, '无异动')
 const targetDoesNotFollowBaseDate = buildNextDayForecast({
   baseTradeDate: '20261026', targetTradeDate: '20261026', available: true, rules: []
 }, false, [], '20261026')
 assert.deepStrictEqual(targetDoesNotFollowBaseDate, {
-  line: '', text: '次日预测暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
+  line: '', text: '次日测算暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
 })
 const resetTargetForecast = buildNextDayForecast({
   baseTradeDate: '20261023', targetTradeDate: '20261026', available: true, rules: []
 }, false, ['连续10个交易日内收盘价涨幅偏离值累计达到 +100%'], '20261026')
-assert.strictEqual(resetTargetForecast.summaryStatus, '暂无异动风险')
+assert.strictEqual(resetTargetForecast.summaryStatus, '无异动')
 const pendingAnnouncementFacts = buildNextDayForecast({
   baseTradeDate: '20261023', targetTradeDate: '20261026', available: true,
   rules: [{ ruleKey: 'severe_30d', rule: '连续30个交易日内收盘价涨幅偏离值累计达到 +200%' }]
 }, false, [], '20261026', 'pending_verification')
 assert.deepStrictEqual(pendingAnnouncementFacts, {
-  line: '', text: '次日预测暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
+  line: '', text: '次日测算暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
 })
 assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, available: false, rules: [] }), {
-  line: '', text: '次日预测暂不可用',
+  line: '', text: '次日测算暂不可用',
   summaryStatus: '未知状态', summaryTone: 'unknown'
 })
 assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, rules: [] }, false, [], '', 'available', false), {
-  line: '', text: '次日预测暂不可用',
+  line: '', text: '次日测算暂不可用',
   summaryStatus: '未知状态', summaryTone: 'unknown'
 })
 assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, available: false, unavailableReason: '股票与所属指数行情基准未对齐', rules: [{ ruleKey: 'severe_30d', rule: '连续30个交易日偏离达到阈值' }] }), {
-  line: '', text: '次日预测暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
+  line: '', text: '次日测算暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
 })
 assert.deepStrictEqual(buildNextDayForecast({ ...forecastBase, rules: [{ ruleKey: 'severe_10d' }] }), {
-  line: '', text: '次日预测暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
+  line: '', text: '次日测算暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown'
 })
-assert.deepStrictEqual(buildNextDayForecast({}), { line: '', text: '次日预测暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown' })
+assert.deepStrictEqual(buildNextDayForecast({}), { line: '', text: '次日测算暂不可用', summaryStatus: '未知状态', summaryTone: 'unknown' })
 assert.deepStrictEqual(summaryStatus({ nextDayForecast: { available: false, rules: [] } }), { text: '未知状态', tone: 'unknown' })
 assert.deepStrictEqual(summaryStatus({
   stockState: { dataAvailable: false },
@@ -121,32 +121,32 @@ assert.deepStrictEqual(summaryStatus({
   nextDayForecast: { ...forecastBase, rules: [] }
 }), { text: '未知状态', tone: 'unknown' })
 const safeForecast = { ...forecastBase, available: true, rules: [] }
-assert.deepStrictEqual(summaryStatus({ status: '正常', monitoring: { monitorType: '严重异动' }, nextDayForecast: safeForecast }), { text: '暂无异动风险', tone: 'safe' })
-assert.deepStrictEqual(summaryStatus({ status: '正常', monitoringStatus: 'active', nextDayForecast: safeForecast }), { text: '暂无异动风险', tone: 'safe' })
-assert.deepStrictEqual(summaryStatus({ status: '触及', monitoring: null, nextDayForecast: safeForecast }), { text: '暂无异动风险', tone: 'safe' })
+assert.deepStrictEqual(summaryStatus({ status: '正常', monitoring: { monitorType: '严重异动' }, nextDayForecast: safeForecast }), { text: '无异动', tone: 'safe' })
+assert.deepStrictEqual(summaryStatus({ status: '正常', monitoringStatus: 'active', nextDayForecast: safeForecast }), { text: '无异动', tone: 'safe' })
+assert.deepStrictEqual(summaryStatus({ status: '触及', monitoring: null, nextDayForecast: safeForecast }), { text: '无异动', tone: 'safe' })
 assert.deepStrictEqual(summaryStatus({ status: '正常', nextDayForecast: { ...forecastBase, rules: [{ ruleKey: 'severe_30d', rule: '连续30个交易日偏离达到阈值' }] } }), { text: '存在异动风险', tone: 'risk' })
-assert.deepStrictEqual(summaryStatus({ status: '正常', monitoringStatus: 'active', nextDayForecast: { ...forecastBase, rules: [] } }), { text: '暂无异动风险', tone: 'safe' })
-assert.deepStrictEqual(summaryStatus({ status: '正常', nextDayForecast: { ...forecastBase, rules: [] } }), { text: '暂无异动风险', tone: 'safe' })
+assert.deepStrictEqual(summaryStatus({ status: '正常', monitoringStatus: 'active', nextDayForecast: { ...forecastBase, rules: [] } }), { text: '无异动', tone: 'safe' })
+assert.deepStrictEqual(summaryStatus({ status: '正常', nextDayForecast: { ...forecastBase, rules: [] } }), { text: '无异动', tone: 'safe' })
 const alignedWarning = buildNextDayForecast({ ...forecastBase, rules: [{ ruleKey: 'same_direction_10d', rule: '10个交易日内出现3次上涨同向普通异动' }] })
 assert.strictEqual(alignedWarning.summaryTone, 'risk')
 assert.strictEqual(alignedWarning.summaryStatus, '存在异动风险')
-assert.strictEqual(alignedWarning.text, '次日可能触发：10个交易日内出现3次上涨同向普通异动')
+assert.strictEqual(alignedWarning.text, '次日可能达到阈值：10个交易日内出现3次上涨同向普通异动')
 const monitoredWarning = buildNextDayForecast({ ...forecastBase, rules: [
   { ruleKey: 'ordinary_3d', rule: '连续3个交易日内收盘价涨幅偏离值累计达到 +20%' },
   { ruleKey: 'same_direction_10d', rule: '10个交易日内出现3次上涨同向普通异动' }
 ] }, true)
 assert.strictEqual(monitoredWarning.summaryTone, 'risk')
-assert.strictEqual(monitoredWarning.text, '次日可能触发：10个交易日内出现3次上涨同向普通异动')
+assert.strictEqual(monitoredWarning.text, '次日可能达到阈值：10个交易日内出现3次上涨同向普通异动')
 const monitoredWithSevere = buildNextDayForecast({ ...forecastBase, rules: [
   { ruleKey: 'ordinary_3d', rule: '连续3个交易日内收盘价涨幅偏离值累计达到 +20%' },
   { ruleKey: 'same_direction_10d', rule: '10个交易日内出现3次上涨同向普通异动' },
   { ruleKey: 'severe_30d', rule: '连续30个交易日内收盘价涨幅偏离值累计达到 +200%' }
 ] }, true)
 assert.strictEqual(monitoredWithSevere.summaryTone, 'risk')
-assert.strictEqual(monitoredWithSevere.text, '次日可能触发：10个交易日内出现3次上涨同向普通异动；连续30个交易日内收盘价涨幅偏离值累计达到 +200%')
+assert.strictEqual(monitoredWithSevere.text, '次日可能达到阈值：10个交易日内出现3次上涨同向普通异动；连续30个交易日内收盘价涨幅偏离值累计达到 +200%')
 const monitoredAndSafe = buildNextDayForecast({ ...forecastBase, rules: [] }, true)
 assert.strictEqual(monitoredAndSafe.summaryTone, 'safe')
-assert.strictEqual(monitoredAndSafe.text, '未发现下一交易日可触发的异动规则')
+assert.strictEqual(monitoredAndSafe.text, '未发现下一交易日可达到阈值的规则')
 const allRuleKeys = ['ordinary_3d', 'same_direction_10d', 'severe_10d', 'severe_30d']
 allRuleKeys.forEach(ruleKey => {
   const expected = ruleKey === 'ordinary_3d'
@@ -161,14 +161,14 @@ assert.deepStrictEqual(summaryStatus({
   monitoring: { active: true },
   warnings: allRuleKeys.map(title => ({ title, tone: 'safe' })),
   nextDayForecast: { ...forecastBase, rules: [] }
-}), { text: '暂无异动风险', tone: 'safe' })
+}), { text: '无异动', tone: 'safe' })
 assert.deepStrictEqual(summaryStatus({ nextDayForecast: { ...forecastBase, rules: [{ ruleKey: 'ordinary_3d', rule: '连续3个交易日偏离达到阈值' }] } }), { text: '存在警告风险', tone: 'warning' })
 assert.deepStrictEqual(buildNextDayForecast(
   { baseTradeDate: '20261026', targetTradeDate: '20261027', available: true, rules: [] }, true, [], '20261026'
 ), {
-  line: '按 20261026 收盘数据预测 20261027',
-  text: '未发现下一交易日可触发的异动规则',
-  summaryStatus: '暂无异动风险',
+  line: '按 20261026 收盘数据测算 20261027',
+  text: '未发现下一交易日可达到阈值的规则',
+  summaryStatus: '无异动',
   summaryTone: 'safe'
 })
 assert.strictEqual(formatMonthDay('2026-10-19'), '20261019')

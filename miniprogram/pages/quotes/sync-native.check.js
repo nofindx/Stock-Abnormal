@@ -35,7 +35,7 @@ async function run() {
     // Force one read through the real refresher event even if this process has a warm library.
     let refresher = await p.$('.quotes-refresh'); await refresher.trigger('refresherrefresh'); await wait(100); await settled()
     assert.equal(await app.evaluate(() => getApp().globalData._quoteDeckToasts.length), 0, 'successful refresh is silent')
-    assert.equal(await p.data('libraryCount'), 1752)
+    assert.equal(await p.data('libraryCount'), require('../../../server/content/quotes/library.json').quoteCount)
     const saved = await app.callWxMethod('getStorageSync', CACHE); assert(saved.sha256 && saved.content)
     const batch = await p.data('quoteBatch'); assert.equal(batch.length, 10); assert.equal(new Set(batch.map(q => q.id)).size, 10)
     originalReading = { quoteBatch: batch, quoteIndex: 0, quote: batch[0] }
@@ -124,7 +124,7 @@ async function run() {
     assert(Math.abs(homeCard.top - paper.top) < 1 && Math.abs(homeCard.height - paper.height) < 1 && Math.abs(homeCard.width - paper.width) < 1)
     assert(Math.abs(homeBrand.top - brand.top) < 1)
     const copy = await Promise.all((await p.$$('.guide-lines .guide-line')).map(e => e.text()))
-    assert.deepEqual(copy, ['按官方公告及规则计算', '当前详细状态', '四项预警阈值', '未来十日偏离'])
+    assert.deepEqual(copy, ['基于公开信息与规则的工具', '查看当前状态', '对照规则阈值', '自主模拟计算'])
     await app.screenshot({ path: out + '/home.png' })
     await p.setData({ showAdPlaceholders: true }); await wait(100)
     const homeAdCard = await rect(await p.$('.guide-card')); assert(Math.abs(homeAdCard.top - adPaper.top) < 1 && Math.abs(homeAdCard.height - adPaper.height) < 1)

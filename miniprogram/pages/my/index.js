@@ -3,7 +3,7 @@ const release = require('../../release-info')
 const { openDocument } = require('../../utils/document-navigation')
 const { contentStyle } = require('../../utils/page-layout')
 Page(withSecondaryHost({
-  data: { version: release.miniProgramVersion, showBusinessEntries: false },
+  data: { appVersionLabel: 'v' + release.miniProgramVersion, showAppVersion: true, showBusinessEntries: false },
   openDocument,
   onLoad() { this.setData({ pageLayoutStyle: contentStyle() }) },
   onResize() { this.setData({ pageLayoutStyle: contentStyle() }) },

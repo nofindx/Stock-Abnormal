@@ -6,7 +6,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../../server/fixtu
 for(const detail of fixture.items){
  const before=JSON.stringify(detail.warnings),signals=presentStockSignals(detail,detail),status=stockStatus(detail,signals)
  const watch=summarize(detail,signals)
- const expected=detail.ts_code==='002242.SZ'?['监管中']:['安全']
+ const expected=detail.ts_code==='002242.SZ'?['监管中']:['无异动']
  assert.deepEqual(status.badges.map(b=>b.label),expected,detail.name+' detail must not invent forecast or3day risk')
  assert.deepEqual(watch.badges.map(b=>b.label),expected,detail.name+' watchlist must match detail')
  assert.equal(JSON.stringify(detail.warnings),before,detail.name+' metrics cannot be changed by filtering summaries')
@@ -19,8 +19,8 @@ const sourceBefore=JSON.stringify(updated),newSignals=presentStockSignals(update
 assert.equal(newSignals.warnings[1].currentText,'3次上涨')
 assert.equal(newSignals.warnings[1].countLimit,4)
 assert.equal(newSignals.warnings[1].tone,'warning','four metrics retain their original progress coloring')
-assert.deepEqual(stockStatus(updated,newSignals).badges.map(b=>b.label),['安全'],'3/4 by itself is not a valid same-direction forecast')
-assert.deepEqual(summarize(updated,newSignals).badges.map(b=>b.label),['安全'])
+assert.deepEqual(stockStatus(updated,newSignals).badges.map(b=>b.label),['无异动'],'3/4 by itself is not a valid same-direction forecast')
+assert.deepEqual(summarize(updated,newSignals).badges.map(b=>b.label),['无异动'])
 const predicted={...updated,nextDayForecast:{...updated.nextDayForecast,rules:[{ruleKey:'same_direction_10d',direction:'up',rule:'有效同向候选'}]}}
 assert.deepEqual(stockStatus(predicted,presentStockSignals(predicted,predicted)).badges.map(b=>b.label),['10 日同向'],'an actual upward candidate still displays')
 const reached={...updated,warnings:updated.warnings.map((w,i)=>i===1?{...w,up:'4',exact_count:4}:w)}

@@ -3,6 +3,7 @@ const { businessDateKey: stockBusinessDateKey, businessBoundaryKey, startBoundar
 const { createRewardedAccess } = require('../../utils/rewarded-access')
 const { client: adsConfig } = require('../../utils/ads-config')
 const uiConfig = require('../../ui-config')
+const { SAFE_LABEL, TOOL_DISCLAIMER, measurementText, statusLabel } = require('../../utils/tool-copy')
 const { stockStatus, stockExplanation, tradingDescription, displayDate, isDelistingPeriod, monitoringRecordsContext } = require('../../utils/stock-status')
 const { contentStyle } = require('../../utils/page-layout')
 const { parseShareEntry } = require('../../utils/share-entry')
@@ -243,7 +244,7 @@ const WARNING_RULE_KEYS = {
 function assessNextDayRules(rules = [], monitoringActive = false) {
   const candidates = rules.filter(item => item && WARNING_RULE_KEYS_BY_KEY.has(String(item.ruleKey || '')))
   const ruleKeys = new Set(candidates.map(item => String(item.ruleKey)))
-  if (!ruleKeys.size) return { text: '暂无异动风险', tone: 'safe', rules: [] }
+  if (!ruleKeys.size) return { text: SAFE_LABEL, tone: 'safe', rules: [] }
 
   const severeKeys = new Set(['same_direction_10d', 'severe_10d', 'severe_30d'])
   const warningKeys = new Set(['ordinary_3d'])
@@ -300,10 +301,10 @@ function buildNextDayForecast(forecast = {}, monitoringActive = false, currentSe
   }
   const candidates = Array.isArray(forecast.rules) ? forecast.rules : []
   const assessment = assessNextDayRules(candidates, monitoringActive)
-  const ruleText = [...new Set(assessment.rules.map(item => String(item.rule || '').trim()).filter(Boolean))].join('；')
+  const ruleText = [...new Set(assessment.rules.map(item => measurementText(item.rule).trim()).filter(Boolean))].join('；')
   const unavailable = () => ({
     line: '',
-    text: '次日预测暂不可用',
+    text: '次日测算暂不可用',
     summaryStatus: '未知状态',
     summaryTone: 'unknown'
   })
@@ -327,16 +328,16 @@ function buildNextDayForecast(forecast = {}, monitoringActive = false, currentSe
   const currentSevereIsForFutureSession = Boolean(currentDate && nextTradeDate > currentDate)
   if (currentSevereIsForFutureSession && currentSevereRules.length) {
     const futureLine = forecast.available && nextTradeDate
-      ? `次日预测（按 ${tradeDate} 收盘数据预测 ${nextTradeDate}）`
-      : '次日预测'
+      ? `次日测算（按 ${tradeDate} 收盘数据测算 ${nextTradeDate}）`
+      : '次日测算'
     const futureUnavailable = !forecast.available || !nextTradeDate || candidates.some(item => !String(item.rule || '').trim())
     const futureText = futureUnavailable
-      ? '次日预测暂不可用'
+      ? '次日测算暂不可用'
       : assessment.tone === 'safe'
-        ? '未发现下一交易日可触发的异动规则'
-        : `次日可能触发：${ruleText}`
+        ? '未发现下一交易日可达到阈值的规则'
+        : `次日可能达到阈值：${ruleText}`
     return {
-      line: `按 ${tradeDate} 收盘数据预测`,
+      line: `按 ${tradeDate} 收盘数据测算`,
       text: `已触发：${currentSevereRules.join('；')}`,
       notice: '将进入重点监控池，具体以官方公告为准。',
       futureLine,
@@ -347,11 +348,11 @@ function buildNextDayForecast(forecast = {}, monitoringActive = false, currentSe
     }
   }
   if (!forecast.available || !nextTradeDate) return unavailable()
-  const line = `按 ${tradeDate} 收盘数据预测 ${nextTradeDate}`
+  const line = `按 ${tradeDate} 收盘数据测算 ${nextTradeDate}`
   if (candidates.some(item => !String(item.rule || '').trim())) return unavailable()
   const text = assessment.tone === 'safe'
-    ? '未发现下一交易日可触发的异动规则'
-    : `次日可能触发：${ruleText}`
+    ? '未发现下一交易日可达到阈值的规则'
+    : `次日可能达到阈值：${ruleText}`
   return {
     line,
     text,
@@ -707,9 +708,9 @@ function createStockPage({ nativeDetail = false } = {}) {
       query: '', suggestions: [], suggestionHint: false, suggestionTotal: 0, selected: null, detail: null,
       watchlistItems: [], watchlistLimit: watchlist.LIMIT, watchlistRefreshing: false, selectedIsWatched: false, watchMenu: null,
       navigationStatusHeight: 0, navigationBarHeight: 44, navigationHeight: 44,
-      nativeDetail, showBusinessEntries: !nativeDetail, homeAdLoaded: false, showAdPlaceholders: uiConfig.showAdPlaceholders === true,
+      nativeDetail, showBusinessEntries: !nativeDetail, showToolDisclaimer: true, toolDisclaimer: TOOL_DISCLAIMER, homeAdLoaded: false, showAdPlaceholders: uiConfig.showAdPlaceholders === true,
       detailLoading: false, detailError: '', searchError: '', searchFocused: false, dataUpdatedAt: '',
-      futureTradeDates: [], nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日预测…', nextDayForecastNotice: '',
+      futureTradeDates: [], nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日测算…', nextDayForecastNotice: '',
       dayOptions: ['10'], simulationExpanded: false, simulationReady: false, visibleDays: 2, simulationRewarded: false, simulationUnlocking: false,
       inputRows: createInputRows(2), matrixGroups: buildMatrixGroups(createInputRows(2)), sharingStock: false, shareAction: ''
     },
@@ -1134,7 +1135,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       const inputRows = createInputRows(2, this.data.futureTradeDates)
       this.detailRequestId = (this.detailRequestId || 0) + 1
       const requestId = this.detailRequestId
-      this.setData({ selected: stock, detail: null, detailLoading: true, detailError: '', dataUpdatedAt: '', nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日预测…', nextDayForecastNotice: '', query: '', suggestions: [], suggestionHint: false, inputRows, matrixGroups: buildMatrixGroups(inputRows), simulationExpanded: false, simulationReady: false, visibleDays: 2 })
+      this.setData({ selected: stock, detail: null, detailLoading: true, detailError: '', dataUpdatedAt: '', nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日测算…', nextDayForecastNotice: '', query: '', suggestions: [], suggestionHint: false, inputRows, matrixGroups: buildMatrixGroups(inputRows), simulationExpanded: false, simulationReady: false, visibleDays: 2 })
       this.syncWatchlist()
       const render = detail => {
         if (requestId !== this.detailRequestId || initialBoundary !== businessBoundaryKey()) return detail
@@ -1211,7 +1212,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       const requestId = this.detailRequestId = (this.detailRequestId || 0) + 1
       const boundary = businessBoundaryKey()
       this.stockReadResult = null
-      this.setData({ detail: null, detailLoading: true, detailError: '', dataUpdatedAt: '', futureTradeDates: [], simulationReady: false, nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日预测…', nextDayForecastNotice: '' })
+      this.setData({ detail: null, detailLoading: true, detailError: '', dataUpdatedAt: '', futureTradeDates: [], simulationReady: false, nextDayForecastLine: '', nextDayForecastText: '正在核对下一交易日测算…', nextDayForecastNotice: '' })
       return getStockDetail(stock.ts_code).then(detail => {
         if (requestId !== this.detailRequestId || boundary !== businessBoundaryKey()) return
         this.stockReadResult = detail
@@ -1237,7 +1238,7 @@ function createStockPage({ nativeDetail = false } = {}) {
         const rows = calculateSimulationRows(inputs, detailWithMonitoring)
         const displayDetail = {
           ...detailWithMonitoring,
-          statusDisplay: detailWithMonitoring.statusDisplay || (detailWithMonitoring.status === '正常' ? '状态安全' : '状态异常'),
+          statusDisplay: statusLabel(detailWithMonitoring.statusDisplay || (detailWithMonitoring.status === '正常' ? SAFE_LABEL : '状态异常')),
           marketStatusDisplay: detailWithMonitoring.marketStatusDisplay || (detailWithMonitoring.statusReason ? `已触发 · ${detailWithMonitoring.statusReason}` : '当前行情规则未触发'),
           change: detailWithMonitoring.change == null || detailWithMonitoring.change === '' ? '--' : String(detailWithMonitoring.change),
           changeClass: changeClass(detailWithMonitoring.change),

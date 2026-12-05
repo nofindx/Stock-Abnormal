@@ -1,11 +1,11 @@
 // Friend covers remain sentence/person only. Saved posters add the page banner
-// and current branded version footer, excluding ads and page controls.
+// and current branded catalogue count, excluding ads and page controls.
 const { splitLines } = require('./stock-share')
 // Generic platform fonts only; no font file is bundled or downloaded.
 const FONT = 'serif'
 function createQuotePlan(quote, context, cover = false, metadata = {}) {
   if (!quote || !quote.id || !quote.text || !quote.author) throw new Error('请等待语录显示后重试')
-  if (!cover && !/^v\d+\.\d+(?:\.\d+)?$/.test(metadata.versionLabel || '')) throw new Error('请等待语录版本显示后重试')
+  if (!cover && (!Number.isInteger(metadata.libraryCount) || metadata.libraryCount < 1 || metadata.libraryCount > 10000)) throw new Error('请等待语录数量显示后重试')
   const width = 750, height = cover ? 600 : 1084
   const fontSize = cover ? 34 : 38, lineHeight = cover ? 59 : 76
   context.font = `${fontSize}px ${FONT}`
@@ -19,7 +19,7 @@ function createQuotePlan(quote, context, cover = false, metadata = {}) {
   return { width, height, paper, font: FONT, fontSize, lineHeight, lines, x: cover ? 62 : 74, top,
     author: '／ ' + quote.author, authorSize, authorTop: top + lines.length * lineHeight + gap,
     banner: cover ? null : { x: 28, y: 28, width: 694, height: 72, text: '交易唯有自渡，务必坚定信仰' },
-    versionLabel: metadata.versionLabel, cover }
+    libraryCount: metadata.libraryCount, cover }
 }
 function roundRect(ctx, x, y, width, height, radius) {
   ctx.beginPath(); ctx.moveTo(x + radius, y); ctx.lineTo(x + width - radius, y)
@@ -51,7 +51,7 @@ function paintQuote(ctx, plan, artwork = {}) {
   ctx.font = `${plan.authorSize}px ${plan.font}`; ctx.fillStyle = '#50545B'
   ctx.fillText(plan.author, plan.x, plan.authorTop)
   if (!plan.cover) {
-    const name = '源己异动阈值助手', version = '语录 ' + plan.versionLabel
+    const name = '源己异动阈值助手', version = '语录数量 ' + plan.libraryCount
     ctx.font = '25px sans-serif'; ctx.fillStyle = '#4B5563'
     const nameWidth = ctx.measureText(name).width, versionWidth = ctx.measureText(version).width
     ctx.font = '32px sans-serif'; const dotWidth = ctx.measureText('·').width
@@ -63,7 +63,7 @@ function paintQuote(ctx, plan, artwork = {}) {
   }
 }
 function renderQuoteImage(page, quote, cover = false, platform = wx) {
-  const metadata = { versionLabel: page && page.data && page.data.libraryVersionLabel }
+  const metadata = { libraryCount: page && page.data && page.data.libraryCount }
   return new Promise((resolve, reject) => {
     const selector = cover ? '#quote-cover-canvas' : '#quote-save-canvas'
     try {

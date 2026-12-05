@@ -20,7 +20,7 @@ async function run() {
       await delay(100)
     }
     assert(observed, 'Huasheng did not load')
-    assert.equal(observed.label, '安全', 'ordinary count/reset records must not become regulatory monitoring')
+    assert.equal(observed.label, '无异动', 'ordinary count/reset records must not become regulatory monitoring')
     assert.equal(observed.records, 0)
     assert.deepEqual(observed.rawMonitoring, [])
     await app.screenshot({ path: shots + '/huasheng-safe.png' })
@@ -45,7 +45,7 @@ async function run() {
         p.renderStockDetail(base, { items: [] }, p.data.selected, p.detailRequestId)
         return { case: name, label: p.data.detail.summaryStatus, tone: p.data.detail.summaryTone }
       }, name)
-      assert.equal(result.label, ({ safe: '安全', risk: '10 日偏离', triggered: '触发', regulated: '监管中', suspended: '停牌', terminated: '退市', ipo: '新股', unknown: '未知', expired: '安全', 'wrong-stock': '安全' })[name])
+      assert.equal(result.label, ({ safe: '无异动', risk: '10 日偏离', triggered: '触发', regulated: '监管中', suspended: '停牌', terminated: '退市', ipo: '新股', unknown: '未知', expired: '无异动', 'wrong-stock': '无异动' })[name])
       checks.push(result)
     }
     await app.evaluate(() => { const r = getCurrentPages().slice(-1)[0], p = r._secondaryControllers.get(r.data.secondaryTopId);

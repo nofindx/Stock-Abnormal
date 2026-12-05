@@ -1,13 +1,14 @@
 <page-meta wx:if="{{!inlineComponent}}" page-style="{{watchMenu || secondaryOpen ? 'overflow: hidden;' : ''}}" />
 <view wx:if="{{!nativeDetail}}" class="stock-navigation" style="padding-top: {{navigationStatusHeight}}px;" bindtap="dismissSearch">
   <view class="stock-navigation-row" style="height: {{navigationBarHeight}}px;">
-    <view class="stock-navigation-title">{{watchlistItems.length ? '自选股' : '首页'}}</view>
+    <view class="stock-navigation-title">{{watchlistItems.length ? '自选' : '首页'}}</view>
   </view>
 </view>
 <view style="height: {{navigationHeight}}px;" bindtap="dismissSearch" />
-<view class="page stock-page page-footer-layout {{!detail && !detailError && !detailLoading && !watchlistItems.length ? 'stock-page-guide' : ''}}" style="{{pageLayoutStyle}} --stock-navigation-height: {{navigationHeight}}px;" bindtap="dismissSearch">
+<view class="page stock-page page-footer-layout {{!nativeDetail ? 'market-surface market-surface-home home-market-page' : ''}} {{!detail && !detailError && !detailLoading && !watchlistItems.length ? 'stock-page-guide' : ''}}" style="{{pageLayoutStyle}} --stock-navigation-height: {{navigationHeight}}px;" bindtap="dismissSearch">
   <view class="search-wrap {{!selected ? 'home-search-wrap' : ''}}" catchtap="keepSearchOpen">
     <view class="search-box {{searchFocused ? 'focused' : ''}}">
+      <image wx:if="{{!nativeDetail}}" class="market-artwork home-search-artwork" src="/assets/market-home/search.png" mode="scaleToFill" aria-hidden="true" />
       <view class="search-icon"></view>
       <input class="search-input" value="{{query}}" focus="{{searchFocused}}" placeholder="输入名称、代码或首字母" confirm-type="search" bindtap="onSearchFocus" bindfocus="onSearchFocus" bindblur="onSearchBlur" bindinput="onQueryInput" />
       <text wx:if="{{query}}" class="clear-icon" hover-class="tap-feedback" hover-stay-time="80" bindtap="clearQuery" aria-role="button" aria-label="清除搜索内容">×</text>
@@ -27,7 +28,7 @@
   <block wx:if="{{!detail && !detailError && !detailLoading}}">
     <block wx:if="{{watchlistItems.length}}">
       <view class="watchlist-head">
-        <view class="watchlist-title"><text>自选股</text><text class="watchlist-count">{{watchlistItems.length}} / {{watchlistLimit}}</text></view>
+        <view class="watchlist-title"><text>自选</text><text class="watchlist-count">{{watchlistItems.length}} / {{watchlistLimit}}</text></view>
         <view class="snapshot-refresh {{watchlistRefreshing ? 'snapshot-refreshing' : ''}}" hover-class="snapshot-refresh-pressed" bindtap="refreshWatchlist" aria-role="button" aria-label="刷新自选股行情" aria-disabled="{{watchlistRefreshing}}">
           <image class="snapshot-refresh-icon" src="/assets/refresh.svg" mode="aspectFit" aria-hidden="true" />
         </view>
@@ -56,13 +57,14 @@
       </view>
     </block>
     <view wx:else class="guide-card card">
+      <image wx:if="{{!nativeDetail}}" class="market-artwork home-guide-artwork" src="/assets/market-home/guide.png" mode="scaleToFill" aria-hidden="true" />
       <view class="guide-intro">
       <include src="../../templates/guide-brand.wxml" />
       <view class="guide-lines">
-        <view class="guide-line guide-line-secondary">按官方公告及规则计算</view>
-        <view class="guide-line guide-line-item">当前详细状态</view>
-        <view class="guide-line guide-line-item">四项预警阈值</view>
-        <view class="guide-line guide-line-item">未来十日偏离</view>
+        <view class="guide-line guide-line-secondary">基于公开信息与规则的工具</view>
+        <view class="guide-line guide-line-item">查看当前状态</view>
+        <view class="guide-line guide-line-item">对照规则阈值</view>
+        <view class="guide-line guide-line-item">自主模拟计算</view>
       </view>
       </view>
     </view>

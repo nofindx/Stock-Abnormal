@@ -41,7 +41,7 @@ function createRewardedAccess({ config = client, platform = () => wx } = {}) {
         cancelPending = () => resolve(false)
         if (!api.showModal) return resolve(false)
         api.showModal({ title: '观看视频解锁',
-          content: feature === 'simulation_10d' ? '完整观看视频，解锁本次页面的10日计算' : '完整观看视频，解锁本次页面的次日预测（可能暂无候选）',
+          content: feature === 'simulation_10d' ? '完整观看视频，解锁本次页面的10日计算' : '完整观看视频，解锁本次页面的次日测算（可能暂无候选）',
           confirmText: '观看视频', cancelText: '暂不观看',
           success: result => resolve(result.confirm === true), fail: () => resolve(false) })
       })

@@ -1,6 +1,7 @@
 // One display policy for watchlist, detail and shared/saved results.
 // This does not alter warning values, announcement facts or reset decisions.
 const { businessDateKey } = require('./business-boundary')
+const { SAFE_LABEL, measurementText } = require('./tool-copy')
 const MONITOR_TONES = new Set(['ordinary', 'severe-10d', 'severe-30d', 'delisting-warning'])
 function monitoringRecordsContext(detail = {}, signals = {}, includePending = false) {
   // An explicit empty current-record list is authoritative. A legacy scalar
@@ -44,7 +45,7 @@ const RULES = [
   { key: 'severe_30d', title: '30 日偏离' }
 ]
 const BADGES = {
-  safe: ['安全', 'safe'], risk: ['风险', 'warning'], triggered: ['触发', 'severe'],
+  safe: [SAFE_LABEL, 'safe'], risk: ['风险', 'warning'], triggered: ['触发', 'severe'],
   regulated: ['监管中', 'severe'], suspended: ['停牌', 'severe'], terminated: ['退市', 'severe'],
   delisting: ['退市整理', 'severe'], 'not-applicable': ['新股', 'unknown'], unknown: ['未知', 'unknown']
 }
@@ -161,7 +162,7 @@ function stockExplanation(detail, signals, status) {
     : status.terminated ? `最后确认历史数据${date ? '（' + date + '）' : ''}` : '当前规则计算'
   if (status.triggeredItems.length) calculation.push(`${prefix}已触发：${status.triggeredItems.map(item => item.text).join('；')}。`)
   const historicalRisk = status.riskItems.filter(item => item.source === 'historical-forecast')
-  if (historicalRisk.length) calculation.push(`停牌前预测记录（基于${displayDate(detail.nextDayForecast.baseTradeDate)}，原目标${displayDate(detail.nextDayForecast.targetTradeDate)}）：${historicalRisk.map(item => item.text).join('；')}。停牌期间不作为当前可交易预测。`)
+  if (historicalRisk.length) calculation.push(`停牌前测算记录（基于${displayDate(detail.nextDayForecast.baseTradeDate)}，原目标${displayDate(detail.nextDayForecast.targetTradeDate)}）：${historicalRisk.map(item => measurementText(item.text)).join('；')}。停牌期间不作为当前可交易测算。`)
   if (status.triggeredItems.length && !status.suspended && !status.terminated) calculation.push('计算达到阈值不等于公告已认定，监管状态以有效公告为准。')
   if (status.incomplete) {
     const unknowns = (signals.warnings || []).filter(item => item.tone === 'unknown' && item.availability !== 'not_applicable')
@@ -177,16 +178,16 @@ function stockExplanation(detail, signals, status) {
     && (item.ruleKey !== 'ordinary_3d' || status.regulated || status.delisting))
   const usable = showForecast && forecast.summaryTone !== 'unknown' && source.available === true && target && base
   const period = String(source.targetTradeDate || '').replace(/-/g, '') > businessDateKey().replace(/-/g, '') ? '次日' : '当日'
-  const ruleText = [...new Set(rules.map(item => String(item.rule || RULES.find(rule => rule.key === item.ruleKey)?.title || '')).filter(Boolean))].join('；')
+  const ruleText = [...new Set(rules.map(item => measurementText(item.rule || RULES.find(rule => rule.key === item.ruleKey)?.title)).filter(Boolean))].join('；')
   return { context, calculation, data,
     // Restore3.0.1's plain two-line explanation, while keeping the latest
     // upward-only scope and availability checks. No promise of regulation.
     forecastTitle: showForecast && target && base
-      ? `按 ${String(source.baseTradeDate).replace(/-/g, '')} 收盘数据预测 ${String(source.targetTradeDate).replace(/-/g, '')}`
-      : showForecast ? '次日预测' : '',
+      ? `按 ${String(source.baseTradeDate).replace(/-/g, '')} 收盘数据测算 ${String(source.targetTradeDate).replace(/-/g, '')}`
+      : showForecast ? '次日测算' : '',
     forecastLine: '',
-    forecastText: !showForecast ? '' : !usable ? '次日预测暂不可用'
-      : rules.length ? `${period}可能触发：${ruleText}` : '未发现下一交易日可触发的异动规则' }
+    forecastText: !showForecast ? '' : !usable ? '次日测算暂不可用'
+      : rules.length ? `${period}可能达到阈值：${ruleText}` : '未发现下一交易日可达到阈值的规则' }
 
 }
 module.exports = { stockStatus, stockExplanation, tradingDescription, displayDate, isDelistingPeriod, currentMonitoringRecords, monitoringRecordsContext }

@@ -21,8 +21,8 @@ async function run() {
     }
     await delay(500)
     const cases = [
-      ['safe', ['安全']], ['ordinary-warning', ['安全']], ['risk', ['30 日偏离']], ['trigger', ['触发']],
-      ['regulation', ['监管中']], ['regulated-down', ['监管中']], ['regulated-both', ['监管中', '触发']], ['unregulated-down', ['安全']], ['regulation-ordinary-warning', ['监管中', '3 日偏离']],
+      ['safe', ['无异动']], ['ordinary-warning', ['无异动']], ['risk', ['30 日偏离']], ['trigger', ['触发']],
+      ['regulation', ['监管中']], ['regulated-down', ['监管中']], ['regulated-both', ['监管中', '触发']], ['unregulated-down', ['无异动']], ['regulation-ordinary-warning', ['监管中', '3 日偏离']],
       ['regulation-ordinary-trigger', ['监管中', '触发']], ['overlap', ['监管中', '触发', '30 日偏离']],
       ['partial-trigger', ['触发']], ['ipo-regulation', ['新股', '监管中']],
       ['suspended-overlap', ['停牌', '监管中', '触发·停牌前', '10 日同向·停牌前']],
@@ -47,7 +47,7 @@ async function run() {
         if (name.includes('ordinary-warning')) base.warnings[0] = { ...base.warnings[0], value: '+15%', upValue: '+15%' }
         if (name === 'regulation-ordinary-trigger') base.warnings[0].upTriggered = true
         if (['trigger', 'overlap', 'partial-trigger', 'suspended-overlap', 'suspended-five'].includes(name)) base.warnings[2].upTriggered = true
-        if (['risk', 'overlap'].includes(name)) base.nextDayForecast.rules = [{ ruleKey: 'severe_30d', direction: 'up', rule: '30日上涨侧预测候选（测试夹具）' }]
+        if (['risk', 'overlap'].includes(name)) base.nextDayForecast.rules = [{ ruleKey: 'severe_30d', direction: 'up', rule: '30日上涨侧测算候选（测试夹具）' }]
       if (name === 'partial-trigger') { base.warnings[1].availability = 'unavailable'; base.warnings[1].exact_count = null }
         if (name === 'ipo-regulation') base.ruleApplicability.applicable = false
         if (['suspended-overlap', 'suspended-five'].includes(name)) {
@@ -78,7 +78,7 @@ async function run() {
     await app.evaluate(() => { const r = getCurrentPages().slice(-1)[0], p = r._secondaryControllers.get(r.data.secondaryTopId);
       const base = { ...p._overlapFixture, stockState: { ...p._overlapFixture.stockState, tradingState: 'normal' }, monitoringRecords: p._overlapFixture.monitoringRecords.slice(0, 1),
         warnings: p._overlapFixture.warnings.map((w, i) => i === 2 ? { ...w, value: '+101%', upValue: '+101%', upTriggered: true } : i === 1 ? { ...w, up: 0, exact_count: 0 } : w),
-        nextDayForecast: { ...p._overlapFixture.nextDayForecast, rules: [{ ruleKey: 'severe_30d', direction: 'up', rule: '30日上涨侧预测候选（测试夹具）' }] } }
+        nextDayForecast: { ...p._overlapFixture.nextDayForecast, rules: [{ ruleKey: 'severe_30d', direction: 'up', rule: '30日上涨侧测算候选（测试夹具）' }] } }
       p.renderStockDetail(base, { items: [] }, p.data.selected, p.detailRequestId); r.syncWatchlist(); return true })
     app.pageMap.clear()
     let root = await app.currentPage(), detail = await root.$('#' + await root.data('secondaryTopId'))

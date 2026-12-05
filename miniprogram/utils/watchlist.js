@@ -1,5 +1,6 @@
 const KEY = 'stockWatchlist'
 const { stockStatus } = require('./stock-status')
+const { SAFE_LABEL, statusLabel } = require('./tool-copy')
 const LIMIT = 8
 const metricLabels = ['3日', '同向', '10日', '30日']
 const validCode = code => typeof code === 'string' && /^\d{6}\.(SH|SZ|BJ)$/.test(code)
@@ -78,13 +79,14 @@ function summarize(detail, signals, { stale = false } = {}) {
   }
 }
 
-const stateLabels = { safe: '安全', risk: '风险', triggered: '触发', regulated: '监管中', suspended: '停牌', terminated: '退市', delisting: '退市整理', 'not-applicable': '新股', unknown: '未知' }
+const stateLabels = { safe: SAFE_LABEL, risk: '风险', triggered: '触发', regulated: '监管中', suspended: '停牌', terminated: '退市', delisting: '退市整理', 'not-applicable': '新股', unknown: '未知' }
 
 function card(stock, summary) {
   const state = summary ? summary.state : 'unknown'
   const change = summary ? summary.change : '—'
   const changeValue = Number.parseFloat(change.replace('−', '-'))
-  const badges = summary && summary.badges || [{ key: state, state, label: stateLabels[state] }]
+  const badges = (summary && summary.badges || [{ key: state, state, label: stateLabels[state] }])
+    .map(item => item.state === 'safe' || item.key === 'safe' ? { ...item, label: statusLabel(item.label) } : item)
   return {
     ...stock,
     ...(summary || {}),

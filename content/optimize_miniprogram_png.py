@@ -13,7 +13,9 @@ from zopfli import png
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ('share-stock.png', 'export-brand.png', 'export-clear.png', 'my.png',
-          'my-active.png', 'quotes.png', 'quotes-active.png', 'home.png', 'home-active.png')
+          'my-active.png', 'quotes.png', 'quotes-active.png', 'home.png', 'home-active.png',
+          'quote-landscape/banner.png', 'quote-landscape/paper.png',
+          'market-home/search.png', 'market-home/guide.png')
 
 
 def optimize():

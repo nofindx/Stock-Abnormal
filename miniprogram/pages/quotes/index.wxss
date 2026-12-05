@@ -1,4 +1,5 @@
 @import "../../styles/footer-layout.wxss";
+@import "../../styles/market-surface.wxss";
 .quotes-root { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 .quotes-refresh { flex: 1; height: 0; width: 100%; min-height: 0; }
 .quotes-page { height: 100%; min-height: 100%; padding-top: 24rpx; padding-bottom: calc(120rpx + env(safe-area-inset-bottom)); }

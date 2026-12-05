@@ -4,17 +4,16 @@ const { catalogue, createQuoteBatch, initialQuote, quoteById, syncLibrary, shoul
 const { renderQuoteImage } = require('../../utils/quote-image')
 const { saveStockShareImage: saveImageToAlbum } = require('../../utils/stock-share')
 const uiConfig = require('../../ui-config')
-const versionLabel = version => 'v' + String(version || '').replace(/\.0$/, '')
 Page(withSecondaryHost({
   // quotes_top is a layout reserve only; enabling requires a compatible config rollout.
-  data: { showBusinessEntries: false, showQuoteLibraryVersion: true, quote: null, quoteBatch: [], quoteIndex: 0, libraryCount: 0, libraryVersion: '', libraryVersionLabel: '', savingQuote: false, syncingLibrary: false, refreshingQuotes: false,
+  data: { showBusinessEntries: false, showQuoteLibraryCount: true, quote: null, quoteBatch: [], quoteIndex: 0, libraryCount: 0, libraryVersion: '', savingQuote: false, syncingLibrary: false, refreshingQuotes: false,
     showQuoteAdPlaceholder: false, quoteAdsEnabled: false, quoteAdVisible: false },
   onLoad(options = {}) {
     const library = catalogue()
     this._quotesDisposed = false; this._quoteIntent = 0; this._quoteActivity = 0
     const shared = quoteById(options.quote_id)
     this._pendingSharedQuoteId = shared ? '' : options.quote_id || ''
-    this.setData({ pageLayoutStyle: contentStyle(), libraryCount: library.total, libraryVersion: library.version, libraryVersionLabel: versionLabel(library.version),
+    this.setData({ pageLayoutStyle: contentStyle(), libraryCount: library.total, libraryVersion: library.version,
       showQuoteAdPlaceholder: Boolean(uiConfig.showQuoteAdPlaceholders) })
     this.resetQuoteBatch(shared || initialQuote())
   },
@@ -49,7 +48,7 @@ Page(withSecondaryHost({
   },
   updateQuoteLibrary(result) {
     if (this._quotesDisposed || !result) return
-    this.setData({ libraryVersion: result.library.version, libraryVersionLabel: versionLabel(result.library.version), libraryCount: result.library.total })
+    this.setData({ libraryVersion: result.library.version, libraryCount: result.library.total })
     this.resolveSharedQuote()
   },
   syncQuoteLibrary() {

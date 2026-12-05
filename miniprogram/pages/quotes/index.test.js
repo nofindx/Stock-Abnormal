@@ -33,6 +33,7 @@ async function run() {
   const p = page(); await p._syncLibraryTask; await p.ensureQuoteCover()
   assert.equal(menu.selected, 1)
   assert.equal(p.data.libraryCount, 20); assert.equal(p.data.libraryVersion, '1.0.0')
+  assert.equal(p.data.showQuoteLibraryCount, true)
   assert.equal(p.data.quoteBatch.length, 10); assert.equal(p.data.quoteIndex, 0)
   assert.equal(p.data.quote.id, initialQuote().id)
   assert.equal(new Set(p.data.quoteBatch.map(q => q.id)).size, 10)
@@ -60,6 +61,7 @@ async function run() {
   const refreshToastCount = toasts.length
   await p.refreshQuotes()
   assert.equal(syncCalls.at(-1).force, true); assert.equal(p.data.libraryVersion, '1.0.1')
+  assert.equal(p.data.libraryCount, 1752)
   assert.equal(p.data.quoteIndex, 0); assert.equal(p.data.refreshingQuotes, false)
   assert(p.data.quoteBatch.every(q => !originalBatch.some(old => old.id === q.id)))
   assert.equal(toasts.length, refreshToastCount, 'successful pull completes without a toast')
@@ -68,6 +70,7 @@ async function run() {
   await p.refreshQuotes()
   assert.equal(toasts.length, refreshToastCount, 'failed sync still changes the local batch without a toast')
   assert.equal(p.data.libraryVersion, '1.0.1'); assert.equal(p.data.refreshingQuotes, false)
+  assert.equal(p.data.libraryCount, 1752, 'failed refresh retains the verified count')
   assert(p.data.quoteBatch.every(q => !onlineBatch.some(old => old.id === q.id)))
   const toastCount = toasts.length, automaticFailure = page(); await automaticFailure._syncLibraryTask
   assert.equal(toasts.length, toastCount, 'automatic check failure is silent')

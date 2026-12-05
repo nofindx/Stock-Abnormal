@@ -1,8 +1,9 @@
-// 异动预测页面：只请求后端批量快照，不在前端逐票扫描或模拟刷新。
+// 规则测算页面：只请求后端批量快照，不在前端逐票扫描或模拟刷新。
 const { createRewardedAccess } = require('../../utils/rewarded-access')
 const { client: adsConfig } = require('../../utils/ads-config')
 const { businessBoundaryKey: predictionBoundaryKey, startBoundaryWatch, stopBoundaryWatch } = require('../../utils/business-boundary')
 const { openStockDetail } = require('../../utils/stock-navigation')
+const { TOOL_DISCLAIMER, measurementText } = require('../../utils/tool-copy')
 
 function isIntradayRefreshResult(result = {}) {
   const quality = result.dataQuality || {}
@@ -24,7 +25,7 @@ function normalizeItems(items = [], scope = 'today') {
     const triggerValue = item.triggerValue || '--'
     const window = item.predictionWindow || item.deviationWindow || ''
     const riskTone = item.ruleKey === 'ordinary_3d' ? 'ordinary' : 'severe'
-    return { ...item, deviationLabel, triggerValue, ruleLabel: item.ruleLabel || ruleLabels[item.ruleKey] || item.rule || '异动预测', triggered, todayTriggered: scope === 'today' && triggered, riskTone, showCurrentChange: scope !== 'next_day', alertText: triggered ? (item.alertText || '已触发') : '', cardTone: triggered ? 'triggered' : '', predictionKey: item.predictionKey || `${item.ts_code || index}-${item.ruleKey || window || index}`, change, changeClass: change === '--' ? 'neutral' : (change[0] === '-' ? 'down' : 'up') }
+    return { ...item, deviationLabel, triggerValue, ruleLabel: measurementText(item.ruleLabel || ruleLabels[item.ruleKey] || item.rule || '规则测算'), triggered, todayTriggered: scope === 'today' && triggered, riskTone, showCurrentChange: scope !== 'next_day', alertText: triggered ? (item.alertText || '已触发') : '', cardTone: triggered ? 'triggered' : '', predictionKey: item.predictionKey || `${item.ts_code || index}-${item.ruleKey || window || index}`, change, changeClass: change === '--' ? 'neutral' : (change[0] === '-' ? 'down' : 'up') }
   })
 }
 
@@ -39,7 +40,7 @@ function refreshFailureMessage(result = {}) {
       : '实时行情刷新失败，请手动重试'
   }
   if (result.result_state === 'stale' || result.stale === true) return '当前显示上次数据（可能已过期），请手动刷新'
-  return result.error || ''
+  return measurementText(result.error)
 }
 
 function preserveItemOrder(currentItems, nextItems) {
@@ -54,7 +55,7 @@ const predictionMemory = { boundary: '', views: {} }
 function createPredictionPage() {
   const { getPredictions, getNextPredictionStatus, refreshPredictions } = require('../../utils/api')
   return {
-  data: { showBusinessEntries: false, scope: 'today', items: [], refreshing: false, loading: false, error: '', quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, nextDayAvailable: true, nextDayReason: '', nextDayNoticeVisible: false, nextRewarded: false, nextUnlocked: false, nextUnlocking: false },
+  data: { showBusinessEntries: false, showToolDisclaimer: true, toolDisclaimer: TOOL_DISCLAIMER, scope: 'today', items: [], refreshing: false, loading: false, error: '', quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, nextDayAvailable: true, nextDayReason: '', nextDayNoticeVisible: false, nextRewarded: false, nextUnlocked: false, nextUnlocking: false },
   onLoad() {
     this._predictionDisposed = false
     this._nextAccess = createRewardedAccess()
@@ -96,8 +97,8 @@ function createPredictionPage() {
     }
     if (scope === 'today') this._nextIntent = (this._nextIntent || 0) + 1
     if (scope === 'next_day' && !this.data.nextDayAvailable) {
-      const reason = this.data.nextDayReason || '收盘数据准备后开放'
-      if (reason === '交易时间内暂不开放次日预测') {
+      const reason = measurementText(this.data.nextDayReason || '收盘数据准备后开放')
+      if (reason === '交易时间内暂不开放次日测算') {
         if (this.nextDayNoticeTimer) clearTimeout(this.nextDayNoticeTimer)
         this.setData({ nextDayNoticeVisible: true })
         this.nextDayNoticeTimer = setTimeout(() => {
@@ -167,7 +168,7 @@ function createPredictionPage() {
         delete predictionMemory.views.next_day
         this._nextAccess.reset()
         this.setData({ nextUnlocked: false })
-        wx.showToast({ title: status.reason || '次日预测数据暂不可用', icon: 'none' }); return
+        wx.showToast({ title: measurementText(status.reason || '次日测算数据暂不可用'), icon: 'none' }); return
       }
       const target = status.targetTradeDate
       if (this._nextTarget && this._nextTarget !== target) {
@@ -184,7 +185,7 @@ function createPredictionPage() {
         delete predictionMemory.views.next_day
         this._nextAccess.reset()
         this.setData({ nextUnlocked: false })
-        wx.showToast({ title: '预测日期或状态已更新，请重新进入', icon: 'none' }); return
+        wx.showToast({ title: '测算日期或状态已更新，请重新进入', icon: 'none' }); return
       }
       this.setData({ nextUnlocked: true })
       return this.enterPredictionScope('next_day')
@@ -201,7 +202,7 @@ function createPredictionPage() {
     delete predictionMemory.views.next_day
     if (this._nextAccess) this._nextAccess.reset()
     this.setData({ nextUnlocked: false })
-    this.setData({ scope: 'today', items: [], quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, refreshing: false, nextDayAvailable: false, nextDayReason: result.nextDayReason || '' })
+    this.setData({ scope: 'today', items: [], quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, refreshing: false, nextDayAvailable: false, nextDayReason: measurementText(result.nextDayReason) })
     return true
   },
   loadData() {
@@ -220,13 +221,13 @@ function createPredictionPage() {
       }
       this.readResult = result
       const quoteUpdatedAt = formatUpdatedAt(result.quoteUpdatedAt)
-      this.setData({ items: normalizeItems(result.items, this.data.scope), quoteUpdatedAt, dataQuality: result.dataQuality || {}, dataUnavailable: Boolean(result.dataUnavailable), loading: false, refreshing: false, error: refreshFailureMessage(result), nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: result.nextDayReason || '' })
+      this.setData({ items: normalizeItems(result.items, this.data.scope), quoteUpdatedAt, dataQuality: result.dataQuality || {}, dataUnavailable: Boolean(result.dataUnavailable), loading: false, refreshing: false, error: refreshFailureMessage(result), nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: measurementText(result.nextDayReason) })
       getApp().globalData.lastPredictionRefresh = result.quoteUpdatedAt || null
       this.saveScopeView(scope)
       return result
     }).catch(() => {
       if (requestId !== this.readRequestId || scope !== this.data.scope) return
-      this.setData({ loading: false, error: '预测数据暂时不可用，请稍后重试' })
+      this.setData({ loading: false, error: '测算数据暂时不可用，请稍后重试' })
     })
   },
   refresh(options = {}) {
@@ -246,7 +247,7 @@ function createPredictionPage() {
       this.setData({ items: preserveItemOrder(this.data.items, normalizeItems(result.items, scope)),
         quoteUpdatedAt: formatUpdatedAt(result.quoteUpdatedAt), dataQuality: result.dataQuality || {},
         dataUnavailable: Boolean(result.dataUnavailable), error: refreshFailureMessage(result),
-        nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: result.nextDayReason || '' })
+        nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: measurementText(result.nextDayReason) })
       getApp().globalData.lastPredictionRefresh = result.quoteUpdatedAt || null
       this.saveScopeView(scope)
     }
@@ -262,7 +263,7 @@ function createPredictionPage() {
       this.readResult = result
       const items = preserveItemOrder(this.data.items, normalizeItems(result.items, this.data.scope))
       const quoteUpdatedAt = formatUpdatedAt(result.quoteUpdatedAt)
-      this.setData({ refreshing: false, items, quoteUpdatedAt, dataQuality: result.dataQuality || {}, dataUnavailable: Boolean(result.dataUnavailable), error: refreshFailureMessage(result), nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: result.nextDayReason || '' })
+      this.setData({ refreshing: false, items, quoteUpdatedAt, dataQuality: result.dataQuality || {}, dataUnavailable: Boolean(result.dataUnavailable), error: refreshFailureMessage(result), nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: measurementText(result.nextDayReason) })
       getApp().globalData.lastPredictionRefresh = result.quoteUpdatedAt || null
       this.saveScopeView(scope)
       return result

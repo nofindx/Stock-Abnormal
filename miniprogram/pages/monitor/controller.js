@@ -1,4 +1,5 @@
 // 重点监控页面：监控期、风险类型和剩余天数全部使用后端结果。
+const { TOOL_DISCLAIMER } = require('../../utils/tool-copy')
 const { openPdf } = require('../../utils/open-pdf')
 const { businessDateKey, startBoundaryWatch, stopBoundaryWatch } = require('../../utils/business-boundary')
 const { openStockDetail } = require('../../utils/stock-navigation')
@@ -6,7 +7,7 @@ const { openStockDetail } = require('../../utils/stock-navigation')
 function createMonitorPage() {
   const { getMonitor } = require('../../utils/api')
   return {
-  data: { showBusinessEntries: false, type: 'severe', items: [], rawItems: [], visibleCount: 0, updatedAt: '', loading: false, refreshing: false, error: '', skeletonRows: [0, 1, 2, 3], types: [{ key: 'severe', label: '严重异动' }, { key: 'risk', label: '一般异动' }, { key: 'delisting', label: '退市整理' }] },
+  data: { showBusinessEntries: false, showToolDisclaimer: true, toolDisclaimer: TOOL_DISCLAIMER, type: 'severe', items: [], rawItems: [], visibleCount: 0, updatedAt: '', loading: false, refreshing: false, error: '', skeletonRows: [0, 1, 2, 3], types: [{ key: 'severe', label: '严重异动' }, { key: 'risk', label: '一般异动' }, { key: 'delisting', label: '退市整理' }] },
   onLoad() { this._monitorDisposed = false; this._monitorBusinessDate = businessDateKey(); return this.loadData() },
   onShow() {
     this._monitorHidden = false

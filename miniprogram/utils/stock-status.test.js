@@ -7,7 +7,7 @@ const signals = { warnings, marketDataAvailable: true, forecast: { summaryTone: 
 const fact = changes => ({ riskTone: 'ordinary', active: true, monitorStartDate: '20200101', monitorEndDate: '20991231', ...changes })
 const check = (detail, expected, override = {}) => assert.equal(stockStatus(detail, { ...signals, ...override }).state, expected)
 check(base, 'safe')
-assert.equal(stockStatus(base, signals).label, '安全')
+assert.equal(stockStatus(base, signals).label, '无异动')
 check(base, 'safe', { warnings: warnings.map((w, i) => i === 0 ? { ...w, tone: 'triggered', upTriggered: true } : w) })
 check(base, 'safe', { forecast: { summaryTone: 'warning' } })
 check(base, 'safe', { forecast: { summaryTone: 'risk' } }) // No generic tone may invent an upward candidate.
@@ -54,13 +54,13 @@ const changeWarning = (index, changes) => actualWarnings.map((w, i) => i === ind
 const ordinaryWarning = changeWarning(0, { tone: 'warning' })
 const ordinaryTrigger = changeWarning(0, { tone: 'triggered', upTriggered: true })
 const severeTrigger = changeWarning(2, { tone: 'triggered', upTriggered: true })
-assert.deepEqual(labels(), ['安全'])
-assert.deepEqual(labels({}, { warnings: ordinaryWarning }), ['安全'])
+assert.deepEqual(labels(), ['无异动'])
+assert.deepEqual(labels({}, { warnings: ordinaryWarning }), ['无异动'])
 assert.deepEqual(labels(monitorDetail), ['监管中'])
 assert.deepEqual(labels(monitorDetail, { warnings: ordinaryWarning }), ['监管中', '3 日偏离'])
 assert.deepEqual(labels(monitorDetail, { warnings: ordinaryTrigger }), ['监管中', '触发'])
-assert.deepEqual(labels({}, { warnings: ordinaryTrigger }), ['安全'])
-const forecast = { available: true, baseTradeDate: '20261201', targetTradeDate: '20261202', rules: [{ ruleKey: 'severe_30d', direction: 'up', rule: '30日上涨预测候选' }] }
+assert.deepEqual(labels({}, { warnings: ordinaryTrigger }), ['无异动'])
+const forecast = { available: true, baseTradeDate: '20261201', targetTradeDate: '20261202', rules: [{ ruleKey: 'severe_30d', direction: 'up', rule: '30日上涨测算候选' }] }
 assert.deepEqual(labels({ nextDayForecast: forecast }, { warnings: severeTrigger }), ['触发', '30 日偏离'])
 assert.deepEqual(labels({ ...monitorDetail, nextDayForecast: forecast }, { warnings: severeTrigger }), ['监管中', '触发', '30 日偏离'])
 assert.deepEqual(labels({ nextDayForecast: { ...forecast, rules: [{ ruleKey: 'severe_10d', direction: 'up', rule: '同项候选' }] } }, { warnings: severeTrigger }), ['触发'])
@@ -97,7 +97,7 @@ const twoDirections = { ...regulatedDown, warnings: regulatedDown.warnings.map((
 assert.deepEqual(stockStatus(twoDirections, { ...regulatedDownSignals, warnings: twoDirections.warnings }).triggeredItems.map(item => item.direction), ['up'])
 const downCount = actualWarnings.map((w, i) => i === 1 ? { ...w, up: 0, down: 4, countLimit: 4, tone: 'triggered' } : w)
 assert.deepEqual(labels(monitorDetail, { warnings: downCount }), ['监管中'])
-assert.deepEqual(labels({}, { warnings: downCount }), ['安全'])
+assert.deepEqual(labels({}, { warnings: downCount }), ['无异动'])
 assert.deepEqual(labels({ ...monitorDetail, nextDayForecast: forecast }, regulatedDownSignals), ['监管中', '30 日偏离'])
 assert.deepEqual(stockStatus(regulatedDown, { ...regulatedDownSignals, forecast: { currentTriggered: true, summaryTone: 'risk' } }).badges.map(b => b.label), ['监管中'], 'suppressed downward trigger cannot fall back to a generic risk capsule')
 
@@ -106,28 +106,28 @@ const rawDown = { ...base, warnings: actualWarnings.map((w, i) => i === 2
   ? { ...w, downTriggered: true, downValue: '-55%', upValue: '+0%', upThreshold: 100 } : w) }
 const downSignals = { ...actualSignals, warnings: rawDown.warnings.map((w, i) => i === 2 ? { ...w, tone: 'triggered' } : w) }
 const before = JSON.stringify(rawDown.warnings)
-assert.deepEqual(stockStatus(rawDown, downSignals).badges.map(b => b.label), ['安全'])
+assert.deepEqual(stockStatus(rawDown, downSignals).badges.map(b => b.label), ['无异动'])
 assert.deepEqual(stockExplanation(rawDown, downSignals, stockStatus(rawDown, downSignals)).calculation, [])
 assert.equal(JSON.stringify(rawDown.warnings), before, 'summary filtering cannot mutate downward metrics')
-assert.deepEqual(labels({ nextDayForecast: { ...forecast, rules: [{ ruleKey: 'severe_30d', direction: 'down', rule: '下跌预测' }] } }), ['安全'])
-assert.deepEqual(summarize(base, { ...actualSignals, warnings: ordinaryTrigger }).badges.map(b => b.label), ['安全'])
+assert.deepEqual(labels({ nextDayForecast: { ...forecast, rules: [{ ruleKey: 'severe_30d', direction: 'down', rule: '下跌测算' }] } }), ['无异动'])
+assert.deepEqual(summarize(base, { ...actualSignals, warnings: ordinaryTrigger }).badges.map(b => b.label), ['无异动'])
 assert.deepEqual(summarize(monitorDetail, { ...actualSignals, warnings: ordinaryTrigger }).badges.map(b => b.label), ['监管中'])
 assert.deepEqual(summarize(monitorDetail, { ...actualSignals, warnings: ordinaryWarning }).badges.map(b => b.label), ['监管中'])
 assert.deepEqual(summarize({ ...monitorDetail, nextDayForecast: { ...forecast, rules: [{ ruleKey: 'ordinary_3d', direction: 'up', rule: '3日普通候选' }] } }, actualSignals).badges.map(b => b.label), ['监管中'])
 const dateForecast = { ...base, nextDayForecast: { ...forecast, targetTradeDate: '20991202' } }
 const explanation = stockExplanation(dateForecast, actualSignals, stockStatus(dateForecast, actualSignals))
-assert.equal(explanation.forecastTitle, '按 20261201 收盘数据预测 20991202')
+assert.equal(explanation.forecastTitle, '按 20261201 收盘数据测算 20991202')
 assert.equal(explanation.forecastLine, '')
-assert.equal(explanation.forecastText, '次日可能触发：30日上涨预测候选')
+assert.equal(explanation.forecastText, '次日可能达到阈值：30日上涨测算候选')
 const safeForecast = { ...dateForecast, nextDayForecast: { ...dateForecast.nextDayForecast, rules: [] } }
 const safeExplanation = stockExplanation(safeForecast, actualSignals, stockStatus(safeForecast, actualSignals))
 assert.deepEqual(safeExplanation.calculation, [])
-assert.equal(safeExplanation.forecastText, '未发现下一交易日可触发的异动规则')
+assert.equal(safeExplanation.forecastText, '未发现下一交易日可达到阈值的规则')
 const regulatedForecast = { ...safeForecast, ...monitorDetail }
 const regulatedExplanation = stockExplanation(regulatedForecast, { ...actualSignals, warnings: ordinaryWarning }, stockStatus(regulatedForecast, { ...actualSignals, warnings: ordinaryWarning }))
 assert.deepEqual(regulatedExplanation.calculation, [])
 assert(!JSON.stringify(regulatedExplanation).includes('当前预警'))
-assert.equal(regulatedExplanation.forecastText, '未发现下一交易日可触发的异动规则')
+assert.equal(regulatedExplanation.forecastText, '未发现下一交易日可达到阈值的规则')
 console.log('local acceptance display corrections passed: upward-only, watchlist ignores3d, compact two-line forecasts and immutable four metrics')
 
 // Specific metric pills inherit warning colors and remain deduplicated.

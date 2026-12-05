@@ -44,5 +44,8 @@
         "selectedIconPath": "assets/my-active.png"
       }
     ]
+  },
+  "usingComponents": {
+    "disclaimer-bar": "/components/disclaimer-bar/index"
   }
 }
