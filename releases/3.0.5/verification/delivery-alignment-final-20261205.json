@@ -1,0 +1,81 @@
+{
+  "executedAtUtc": "2026-12-05T04:51:07.890113+00:00",
+  "version": {
+    "releaseId": "20261204.1",
+    "miniProgramVersion": "3.0.5",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "documentRevision": "20261205.5",
+  "runtimeSourceCommit": "4696ceaec14069a13cdb28f7cad50c296ef57f9f",
+  "productionBranch": "Stock-Abnormal",
+  "developmentBranch": "codex/iteration-3.0.5",
+  "uploadedVersion": "3.0.5",
+  "uploadedBytes": 377777,
+  "officialPreviewBytes": 377187,
+  "sameVersionUploadReductionBytes": 32178,
+  "reductionPercent": 7.85,
+  "pngPixelsAllIdentical": true,
+  "frontendFileCount": 130,
+  "backendFileCount": 110,
+  "runtimeHashMatchToUploadedSource": true,
+  "cloudOnlineVersion": "flask-9a5y-355",
+  "serverRuntimeIdenticalToFirst305Commit": "f45b34fb56f551bdd9deb5475ebeb11d138c2ed4",
+  "productionFinalAcceptance": "final-production-20261205.json",
+  "nativeCloudFinalAcceptance": "native-production-cloud-final-20261205.json",
+  "publicWeChatVersion": "3.0.1",
+  "reviewQueueEmpty": true,
+  "reviewSubmitted": false,
+  "userDeviceAcceptance": "user doing final acceptance; passed not yet confirmed",
+  "canonicalDocuments": 7,
+  "localRelativeLinksChecked": 173,
+  "missingLinks": [],
+  "documentHashes": [
+    {
+      "path": "docs/README.md",
+      "sha256": "1d02118ea94c884fd3ed8b21742f239798170dc8e7afdea937cc09beb79f81aa"
+    },
+    {
+      "path": "docs/01-产品需求PRD.md",
+      "sha256": "53e152f6c5df3ddb766ccd49bd1b82d6896eea63ad5d8c5c22ac9810c41ab3db"
+    },
+    {
+      "path": "docs/02-架构与开发设计.md",
+      "sha256": "a86e4794b0e562a51837e998adeccd20fdf9aa6c349fe1d1b309aed1ca1cac2b"
+    },
+    {
+      "path": "docs/03-测试规范与用例.md",
+      "sha256": "37fef58d28f2741ae01fc7dfa7499a99dc468f18d30f2c7cd800e410019e03e9"
+    },
+    {
+      "path": "docs/04-生产操作手册.md",
+      "sha256": "3ec9829235691d86cddcc2fbf5af798c4f41c967be143ae22cd24594c06500ad"
+    },
+    {
+      "path": "docs/05-正式上线清单.md",
+      "sha256": "40c150ed89936ce0a2405bb7a64b47a8b2819481b6c531e2477ab800e9e56132"
+    },
+    {
+      "path": "docs/06-语录设计与存储刷新方案.md",
+      "sha256": "ce2873aabc19172a5006c69b6480dd4a287e47b7c1154ae43f5b3c50ea4c909f"
+    }
+  ],
+  "oldInstanceStatus": {
+    "355": 1,
+    "354": 1,
+    "353": 0,
+    "352": 0,
+    "351": 0
+  },
+  "old354PendingScaleDownRecheck": true,
+  "old353DeletionSupersededByAutoScaleDown": true,
+  "anyOldVersionDeleted": false,
+  "remaining": [
+    "user real-device acceptance",
+    "WeChat review and subsequent official publication",
+    "old354 automatic idle scale-down recheck",
+    "DATA-303-01 suspension-cause attribution"
+  ],
+  "productionBaseDataReset": false,
+  "redisCleared": false,
+  "announcementBackfillTriggered": false
+}

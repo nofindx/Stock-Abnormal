@@ -1,0 +1,43 @@
+{
+  "observedAtUtc": "2026-12-05T04:38:12.025288+00:00",
+  "method": "Safari native AX and screenshot, existing signed-in public console",
+  "cloud": {
+    "service": "flask-9a5y",
+    "onlineVersion": "flask-9a5y-355",
+    "instances": 1,
+    "sourceNote": "Reduce 3.0.5 PNG package bytes with lossless pixel-verified compression",
+    "createdAtShanghai": "2026-12-05 12:41:01",
+    "old353Instances": 0,
+    "older352Instances": 0,
+    "older351Instances": 0,
+    "deletionPerformed": false,
+    "old354Instances": 1,
+    "automaticIdleScaleDownObserved": true
+  },
+  "wechat": {
+    "officialVersion": "3.0.1",
+    "officialPublishedAt": "2026-12-01 15:21:49",
+    "reviewVersion": null,
+    "developmentVersion": "3.0.5",
+    "trialBadgeVisible": true,
+    "uploadedAt": "2026-12-05 12:41:28",
+    "description": "新增语录页面，优化页面体验与稳定性。",
+    "reviewNoticeOpenedAndCancelled": true,
+    "acknowledgementChecked": false,
+    "submittedForReview": false,
+    "initialUploadedAt": "2026-12-05 12:17:44",
+    "packageBytesFromOfficialReceipt": 377777,
+    "optimizedVersionStillTrial": true
+  },
+  "userDeviceStatus": "User is performing final acceptance on trial; no passed result yet",
+  "sessionTokensOrRawUrlsStored": false,
+  "finalObservedAtUtc": "2026-12-05T04:49:45.089908+00:00",
+  "old353DeletionQuestion": {
+    "askedWhileInstances": 1,
+    "userConfirmedDeletion": true,
+    "laterObservationInstances": 0,
+    "withdrawnBeforeUserReply": true,
+    "userAcknowledgedNoActionNeeded": true,
+    "deleted": false
+  }
+}

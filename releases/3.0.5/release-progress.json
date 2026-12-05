@@ -5,30 +5,23 @@
     "calculationVersion": "v76",
     "announcementParser": "20261203-product-policy-v38"
   },
-  "documentRevision": "20261205.3",
-  "stage": "Delivery authorized and in progress; official preview passed; push/upload/deployment not yet acknowledged",
+  "documentRevision": "20261205.5",
+  "stage": "3.0.5 lossless optimized package377777 uploaded/trial, Git runtime4696cea synchronized, equivalent backend355 deployed; user doing final real-device acceptance",
   "workingTree": {
     "branch": "codex/iteration-3.0.5",
     "baseCommit": "cecd204",
-    "hasUncommittedCandidateChanges": true,
-    "committed": false,
-    "pushed": false
+    "hasUncommittedCandidateChanges": false,
+    "committed": true,
+    "pushed": true,
+    "runtimeSourceCommit": "4696ceaec14069a13cdb28f7cad50c296ef57f9f"
   },
   "productionBaseline": {
-    "miniProgramVersion": "3.0.4",
-    "releaseId": "20261203.5",
-    "runtimeSourceCommit": "152691628ddeeee360fec90e9f33d8473c09b4ef",
-    "containerVersion": "flask-9a5y-353",
-    "evidence": "../3.0.4/verification/closure-production-acceptance-20261204.json"
+    "miniProgramVersion": "3.0.5",
+    "releaseId": "20261204.1",
+    "runtimeSourceCommit": "4696ceaec14069a13cdb28f7cad50c296ef57f9f",
+    "containerVersion": "flask-9a5y-355",
+    "evidence": "verification/final-production-20261205.json"
   },
-  "implementedLocally": [
-    "AUDIT-304-01: invalidate stale announcement-open intents after navigation, download and file-write awaits",
-    "AUDIT-304-02: preserve the full last-confirmed watchlist card when a new S1 request fails",
-    "Three main tabs: Home, Quotes, My",
-    "Quote page layout, single-scene landscape artwork, local swiping, pull-to-sync, friend sharing and saved poster",
-    "Twenty bundled seed quotes and versioned full quote catalogue with local integrity-checked cache",
-    "Read-only quote manifest and catalogue endpoints in the candidate backend"
-  ],
   "validation": {
     "backend": {
       "command": "python -m unittest discover -s server -t . (Python 3.12 isolated environment with server/requirements.txt and server/requirements-test.txt)",
@@ -55,33 +48,55 @@
       "artworkPixelTestPassed": true
     },
     "documents": {
-      "revision": "20261205.2",
+      "revision": "20261205.5",
       "brokenRelativeLinks": 0,
       "markdownFiles": 18,
-      "relativeLinksChecked": 313
+      "relativeLinksChecked": 173
     }
   },
   "wechat": {
-    "compiledAndUploaded": false,
+    "compiledAndUploaded": true,
     "submittedForReview": false,
     "publicRelease": false,
     "previewCompiled": true,
-    "previewBytes": 409365,
-    "previewEvidence": "verification/preview-delivery-20261205.json"
+    "previewBytes": 377187,
+    "previewEvidence": "verification/preview-delivery-20261205.json",
+    "version": "3.0.5",
+    "packageBytes": 377777,
+    "experienceVersionSelected": true,
+    "uploadEvidence": "verification/upload-optimized-confirmation-20261205.json",
+    "officialPublishedVersion": "3.0.1",
+    "officialPublishedAt": "2026-12-01 15:21:49",
+    "reviewQueueEmpty": true,
+    "realDeviceAcceptance": "User performing final acceptance on trial; no result yet",
+    "runtimeSourceCommit": "4696ceaec14069a13cdb28f7cad50c296ef57f9f",
+    "platformUploadedAt": "2026-12-05 12:41:28"
   },
   "cloud": {
-    "deployed": false,
-    "latestQuoteManifestRead": {
-      "status": 404,
-      "evidence": "verification/quote-home-rules-alignment-20261204.json",
-      "observedBeforeThisReview": true
-    }
+    "deployed": true,
+    "version": "flask-9a5y-355",
+    "releaseId": "20261204.1",
+    "productionAcceptancePassed": true,
+    "quoteManifestHttpStatus": 200,
+    "realWeChatCloudCatalogueVerified": true,
+    "evidence": "verification/final-production-20261205.json",
+    "cloudEvidence": "verification/native-production-cloud-final-20261205.json",
+    "noBusinessBaseDataReset": true,
+    "backendIdenticalToFirst305Deployment": true,
+    "instancesObserved": {
+      "355": 1,
+      "354": 1,
+      "353": 0,
+      "352": 0,
+      "351": 0
+    },
+    "oldVersionAction": "No deletion;353 automatically0;354 just after cutover pending scale-down recheck"
   },
   "remaining": [
-    "Official compile/package measurement and authorized code synchronization/upload/deploy",
-    "Post-deploy cloud quote endpoint acceptance",
-    "User real-device swipe, pull-to-sync, sharing, saved-image and layout acceptance",
-    "Inherited DATA-303-01 stock-by-stock suspension cause attribution"
+    "User final real-device acceptance in progress",
+    "WeChat code review after acceptance; publication after approval",
+    "Recheck old354 idle scale-down;353 already0, deletion request superseded",
+    "Inherited DATA-303-01 stock-specific suspension cause attribution"
   ],
   "ads": {
     "enabled": false,
@@ -91,5 +106,32 @@
   "databaseMigrationRequired": false,
   "redisClearRequired": false,
   "deliveryAuthorizedByUser": true,
-  "updatedAtUtc": "2026-12-05T04:17:14.732424+00:00"
+  "updatedAtUtc": "2026-12-05T04:49:45.089908+00:00",
+  "git": {
+    "developmentBranch": "codex/iteration-3.0.5",
+    "productionBranch": "Stock-Abnormal",
+    "runtimeSourceCommit": "4696ceaec14069a13cdb28f7cad50c296ef57f9f",
+    "synchronized": true,
+    "forcePush": false
+  },
+  "implementedLocally": [
+    "AUDIT-304-01: invalidate stale announcement-open intents after navigation, download and file-write awaits",
+    "AUDIT-304-02: preserve the full last-confirmed watchlist card when a new S1 request fails",
+    "Three main tabs: Home, Quotes, My",
+    "Quote page layout, single-scene landscape artwork, local swiping, pull-to-sync, friend sharing and saved poster",
+    "Twenty bundled seed quotes and versioned full quote catalogue with local integrity-checked cache",
+    "Read-only quote manifest and catalogue endpoints in the candidate backend"
+  ],
+  "implementationDelivered": true,
+  "packageOptimization": {
+    "baselineUploadBytes": 409955,
+    "optimizedUploadBytes": 377777,
+    "savedBytes": 32178,
+    "percent": 7.85,
+    "pngFiles": 9,
+    "rgbaPixelsIdentical": true,
+    "businessCodeChanged": false,
+    "evidence": "verification/package-assets-20261205.json"
+  },
+  "deliveryAlignmentEvidence": "verification/delivery-alignment-final-20261205.json"
 }
