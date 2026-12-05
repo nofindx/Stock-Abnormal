@@ -42,6 +42,13 @@ function boot(envVersion) {
   assert.strictEqual(cloudCalls.length, envVersion === 'develop' ? 0 : 1,
     'developer tools use the existing HTTPS source; trial/release retain cloud initialization')
   if (cloudCalls.length) assert.strictEqual(cloudCalls[0].traceUser, false)
+  definition.onShow({ path: 'pages/quotes/index', query: { from: 'quote_share', quote_id: '0123456789abcdef', text: 'untrusted' } })
+  assert.strictEqual(definition.globalData.pendingQuoteId, '0123456789abcdef')
+  assert.strictEqual(definition.globalData.pendingStock, null)
+  definition.globalData.pendingQuoteId = ''
+  definition.onShow({ path: 'pages/quotes/index', query: { from: 'quote_share', quote_id: '../bad' } })
+  assert.strictEqual(definition.globalData.pendingQuoteId, '')
+  delete definition._launchEntrySeen
   const launch = definition._launchAd
   const home = { data: { secondaryOpen: false, searchFocused: false, watchMenu: null } }
   let valid

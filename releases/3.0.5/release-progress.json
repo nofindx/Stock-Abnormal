@@ -1,0 +1,95 @@
+{
+  "release": {
+    "releaseId": "20261204.1",
+    "miniProgramVersion": "3.0.5",
+    "calculationVersion": "v76",
+    "announcementParser": "20261203-product-policy-v38"
+  },
+  "documentRevision": "20261205.3",
+  "stage": "Delivery authorized and in progress; official preview passed; push/upload/deployment not yet acknowledged",
+  "workingTree": {
+    "branch": "codex/iteration-3.0.5",
+    "baseCommit": "cecd204",
+    "hasUncommittedCandidateChanges": true,
+    "committed": false,
+    "pushed": false
+  },
+  "productionBaseline": {
+    "miniProgramVersion": "3.0.4",
+    "releaseId": "20261203.5",
+    "runtimeSourceCommit": "152691628ddeeee360fec90e9f33d8473c09b4ef",
+    "containerVersion": "flask-9a5y-353",
+    "evidence": "../3.0.4/verification/closure-production-acceptance-20261204.json"
+  },
+  "implementedLocally": [
+    "AUDIT-304-01: invalidate stale announcement-open intents after navigation, download and file-write awaits",
+    "AUDIT-304-02: preserve the full last-confirmed watchlist card when a new S1 request fails",
+    "Three main tabs: Home, Quotes, My",
+    "Quote page layout, single-scene landscape artwork, local swiping, pull-to-sync, friend sharing and saved poster",
+    "Twenty bundled seed quotes and versioned full quote catalogue with local integrity-checked cache",
+    "Read-only quote manifest and catalogue endpoints in the candidate backend"
+  ],
+  "validation": {
+    "backend": {
+      "command": "python -m unittest discover -s server -t . (Python 3.12 isolated environment with server/requirements.txt and server/requirements-test.txt)",
+      "total": 553,
+      "passed": 552,
+      "skipped": 1,
+      "failed": 0,
+      "skipReason": "isolated MySQL recovery exercise not configured; user previously cancelled that drill"
+    },
+    "frontend": {
+      "testFiles": 36,
+      "passed": true,
+      "syntaxFiles": 46,
+      "syntaxFailures": 0,
+      "utcBusinessBoundaryPassed": true,
+      "temporalPolicyPassed": true
+    },
+    "quotes": {
+      "seedCount": 20,
+      "fullCount": 1752,
+      "personCount": 55,
+      "serverCatalogueMatchesSource": true,
+      "catalogueUnitTestsPassed": 4,
+      "artworkPixelTestPassed": true
+    },
+    "documents": {
+      "revision": "20261205.2",
+      "brokenRelativeLinks": 0,
+      "markdownFiles": 18,
+      "relativeLinksChecked": 313
+    }
+  },
+  "wechat": {
+    "compiledAndUploaded": false,
+    "submittedForReview": false,
+    "publicRelease": false,
+    "previewCompiled": true,
+    "previewBytes": 409365,
+    "previewEvidence": "verification/preview-delivery-20261205.json"
+  },
+  "cloud": {
+    "deployed": false,
+    "latestQuoteManifestRead": {
+      "status": 404,
+      "evidence": "verification/quote-home-rules-alignment-20261204.json",
+      "observedBeforeThisReview": true
+    }
+  },
+  "remaining": [
+    "Official compile/package measurement and authorized code synchronization/upload/deploy",
+    "Post-deploy cloud quote endpoint acceptance",
+    "User real-device swipe, pull-to-sync, sharing, saved-image and layout acceptance",
+    "Inherited DATA-303-01 stock-by-stock suspension cause attribution"
+  ],
+  "ads": {
+    "enabled": false,
+    "rewardedMode": "free"
+  },
+  "productionBusinessDataReset": false,
+  "databaseMigrationRequired": false,
+  "redisClearRequired": false,
+  "deliveryAuthorizedByUser": true,
+  "updatedAtUtc": "2026-12-05T04:17:14.732424+00:00"
+}

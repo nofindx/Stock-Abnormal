@@ -1,5 +1,10 @@
 <view class="rules-page page-footer-layout" style="{{pageLayoutStyle}}">
-  <view class="rules-updated">更新时间：2026-11-30</view>
+  <view class="rules-updated">更新时间：2026-12-04</view>
+
+  <view class="rules-section rules-thresholds">
+    <view class="rules-heading">交易所最新异动规则</view>
+    <include src="threshold-table.wxml" />
+  </view>
 
   <view class="rules-section">
     <view class="rules-heading">偏离值计算公式</view>
@@ -18,15 +23,5 @@
     <view class="rules-copy">重置机制：严重异动公告确认后，生效日重置四项。普通事项停牌后复牌重置 3、10、30日偏离，保留同向计次；因严重异动停牌后复牌四项一并重置。</view>
   </view>
 
-  <view class="rules-section">
-    <view class="rules-heading">新股适用范围</view>
-    <view class="rules-copy">沪深主板、创业板、科创板上市前5个交易日，北交所上市首日，无涨跌幅限制，四项预警及模拟计算暂不适用。</view>
-    <view class="rules-copy">恢复涨跌幅限制的第一天为第一个有效计算日，完整计入该日相对前收盘价的收益。之前无涨跌幅限制期间的收益不纳入累计偏离。有效公告仍按公告事实展示在重点监控中。</view>
-  </view>
-
-  <view class="rules-section rules-risk">
-    <view class="rules-heading">风险提示</view>
-    <view class="rules-copy">本工具基于公开网络数据进行规则辅助计算，结果仅供参考，不构成投资建议或买卖依据。请以上市公司公告和交易所公告为准。</view>
-  </view>
   <include src="../../templates/business-footer.wxml" />
 </view>

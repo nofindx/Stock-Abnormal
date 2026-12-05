@@ -1,0 +1,166 @@
+{
+  "executedAtUtc": "2026-12-04T07:56:00.780888+00:00",
+  "candidateVersion": "3.0.5",
+  "releaseId": "20261204.1",
+  "documentRevision": "20261204.9",
+  "displayQuoteVersion": "v1.0",
+  "protocolQuoteVersion": "1.0.0",
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false,
+  "productionUnchanged": "3.0.4/20261203.5/353",
+  "changes": [
+    "Home copy is official-announcement/rule based; current detailed status wording.",
+    "10 distinct cards per batch, local reversible noncircular browsing, retained tabs, edge notice.",
+    "Native refresher replaces standalone refresh/next controls and checks library before a new group; offline still changes group.",
+    "Card matches Home geometry; top centered26rpx page number with46rpx padding; only quote footer has same-size25rpx version suffix with dot and no colon.",
+    "Two76rpx buttons match stock detail; current visible quote is used for sharing/saving.",
+    "Saved1084px poster includes banner and actual version footer;600px friend cover remains quote/person only."
+  ],
+  "frontend": {
+    "file": "quote-deck-frontend-20261204.json",
+    "testFiles": 36,
+    "syntaxFiles": 46,
+    "utcPassed": true
+  },
+  "native": {
+    "layoutAndLocalHttp": "quote-deck-design-20261204/native-check.json",
+    "actualCanvasExport": "quote-deck-design-20261204/exports/native-check.json",
+    "gestureSimulation": {
+      "leftTouchMoved": false,
+      "rightTouchMoved": false,
+      "endTouchNotified": true,
+      "pullTouchRefreshed": false
+    },
+    "eventBindingFallbackExplicit": true,
+    "notPhysicalDevice": true,
+    "realAlbumWrites": false,
+    "watchlistStorageWrites": false,
+    "ownQuoteCacheRestored": true,
+    "homeAndQuoteCard": {
+      "left": 14,
+      "top": 156,
+      "width": 362,
+      "height": 332
+    },
+    "savedPoster": "quote-deck-design-20261204/exports/saved-poster.png",
+    "friendCover": "quote-deck-design-20261204/exports/friend-cover.png"
+  },
+  "backend": {
+    "changedThisDeckPass": false,
+    "priorFullSuite": "quote-sync-backend-20261204.json",
+    "priorTotal": 553,
+    "priorPassed": 552,
+    "priorSkipped": 1,
+    "newApisNotDeployed": true
+  },
+  "documents": [
+    {
+      "path": "docs/README.md",
+      "sha256": "cbee9c3222fcc53d67a9f6410047b267b962117697225e665f118a40183e65fb"
+    },
+    {
+      "path": "docs/01-产品需求PRD.md",
+      "sha256": "9a59c0cb1f2ac41f5e33b491b551985d8a463d927b83e03ff5a1d2ba09e9feec"
+    },
+    {
+      "path": "docs/02-架构与开发设计.md",
+      "sha256": "a24f304c32cc1f6898f12b54642ef4c67a2730a26efa84628140d4123dfaa7d5"
+    },
+    {
+      "path": "docs/03-测试规范与用例.md",
+      "sha256": "5dffb3256e11fa7dd1125d1b93eba6ad72858c667de349bf992e55fe6f197999"
+    },
+    {
+      "path": "docs/04-生产操作手册.md",
+      "sha256": "96503512927e19c2ad08c86435cd779295252fe0ffe4b1c7b6f02428728c5b03"
+    },
+    {
+      "path": "docs/05-正式上线清单.md",
+      "sha256": "572d940215e2a7cd91b7da036116e9dde4e5bbd26dd38f1f0474d96d19021e7d"
+    },
+    {
+      "path": "docs/06-语录设计与存储刷新方案.md",
+      "sha256": "344a4f6042cf58336969116abee3f638ef84e71668ac570b85451458d59fb5bb"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "miniprogram/pages/quotes/index.js",
+      "sha256": "c6f976dca3941b2bc7ad818a7339a6c87f27deaffa3cfe157e238f37523aecdd"
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxml",
+      "sha256": "2e7c0f2cf182bc6d8cf16f642ef449aef3dba1571dd5144217561fe4a28f8792"
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxss",
+      "sha256": "548101fb349079d7cded656b88ea5b62b43770c6e6cbcf16d401400ec50eab1b"
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.json",
+      "sha256": "39efac49557452a05f992bda532d0a7ebd42950101addfde59160a659a3003c6"
+    },
+    {
+      "path": "miniprogram/utils/quote-library.js",
+      "sha256": "342eeb771ae0dff66442fb9ef3a8f97e3a2fc272ee343c94191d54ad5fec5001"
+    },
+    {
+      "path": "miniprogram/utils/quote-image.js",
+      "sha256": "fbdd81e2479eb9ca96579491f264308ab62a2fa4667d0c70cc64b5804de2505a"
+    },
+    {
+      "path": "miniprogram/templates/business-footer.wxml",
+      "sha256": "e8e9b292039f2a9e95734786daf9d80a54d707cd5f0ad76b1f635765ff189f96"
+    },
+    {
+      "path": "miniprogram/app.wxss",
+      "sha256": "ae22f48eb14d4e60149b3136df81a1f211b8df1588e0a4fc8bd8bc4286ccc2db"
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxml",
+      "sha256": "12e70d7408a79345a423aa1d7eec178a6140c330e0a368d2d4367002bd28fe17"
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxss",
+      "sha256": "4fbe4b725dd33a7620d51ad6de8ab53fb66d52342b43380900b325efd0cc40b7"
+    },
+    {
+      "path": "miniprogram/pages/rules/index.wxml",
+      "sha256": "662d08699f9eeb708b2181b7620d688088a67b559a7c0a12c88bd643ca7dfa13"
+    },
+    {
+      "path": "miniprogram/pages/rules/index.wxss",
+      "sha256": "379e2e4873f32e93a3225df83d78b8254e1161ffb4ae9b59ce0c94434274d13a"
+    },
+    {
+      "path": "server/app.py",
+      "sha256": "fe06c2d4a98fc1045539904d11f0ff84813d1424a7cebbcb160b95c7977a8293"
+    },
+    {
+      "path": "server/quote_catalog.py",
+      "sha256": "9fbe83d4305ee23cba9a343939f021cf43a54b5942f350f2096383969283a1cf"
+    },
+    {
+      "path": "server/content/quotes/library.json",
+      "sha256": "516636bc1415df91ff1f7ee1b7be15848a548d356338d5bca4f670983122447c"
+    },
+    {
+      "path": "miniprogram/release-info.json",
+      "sha256": "343ae28ba7f6270bbc9b34c314bf28f6a29e5fb8ba2831fd0a459edbf797d7f9"
+    },
+    {
+      "path": "server/release_info.json",
+      "sha256": "343ae28ba7f6270bbc9b34c314bf28f6a29e5fb8ba2831fd0a459edbf797d7f9"
+    }
+  ],
+  "linksChecked": 112,
+  "missingLinks": [],
+  "limits": [
+    "Developer-tool simulated touches did not drive native swiper/pull controls; event bindings verified instead. Phone gestures await user.",
+    "Production quote endpoints remain404 until backend deployment; offline local-batch fallback works.",
+    "Live ads remain off; placeholder preview is not real ad delivery.",
+    "Official package size/upload and real cloud-channel acceptance are not claimed."
+  ]
+}

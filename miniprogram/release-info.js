@@ -1,6 +1,6 @@
-// 与后端 release_info.json 同步；3.0.4 包体积优化及监管日期比较补修；与后端发布标识保持一致。
+// 与后端元数据同步；3.0.5 界面边界修复及本地语录页。
 module.exports = {
-  "releaseId": "20261203.5",
-  "miniProgramVersion": "3.0.4",
+  "releaseId": "20261204.1",
+  "miniProgramVersion": "3.0.5",
   "quoteRefreshPolicy": "latest-available-all-hours"
 }

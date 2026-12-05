@@ -50,7 +50,15 @@ async function run() {
     assert.equal(errors, 1); if (failure !== 'viewer') assert.equal(opens, before)
     assert.deepEqual([...files.keys()], retained, 'failed downloads/viewers leave no new file and do not remove existing reader files')
   }
-  mode = 'ok'; const before = opens
+  mode = 'ok'
+  for (const cancelCheckpoint of [1, 2, 3]) {
+    let checkpoint = 0
+    const beforeCancel = opens
+    await assert.rejects(pdf.openPdf(url, { isCurrent: () => ++checkpoint !== cancelCheckpoint }), error => error.code === 'DOCUMENT_OPEN_CANCELLED')
+    assert.equal(opens, beforeCancel, 'cancel before download/after download/after write cannot open the reader')
+    assert.deepEqual([...files.keys()], retained, 'cancel cleans only its unopened file')
+  }
+  const before = opens
   await assert.rejects(pdf.openPdf('https://untrusted.example/not-the-proxy?token=x'))
   assert.equal(opens, before)
   assert.equal(await requestBinary({ url: '/api/monitor/announcement?token=signed', retry: 0 }), bytes)

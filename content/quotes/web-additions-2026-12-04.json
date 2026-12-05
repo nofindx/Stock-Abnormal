@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "count": 12,
+  "notes": "Only verified extracts; industry leadership is not equated with A-share short-term dragon-head trading. No content from failed search results was imported.",
+  "entries": [
+    {
+      "author": "沃伦·巴菲特",
+      "text": "以合理的价格买入优秀的公司，远胜于以便宜的价格买入平庸的公司。",
+      "topic": "股票",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1989.html",
+      "sourceTitle": "Berkshire Hathaway 1989 Chairman's Letter",
+      "originalExcerpt": "It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
+      "sourceSha256": "4dae70ca027a554a523a1de398cf7310e1cbdcc146c0cce74659931d57141afa",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "时间是优秀企业的朋友，是平庸企业的敌人。",
+      "topic": "企业质量",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1989.html",
+      "sourceTitle": "Berkshire Hathaway 1989 Chairman's Letter",
+      "originalExcerpt": "Time is the friend of the wonderful business, the enemy of the mediocre.",
+      "sourceSha256": "4dae70ca027a554a523a1de398cf7310e1cbdcc146c0cce74659931d57141afa",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "能力圈的大小并不重要，清楚它的边界却至关重要。",
+      "topic": "能力圈",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1996.html",
+      "sourceTitle": "Berkshire Hathaway 1996 Chairman's Letter",
+      "originalExcerpt": "The size of that circle is not very important; knowing its boundaries, however, is vital.",
+      "sourceSha256": "8518b0b6a2c2586cb46fe2507cf2bbf22ce3b557e9989e0ffe93d43e05980ced",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "行业领先地位本身并不能带来确定性。",
+      "topic": "行业龙头",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1996.html",
+      "sourceTitle": "Berkshire Hathaway 1996 Chairman's Letter",
+      "originalExcerpt": "Leadership alone provides no certainties:",
+      "sourceSha256": "8518b0b6a2c2586cb46fe2507cf2bbf22ce3b557e9989e0ffe93d43e05980ced",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "你只需要有能力评估自己能力圈内的公司。",
+      "topic": "能力圈",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1996.html",
+      "sourceTitle": "Berkshire Hathaway 1996 Chairman's Letter",
+      "originalExcerpt": "You only have to be able to evaluate companies within your circle of competence.",
+      "sourceSha256": "8518b0b6a2c2586cb46fe2507cf2bbf22ce3b557e9989e0ffe93d43e05980ced",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "市场先生是来为你服务的，不是来指导你的。",
+      "topic": "市场情绪",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1987.html",
+      "sourceTitle": "Berkshire Hathaway 1987 Chairman's Letter",
+      "originalExcerpt": "Mr. Market is there to serve you, not to guide you.",
+      "sourceSha256": "88ea72481dcae5940e908f91646afb8f775cae542250d500fad2c3e28e5a58c0",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "当我们持有管理出色的优秀企业时，我们最喜欢的持有期限是永远。",
+      "topic": "长期投资",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1988.html",
+      "sourceTitle": "Berkshire Hathaway 1988 Chairman's Letter",
+      "originalExcerpt": "when we own portions of outstanding businesses with outstanding managements, our favorite holding period is forever.",
+      "sourceSha256": "db01444f97a43ef96fc2f84e7827a9fe3bd6670fb56f9481595069b47df81034",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "成长始终是估值计算的一部分。",
+      "topic": "估值",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1992.html",
+      "sourceTitle": "Berkshire Hathaway 1992 Chairman's Letter",
+      "originalExcerpt": "Growth is always a component in the calculation of value,",
+      "sourceSha256": "281218259801b95b4fad83f3e92a3e7bfbc15389b8f308b4f5992730f19cdde8",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "我们坚持在买入价格中保留安全边际。",
+      "topic": "风险控制",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1992.html",
+      "sourceTitle": "Berkshire Hathaway 1992 Chairman's Letter",
+      "originalExcerpt": "we insist on a margin of safety in our purchase price.",
+      "sourceSha256": "281218259801b95b4fad83f3e92a3e7bfbc15389b8f308b4f5992730f19cdde8",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "本杰明·格雷厄姆",
+      "text": "短期里，市场是一台投票机；长期里，市场是一台称重机。",
+      "topic": "市场与价值",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1993.html",
+      "sourceTitle": "Berkshire Hathaway 1993 Chairman's Letter",
+      "originalExcerpt": "In the short-run, the market is a voting machine",
+      "sourceSha256": "9490e7d60ebe644e1f9f717e07441dede038ebfa8c29b0f03c544407557fbf96",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信引述格雷厄姆"
+    },
+    {
+      "author": "沃伦·巴菲特",
+      "text": "在别人贪婪时保持恐惧，只有在别人恐惧时才贪婪。",
+      "topic": "市场情绪",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/1986.html",
+      "sourceTitle": "Berkshire Hathaway 1986 Chairman's Letter",
+      "originalExcerpt": "be fearful when others are greedy and to be greedy only when others are fearful.",
+      "sourceSha256": "7a1c77d00cd18b0ce312eae72c95bf45c8da7d0169451f4ed67924dbff2562e8",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信"
+    },
+    {
+      "author": "本杰明·格雷厄姆",
+      "text": "价格是你付出的，价值是你得到的。",
+      "topic": "价格与价值",
+      "sourceUrl": "https://www.berkshirehathaway.com/letters/2008ltr.pdf",
+      "sourceTitle": "Berkshire Hathaway 2008 Chairman's Letter",
+      "originalExcerpt": "Price is what you pay; value is what you get.",
+      "sourceSha256": "46920242cbb861fd844453d5e20edd8b0ecea977d85111cf2a7cfb249913c6cf",
+      "checkedOn": "2026-12-04",
+      "wording": "中文节译，保留原句限定条件",
+      "attribution": "巴菲特公开股东信引述格雷厄姆"
+    }
+  ]
+}

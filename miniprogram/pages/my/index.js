@@ -7,5 +7,5 @@ Page(withSecondaryHost({
   openDocument,
   onLoad() { this.setData({ pageLayoutStyle: contentStyle() }) },
   onResize() { this.setData({ pageLayoutStyle: contentStyle() }) },
-  onShow() { const menu = this.getTabBar && this.getTabBar(); if (menu) menu.setData({ selected: 1, hide: false }) }
+  onShow() { const menu = this.getTabBar && this.getTabBar(); if (menu) menu.setData({ selected: 2, hide: false }) }
 }))

@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-04T06:43:57.148Z",
+  "environment": "Native WeChat WXML + isolated localhost HTTP quote endpoints",
+  "realDevice": false,
+  "productionWrites": false,
+  "actualAlbumWrites": false,
+  "quoteCacheWrittenAndRestored": true,
+  "watchlistStorageWrites": false,
+  "banner": {
+    "left": 14,
+    "top": 113,
+    "width": 362,
+    "height": 37
+  },
+  "bannerWrap": {
+    "left": 14,
+    "top": 109,
+    "width": 362,
+    "height": 41
+  },
+  "bannerColor": "rgb(240, 247, 255)",
+  "homeSearch": {
+    "left": 14,
+    "top": 113,
+    "width": 362,
+    "height": 37
+  },
+  "row": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 24
+  },
+  "homeWatchlistHead": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 24
+  },
+  "sync": {
+    "left": 352,
+    "top": 156,
+    "width": 24,
+    "height": 24
+  },
+  "homeRefresh": {
+    "left": 352,
+    "top": 156,
+    "width": 24,
+    "height": 24
+  },
+  "syncIconOnly": true,
+  "refreshAnimation": "quote-sync-spin",
+  "paper": {
+    "left": 14,
+    "top": 186,
+    "width": 362,
+    "height": 332
+  },
+  "brand": {
+    "left": 132.5,
+    "top": 722.5,
+    "width": 125,
+    "height": 18
+  },
+  "myBrand": {
+    "left": 132.5,
+    "top": 722.5,
+    "width": 125,
+    "height": 18
+  },
+  "closedAd": {
+    "left": 14,
+    "top": 150,
+    "width": 362,
+    "height": 0
+  },
+  "reservedAd": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 74
+  },
+  "reservedPaper": {
+    "left": 14,
+    "top": 266,
+    "width": 362,
+    "height": 332
+  },
+  "reservedActions": {
+    "left": 14,
+    "top": 608,
+    "width": 362,
+    "height": 41
+  },
+  "reservedBrand": {
+    "left": 132.5,
+    "top": 722.5,
+    "width": 125,
+    "height": 18
+  },
+  "compactHeightFixture": {
+    "contentHeight": 480,
+    "notAnotherDevice": true,
+    "paper": {
+      "left": 14,
+      "top": 266,
+      "width": 362,
+      "height": 107
+    },
+    "actions": {
+      "left": 14,
+      "top": 383,
+      "width": 362,
+      "height": 41
+    },
+    "brand": {
+      "left": 132.5,
+      "top": 449.5,
+      "width": 125,
+      "height": 18
+    }
+  },
+  "adPreviewWithoutRealAdRequest": true,
+  "libraryCount": 1752,
+  "libraryVersion": "1.0.0",
+  "manualSameVersionDownloadsOnlyManifest": true,
+  "nextQuoteRequests": 0,
+  "offlineKeepsOldLibrary": true,
+  "screenshotDirectory": "releases/3.0.5/verification/quote-banner-design-20261204"
+}

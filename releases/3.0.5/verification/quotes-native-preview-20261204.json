@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-04T03:38:11.294Z",
+  "environment": "WeChat Developer Tools native WXML preview",
+  "realDevice": false,
+  "storageWrites": false,
+  "productionWrites": false,
+  "menu": [
+    "首页",
+    "语录",
+    "我的"
+  ],
+  "sourceCounts": {
+    "quotes": 1740,
+    "people": 53
+  },
+  "defaultQuote": {
+    "id": "881b27966996d797",
+    "text": "如果你觉得节奏不对，不妨停下脚步，回溯自己的每一笔交易，反思自己每一个操作",
+    "author": "炒股养家"
+  },
+  "layout": {
+    "paperRect": {
+      "left": 14,
+      "top": 150,
+      "width": 362,
+      "height": 543
+    },
+    "textRect": {
+      "left": 38,
+      "top": 332.5,
+      "width": 314,
+      "height": 114
+    },
+    "authorRect": {
+      "left": 38,
+      "top": 475.5,
+      "width": 314,
+      "height": 27
+    },
+    "fontFamily": "\"Songti SC\", STSong, SimSun, \"Noto Serif CJK SC\", serif",
+    "longestText": 84
+  },
+  "screenshots": [
+    "releases/3.0.5/verification/quotes-design-20261204/quotes-default.png",
+    "releases/3.0.5/verification/quotes-design-20261204/quotes-long.png"
+  ],
+  "limits": [
+    "System Songti font may fall back differently on Android/iOS; physical-device review still needed.",
+    "Temporary offline catalogue for design preview; remote storage and update policy await user decision."
+  ],
+  "release": {
+    "miniProgramVersion": "3.0.5",
+    "releaseId": "20261204.1"
+  },
+  "finalScreenshotRecapturedAfterVisualReview": true,
+  "finalScreenshotRouteBeforeAndAfter": "pages/quotes/index"
+}

@@ -1,0 +1,43 @@
+{
+  "release": {
+    "miniProgramVersion": "3.0.4",
+    "releaseId": "20261203.5",
+    "calculationVersion": "v76",
+    "announcementParser": "20261203-product-policy-v38"
+  },
+  "documentRevisionAtFinal": "20261204.2",
+  "status": "production technical delivery and final acceptance passed; superseded by local 3.0.5 candidate",
+  "git": {
+    "runtimeSourceCommit": "152691628ddeeee360fec90e9f33d8473c09b4ef",
+    "productionBranch": "Stock-Abnormal",
+    "sourceEvidence": "final-audit-alignment-20261203.json"
+  },
+  "wechat": {
+    "officialUploadCompleted": true,
+    "finalUploadedBytes": 367178,
+    "latestUploadEvidence": "upload-confirmation-20261203.json",
+    "reviewSubmissionStatus": "not confirmed in available evidence",
+    "publicReleaseStatus": "not confirmed in available evidence"
+  },
+  "cloud": {
+    "service": "flask-9a5y",
+    "containerVersion": "353",
+    "userObservedInstances": 1,
+    "olderUserObservedInstances": {
+      "352": 0,
+      "351": 0
+    },
+    "productionAcceptancePassed": true,
+    "evidence": "closure-production-acceptance-20261204.json",
+    "stabilityEvidence": "closure-stability-20261204.json",
+    "northLatitudeCaseClosed": true
+  },
+  "knownBoundaries": [
+    "AUDIT-304-01 and AUDIT-304-02 were identified in the 2026-12-04 review and locally fixed in 3.0.5; those fixes are not in 3.0.4 production.",
+    "DATA-303-01 suspension-cause attribution remains an inherited data-coverage item in the current release checklist.",
+    "Actual ad qualification and unit delivery remain unverified; ads stay disabled/free."
+  ],
+  "productionBusinessDataReset": false,
+  "databaseMigrationRequired": false,
+  "redisClearRequired": false
+}

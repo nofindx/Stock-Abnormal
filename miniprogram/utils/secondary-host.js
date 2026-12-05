@@ -37,7 +37,7 @@ function parseUrl(url) {
 function update(root, motion = root._secondaryMotion) {
   const entries = root._secondaryEntries
   const top = entries[entries.length - 1]
-  const rootIndex = ['pages/stock/index', 'pages/my/index'].indexOf(root.route)
+  const rootIndex = ['pages/stock/index', 'pages/quotes/index', 'pages/my/index'].indexOf(root.route)
   const show = Boolean(top || motion)
   // One empty official container intercepts system Back. Visible screens live
   // outside it: moving a container that encloses the whole stack exposes Home

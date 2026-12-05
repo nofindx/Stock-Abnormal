@@ -3,7 +3,7 @@ const { HOME_PAGE, openStockDetail, backToStockSource } = require('./stock-navig
 const { openDocument } = require('./document-navigation')
 const { openMainPage, openBusinessPage } = require('./page-navigation')
 let stack = [], calls = [], failed = false
-const toasts = [], roots = Object.fromEntries(['stock', 'rules', 'my'].map(name => ['pages/' + name + '/index', { route: 'pages/' + name + '/index', data: {} }]))
+const toasts = [], roots = Object.fromEntries(['stock', 'quotes', 'rules', 'my'].map(name => ['pages/' + name + '/index', { route: 'pages/' + name + '/index', data: {} }]))
 global.getCurrentPages = () => stack
 global.wx = {
   navigateTo(o) { perform('push', o, () => stack.push({ route: o.url.slice(1).split('?')[0], data: {} })) },
@@ -16,7 +16,7 @@ function perform(kind, o, mutate) {
   if (failed) o.fail(); else Promise.resolve().then(() => { mutate(); o.success() })
 }
 async function run() {
-  for (const route of [HOME_PAGE, 'pages/my/index']) {
+  for (const route of [HOME_PAGE, 'pages/quotes/index', 'pages/my/index']) {
     await openMainPage(route)
     assert.deepEqual(stack.map(p => p.route), [route], 'each main destination is a native root without a back arrow')
   }

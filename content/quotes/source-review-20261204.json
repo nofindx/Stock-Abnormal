@@ -1,0 +1,30 @@
+{
+  "checkedOn": "2026-12-04",
+  "imported": {
+    "count": 12,
+    "evidence": "web-additions-2026-12-04.json",
+    "primaryMaterial": "Berkshire Hathaway official public shareholder letters,8 years; Chinese extracts manually translated with scope retained"
+  },
+  "shortTermLeaderResearch": [
+    {
+      "url": "https://m.tgb.cn/a/1zvnXN6Mxez",
+      "type": "Secondary compilation attributed to炒股养家, not the speaker's original post",
+      "readBody": true,
+      "duplicate": "高手买入龙头，超级高手卖出龙头。",
+      "alreadyPresentInUserSource": true,
+      "importedAsNew": false,
+      "attributionConflict": "高手进出，买卖的一刻力求淡定… is attributed here to炒股养家 but to乔帮主 in the user's source; original authorship not verified.",
+      "action": "Do not import or reattribute from this compilation. Retain original user source unchanged; do not call the whole corpus independently authenticated."
+    },
+    {
+      "query": "赵老哥 龙头 语录",
+      "searchProvider": "360搜索",
+      "observation": "Search results themselves describe disputed attribution of widely circulated二板定龙头 lines; a search snippet does not authenticate the alleged speaker.",
+      "imported": false
+    }
+  ],
+  "scope": "Existing user library already contains short-term龙头 material. Newly added industry-leadership statement concerns business competition and is not labelled A-share龙头战法.",
+  "failedOrUnrelatedPagesUsedAsEvidence": false,
+  "inventedQuotesOrPeople": false,
+  "publicSourceCopiedIntoRuntime": "Only short translated sentence and person; all editorial source metadata remains outside the mini-program runtime."
+}

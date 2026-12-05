@@ -120,8 +120,11 @@ function createMonitorPage() {
   },
   async openSource(event) {
     let url = event.currentTarget.dataset.url
-    if (!url) return
+    if (!url || this._monitorHidden || this._monitorDisposed) return
     if (this.openingSource) return
+    const intent = {}
+    this._sourceOpenIntent = intent
+    const isCurrent = () => this._sourceOpenIntent === intent && !this._monitorHidden && !this._monitorDisposed
     this.openingSource = true
     try {
       // Proxy PDF URLs expire in five minutes. Cache the list, not its authority:
@@ -136,12 +139,17 @@ function createMonitorPage() {
         if (!latest || !latest.pdfAvailable || !latest.sourceUrl || this.data.error) throw new Error('公告地址刷新失败')
         url = latest.sourceUrl
       }
-      if (!this._monitorDisposed) await openPdf(url)
-    } catch (_) { wx.showToast({ title: '公告暂时无法打开，请稍后重试', icon: 'none' }) }
-    finally { this.openingSource = false }
+      if (isCurrent()) await openPdf(url, { isCurrent })
+    } catch (_) { if (isCurrent()) wx.showToast({ title: '公告暂时无法打开，请稍后重试', icon: 'none' }) }
+    finally {
+      // An old completion must not release a new click's single-flight guard.
+      if (this._sourceOpenIntent === intent) { this._sourceOpenIntent = null; this.openingSource = false }
+    }
   },
   onHide() {
     this._monitorHidden = true
+    this._sourceOpenIntent = null
+    this.openingSource = false
     stopBoundaryWatch(this)
     if (this.pollTimer) clearTimeout(this.pollTimer)
     this.pollTimer = null

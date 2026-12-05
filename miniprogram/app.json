@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/stock/index",
+    "pages/quotes/index",
     "pages/monitor/index",
     "pages/prediction/index",
     "pages/rules/index",
@@ -29,6 +30,12 @@
         "text": "首页",
         "iconPath": "assets/home.png",
         "selectedIconPath": "assets/home-active.png"
+      },
+      {
+        "pagePath": "pages/quotes/index",
+        "text": "语录",
+        "iconPath": "assets/quotes.png",
+        "selectedIconPath": "assets/quotes-active.png"
       },
       {
         "pagePath": "pages/my/index",

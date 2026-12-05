@@ -20,7 +20,7 @@
       <view wx:if="{{suggestionHint}}" class="suggestion-hint">匹配到 {{suggestionTotal}} 条，仅显示前 5 条，请继续输入</view>
     </view>
   </view>
-  <view wx:if="{{!nativeDetail}}" class="home-ad-frame {{showAdPlaceholders || homeAdLoaded ? 'home-ad-frame-visible' : ''}}" aria-label="首页广告区域">
+  <view wx:if="{{!nativeDetail}}" class="home-ad-frame {{homeAdLoaded ? 'home-ad-frame-visible' : ''}} {{showAdPlaceholders && !homeAdLoaded ? 'home-ad-frame-preview' : ''}}" aria-label="首页广告区域">
     <text wx:if="{{showAdPlaceholders && !homeAdLoaded}}" class="home-ad-placeholder">广告位</text>
     <official-ad placement="home_history_below" compact="{{true}}" allowed="{{!nativeDetail && !secondaryOpen && (!inlineComponent || active)}}" bindvisibility="onHomeAdVisibility"></official-ad>
   </view>
@@ -59,13 +59,12 @@
       <view class="guide-intro">
       <include src="../../templates/guide-brand.wxml" />
       <view class="guide-lines">
-        <view class="guide-line guide-line-secondary">按交易所最新规则计算</view>
-        <view class="guide-line guide-line-item">当前异动状态</view>
+        <view class="guide-line guide-line-secondary">按官方公告及规则计算</view>
+        <view class="guide-line guide-line-item">当前详细状态</view>
         <view class="guide-line guide-line-item">四项预警阈值</view>
         <view class="guide-line guide-line-item">未来十日偏离</view>
       </view>
       </view>
-      <view class="guide-rules"><view class="rules-heading">交易所最新异动规则</view><include src="../rules/threshold-table.wxml" /></view>
     </view>
   </block>
 

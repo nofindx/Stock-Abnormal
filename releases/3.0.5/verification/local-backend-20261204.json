@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "total": 549,
+  "passes": 548,
+  "skipped": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipReason": "Existing opt-in isolated MySQL drill not enabled; no cancelled drill resumed.",
+  "command": "python -m unittest discover -s server -t .",
+  "summary": "..................................s....................................................................................................................../Users/wuhy/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=87492) is multi-threaded, use of fork() may lead to deadlocks in the child.\n  self.pid = os.fork()\n..........................................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 549 tests in 18.447s\n\nOK (skipped=1)\n"
+}

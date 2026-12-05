@@ -1,0 +1,165 @@
+{
+  "executedAtUtc": "2026-12-04T07:03:09.436734+00:00",
+  "candidateVersion": "3.0.5",
+  "releaseId": "20261204.1",
+  "documentRevision": "20261204.7",
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false,
+  "productionUnchanged": "3.0.4/20261203.5/353",
+  "productionReadOnlyCheck": {
+    "quoteManifestStatus": 404,
+    "healthStatus": 200,
+    "nativeRecentQuoteRequestStatuses": [
+      404,
+      404,
+      404,
+      404,
+      404
+    ],
+    "cause": "Local new client still connects to older production backend without quote endpoints.",
+    "productionWrites": false
+  },
+  "changes": [
+    "Manual sync failure only shows 暂未同步 for1500ms; automatic failure silent; no inline error.",
+    "Exchange threshold table moved to first Rules card with matching heading and inner padding.",
+    "Home guide max640rpx/20rpx radius matches Quotes; default-off0-height/144rpx ad preview preserved."
+  ],
+  "targetedFrontend": [
+    {
+      "file": "miniprogram/utils/quote-sync.test.js",
+      "exitCode": 0,
+      "output": "quote sync passed: SHA vectors,20 seed, full download,24h/cold reuse, same-version manifest only, manual override, single-flight, integrity and atomic failure, backoff, version rollback refusal\n"
+    },
+    {
+      "file": "miniprogram/pages/quotes/index.test.js",
+      "exitCode": 0,
+      "output": "quotes page tests passed: metadata, minimal typography, local selection, friend cover/link, album save/refusal, stale intent, current-reading retention and default-off ad reserve\n"
+    },
+    {
+      "file": "miniprogram/pages/navigation-contract.test.js",
+      "exitCode": 0,
+      "output": "navigation contract tests passed: main roots, uniform secondary motion, exclusive settled views, shared footer/menu, typography and version\n"
+    },
+    {
+      "file": "miniprogram/pages/ads-integration.test.js",
+      "exitCode": 0,
+      "output": "ad page integration tests passed: input/refresh/reset, IPO, next readiness/target, retry, S2 isolation, free defaults\n"
+    },
+    {
+      "file": "miniprogram/pages/ads-inline-navigation.test.js",
+      "exitCode": 0,
+      "output": "inline ad navigation tests passed: Home-only placement, hidden/returned pending launch, simulation, native video hide and retained grants\n"
+    },
+    {
+      "file": "miniprogram/pages/stock/search.test.js",
+      "exitCode": 0,
+      "output": "search input tests passed: Chinese/pinyin/delete/retype, synchronous native return, absent composition values, dismissal/races/selection and simulation keyboard\n"
+    }
+  ],
+  "nativeEvidence": "quote-home-rules-design-20261204/native-check.json",
+  "nativeResult": {
+    "passed": true,
+    "homeAndQuotesGuideHeightPx": 332,
+    "adPreviewHeightPx": 74,
+    "homeAndQuotesFooterTopPx": 722.5,
+    "rulesCardHeadingsFontPx": 13,
+    "rulesReturnToMy": true,
+    "hotReloadIssueResolvedByOfficialRecompile": true,
+    "watchlistStorageWrites": false,
+    "realDevice": false
+  },
+  "priorFullSuiteEvidence": {
+    "frontend": "quote-sync-frontend-20261204.json",
+    "backend": "quote-sync-backend-20261204.json",
+    "fullSuiteRerunThisPagePass": false
+  },
+  "documents": [
+    {
+      "path": "docs/README.md",
+      "sha256": "a2e703f8572731a0d62dc25d062ec91dbe965a3ffd066db51974cc2e1b29d69e"
+    },
+    {
+      "path": "docs/01-产品需求PRD.md",
+      "sha256": "1de85c2b65c56be3a8a1e283d77d4e93bbc62d1b244a3221e829a8b388bbf01a"
+    },
+    {
+      "path": "docs/02-架构与开发设计.md",
+      "sha256": "4b72678699aac539a6f2c8c5408ffdc9c2f3eb1fa11d9a52e3fc8d212a8e0ece"
+    },
+    {
+      "path": "docs/03-测试规范与用例.md",
+      "sha256": "b9c9bcd6f4882a046deb028e0e19c968f045329ba7c78af3d7cfd6123bfd7cc7"
+    },
+    {
+      "path": "docs/04-生产操作手册.md",
+      "sha256": "ddbf6ef46bf925070248e6c0c7709bf36fba40d3e3f9c0348e507dafe42ee772"
+    },
+    {
+      "path": "docs/05-正式上线清单.md",
+      "sha256": "b58e1cda16fc56dd859e60421037b3a5d48ff0670b666499ebe11615978c0479"
+    },
+    {
+      "path": "docs/06-语录设计与存储刷新方案.md",
+      "sha256": "271bfe4116846690dd4657a85ed5d31baeea442d99a32b9e312c04190327543e"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "miniprogram/pages/quotes/index.js",
+      "sha256": "2ccbaaabb5a7a911f88f04f4102bfba725612920d2abcd2b58bbc91e06ab1377"
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxml",
+      "sha256": "4468de2c34371d1a6bd5541e60de077366a5ff3624f209cc0283cd471a34b92f"
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxss",
+      "sha256": "888f412301b5f2768a0b9e2675706ba5ce96329b7f29fc679eecedad003a76f6"
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxml",
+      "sha256": "bd51ef3250af1bb767a55a220f139f7bb8ce7955c6f3a7b2e0adf9d9f94978c9"
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxss",
+      "sha256": "d187c23e41d973a1693fb209f6afa83a8d9a697335197120edbab96299276c2b"
+    },
+    {
+      "path": "miniprogram/pages/rules/index.wxml",
+      "sha256": "662d08699f9eeb708b2181b7620d688088a67b559a7c0a12c88bd643ca7dfa13"
+    },
+    {
+      "path": "miniprogram/pages/rules/index.wxss",
+      "sha256": "379e2e4873f32e93a3225df83d78b8254e1161ffb4ae9b59ce0c94434274d13a"
+    },
+    {
+      "path": "miniprogram/styles/guide-brand.wxss",
+      "sha256": "9ec32ad27318149402e52146ac79adfbea72932e766a7d22169ba169509afb74"
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.test.js",
+      "sha256": "9e718191a9323d2ece7f46897da65c05e8c7e013e21cd7ca7c1cc923ab6584f5"
+    },
+    {
+      "path": "miniprogram/pages/navigation-contract.test.js",
+      "sha256": "72f0aa5fae476b477de320ed113422808718fd608ba4246ba3918ce170fdf5de"
+    },
+    {
+      "path": "miniprogram/pages/stock/watchlist-native.check.js",
+      "sha256": "7598a6339645ecea9f7cc6dcafeb42f39bb06a03af553c1abef8d10b868d89b1"
+    },
+    {
+      "path": "miniprogram/pages/quotes/sync-native.check.js",
+      "sha256": "b121cf367688be94070b807743e877b2551395758f81eef4ef1b6d6a2bbeaf00"
+    }
+  ],
+  "linksChecked": 122,
+  "missingLinks": [],
+  "limits": [
+    "New backend endpoint is not deployed; do not present an old production404 as successful sync.",
+    "Ads remain off; placeholder is not live ad delivery.",
+    "Native developer-tool acceptance does not replace phone acceptance."
+  ]
+}

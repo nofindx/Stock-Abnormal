@@ -18,6 +18,7 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlparse
 
+from .quote_catalog import quote_manifest, quote_download, QuoteVersionChanged
 from .client_config import load_client_config, load_launch_ad_config, next_prediction_status
 from .services.market_service import CalculationDataUnavailable, MarketService, SHANGHAI_TZ, PREDICTION_RULE_VERSION
 from .data.publication_store import PublicationStore, PublicationUnavailable
@@ -197,7 +198,7 @@ class ApiHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Vary", "Accept")
-        if urlparse(self.path).path.startswith(("/api/v2/", "/api/ops/")) or urlparse(self.path).path in ("/api/client-config", "/api/launch-ad-config", "/api/predictions/next-status"):
+        if urlparse(self.path).path.startswith(("/api/v2/", "/api/ops/")) or urlparse(self.path).path in ("/api/client-config", "/api/launch-ad-config", "/api/predictions/next-status", "/api/quotes/manifest", "/api/quotes/library"):
             self.send_header("Cache-Control", "no-store")
         if not urlparse(self.path).path.startswith("/api/ops/"):
             self.send_header("Access-Control-Allow-Origin", "*")
@@ -304,6 +305,17 @@ class ApiHandler(BaseHTTPRequestHandler):
                 except LookupError:
                     raise ApiError(40401, "任务不存在或已被后续任务替代", 404)
                 self._respond({"code": 0, "data": job, "message": "ok"})
+                return
+            if parsed.path in ("/api/quotes/manifest", "/api/quotes/library"):
+                if (parsed.path.endswith("manifest") and parsed.query) or (parsed.path.endswith("library") and (set(query) != {"version"} or len(query["version"]) != 1)):
+                    raise ApiError(40001, "语录请求参数无效", 400)
+                try:
+                    data = quote_manifest() if parsed.path.endswith("manifest") else quote_download(query["version"][0])
+                except QuoteVersionChanged:
+                    raise ApiError(40904, "语录版本已更新，请重新同步", 409)
+                except (OSError, ValueError, KeyError, TypeError):
+                    raise ApiError(50306, "语录库暂不可用", 503)
+                self._respond({"code": 0, "data": data, "message": "ok"})
                 return
             if parsed.path == "/api/launch-ad-config":
                 try:

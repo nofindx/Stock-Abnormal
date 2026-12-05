@@ -1048,7 +1048,9 @@ function createStockPage({ nativeDetail = false } = {}) {
             if (!isCurrent()) return
             failed = true
             if (summaries.get(code) !== previous || !this._watchlist.some(item => item.ts_code === code)) continue
-            if (previous) summaries.set(code, { ...previous, triggered: false, state: previous.state === 'regulated' ? 'regulated' : 'unknown' })
+            // No new S1 was acquired. Keep the entire last confirmed card;
+            // mutating only state/triggered leaves its old badges inconsistent.
+            // S2 failures after a successful S1 are published above as stale.
             this.syncWatchlist()
           }
         }

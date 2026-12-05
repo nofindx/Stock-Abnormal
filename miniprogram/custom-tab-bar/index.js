@@ -4,6 +4,7 @@ Component({
   properties: { selected: { type: Number, value: 0 }, hide: { type: Boolean, value: false } },
   data: { navigating: false, list: [
     { pagePath: 'pages/stock/index', text: '首页', iconPath: '/assets/home.png', selectedIconPath: '/assets/home-active.png' },
+    { pagePath: 'pages/quotes/index', text: '语录', iconPath: '/assets/quotes.png', selectedIconPath: '/assets/quotes-active.png' },
     { pagePath: 'pages/my/index', text: '我的', iconPath: '/assets/my.png', selectedIconPath: '/assets/my-active.png' }
   ] },
   pageLifetimes: {

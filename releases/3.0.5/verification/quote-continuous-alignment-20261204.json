@@ -1,0 +1,158 @@
+{
+  "executedAtUtc": "2026-12-04T09:02:54.604626+00:00",
+  "candidateVersion": "3.0.5",
+  "releaseId": "20261204.1",
+  "documentRevision": "20261204.13",
+  "scope": "One original grey-ink composition cropped into banner and quote paper; only a faint central vermilion sun/reflection and banner lettering are red. No green.",
+  "committed": false,
+  "pushed": false,
+  "uploaded": false,
+  "deployed": false,
+  "productionUnchanged": "3.0.4/20261203.5/353",
+  "composition": {
+    "masterLogicalSize": [
+      694,
+      724
+    ],
+    "scale": 2,
+    "bannerCrop": [
+      0,
+      0,
+      694,
+      72
+    ],
+    "paperCrop": [
+      0,
+      84,
+      694,
+      724
+    ],
+    "skippedGap": 12,
+    "separateRepeatedMountainGroups": false,
+    "top": "Only distant mountains and mist",
+    "middle": "Open water/white reading space, faint vermilion sun/reflection",
+    "bottom": "Low foreground shore and water ripples, no second skyline",
+    "adExpansionPreservesReservedSpace": true,
+    "masterBundled": false
+  },
+  "assets": [
+    {
+      "path": "miniprogram/assets/quote-landscape/banner.png",
+      "bytes": 1726,
+      "sha256": "2862d5aff50597c44d9c021bbabbb972c289b27955c1d879d4baf4eb7ae90f62",
+      "size": [
+        1388,
+        144
+      ],
+      "greenPixels": 0,
+      "neutralGreyPixels": 199872,
+      "redAccentPixels": 0
+    },
+    {
+      "path": "miniprogram/assets/quote-landscape/paper.png",
+      "bytes": 7123,
+      "sha256": "ed425be7dde4d3fb9bd8c9a34bfdf686413fd2349db04c5dd67aa8433413b287",
+      "size": [
+        1388,
+        1280
+      ],
+      "greenPixels": 0,
+      "neutralGreyPixels": 1774565,
+      "redAccentPixels": 2075
+    }
+  ],
+  "artworkBytes": 8849,
+  "tests": [
+    {
+      "file": "miniprogram/utils/quote-image.test.js",
+      "exitCode": 0,
+      "output": "quote images passed: complete longest sentence/person, clean friend cover, padded branded save, local export and failure cleanup\n"
+    },
+    {
+      "file": "miniprogram/pages/quotes/index.test.js",
+      "exitCode": 0,
+      "output": "quotes page tests passed:10 unique cards, reversible local swipes/end notice, pull sync/fallback/single-flight, retained tabs, shared-card/album correctness and stale-intent cancellation\n"
+    },
+    {
+      "file": "miniprogram/pages/navigation-contract.test.js",
+      "exitCode": 0,
+      "output": "navigation contract tests passed: main roots, uniform secondary motion, exclusive settled views, shared footer/menu, typography and version\n"
+    }
+  ],
+  "nativeEvidence": "quote-continuous-design-20261204/native-check.json",
+  "actualSavedImage": "quote-continuous-design-20261204/saved-poster.png",
+  "nativePassed": true,
+  "longestQuoteChars": 84,
+  "cardGeometry": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 332
+  },
+  "priorFullFrontend": "quote-light-frontend-20261204.json",
+  "documents": [
+    {
+      "path": "docs/README.md",
+      "sha256": "64d9bb3de7c85c439a33ec117e2fbd6f06d95ccf7b787f334ade6ded518a3c25"
+    },
+    {
+      "path": "docs/01-产品需求PRD.md",
+      "sha256": "72d85b9db1e29060d5af0d012ed340301b6aae7b54fda29d3dec3fd91da00b60"
+    },
+    {
+      "path": "docs/02-架构与开发设计.md",
+      "sha256": "9859ac19581db8fc13745b2babdb4feb6f519414683b33edffda0d79190090cc"
+    },
+    {
+      "path": "docs/03-测试规范与用例.md",
+      "sha256": "835d264dce4669b40fce1c888491f6df25ee238a092e5deaedda896f1ffd3867"
+    },
+    {
+      "path": "docs/04-生产操作手册.md",
+      "sha256": "60f0518d36dd50d1904ac8952b725ab355b12462859d5c428e3f9f0c1a003820"
+    },
+    {
+      "path": "docs/05-正式上线清单.md",
+      "sha256": "3f3c8d7e5526133b38c22d79340cf2ce7c2a3250749e7ee36478fb6db018567d"
+    },
+    {
+      "path": "docs/06-语录设计与存储刷新方案.md",
+      "sha256": "6a3356212164647dbf2c90d4399d8a6b30f79171cdf57642073027489c420e3c"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "content/quotes/build_artwork.py",
+      "sha256": "d2d28eb99e7b396ab36c997eff45f17a2d9eed1e551e59428b73daeba321b409"
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxml",
+      "sha256": "737f71f19b09b3db19cf181f7a9dac11724820f199a392328f6df00ca6e5adbb"
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxss",
+      "sha256": "a6334a3414f085748ed849460c61fcd407858e2f8a29ebed88577cbee1c0b27d"
+    },
+    {
+      "path": "miniprogram/utils/quote-image.js",
+      "sha256": "da0fda4a7b16ea475ed4348cea8aac0c1ea12ce2eb07ea16843e11784c1eec64"
+    },
+    {
+      "path": "miniprogram/pages/quotes/preview-native.check.js",
+      "sha256": "ad0ba966b4da6f0cc897fdf5355b5e3ef497fe72e021fda025137e4db6dd8752"
+    },
+    {
+      "path": "miniprogram/pages/quotes/sync-native.check.js",
+      "sha256": "b7eaa4b84460aefe28a6db32e90feaa8089c00bbbde36042c6be2bdba4494b6f"
+    }
+  ],
+  "linksChecked": 118,
+  "missingLinks": [],
+  "realDevice": false,
+  "actualAlbumWrites": false,
+  "productionWrites": false,
+  "limits": [
+    "Phone gesture/font acceptance pending.",
+    "No upload/deployment or new network resources."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-04T06:22:50.570Z",
+  "environment": "Native WeChat WXML + isolated localhost HTTP quote endpoints",
+  "realDevice": false,
+  "productionWrites": false,
+  "actualAlbumWrites": false,
+  "quoteCacheWrittenAndRestored": true,
+  "watchlistStorageWrites": false,
+  "banner": {
+    "left": 14,
+    "top": 113,
+    "width": 362,
+    "height": 37
+  },
+  "bannerWrap": {
+    "left": 14,
+    "top": 109,
+    "width": 362,
+    "height": 41
+  },
+  "homeSearch": {
+    "left": 14,
+    "top": 113,
+    "width": 362,
+    "height": 37
+  },
+  "row": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 24
+  },
+  "homeWatchlistHead": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 24
+  },
+  "sync": {
+    "left": 322,
+    "top": 156,
+    "width": 54,
+    "height": 24
+  },
+  "homeRefresh": {
+    "left": 352,
+    "top": 156,
+    "width": 24,
+    "height": 24
+  },
+  "paper": {
+    "left": 14,
+    "top": 186,
+    "width": 362,
+    "height": 332
+  },
+  "brand": {
+    "left": 132.5,
+    "top": 722.5,
+    "width": 125,
+    "height": 18
+  },
+  "myBrand": {
+    "left": 132.5,
+    "top": 722.5,
+    "width": 125,
+    "height": 18
+  },
+  "libraryCount": 1752,
+  "libraryVersion": "1.0.0",
+  "manualSameVersionDownloadsOnlyManifest": true,
+  "nextQuoteRequests": 0,
+  "offlineKeepsOldLibrary": true,
+  "screenshotDirectory": "quote-sync-design-20261204"
+}

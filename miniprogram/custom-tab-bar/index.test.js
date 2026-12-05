@@ -7,7 +7,7 @@ global.wx = { switchTab(options) { finish = options.success }, showToast() {} }
 require('./index')
 async function run() {
   const tab = { ...definition.methods, data: { ...definition.data, selected: 0 }, setData(values) { Object.assign(this.data, values) } }
-  assert.deepEqual(tab.data.list.map(item => item.text), ['首页', '我的'])
+  assert.deepEqual(tab.data.list.map(item => item.text), ['首页', '语录', '我的'])
   const tap = index => tab.switchTab({ currentTarget: { dataset: { index } } })
   await tap(0); assert(home.data.selected, 'same root tap does not mutate page data')
   const opening = tap(1)

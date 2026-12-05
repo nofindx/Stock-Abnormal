@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-04T07:49:15.180Z",
+  "version": "3.0.5",
+  "environment": "Native WeChat WXML + isolated localhost quote API",
+  "realDevice": false,
+  "actualAlbumWrites": false,
+  "productionWrites": false,
+  "watchlistStorageWrites": false,
+  "quoteCacheRestored": true,
+  "actualTouchSimulation": {
+    "leftTouchMoved": false,
+    "rightTouchMoved": false,
+    "endTouchNotified": true,
+    "pullTouchRefreshed": false
+  },
+  "eventBindingFallbackExplicit": true,
+  "paper": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 332
+  },
+  "meta": {
+    "left": 15,
+    "top": 157,
+    "width": 360,
+    "height": 40
+  },
+  "actions": {
+    "left": 14,
+    "top": 502,
+    "width": 362,
+    "height": 39
+  },
+  "buttons": [
+    {
+      "left": 14,
+      "top": 502,
+      "width": 176,
+      "height": 39,
+      "fontSize": "14px",
+      "radius": null
+    },
+    {
+      "left": 200,
+      "top": 502,
+      "width": 176,
+      "height": 39,
+      "fontSize": "14px",
+      "radius": null
+    }
+  ],
+  "brand": {
+    "left": 83,
+    "top": 722.5,
+    "width": 125,
+    "height": 18
+  },
+  "homeCard": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 332
+  },
+  "homeBrand": {
+    "left": 64.0625,
+    "top": 722.5,
+    "width": 125,
+    "height": 18
+  },
+  "ad": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 74
+  },
+  "adPaper": {
+    "left": 14,
+    "top": 236,
+    "width": 362,
+    "height": 332
+  },
+  "adBrand": {
+    "left": 83,
+    "top": 722.5,
+    "width": 125,
+    "height": 18
+  },
+  "homeAdCard": {
+    "left": 14,
+    "top": 236,
+    "width": 362,
+    "height": 332
+  },
+  "compactPaper": {
+    "left": 14,
+    "top": 236,
+    "width": 362,
+    "height": 135
+  },
+  "libraryVersion": "1.0.0",
+  "batchSize": 10,
+  "reversibleBrowsingNoNetwork": true,
+  "offlinePullUsesLocalLibrary": true,
+  "onlyCurrentCardShared": true
+}

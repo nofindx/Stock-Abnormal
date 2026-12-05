@@ -1,0 +1,32 @@
+@import "../../styles/footer-layout.wxss";
+.quotes-root { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.quotes-refresh { flex: 1; height: 0; width: 100%; min-height: 0; }
+.quotes-page { height: 100%; min-height: 100%; padding-top: 24rpx; padding-bottom: calc(120rpx + env(safe-area-inset-bottom)); }
+.quotes-ad-frame { flex: 0 0 auto; height: 0; overflow: hidden; }
+.quotes-ad-frame-visible { height: auto; margin-top: 12rpx; }
+.quotes-ad-frame-preview { display: flex; height: 144rpx; align-items: center; justify-content: center; margin-top: 12rpx; border: 1rpx dashed #D6DFEF; border-radius: 16rpx; background: #FFFFFF; }
+.quotes-ad-placeholder { color: #8A919E; font-size: 22rpx; }
+.quotes-banner-wrap { flex: 0 0 auto; height: 80rpx; margin-top: 12rpx; padding-top: 8rpx; }
+.quotes-banner { position: relative; display: flex; height: 72rpx; align-items: center; justify-content: center; padding: 0 20rpx; overflow: hidden; border: 1rpx solid #E4E4E4; border-radius: 11rpx; background: #FFFFFF; }
+.quotes-banner-copy { position: relative; z-index: 1; color: #B9342C; font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 29rpx; font-style: italic; font-weight: 800; line-height: 38rpx; letter-spacing: 3rpx; white-space: nowrap; text-shadow: 1rpx 2rpx 0 rgba(255, 255, 255, .9); }
+.quotes-landscape { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.quotes-paper { position: relative; display: flex; flex: 1 1 640rpx; flex-direction: column; max-height: 640rpx; min-height: 0; margin-top: 12rpx; overflow: hidden; border: 1rpx solid #E5E5EA; border-radius: 20rpx; background: #FFFFFF; }
+.quotes-paper-meta { position: relative; z-index: 1; display: flex; flex: 0 0 auto; align-items: center; justify-content: center; padding: 46rpx 18rpx 0; font-size: 26rpx; line-height: 34rpx; }
+.quotes-page-number { color: #50545B; }
+.quotes-deck { position: relative; z-index: 1; flex: 1; width: 100%; height: 0; min-height: 0; }
+.quotes-reader { width: 100%; height: 100%; min-height: 0; }
+.quotes-reading { display: flex; min-height: 100%; flex-direction: column; justify-content: center; padding: 36rpx 44rpx; }
+.quotes-text, .quotes-author { display: block; font-family: serif; font-weight: 400; }
+.quotes-text { color: #202124; font-size: 36rpx; line-height: 1.85; letter-spacing: 2rpx; text-align: left; overflow-wrap: break-word; }
+.quotes-author { margin-top: 36rpx; color: #50545B; font-size: 29rpx; line-height: 1.8; letter-spacing: 1rpx; }
+.quotes-actions { display: flex; flex: 0 0 auto; width: 100%; gap: 20rpx; margin-top: 28rpx; margin-bottom: 24rpx; }
+.quotes-actions .quote-action { box-sizing: border-box; display: flex; flex: 1; width: 0; min-width: 0; height: 76rpx; align-items: center; justify-content: center; gap: 12rpx; margin: 0; padding: 0 12rpx; border-radius: 20rpx; font-size: 28rpx; font-weight: 500; line-height: 40rpx; white-space: nowrap; }
+.quote-action::after { border: 0; }
+.quote-action-primary { border: 1rpx solid #78A8F2; background: #78A8F2; color: #FFFFFF; }
+.quote-action-primary-pressed { background: #6597E3; }
+.quote-action-secondary { border: 1rpx solid #D6DFEF; background: #FFFFFF; color: #3A6FD8; }
+.quote-action-pressed { background: #EFF4FF; }
+.quote-action-icon { display: block; flex: 0 0 30rpx; width: 30rpx; height: 30rpx; }
+.quote-action[disabled] { opacity: .6; }
+.quotes-export-canvas { position: fixed; left: -2000px; top: 0; width: 750px; height: 1px; pointer-events: none; }
+@media (max-width: 340px) { .quotes-reading { padding: 28rpx 34rpx; } .quotes-text { font-size: 34rpx; letter-spacing: 1rpx; } }

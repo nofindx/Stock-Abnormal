@@ -69,7 +69,7 @@ async function run() {
   const openMenu = async index => {
     // The native root custom-tabbar remains visible on secondary screens.
     await app.evaluate(index => { const p = getCurrentPages().slice(-1)[0]; p.getTabBar().switchTab({ currentTarget: { dataset: { index } } }); return true }, index)
-    await waitRoute(['pages/stock/index', 'pages/my/index'][index])
+    await waitRoute(['pages/stock/index', 'pages/quotes/index', 'pages/my/index'][index])
   }
   const footerCheck = async (page, showEntries = false) => {
     if (!showEntries) {
@@ -138,18 +138,19 @@ async function run() {
     assert.equal(await (await page.$('.home-ad-placeholder')).text(), '广告位')
     await page.setData({ showAdPlaceholders: false })
     assert.equal(await (await page.$('.guide-line-primary')).text(), '源己异动阈值助手')
-    assert.equal(await (await page.$('.guide-rules .rules-heading')).text(), '交易所最新异动规则')
+    assert.equal(await page.$('.threshold-table'), null, 'threshold rules have moved into the first Rules card')
     await footerCheck(page, true)
     await app.screenshot({ path: path.join(shots, 'native-home-secondary-links.png') })
     record('HOME: 原首页卡片保留；Logo/名称 · 重点监控 · 异动预测同一行、同字号/字重/灰色')
-    await openMenu(1); page = await current()
+    await openMenu(2); page = await current()
     assert.deepEqual(await stack(), ['pages/my/index'])
     await dispatch('openDocument', 'rules'); await waitRoute('pages/rules/index'); page = await current()
     assert.deepEqual(await stack(), ['pages/my/index', 'pages/rules/index'], 'Rules is now a secondary view under My')
     await footerCheck(page, false)
     const headings = await Promise.all((await page.$$('.rules-heading')).map(e => e.text()))
-    assert.equal(headings[0], '偏离值计算公式')
-    assert.equal(await page.$('.threshold-table'), null, 'rules page no longer duplicates the homepage threshold card')
+    assert.equal(headings[0], '交易所最新异动规则')
+    assert.equal(headings[1], '偏离值计算公式')
+    assert(await page.$('.threshold-table'), 'Rules keeps the only threshold table')
     assert.equal((await page.$$('.formula-fraction')).length, 2)
     const formula = await page.$('.formula'), bounds = { ...await formula.offset(), ...await formula.size() }
     for (const element of await formula.$$('text')) {
@@ -258,7 +259,7 @@ async function run() {
       await delay(500); await settle()
       assert.equal((await view()).inputRows[0].stock, '')
     }
-    await openMenu(1)
+    await openMenu(2)
     assert.deepEqual(await stack(), ['pages/my/index'], 'explicit main menu closes secondary stack')
     await openMenu(0)
     record('SHARE/MENU: 冷分享补首页底栈并恢复默认输入；二级页主菜单切换清理原栈')

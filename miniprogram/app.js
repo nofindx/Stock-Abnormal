@@ -18,7 +18,9 @@ App({
       this._launchEntrySeen = true
       this._launchEntryPath = route || 'pages/stock/index'
     }
-    const stock = [STOCK_PAGE, 'pages/stock/index', 'pages/rules/index', 'pages/my/index'].includes(route) ? parseShareEntry(options.query) : null
+    if (route === 'pages/quotes/index' && options.query && options.query.from === 'quote_share'
+        && /^[a-f0-9]{16}$/.test(String(options.query.quote_id || ''))) this.globalData.pendingQuoteId = options.query.quote_id
+    const stock = [STOCK_PAGE, 'pages/stock/index', 'pages/rules/index', 'pages/quotes/index', 'pages/my/index'].includes(route) ? parseShareEntry(options.query) : null
     if (stock) {
       this._launchFromShare = true
       this.globalData.pendingStock = stock
@@ -65,6 +67,7 @@ App({
     devApiBaseUrl: 'https://flask-9a5y-319926-10-1496305218.sh.run.tcloudbase.com',
     lastStock: null,
     pendingStock: null,
+    pendingQuoteId: '',
     lastPredictionRefresh: null
   }
 })

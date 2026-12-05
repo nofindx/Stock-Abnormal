@@ -1,0 +1,35 @@
+<page-meta page-style="overflow: hidden;" />
+<view class="quotes-root">
+  <page-header title="语录" />
+  <scroll-view class="quotes-refresh" scroll-y="{{true}}" show-scrollbar="{{false}}" enhanced="{{true}}" bounces="{{false}}" refresher-enabled="{{!secondaryOpen && !savingQuote}}" refresher-triggered="{{refreshingQuotes}}" refresher-default-style="black" refresher-background="#F2F3F5" bindrefresherrefresh="refreshQuotes">
+  <view class="page quotes-page page-footer-layout" style="{{pageLayoutStyle}}">
+    <view class="quotes-banner-wrap"><view class="quotes-banner"><image class="quotes-landscape quotes-banner-landscape" src="/assets/quote-landscape/banner.png" mode="scaleToFill" aria-hidden="true" /><text class="quotes-banner-copy">交易唯有自渡，务必坚定信仰</text></view></view>
+    <view class="quotes-ad-frame {{quoteAdsEnabled && quoteAdVisible && !secondaryOpen ? 'quotes-ad-frame-visible' : ''}} {{showQuoteAdPlaceholder ? 'quotes-ad-frame-preview' : ''}}" aria-label="语录顶部广告区域">
+      <text wx:if="{{showQuoteAdPlaceholder}}" class="quotes-ad-placeholder">广告位</text>
+      <official-ad placement="quotes_top" compact="{{true}}" allowed="{{quoteAdsEnabled && !secondaryOpen}}" bind:visibility="onQuoteAdVisibility" />
+    </view>
+    <view class="quotes-paper" wx:if="{{quote}}">
+      <image class="quotes-landscape quotes-paper-landscape" src="/assets/quote-landscape/paper.png" mode="scaleToFill" aria-hidden="true" />
+      <view class="quotes-paper-meta"><text class="quotes-page-number" aria-label="第{{quoteIndex + 1}}句，共{{quoteBatch.length}}句">{{quoteIndex + 1}} / {{quoteBatch.length}}</text></view>
+      <swiper class="quotes-deck" current="{{quoteIndex}}" circular="{{false}}" autoplay="{{false}}" duration="{{260}}" bindchange="onQuoteChange" bindtouchstart="onQuoteTouchStart" bindtouchend="onQuoteTouchEnd" bindtouchcancel="onQuoteTouchCancel">
+        <swiper-item wx:for="{{quoteBatch}}" wx:for-item="sentence" wx:key="id">
+          <scroll-view class="quotes-reader" scroll-y="{{true}}" show-scrollbar="{{false}}" enhanced="{{true}}" bounces="{{false}}">
+            <view class="quotes-reading">
+              <text class="quotes-text" user-select="{{true}}">{{sentence.text}}</text>
+              <text class="quotes-author">／ {{sentence.author}}</text>
+            </view>
+          </scroll-view>
+        </swiper-item>
+      </swiper>
+    </view>
+    <view class="quotes-actions">
+      <button size="mini" class="quote-action quote-action-primary" open-type="share" disabled="{{savingQuote || refreshingQuotes}}" hover-class="quote-action-primary-pressed" aria-label="将当前语录发给微信朋友或群"><image class="quote-action-icon" src="/assets/weui-share/friend.svg" mode="aspectFit" aria-hidden="true" /><text>发给朋友</text></button>
+      <button size="mini" class="quote-action quote-action-secondary" bindtap="saveQuoteImage" disabled="{{savingQuote || refreshingQuotes}}" hover-class="quote-action-pressed" aria-label="将当前语录图片保存到相册"><image class="quote-action-icon" src="/assets/weui-share/save.svg" mode="aspectFit" aria-hidden="true" /><text>{{savingQuote ? '保存中…' : '保存图片'}}</text></button>
+    </view>
+    <include src="../../templates/business-footer.wxml" />
+  </view>
+  </scroll-view>
+</view>
+<canvas type="2d" id="quote-cover-canvas" class="quotes-export-canvas" />
+<canvas type="2d" id="quote-save-canvas" class="quotes-export-canvas" />
+<include src="../../templates/secondary-stack.wxml" />

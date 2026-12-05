@@ -4,11 +4,11 @@
 
 ## 当前版本
 
-**3.0.4技术交付已对齐，北纬监管期已收尾**。运行源码1526916、发布标识20261203.5、公告v38；小程序已上传367178字节，后端353在线。补采成功、最终v38快照与详情一致，用户确认旧352/351均0实例。本轮仅修正文档和归档证据，不再上传、部署或删容器。下一步为微信提审和审核后公开发布，见[正式上线清单](docs/05-正式上线清单.md)。
+**当前本地为3.0.5候选，生产仍为3.0.4**。3.0.5在本地包含两项边界修复和语录页/库同步实现，已获授权推进Git、小程序上传及云端交付，实际结果见版本回执；3.0.4/20261203.5运行源码1526916，小程序上传367178字节，后端353已验收。逐版状态见[3.0.1～3.0.5累计复核](releases/3.0.5/升级链路复核-20261205.md)和[正式上线清单](docs/05-正式上线清单.md)。
 
 **2.0.7冻结版**保留于`freeze/v2.0.7-20261128`及[2.0.7记录](releases/2.0.7/README.md)。3.0.1/20261130.2已上传并完成后端部署，历史回执保留；用户未提供后续公开发布确认。备案、认证及隐私指引已完成，平台类目审核情况见上线清单。
 
-日常从[文档目录](docs/README.md)进入。正式版源码和验收见[2.0.3 发布归档](releases/2.0.3/README.md)。线上状态和待办见[正式上线清单](docs/05-正式上线清单.md)。
+日常从[文档目录](docs/README.md)进入。各版本上传、生产与验收回执见[版本归档](releases/README.md)。
 
 ## 目录结构
 
@@ -81,11 +81,15 @@ GET  /api/v2/jobs/{id}?read_token=...
 GET  /api/predictions/next-status
 GET  /api/client-config
 GET  /api/launch-ad-config
+GET  /api/quotes/manifest
+GET  /api/quotes/library?version=1.0.0
 GET  /api/monitor?status=current&type=all|risk|severe|delisting
 GET  /api/monitor/announcement?token=...
 ```
 
 当前小程序单股和预测使用 v2 主链路，优先由 context 嵌入授权 S1，再获取 S2；单股 context 还须带 `security_id`，具体字段见架构设计。以下保留兼容与诊断入口，不作为新增页面的默认调用方式：
+
+`/api/quotes/manifest` 和 `/api/quotes/library` 属于3.0.5本地候选接口；当前3.0.4生产尚未部署，不要据速查表将其当作线上可用。
 
 ```text
 GET  /api/stocks/detail?ts_code=...

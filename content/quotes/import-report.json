@@ -1,0 +1,414 @@
+{
+  "source": "content/quotes/游资语录摘录_2026-12-01.md",
+  "sourceSha256": "e858dfbcbbac05384328df45e79789fd2acb6f7aceacec8c201271094ded9e5b",
+  "sourceDeclaredQuoteCount": 1771,
+  "sourceDeclaredPeopleCount": 54,
+  "sourceDeclaredAnonymousCount": 23,
+  "actualQuotes": 1740,
+  "actualPeople": 53,
+  "actualAnonymousQuotes": 0,
+  "headerCountsMatch": false,
+  "sourceFileUnchanged": true,
+  "attribution": "Original extract attribution retained; web additions have separately verified source excerpts and translated wording.",
+  "unavailableSources": "The original four scanned PDFs and original community posts are not supplied.",
+  "missingRowsFabricated": false,
+  "quoteTextRewritten": true,
+  "displayNormalization": "Only terminal punctuation is normalized to one Chinese full stop; source files remain unchanged.",
+  "deduplicatedDisplayRows": [],
+  "webAdditions": 12,
+  "libraryVersion": "1.0.0",
+  "libraryQuotes": 1752,
+  "libraryPeople": 55,
+  "runtimeCatalogue": "miniprogram/data/quotes-seed.js",
+  "runtimeBytes": 4132,
+  "seedCount": 20,
+  "seedRuntimeActivated": true,
+  "remoteDownloadsImplemented": true,
+  "authors": [
+    {
+      "name": "炒股养家",
+      "expected": 489,
+      "source": "k0 p001–p201；k2 p009–p036；k3 p009–p010",
+      "count": 489,
+      "sourceCount": 489
+    },
+    {
+      "name": "野人哥",
+      "expected": 67,
+      "source": "k1 p002–p050",
+      "count": 67,
+      "sourceCount": 67
+    },
+    {
+      "name": "92科比",
+      "expected": 57,
+      "source": "k2 p007–p147",
+      "count": 57,
+      "sourceCount": 57
+    },
+    {
+      "name": "Asking",
+      "expected": 66,
+      "source": "k2 p038–p054",
+      "count": 66,
+      "sourceCount": 66
+    },
+    {
+      "name": "职业炒手",
+      "expected": 68,
+      "source": "k2 p056–p076",
+      "count": 68,
+      "sourceCount": 68
+    },
+    {
+      "name": "作手新一",
+      "expected": 45,
+      "source": "k2 p078–p091",
+      "count": 45,
+      "sourceCount": 45
+    },
+    {
+      "name": "涅盘重升",
+      "expected": 52,
+      "source": "k2 p093–p103",
+      "count": 52,
+      "sourceCount": 52
+    },
+    {
+      "name": "小鳄鱼",
+      "expected": 21,
+      "source": "k2 p106–p111",
+      "count": 21,
+      "sourceCount": 21
+    },
+    {
+      "name": "退学炒股",
+      "expected": 59,
+      "source": "k2 p113–p128",
+      "count": 59,
+      "sourceCount": 59
+    },
+    {
+      "name": "赵老哥",
+      "expected": 16,
+      "source": "k2 p149–p152",
+      "count": 16,
+      "sourceCount": 16
+    },
+    {
+      "name": "瑞鹤仙",
+      "expected": 23,
+      "source": "k2 p155–p163",
+      "count": 23,
+      "sourceCount": 23
+    },
+    {
+      "name": "独股一箭",
+      "expected": 28,
+      "source": "k2 p165–p172",
+      "count": 28,
+      "sourceCount": 28
+    },
+    {
+      "name": "北京炒家",
+      "expected": 17,
+      "source": "k2 p174–p179",
+      "count": 17,
+      "sourceCount": 17
+    },
+    {
+      "name": "著名刺客",
+      "expected": 25,
+      "source": "k2 p180–p188",
+      "count": 25,
+      "sourceCount": 25
+    },
+    {
+      "name": "深南哥",
+      "expected": 20,
+      "source": "k2 p189–p192",
+      "count": 20,
+      "sourceCount": 20
+    },
+    {
+      "name": "落升",
+      "expected": 9,
+      "source": "k2 p193–p196",
+      "count": 9,
+      "sourceCount": 9
+    },
+    {
+      "name": "余哥",
+      "expected": 3,
+      "source": "k2 p199–p199",
+      "count": 3,
+      "sourceCount": 3
+    },
+    {
+      "name": "陈小群",
+      "expected": 6,
+      "source": "k2 p201–p201",
+      "count": 6,
+      "sourceCount": 6
+    },
+    {
+      "name": "佛山无影脚",
+      "expected": 2,
+      "source": "k2 p202–p204",
+      "count": 2,
+      "sourceCount": 2
+    },
+    {
+      "name": "小睿睿",
+      "expected": 8,
+      "source": "k2 p206–p207",
+      "count": 8,
+      "sourceCount": 8
+    },
+    {
+      "name": "杰西·利弗莫尔",
+      "expected": 8,
+      "source": "k2 p208–p208",
+      "count": 8,
+      "sourceCount": 8
+    },
+    {
+      "name": "数字哥",
+      "expected": 11,
+      "source": "k2 p209–p211",
+      "count": 11,
+      "sourceCount": 11
+    },
+    {
+      "name": "好运2008",
+      "expected": 15,
+      "source": "k2 p212–p215",
+      "count": 15,
+      "sourceCount": 15
+    },
+    {
+      "name": "御剑飞鱼",
+      "expected": 6,
+      "source": "k2 p216–p217",
+      "count": 6,
+      "sourceCount": 6
+    },
+    {
+      "name": "深圳板哥",
+      "expected": 9,
+      "source": "k2 p218–p220",
+      "count": 9,
+      "sourceCount": 9
+    },
+    {
+      "name": "Xiazefan",
+      "expected": 10,
+      "source": "k3 p013–p015",
+      "count": 10,
+      "sourceCount": 10
+    },
+    {
+      "name": "大小说家",
+      "expected": 13,
+      "source": "k3 p017–p018",
+      "count": 13,
+      "sourceCount": 13
+    },
+    {
+      "name": "方新侠",
+      "expected": 9,
+      "source": "k3 p019–p223",
+      "count": 9,
+      "sourceCount": 9
+    },
+    {
+      "name": "徐翔",
+      "expected": 26,
+      "source": "k3 p029–p039",
+      "count": 26,
+      "sourceCount": 26
+    },
+    {
+      "name": "乔帮主",
+      "expected": 71,
+      "source": "k3 p042–p068",
+      "count": 71,
+      "sourceCount": 71
+    },
+    {
+      "name": "不动明王",
+      "expected": 32,
+      "source": "k3 p069–p078",
+      "count": 32,
+      "sourceCount": 32
+    },
+    {
+      "name": "龙飞虎",
+      "expected": 31,
+      "source": "k3 p081–p089",
+      "count": 31,
+      "sourceCount": 31
+    },
+    {
+      "name": "令胡冲",
+      "expected": 50,
+      "source": "k3 p092–p113",
+      "count": 50,
+      "sourceCount": 50
+    },
+    {
+      "name": "万法归宗",
+      "expected": 40,
+      "source": "k3 p114–p128",
+      "count": 40,
+      "sourceCount": 40
+    },
+    {
+      "name": "章盟主",
+      "expected": 67,
+      "source": "k3 p129–p162",
+      "count": 67,
+      "sourceCount": 67
+    },
+    {
+      "name": "丁一熊",
+      "expected": 44,
+      "source": "k3 p163–p169",
+      "count": 44,
+      "sourceCount": 44
+    },
+    {
+      "name": "榜中榜",
+      "expected": 16,
+      "source": "k3 p172–p175",
+      "count": 16,
+      "sourceCount": 16
+    },
+    {
+      "name": "杨永兴",
+      "expected": 11,
+      "source": "k3 p177–p181",
+      "count": 11,
+      "sourceCount": 11
+    },
+    {
+      "name": "艾琳歆",
+      "expected": 21,
+      "source": "k3 p182–p187",
+      "count": 21,
+      "sourceCount": 21
+    },
+    {
+      "name": "浓汤野人",
+      "expected": 14,
+      "source": "k3 p189–p193",
+      "count": 14,
+      "sourceCount": 14
+    },
+    {
+      "name": "凡倍无名",
+      "expected": 7,
+      "source": "k3 p195–p198",
+      "count": 7,
+      "sourceCount": 7
+    },
+    {
+      "name": "孤独牛背",
+      "expected": 16,
+      "source": "k3 p199–p205",
+      "count": 16,
+      "sourceCount": 16
+    },
+    {
+      "name": "一瞬流光",
+      "expected": 20,
+      "source": "k3 p206–p210",
+      "count": 20,
+      "sourceCount": 20
+    },
+    {
+      "name": "93作手",
+      "expected": 12,
+      "source": "k3 p211–p213",
+      "count": 12,
+      "sourceCount": 12
+    },
+    {
+      "name": "挑战123456",
+      "expected": 8,
+      "source": "k3 p215–p220",
+      "count": 8,
+      "sourceCount": 8
+    },
+    {
+      "name": "疱丁解牛",
+      "expected": 9,
+      "source": "k3 p224–p226",
+      "count": 9,
+      "sourceCount": 9
+    },
+    {
+      "name": "相城采莲路",
+      "expected": 12,
+      "source": "k3 p227–p230",
+      "count": 12,
+      "sourceCount": 12
+    },
+    {
+      "name": "bike770",
+      "expected": 22,
+      "source": "k3 p231–p237",
+      "count": 22,
+      "sourceCount": 22
+    },
+    {
+      "name": "善行天助",
+      "expected": 11,
+      "source": "k3 p238–p241",
+      "count": 11,
+      "sourceCount": 11
+    },
+    {
+      "name": "创世纪888888",
+      "expected": 10,
+      "source": "k3 p242–p246",
+      "count": 10,
+      "sourceCount": 10
+    },
+    {
+      "name": "小浪浪",
+      "expected": 10,
+      "source": "k3 p252–p254",
+      "count": 10,
+      "sourceCount": 10
+    },
+    {
+      "name": "骑在牛股上",
+      "expected": 5,
+      "source": "k3 p255–p256",
+      "count": 5,
+      "sourceCount": 5
+    },
+    {
+      "name": "短线炒牛",
+      "expected": 13,
+      "source": "k3 p257–p259",
+      "count": 13,
+      "sourceCount": 13
+    },
+    {
+      "name": "沃伦·巴菲特",
+      "expected": 0,
+      "source": "网络公开股东信中文节译",
+      "count": 10,
+      "sourceCount": 0
+    },
+    {
+      "name": "本杰明·格雷厄姆",
+      "expected": 0,
+      "source": "网络公开股东信中文节译",
+      "count": 2,
+      "sourceCount": 0
+    }
+  ]
+}
