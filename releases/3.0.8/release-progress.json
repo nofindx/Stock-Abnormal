@@ -1,8 +1,8 @@
 {
   "version": "3.0.8",
   "releaseId": "20261206.1",
-  "docRevision": "20261206.1",
-  "observedAtUtc": "2026-12-05T23:09:31.080753+00:00",
+  "docRevision": "20261206.2",
+  "observedAtUtc": "2026-12-05T23:13:47.997608+00:00",
   "brandName": "源自异动助手",
   "baselineRuntime": "49fafe4f13825f116cda5f782d849e454e6db266",
   "localAuditPassed": true,
@@ -34,11 +34,14 @@
     "backend deployment and live version/ad allowlist acceptance",
     "official mini-program upload",
     "device acceptance for renamed version",
-    "code review and public release",
-    "confirm minimum supported base-library target (platform currently1.0.0; native tested3.17.3)"
+    "code review and public release"
   ],
   "ads": "disabled/free",
   "runtimeSource": "017db2e7529ae79770fed81fcdb5033c54b39a4b",
   "gitPushed": true,
-  "gitBranch": "codex/iteration-3.0.8"
+  "gitBranch": "codex/iteration-3.0.8",
+  "minimumBaseLibraryConfirmed": true,
+  "platformMinimumMiniProgramVersion": "3.0.1",
+  "platformMinimumBaseLibraryVersion": "3.17.3",
+  "platformVersionSettingsEvidence": "verification/platform-version-settings-20261206.json"
 }
