@@ -1,0 +1,6 @@
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.024s
+
+OK
+continuous landscape passed: upper-right sun (1264, 24, 1304, 64), no central/card sun, no green pixels

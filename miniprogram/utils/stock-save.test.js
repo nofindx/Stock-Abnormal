@@ -16,7 +16,7 @@ function fixture(days) {
     ...Array.from({ length: days }, (_, i) => record('simulation', 'input', 700 + i * 22, 20, {
       width: 60, 'font-size': '12px', 'line-height': '20px', dataset: { exportSection: 'simulation', exportKind: 'input', exportText: i === days - 1 ? '-0.24' : i === 0 ? '5.38' : '' } })),
     record('simulation', 'text', 710 + days * 22, 20, { width: 80, dataset: { exportSection: 'simulation', exportKind: 'text', exportText: '已触发' } }),
-    record('brand', 'text', brand.top + 6, 20, { left: 115, width: 145, dataset: { exportSection: 'brand', exportKind: 'text', exportText: '源己异动阈值助手' } }),
+    record('brand', 'text', brand.top + 6, 20, { left: 115, width: 145, dataset: { exportSection: 'brand', exportKind: 'text', exportText: '源自异动助手' } }),
     record('brand', 'image', brand.top + 8, 16, { left: 95, width: 16, dataset: { exportSection: 'brand', exportKind: 'image', exportSrc: '/assets/export-brand.png' } }),
     record('excluded', 'text', 500, 20, { dataset: { exportSection: 'excluded', exportKind: 'text', exportText: '广告、分享和隐私导航均排除' } }),
     record('simulation', 'text', 0, 0, { width: 0 })]
@@ -54,7 +54,7 @@ async function run() {
   assert(Number((drawn.find(item => item.value === '4次').font.match(/([\d.]+)px/) || [0, 30])[1]) < 20,
     'ring count font shrinks to fit its actual content box')
   assert(drawnValues.includes('监管日期及剩余01天'))
-  assert(drawnValues.includes('源己异动阈值助手'))
+  assert(drawnValues.includes('源自异动助手'))
   assert(!drawnValues.some(t => String(t).includes('默认') || String(t).includes('以正式公告为准')))
   const fitted = { ...record('status', 'text', 120, 20, { width: 60, 'font-size': '15px', 'line-height': '20px', 'white-space': 'nowrap', 'text-overflow': 'ellipsis',
     dataset: { exportSection: 'status', exportKind: 'text', exportText: '九阳股份' } }) }

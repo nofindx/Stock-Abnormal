@@ -14,7 +14,7 @@ for (const cover of [false, true]) {
   calls.length = 0; paintQuote(ctx, plan, { logo: {}, banner: {}, paper: {} })
   const captions = calls.filter(x => x[0] === 'fillText').map(x => x[1])
   assert(captions.includes('／ ' + longest.author))
-  assert.equal(captions.includes('源己异动阈值助手'), !cover)
+  assert.equal(captions.includes('源自异动助手'), !cover)
   assert.equal(captions.includes('交易唯有自渡，务必坚定信仰'), !cover)
   assert.equal(captions.includes('语录数量 1752'), !cover)
   assert(!captions.some(x => /语录库|广告|换一句|出处/.test(x)))

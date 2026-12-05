@@ -48,7 +48,7 @@ function resetPlatform() {
             [section('status', 100, 120), section('warnings', 240, 180), section('simulation', 440, 600), section('brand', 1180, 32)],
             [...page.data.inputRows.slice(0, page.data.visibleDays).map((row, i) => ({ left: 80, top: 480 + i * 20, width: 60, height: 20,
               'font-size': '12px', 'line-height': '20px', dataset: { exportSection: 'simulation', exportKind: 'input', exportText: row.stock } })),
-              { left: 115, top: 1185, width: 145, height: 20, dataset: { exportSection: 'brand', exportKind: 'text', exportText: '源己异动阈值助手' } }],
+              { left: 115, top: 1185, width: 145, height: 20, dataset: { exportSection: 'brand', exportKind: 'text', exportText: '源自异动助手' } }],
             { node: canvas }])
         } }
     },
@@ -180,7 +180,7 @@ async function run() {
   assert.strictEqual(p.data.visibleDays, 10)
   assert.strictEqual(p.data.inputRows[0].stock, '99')
   assert(drawLog.includes('99'), 'saving renders the current custom input rather than a default two-day image')
-  assert(drawLog.includes('源己异动阈值助手'), 'saved results include the footer brand name')
+  assert(drawLog.includes('源自异动助手'), 'saved results include the footer brand name')
   assert.strictEqual(canvas.width, 1, 'release canvas buffer after export')
   assert.strictEqual(saveCalls.length, 1)
   assert.strictEqual(saveCalls[0].filePath, '/tmp/result.png')

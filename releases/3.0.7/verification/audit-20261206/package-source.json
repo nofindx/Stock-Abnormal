@@ -1,0 +1,194 @@
+{
+  "passed": true,
+  "baseline": "4696cea",
+  "metric": "uncompressed local package-source bytes; not official upload bytes",
+  "baselineBytes": 448750,
+  "candidateBytes": 457415,
+  "deltaBytes": 8665,
+  "maxGrowthKiB": 16,
+  "fileCount": 137,
+  "assetBytes": 74990,
+  "changes": [
+    {
+      "path": "miniprogram/app.json",
+      "beforeBytes": 1216,
+      "afterBytes": 1301,
+      "deltaBytes": 85
+    },
+    {
+      "path": "miniprogram/app.wxss",
+      "beforeBytes": 6748,
+      "afterBytes": 6946,
+      "deltaBytes": 198
+    },
+    {
+      "path": "miniprogram/assets/market-home/guide.png",
+      "beforeBytes": 0,
+      "afterBytes": 3236,
+      "deltaBytes": 3236
+    },
+    {
+      "path": "miniprogram/assets/market-home/search.png",
+      "beforeBytes": 0,
+      "afterBytes": 989,
+      "deltaBytes": 989
+    },
+    {
+      "path": "miniprogram/assets/quote-landscape/paper.png",
+      "beforeBytes": 6918,
+      "afterBytes": 6324,
+      "deltaBytes": -594
+    },
+    {
+      "path": "miniprogram/components/disclaimer-bar/index.js",
+      "beforeBytes": 0,
+      "afterBytes": 108,
+      "deltaBytes": 108
+    },
+    {
+      "path": "miniprogram/components/disclaimer-bar/index.json",
+      "beforeBytes": 0,
+      "afterBytes": 22,
+      "deltaBytes": 22
+    },
+    {
+      "path": "miniprogram/components/disclaimer-bar/index.wxml",
+      "beforeBytes": 0,
+      "afterBytes": 62,
+      "deltaBytes": 62
+    },
+    {
+      "path": "miniprogram/components/disclaimer-bar/index.wxss",
+      "beforeBytes": 0,
+      "afterBytes": 185,
+      "deltaBytes": 185
+    },
+    {
+      "path": "miniprogram/pages/monitor/controller.js",
+      "beforeBytes": 9347,
+      "afterBytes": 9467,
+      "deltaBytes": 120
+    },
+    {
+      "path": "miniprogram/pages/my/index.js",
+      "beforeBytes": 615,
+      "afterBytes": 651,
+      "deltaBytes": 36
+    },
+    {
+      "path": "miniprogram/pages/my/index.wxml",
+      "beforeBytes": 1956,
+      "afterBytes": 1901,
+      "deltaBytes": -55
+    },
+    {
+      "path": "miniprogram/pages/my/index.wxss",
+      "beforeBytes": 1277,
+      "afterBytes": 1188,
+      "deltaBytes": -89
+    },
+    {
+      "path": "miniprogram/pages/prediction/controller.js",
+      "beforeBytes": 16922,
+      "afterBytes": 17165,
+      "deltaBytes": 243
+    },
+    {
+      "path": "miniprogram/pages/privacy/index.wxml",
+      "beforeBytes": 3813,
+      "afterBytes": 3852,
+      "deltaBytes": 39
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.js",
+      "beforeBytes": 8508,
+      "afterBytes": 8290,
+      "deltaBytes": -218
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxml",
+      "beforeBytes": 3553,
+      "afterBytes": 3590,
+      "deltaBytes": 37
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxss",
+      "beforeBytes": 3638,
+      "afterBytes": 3682,
+      "deltaBytes": 44
+    },
+    {
+      "path": "miniprogram/pages/rules/index.wxml",
+      "beforeBytes": 2239,
+      "afterBytes": 2465,
+      "deltaBytes": 226
+    },
+    {
+      "path": "miniprogram/pages/stock/controller.js",
+      "beforeBytes": 80378,
+      "afterBytes": 80554,
+      "deltaBytes": 176
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxml",
+      "beforeBytes": 22825,
+      "afterBytes": 23222,
+      "deltaBytes": 397
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxss",
+      "beforeBytes": 32927,
+      "afterBytes": 33469,
+      "deltaBytes": 542
+    },
+    {
+      "path": "miniprogram/release-info.js",
+      "beforeBytes": 212,
+      "afterBytes": 236,
+      "deltaBytes": 24
+    },
+    {
+      "path": "miniprogram/styles/market-surface.wxss",
+      "beforeBytes": 0,
+      "afterBytes": 1342,
+      "deltaBytes": 1342
+    },
+    {
+      "path": "miniprogram/templates/business-footer.wxml",
+      "beforeBytes": 1705,
+      "afterBytes": 2197,
+      "deltaBytes": 492
+    },
+    {
+      "path": "miniprogram/utils/quote-image.js",
+      "beforeBytes": 6517,
+      "afterBytes": 6563,
+      "deltaBytes": 46
+    },
+    {
+      "path": "miniprogram/utils/stock-share.js",
+      "beforeBytes": 19687,
+      "afterBytes": 19797,
+      "deltaBytes": 110
+    },
+    {
+      "path": "miniprogram/utils/stock-status.js",
+      "beforeBytes": 14348,
+      "afterBytes": 14439,
+      "deltaBytes": 91
+    },
+    {
+      "path": "miniprogram/utils/tool-copy.js",
+      "beforeBytes": 0,
+      "afterBytes": 592,
+      "deltaBytes": 592
+    },
+    {
+      "path": "miniprogram/utils/watchlist.js",
+      "beforeBytes": 4283,
+      "afterBytes": 4462,
+      "deltaBytes": 179
+    }
+  ],
+  "errors": []
+}

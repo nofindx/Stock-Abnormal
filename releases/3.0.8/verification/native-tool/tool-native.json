@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "version": "3.0.8",
+  "executedAtUtc": "2026-12-05T23:04:05.623Z",
+  "realDevice": false,
+  "storageWrites": false,
+  "actualAlbumWrites": false,
+  "productionWrites": false,
+  "results": [
+    {
+      "page": "Home",
+      "guide": {
+        "left": 14,
+        "top": 156,
+        "width": 362,
+        "height": 332
+      },
+      "notice": {
+        "left": 14,
+        "top": 695,
+        "width": 362,
+        "height": 15
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      },
+      "disclaimerGap": 5,
+      "text": "本工具依据交易所公开规则对公开数据进行计算，结果不构成投资建议。"
+    },
+    {
+      "page": "Measurement",
+      "sharedDisclaimer": true,
+      "notice": {
+        "left": 14,
+        "top": 695,
+        "width": 362,
+        "height": 15
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      },
+      "tabs": [
+        "当日测算",
+        "次日测算"
+      ]
+    },
+    {
+      "page": "Monitor",
+      "sharedDisclaimer": true,
+      "notice": {
+        "left": 14,
+        "top": 695,
+        "width": 362,
+        "height": 15
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      }
+    },
+    {
+      "page": "Detail",
+      "badges": [
+        "无异动"
+      ],
+      "explanation": {
+        "context": [],
+        "calculation": [],
+        "data": [],
+        "forecastTitle": "按 20261206 收盘数据测算 20991230",
+        "forecastLine": "",
+        "forecastText": "未发现下一交易日可达到阈值的规则"
+      },
+      "notice": {
+        "left": 14,
+        "top": 872.5,
+        "width": 362,
+        "height": 15
+      },
+      "brand": {
+        "left": 14,
+        "top": 892.5,
+        "width": 362,
+        "height": 33
+      },
+      "savedImage": true
+    }
+  ]
+}

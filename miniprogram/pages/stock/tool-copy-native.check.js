@@ -10,9 +10,11 @@ async function run() {
  const results=[]
  try {
   await app.reLaunch('/pages/stock/index');app.pageMap.clear();let page=await app.currentPage()
+  assert.deepEqual(await app.evaluate(()=>getApp().globalData.releaseInfo), require('../../release-info'))
   const original=await page.data()
   await page.setData({watchlistItems:[],detail:null,detailLoading:false,detailError:'',selected:null,query:''})
   await wait(200)
+  assert.equal(await (await page.$('.business-footer-title')).text(),'源自异动助手')
   const homeDisclaimer=await page.$('.business-footer-disclaimer')
   assert.equal(await homeDisclaimer.text(),TOOL_DISCLAIMER)
   assert((await homeDisclaimer.wxml()).includes('components/disclaimer-bar/index'), 'shared global component is rendered inside its host')

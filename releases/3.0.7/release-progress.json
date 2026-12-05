@@ -36,12 +36,16 @@
   "pending": [
     "WeChat review outcome",
     "public release",
-    "old355 currently one instance; scale-down unconfirmed",
     "inherited suspension-reason evidence gaps and advertising eligibility; neutral fallback and disabled ads remain"
   ],
-  "oldContainerCleanupComplete": false,
+  "oldContainerCleanupComplete": true,
   "deviceAcceptanceEvidence": "verification/user-acceptance-review-20261205.json",
   "reviewSubmissionEvidence": "verification/user-acceptance-review-20261205.json",
-  "reviewStatus": "submitted-pending-result",
-  "reviewSubmissionSource": "direct user message; platform not independently reread this turn"
+  "reviewStatus": "in-review",
+  "reviewSubmissionSource": "direct user report, independently confirmed on platform on 2026-12-06",
+  "lastAuditDate": "2026-12-06",
+  "platformEvidence": "verification/audit-20261206/platform-observation.json",
+  "old355Instances": 0,
+  "successorLocalVersion": "3.0.8",
+  "successorReason": "User requested brand alignment to 源自异动助手 and assigned version3.0.8; submitted3.0.7 package preserved."
 }

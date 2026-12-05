@@ -15,6 +15,7 @@ async function run() {
   try {
     let page = await openQuotes()
     assert.equal(page.path, 'pages/quotes/index')
+    assert.equal(await (await page.$('.business-footer-title')).text(), '源自异动助手')
     assert.match(await page.data('libraryVersion'), /^\d+\.\d+\.\d+$/)
     assert.equal(await (await page.$('.business-footer-library-count')).text(), '语录数量 ' + await page.data('libraryCount'))
     assert.equal(await page.$('picker'), null)

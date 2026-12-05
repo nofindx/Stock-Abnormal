@@ -1,6 +1,6 @@
 {
   "recordedAtUtc": "2026-12-05T15:25:54.016280+00:00",
-  "recordedAtClientTime": "2026-12-05T07:25:54.016280-08:00",
+  "recordedAtClientTime": "2026-12-05T23:25:54.016280+08:00",
   "userReportDate": "2026-12-05",
   "source": "direct user message",
   "userStatement": "真机验证完成，我也已经提代码审核了。",
@@ -21,5 +21,7 @@
   "runtimeChanged": false,
   "uploadRepeated": false,
   "deploymentRepeated": false,
-  "old355InstanceStateRechecked": false
+  "old355InstanceStateRechecked": false,
+  "recordedAtClientTimezone": "Asia/Singapore",
+  "timestampCorrection": "Corrected an erroneous America/Los_Angeles conversion; original UTC observation and user statement unchanged."
 }

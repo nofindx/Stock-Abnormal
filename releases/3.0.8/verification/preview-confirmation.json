@@ -1,0 +1,17 @@
+{
+  "observedAtUtc": "2026-12-05T23:09:31.080753+00:00",
+  "previewSucceeded": true,
+  "version": "3.0.8",
+  "releaseId": "20261206.1",
+  "previewBytes": 384981,
+  "previous307PreviewBytes": 385023,
+  "deltaPreviewBytes": -42,
+  "officialUploadPerformed": false,
+  "productionDeploymentPerformed": false,
+  "sourceBytes": 457415,
+  "sourceGrowthVs307": 0,
+  "newAssetsFontsOrDependencies": false,
+  "initialQrFileOutputRejected": true,
+  "successfulQrMode": "terminal",
+  "runtimeManifest": "runtime-manifest.json"
+}

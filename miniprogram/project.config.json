@@ -1,5 +1,5 @@
 {
-  "description": "源己异动阈值助手微信小程序开发配置",
+  "description": "源自异动助手微信小程序开发配置",
   "packOptions": {
     "ignore": [
       { "type": "suffix", "value": ".test.js" },

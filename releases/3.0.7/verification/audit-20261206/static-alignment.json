@@ -1,0 +1,36 @@
+{
+  "observedAtUtc": "2026-12-05T22:53:58.772608+00:00",
+  "passed": true,
+  "runtimeSource": "49fafe4f13825f116cda5f782d849e454e6db266",
+  "checks": [
+    {
+      "name": "frontendManifest",
+      "files": 137,
+      "passed": true
+    },
+    {
+      "name": "backendManifest",
+      "files": 53,
+      "passed": true
+    },
+    {
+      "name": "routes-components-assets-imports",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "seven-current-doc-versions",
+      "passed": true
+    },
+    {
+      "name": "current-Markdown-links",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "package-file-set-exact",
+      "passed": true,
+      "files": 137
+    }
+  ]
+}

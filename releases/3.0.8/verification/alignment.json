@@ -1,0 +1,48 @@
+{
+  "observedAtUtc": "2026-12-05T23:07:09.573845+00:00",
+  "release": {
+    "releaseId": "20261206.1",
+    "miniProgramVersion": "3.0.8",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "name": "three-release-metadata",
+      "passed": true
+    },
+    {
+      "name": "default-ads-allow308-disabled-free",
+      "passed": true
+    },
+    {
+      "name": "no-old-brand-in-current-client",
+      "passed": true
+    },
+    {
+      "name": "seven-docs-version-name",
+      "passed": true
+    },
+    {
+      "name": "current-Markdown-links",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "name": "narrow-runtime-delta",
+      "passed": true,
+      "changed": [
+        "miniprogram/app.json",
+        "miniprogram/release-info.js",
+        "miniprogram/sitemap.json",
+        "miniprogram/release-info.json",
+        "miniprogram/utils/quote-image.js",
+        "miniprogram/templates/business-footer.wxml",
+        "miniprogram/templates/guide-brand.wxml",
+        "miniprogram/pages/my/index.wxml",
+        "server/client_config.py",
+        "server/release_info.json"
+      ]
+    }
+  ]
+}

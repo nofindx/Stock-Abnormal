@@ -75,7 +75,7 @@ async function run() {
     if (!showEntries) {
       assert.equal(await page.$('.business-footer-link'), null)
       assert.equal(await page.$('.business-footer-separator'), null)
-      assert.equal(await (await page.$('.business-footer-title')).text(), '源己异动阈值助手')
+      assert.equal(await (await page.$('.business-footer-title')).text(), '源自异动助手')
       return
     }
     assert.deepEqual(await Promise.all((await page.$$('.business-footer-link')).map(e => e.text())), ['重点监控', '规则测算'])
@@ -137,7 +137,7 @@ async function run() {
     assert(Number((await (await page.$('.home-ad-frame')).size()).height) > 0)
     assert.equal(await (await page.$('.home-ad-placeholder')).text(), '广告位')
     await page.setData({ showAdPlaceholders: false })
-    assert.equal(await (await page.$('.guide-line-primary')).text(), '源己异动阈值助手')
+    assert.equal(await (await page.$('.guide-line-primary')).text(), '源自异动助手')
     assert.equal(await page.$('.threshold-table'), null, 'threshold rules have moved into the first Rules card')
     await footerCheck(page, true)
     await app.screenshot({ path: path.join(shots, 'native-home-secondary-links.png') })

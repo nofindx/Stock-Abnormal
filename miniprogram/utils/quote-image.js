@@ -51,7 +51,7 @@ function paintQuote(ctx, plan, artwork = {}) {
   ctx.font = `${plan.authorSize}px ${plan.font}`; ctx.fillStyle = '#50545B'
   ctx.fillText(plan.author, plan.x, plan.authorTop)
   if (!plan.cover) {
-    const name = '源己异动阈值助手', version = '语录数量 ' + plan.libraryCount
+    const name = '源自异动助手', version = '语录数量 ' + plan.libraryCount
     ctx.font = '25px sans-serif'; ctx.fillStyle = '#4B5563'
     const nameWidth = ctx.measureText(name).width, versionWidth = ctx.measureText(version).width
     ctx.font = '32px sans-serif'; const dotWidth = ctx.measureText('·').width

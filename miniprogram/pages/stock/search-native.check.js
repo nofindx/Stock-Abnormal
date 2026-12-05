@@ -4,7 +4,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
 async function run() {
  const app = await auto.connect({wsEndpoint: process.env.WECHAT_AUTOMATION_URL || 'ws://127.0.0.1:9423'})
  try {
-  await app.reLaunch('/pages/stock/index'); app.pageMap.clear(); const page = await app.currentPage()
+  await app.reLaunch('/pages/stock/index'); await delay(350); app.pageMap.clear(); const page = await app.currentPage()
   const input = await page.$('.search-input')
   const inputCases = []
   const type = async value => {
