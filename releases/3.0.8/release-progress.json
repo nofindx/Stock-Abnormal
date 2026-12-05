@@ -1,8 +1,8 @@
 {
   "version": "3.0.8",
   "releaseId": "20261206.1",
-  "docRevision": "20261206.2",
-  "observedAtUtc": "2026-12-05T23:13:47.997608+00:00",
+  "docRevision": "20261206.3",
+  "observedAtUtc": "2026-12-05T23:24:51.195828+00:00",
   "brandName": "源自异动助手",
   "baselineRuntime": "49fafe4f13825f116cda5f782d849e454e6db266",
   "localAuditPassed": true,
@@ -16,25 +16,26 @@
   "previewBytes": 384981,
   "packageSourceBytes": 457415,
   "sourceGrowthVs307Bytes": 0,
-  "miniProgramUploaded": false,
-  "backendDeployed": false,
+  "miniProgramUploaded": true,
+  "backendDeployed": true,
   "reviewSubmitted": false,
   "publicReleased": false,
   "deviceAccepted": false,
   "currentProduction": {
-    "version": "3.0.7",
-    "releaseId": "20261205.2",
-    "container": "flask-9a5y-356",
-    "source": "49fafe4f13825f116cda5f782d849e454e6db266"
+    "version": "3.0.8",
+    "releaseId": "20261206.1",
+    "container": "flask-9a5y-357",
+    "source": "017db2e7529ae79770fed81fcdb5033c54b39a4b"
   },
   "platformReview307": "in-review",
   "platformNameChange": "源自异动助手 in review",
   "publicVersion": "3.0.1",
   "pending": [
-    "backend deployment and live version/ad allowlist acceptance",
-    "official mini-program upload",
-    "device acceptance for renamed version",
-    "code review and public release"
+    "3.0.8 device acceptance",
+    "single-stock refresh performance below3s target",
+    "3.0.8 code review and public release",
+    "name approval; existing3.0.7 review outcome",
+    "observe old356 scale-down; no deletion authorized"
   ],
   "ads": "disabled/free",
   "runtimeSource": "017db2e7529ae79770fed81fcdb5033c54b39a4b",
@@ -43,5 +44,22 @@
   "minimumBaseLibraryConfirmed": true,
   "platformMinimumMiniProgramVersion": "3.0.1",
   "platformMinimumBaseLibraryVersion": "3.17.3",
-  "platformVersionSettingsEvidence": "verification/platform-version-settings-20261206.json"
+  "platformVersionSettingsEvidence": "verification/platform-version-settings-20261206.json",
+  "packageBytes": 385571,
+  "cloudContainer": "flask-9a5y-357",
+  "uploadDescription": "统一小程序名称，完善工具展示。",
+  "productionBranchSource": "017db2e7529ae79770fed81fcdb5033c54b39a4b",
+  "trialConfirmed": true,
+  "minimumVersionsIndependentlyVerified": true,
+  "productionVerified": true,
+  "cloudTransportVerified": true,
+  "healthAlertCount": 0,
+  "performanceTargetSeconds": 3,
+  "singleStockPerformanceTargetMet": false,
+  "singleStockLiveSampleMs": [
+    3748,
+    3698
+  ],
+  "old356InstancesAtSwitch": 1,
+  "deliveryAlignmentEvidence": "verification/delivery-alignment.json"
 }

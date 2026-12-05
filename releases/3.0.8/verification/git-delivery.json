@@ -1,14 +1,14 @@
 {
-  "observedAtUtc": "2026-12-05T23:11:27.790335+00:00",
+  "observedAtUtc": "2026-12-05T23:23:38.795390+00:00",
   "version": "3.0.8",
   "releaseId": "20261206.1",
   "runtimeSource": "017db2e7529ae79770fed81fcdb5033c54b39a4b",
   "branch": "codex/iteration-3.0.8",
   "pushed": true,
-  "productionBranchSource": "49fafe4f13825f116cda5f782d849e454e6db266",
+  "productionBranchSource": "017db2e7529ae79770fed81fcdb5033c54b39a4b",
   "runtimeFilesMatchCommit": true,
-  "miniProgramUploadPerformed": false,
-  "backendDeploymentPerformed": false,
+  "miniProgramUploadPerformed": true,
+  "backendDeploymentPerformed": true,
   "reviewWithdrawn": false,
   "newReviewSubmitted": false
 }
