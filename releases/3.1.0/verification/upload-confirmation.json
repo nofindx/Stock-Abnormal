@@ -1,0 +1,13 @@
+{
+  "version": "3.1.0",
+  "releaseId": "20261206.7",
+  "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
+  "method": "Official WeChat Developer Tools CLI upload",
+  "uploaded": true,
+  "packageBytes": 397734,
+  "previous309UploadBytes": 393444,
+  "deltaBytes": 4290,
+  "ciAttempt": "miniprogram-ci rejected current IP; no whitelist/security setting changed; final successful upload uses logged-in IDE CLI",
+  "platformEvidence": "platform-observation.json",
+  "description": "优化文字展示和图片保存体验，清理冗余资源。"
+}

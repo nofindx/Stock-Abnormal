@@ -1,0 +1,27 @@
+{
+  "observedAtUtc": "2026-12-06T12:20:59.792497+00:00",
+  "passed": true,
+  "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
+  "version": "3.1.0",
+  "releaseId": "20261206.7",
+  "runtimeFileCount": 201,
+  "runtimeMismatches": [],
+  "uploadedUsingOfficialIDE": true,
+  "packageBytes": 397734,
+  "footerSource": "c92444d",
+  "footerFilesCompared": [
+    "miniprogram/app.wxss",
+    "miniprogram/templates/business-footer.wxml",
+    "miniprogram/styles/footer-layout.wxss",
+    "miniprogram/pages/my/index.js",
+    "miniprogram/pages/my/index.wxml",
+    "miniprogram/pages/my/index.wxss",
+    "miniprogram/pages/stock/index.wxss",
+    "miniprogram/assets/export-brand.png"
+  ],
+  "footerRollbackEvidence": "footer-rollback.json",
+  "backendContainer": "flask-9a5y-367",
+  "productionVerification": "production-review.json",
+  "wechatCloudVerification": "native-production-cloud.json",
+  "realDevice": false
+}

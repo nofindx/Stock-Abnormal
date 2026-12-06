@@ -1,0 +1,17 @@
+{
+  "observedAtUtc": "2026-12-06T12:15:06.368586+00:00",
+  "pipelineId": "1304961",
+  "candidateContainer": "flask-9a5y-367",
+  "runtimeSource": "dee4b0c",
+  "imageBuild": "success",
+  "imageBuildCompletedAsiaSingapore": "2026-12-06 20:08:21",
+  "deploymentStartedAsiaSingapore": "2026-12-06 20:08:22",
+  "deploymentState": "in-progress",
+  "lastPlatformMessage": "DescribeVersion_internal_error: services have not yet been read at least once, cannot construct envvars",
+  "meaning": "CloudRun service/version discovery not ready; does not alone establish missing application environment variables or a code-build failure.",
+  "currentlyServingObserved": "flask-9a5y-366",
+  "currentPublicApiVersion": "3.0.9",
+  "noConfigChanges": true,
+  "noOldVersionDeletion": true,
+  "duplicatePublishAttempt": "Rejected ResourceInUse because original push-triggered pipeline already running; no second pipeline started."
+}

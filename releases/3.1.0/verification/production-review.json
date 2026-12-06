@@ -1,0 +1,214 @@
+{
+  "observedAtUtc": "2026-12-06T12:17:13.350475+00:00",
+  "passed": true,
+  "realDevice": false,
+  "checks": [
+    {
+      "name": "release-health-db-redis-policy-0-alerts",
+      "passed": true,
+      "release": {
+        "releaseId": "20261206.7",
+        "miniProgramVersion": "3.1.0",
+        "quoteRefreshPolicy": "latest-available-all-hours"
+      },
+      "alerts": [],
+      "latestMarketData": "20261204",
+      "businessDate": "20261206",
+      "todayIsTradeDay": false
+    },
+    {
+      "name": "ads-and-launch-disabled-free",
+      "passed": true
+    },
+    {
+      "name": "quote-corpus-integrity-and-retired-font-endpoints",
+      "passed": true,
+      "contentVersion": "1.1.1",
+      "quoteCount": 1262,
+      "fontEndpointsStatus": 404
+    },
+    {
+      "name": "search-chinese-code-initials",
+      "passed": true
+    },
+    {
+      "name": "monitor-and-signed-pdf-reader",
+      "passed": true,
+      "count": 37,
+      "pdfChecks": [
+        {
+          "symbol": "002148",
+          "passed": true
+        },
+        {
+          "symbol": "002148",
+          "passed": true
+        }
+      ],
+      "monitorRuleVersion": "20261203-product-policy-v38"
+    },
+    {
+      "name": "ops-unauthorized-denied",
+      "passed": true
+    },
+    {
+      "name": "stock-current-S1-S2-authorized-fresh",
+      "passed": true,
+      "totalMs": 1380,
+      "polls": 0,
+      "count": 1,
+      "quoteUpdatedAt": null,
+      "ruleVersion": "v76"
+    },
+    {
+      "name": "watchlist-current-S1-S2-authorized-fresh",
+      "passed": true,
+      "totalMs": 1293,
+      "polls": 0,
+      "count": 8,
+      "quoteUpdatedAt": null,
+      "ruleVersion": "v76"
+    },
+    {
+      "name": "prediction-current-S1-S2-authorized-fresh",
+      "passed": true,
+      "totalMs": 2328,
+      "polls": 0,
+      "count": 5,
+      "quoteUpdatedAt": "2026-12-04T16:14:58",
+      "ruleVersion": "v76"
+    },
+    {
+      "name": "prediction-next-S1-S2-authorized-fresh",
+      "passed": true,
+      "totalMs": 1786,
+      "polls": 0,
+      "count": 3,
+      "quoteUpdatedAt": "2026-12-04T16:14:39",
+      "ruleVersion": "v76"
+    }
+  ],
+  "timings": [
+    {
+      "path": "/health",
+      "status": 200,
+      "ms": 3302
+    },
+    {
+      "path": "/api/client-config",
+      "status": 200,
+      "ms": 159
+    },
+    {
+      "path": "/api/launch-ad-config",
+      "status": 200,
+      "ms": 139
+    },
+    {
+      "path": "/api/quotes/manifest",
+      "status": 200,
+      "ms": 144
+    },
+    {
+      "path": "/api/quotes/library",
+      "status": 200,
+      "ms": 237
+    },
+    {
+      "path": "/api/quotes/library",
+      "status": 409,
+      "ms": 128
+    },
+    {
+      "path": "/api/quotes/manifest",
+      "status": 400,
+      "ms": 150
+    },
+    {
+      "path": "/api/quotes/fonts",
+      "status": 404,
+      "ms": 150
+    },
+    {
+      "path": "/api/quotes/fonts/0000000000000000000000000000000000000000000000000000000000000000.woff",
+      "status": 404,
+      "ms": 142
+    },
+    {
+      "path": "/api/stocks/search",
+      "status": 200,
+      "ms": 169
+    },
+    {
+      "path": "/api/stocks/search",
+      "status": 200,
+      "ms": 198
+    },
+    {
+      "path": "/api/stocks/search",
+      "status": 200,
+      "ms": 197
+    },
+    {
+      "path": "/api/monitor",
+      "status": 200,
+      "ms": 295
+    },
+    {
+      "path": "/api/ops/announcements/jobs/00000000000000000000000000000000",
+      "status": 401,
+      "ms": 137
+    },
+    {
+      "path": "/api/v2/context",
+      "status": 200,
+      "ms": 430
+    },
+    {
+      "path": "/api/v2/stocks/detail",
+      "status": 403,
+      "ms": 167
+    },
+    {
+      "path": "/api/v2/stocks/detail",
+      "status": 200,
+      "ms": 213
+    },
+    {
+      "path": "/api/v2/context",
+      "status": 200,
+      "ms": 501
+    },
+    {
+      "path": "/api/v2/context",
+      "status": 200,
+      "ms": 455
+    },
+    {
+      "path": "/api/v2/predictions",
+      "status": 403,
+      "ms": 113
+    },
+    {
+      "path": "/api/v2/predictions",
+      "status": 200,
+      "ms": 520
+    },
+    {
+      "path": "/api/v2/context",
+      "status": 200,
+      "ms": 1029
+    },
+    {
+      "path": "/api/v2/predictions",
+      "status": 403,
+      "ms": 119
+    },
+    {
+      "path": "/api/v2/predictions",
+      "status": 200,
+      "ms": 166
+    }
+  ],
+  "writes": "normal short-lived S1/S2 read contexts only; no content, settings, backfill or base-data changes"
+}

@@ -1,0 +1,26 @@
+{
+  "observedAtUtc": "2026-12-06T12:20:59.792497+00:00",
+  "observedVia": "Safari accessibility live service deployment page plus public API and actual wx.cloud.callContainer",
+  "pipelineId": "1304961",
+  "container": "flask-9a5y-367",
+  "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
+  "version": "3.1.0",
+  "releaseId": "20261206.7",
+  "online": true,
+  "serviceStatus": "normal",
+  "instances": 1,
+  "initialPlatformErrorResolved": true,
+  "noEnvironmentOrResourceConfigChanges": true,
+  "productionVerificationPassed": true,
+  "wechatCloudVerificationPassed": true,
+  "oldVersionInstancesObserved": {
+    "flask-9a5y-366": 1,
+    "flask-9a5y-365": 0,
+    "flask-9a5y-364": 0,
+    "flask-9a5y-361": 0
+  },
+  "deletedOldContainers": false,
+  "retained361AsRequested": true,
+  "realDevice": false,
+  "publicMiniProgramVersionUnchanged": "3.0.7"
+}
