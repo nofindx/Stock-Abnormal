@@ -4,5 +4,7 @@
   "packageBytes": 385990,
   "receipt": "upload-before-final-wording.json",
   "supersededReason": "user changed risk wording to 股市 and removed both terminal full stops before final delivery",
-  "finalUploadPending": true
+  "finalUploadPending": false,
+  "finalRuntimeSource": "a5cd5694c199c44ba45e9d734709009e83fb0e44",
+  "finalReceipt": "upload-confirmation.json"
 }
