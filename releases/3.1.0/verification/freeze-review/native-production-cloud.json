@@ -1,0 +1,24 @@
+{
+  "observedAtUtc": "2026-12-06T14:08:44.237Z",
+  "realDevice": false,
+  "cloudTransport": "wx.cloud.callContainer",
+  "checks": [
+    {
+      "name": "actual-wechat-cloud-health",
+      "passed": true,
+      "release": {
+        "releaseId": "20261206.7",
+        "miniProgramVersion": "3.1.0",
+        "quoteRefreshPolicy": "latest-available-all-hours"
+      }
+    },
+    {
+      "name": "wechat-and-local-catalogue-integrity",
+      "passed": true,
+      "quoteCount": 1262,
+      "byteLength": 177268,
+      "sha256": "ffe1fe65cc6e8bc2409ca6120f610f01ceabc4dccc9a725ed5d8602b139a9220"
+    }
+  ],
+  "passed": true
+}

@@ -1,7 +1,7 @@
 {
   "version": "3.1.0",
   "releaseId": "20261206.7",
-  "docRevision": "20261206.19",
+  "docRevision": "20261206.20",
   "contentVersion": "1.1.1",
   "quoteCount": 1262,
   "quotePeople": 55,
@@ -24,7 +24,7 @@
   "publicVersionObserved": "3.0.7",
   "uploadDescription": "优化文字展示和图片保存体验，清理冗余资源。",
   "pending": [
-    "WeChat code review result; public release after approval"
+    "WeChat review approval, then formal public release and recorded platform publication confirmation"
   ],
   "renamedFilingApprovedByUser": true,
   "githubCredentialFollowupRequired": false,
@@ -55,11 +55,21 @@
   "old366ObservedInstances": 0,
   "retained361ObservedInstances": 0,
   "completedAtUtc": "2026-12-06T12:20:59.792497+00:00",
-  "old366StatusSource": "User confirmation on 2026-12-06: 366 的实例没了，我来验收体验版。",
-  "old366StatusEvidence": "verification/old366-user-confirmation.json",
+  "old366StatusSource": "Independent cloud service history observation confirms 0 instances",
+  "old366StatusEvidence": "verification/freeze-review/platform-status.json",
   "deviceAcceptanceStatus": "passed-by-user",
-  "reviewStatus": "submitted-by-user-awaiting-platform-result",
-  "reviewStatusSource": "Direct user confirmation on 2026-12-06: 验收完了，提审了。",
+  "reviewStatus": "审核中",
+  "reviewStatusSource": "Independent Safari accessibility platform observation; submitted 2026-12-06 20:53:07 Asia/Singapore",
   "deviceAcceptanceEvidence": "verification/device-acceptance-review-submission.json",
-  "reviewSubmissionEvidence": "verification/device-acceptance-review-submission.json"
+  "reviewSubmissionEvidence": "verification/device-acceptance-review-submission.json",
+  "frozen": true,
+  "freezeTag": "freeze/v3.1.0-20261206",
+  "frozenAtUtc": "2026-12-06T14:15:40.947205+00:00",
+  "freezeReviewPassed": true,
+  "freezeReviewEvidence": "verification/freeze-review/freeze-check.json",
+  "reviewSubmittedAtAsiaSingapore": "2026-12-06 20:53:07",
+  "currentPlatformEvidence": "verification/freeze-review/platform-status.json",
+  "publicReleaseRequested": true,
+  "publicReleaseBlockedBy": "WeChat code review is still in progress; release action unavailable",
+  "runtimeChangesDuringFreeze": false
 }

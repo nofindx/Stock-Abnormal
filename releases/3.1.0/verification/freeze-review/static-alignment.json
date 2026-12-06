@@ -1,0 +1,46 @@
+{
+  "observedAtUtc": "2026-12-06T14:10:41.467171+00:00",
+  "passed": true,
+  "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
+  "checks": [
+    {
+      "name": "runtime-upload-production-source-equality",
+      "passed": true,
+      "files": 201
+    },
+    {
+      "name": "footer-and-logo-exact-309-baseline",
+      "passed": true,
+      "files": 8
+    },
+    {
+      "name": "three-release-metadata-files",
+      "passed": true,
+      "release": {
+        "releaseId": "20261206.7",
+        "miniProgramVersion": "3.1.0",
+        "quoteRefreshPolicy": "latest-available-all-hours"
+      }
+    },
+    {
+      "name": "routes-js-imports-local-image-wxml-references",
+      "passed": true
+    },
+    {
+      "name": "font-files-and-runtime-loading-cache-removed",
+      "passed": true
+    },
+    {
+      "name": "ad-placeholders-default-off",
+      "passed": true
+    },
+    {
+      "name": "no-tracked-local-credentials-or-private-key-token-signatures",
+      "passed": true
+    },
+    {
+      "name": "container-context-private-and-client-archive-exclusions",
+      "passed": true
+    }
+  ]
+}

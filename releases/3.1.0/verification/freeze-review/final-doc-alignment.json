@@ -1,0 +1,14 @@
+{
+  "recordedAtUtc": "2026-12-06T14:16:19.008228+00:00",
+  "passed": true,
+  "currentDocs": 7,
+  "docRevision": "20261206.20",
+  "documentsWithLinksChecked": 11,
+  "brokenLocalLinks": [],
+  "releaseJsonValid": true,
+  "runtimeFilesUnchanged": 201,
+  "frozenReviewPassed": true,
+  "publicReleaseCompleted": false,
+  "blockedBy": "WeChat review in progress",
+  "runtimeReuploadOrRedeployRequired": false
+}

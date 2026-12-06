@@ -1,0 +1,26 @@
+{
+  "recordedAtUtc": "2026-12-06T14:15:40.947205+00:00",
+  "observedVia": "Safari accessibility version management and cloud hosting service page; no session URL or auth material retained",
+  "miniProgramName": "源自异动助手",
+  "publicVersion": "3.0.7",
+  "publicPublishedAtAsiaSingapore": "2026-12-06 17:12:47",
+  "reviewVersion": "3.1.0",
+  "reviewStatus": "审核中",
+  "reviewSubmittedAtAsiaSingapore": "2026-12-06 20:53:07",
+  "trialVersion": "3.1.0",
+  "trialUploadedAtAsiaSingapore": "2026-12-06 20:07:59",
+  "description": "优化文字展示和图片保存体验，清理冗余资源。",
+  "releaseActionAvailable": false,
+  "agentPublicReleased": false,
+  "publicReleaseRequestedByUser": true,
+  "cloudOnlineVersion": "flask-9a5y-367",
+  "cloudServiceStatus": "normal",
+  "cloudInstancesObserved": {
+    "flask-9a5y-367": 1,
+    "flask-9a5y-366": 0,
+    "flask-9a5y-365": 0,
+    "flask-9a5y-364": 0,
+    "flask-9a5y-361": 0
+  },
+  "noOldContainerDeletion": true
+}
