@@ -1,0 +1,39 @@
+{
+  "version": "3.0.9",
+  "releaseId": "20261206.2",
+  "docRevision": "20261206.8",
+  "runtimeSource": "c5b2e8a",
+  "productionContainer": "flask-9a5y-362",
+  "instances": 1,
+  "experienceVersionConfirmed": true,
+  "phoneAccepted": false,
+  "codeReviewSubmittedByAgent": false,
+  "publicReleasedByAgent": false,
+  "frontendTests": 37,
+  "backendTests": 554,
+  "backendPassed": 553,
+  "backendSkipped": 1,
+  "contentTests": 8,
+  "quoteCount": 1263,
+  "contentVersion": "1.1.0",
+  "catalogueExactSourceAttributionClaimed": false,
+  "libraryDigestVerified": true,
+  "normalEightStockCloudMs": [
+    1048,
+    1171,
+    568,
+    549
+  ],
+  "startupConcurrentStockAndWatchlistMs": [
+    4943,
+    5211
+  ],
+  "performanceGuaranteeAllConditions": false,
+  "normalSamplesWithinThreeSeconds": true,
+  "packageBytes": 385937,
+  "previousPackageBytes": 386060,
+  "normalContentMaintenanceRequiresMiniProgramUpload": false,
+  "ads": "disabled/free",
+  "openOperationalApproval": "delete old361 with 1 instance",
+  "postRenameFilingNameVerified": false
+}

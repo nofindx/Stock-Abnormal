@@ -36,7 +36,7 @@ async function run() {
     const quote = await page.data('quote'), quoteBatch = await page.data('quoteBatch'), quoteIndex = await page.data('quoteIndex')
     assert(quote.text.endsWith('。'))
     await app.screenshot({ path: out + '/quotes-default.png' })
-    await app.evaluate(() => { const p=getCurrentPages().slice(-1)[0]; p.ensureQuoteCover().then(value=>{p._previewCover=value}).catch(error=>{p._previewCoverError=String(error)}); return true })
+    await app.evaluate(() => { const p=getCurrentPages().slice(-1)[0]; delete p._previewCover; delete p._previewCoverError; delete p._quotePreviewSavedPath; p.ensureQuoteCover().then(value=>{p._previewCover=value}).catch(error=>{p._previewCoverError=String(error)}); return true })
     let cover
     for(let n=0;n<80;n++){cover=await app.evaluate(()=>getCurrentPages().slice(-1)[0]._previewCover || null);if(cover)break;await delay(100)}
     assert(cover && cover.path, JSON.stringify(await app.evaluate(()=>getCurrentPages().slice(-1)[0]._previewCoverError || 'no cover'))) 

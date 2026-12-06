@@ -1,0 +1,38 @@
+{
+  "transport": "wx.cloud.callContainer",
+  "realDevice": false,
+  "rows": [
+    {
+      "totalMs": 1048,
+      "s1Ms": 372,
+      "count": 8,
+      "state": "ready"
+    },
+    {
+      "totalMs": 1171,
+      "s1Ms": 448,
+      "count": 8,
+      "state": "ready"
+    },
+    {
+      "totalMs": 568,
+      "s1Ms": 429,
+      "count": 8,
+      "state": "ready"
+    },
+    {
+      "totalMs": 549,
+      "s1Ms": 382,
+      "count": 8,
+      "state": "ready"
+    }
+  ],
+  "release": {
+    "miniProgramVersion": "3.0.9",
+    "releaseId": "20261206.2"
+  },
+  "normalSequentialRun": true,
+  "targetSeconds": 3,
+  "targetMetInTheseSamples": true,
+  "phoneAcceptance": false
+}

@@ -1,0 +1,59 @@
+{
+  "observedAtUtc": "2026-12-06T06:20:12.516243+00:00",
+  "version": "3.0.9",
+  "passed": true,
+  "checks": [
+    {
+      "name": "stock-embedded-S1",
+      "passed": true
+    },
+    {
+      "name": "stock-S2",
+      "passed": true,
+      "refreshState": "ready",
+      "resultState": "fresh",
+      "polls": 1,
+      "totalMs": 4943,
+      "s2Ms": 4015,
+      "reasons": []
+    },
+    {
+      "name": "cross-security-denied",
+      "passed": true
+    },
+    {
+      "name": "watchlist-embedded-S1",
+      "passed": true
+    },
+    {
+      "name": "watchlist-S2",
+      "passed": true,
+      "refreshState": "ready",
+      "resultState": "fresh",
+      "polls": 1,
+      "totalMs": 5211,
+      "s2Ms": 2520,
+      "reasons": null
+    },
+    {
+      "name": "prediction-embedded-S1",
+      "passed": true
+    },
+    {
+      "name": "prediction-S2",
+      "passed": true,
+      "refreshState": "ready",
+      "resultState": "fresh",
+      "polls": 0,
+      "totalMs": 1051,
+      "s2Ms": 610,
+      "reasons": []
+    },
+    {
+      "name": "S1-remains-immutable",
+      "passed": true
+    }
+  ],
+  "realDeviceTiming": false,
+  "writes": "normal short-lived read contexts and realtime jobs only; no base-data edits or backfill"
+}

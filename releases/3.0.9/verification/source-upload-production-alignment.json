@@ -1,0 +1,16 @@
+{
+  "observedAtUtc": "2026-12-06T06:26:33.140262+00:00",
+  "passed": true,
+  "runtimeSource": "c5b2e8a27e7d63273e3f3f44daff5ff421ad481e",
+  "productionBranchHead": "c5b2e8a27e7d63273e3f3f44daff5ff421ad481e",
+  "runtimeFilesCompared": 190,
+  "runtimeFilesChangedSinceUpload": [],
+  "uploadPackageBytes": 385937,
+  "cloudRelease": {
+    "releaseId": "20261206.2",
+    "miniProgramVersion": "3.0.9",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "docRevision": "20261206.8",
+  "ledgerDelivery": "post-release docs and receipts pushed on development branch; no redundant production build triggered"
+}

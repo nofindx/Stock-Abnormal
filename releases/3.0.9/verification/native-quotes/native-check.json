@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "executedAtUtc": "2026-12-06T06:13:36.873Z",
+  "executedAtUtc": "2026-12-06T06:23:42.294Z",
   "release": {
     "releaseId": "20261206.2",
     "miniProgramVersion": "3.0.9",
@@ -11,7 +11,7 @@
   "productionWrites": false,
   "storageWrites": false,
   "actualAlbumWrites": false,
-  "libraryCount": 20,
+  "libraryCount": 1263,
   "libraryVersion": "1.1.0",
   "paper": {
     "left": 14,
@@ -40,7 +40,7 @@
     }
   ],
   "brand": {
-    "left": 101.375,
+    "left": 93.265625,
     "top": 722.5,
     "width": 99,
     "height": 18
@@ -82,7 +82,7 @@
     "height": 332
   },
   "brandWithAd": {
-    "left": 101.375,
+    "left": 93.265625,
     "top": 722.5,
     "width": 99,
     "height": 18
@@ -121,7 +121,7 @@
       }
     }
   ],
-  "coverPath": "http://tmp/ssUV0OE2IwfD8b7e3390e4812ac423bcf7387da2b52a.png",
-  "posterPath": "http://tmp/XEPcRLMnuth321be0b3ef17da6e582491a0d21260286.png",
+  "coverPath": "http://tmp/Hq94AirneUscc94a24352b04a6474263100f31c0be50.png",
+  "posterPath": "http://tmp/8ZwSnIkl0izIa46c368229a78ad68dede3768fecf2e8.png",
   "screenshotDirectory": "releases/3.0.9/verification/native-quotes"
 }

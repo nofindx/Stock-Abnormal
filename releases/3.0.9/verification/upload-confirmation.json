@@ -1,0 +1,17 @@
+{
+  "observedAtUtc": "2026-12-06T06:17:13.962826+00:00",
+  "version": "3.0.9",
+  "releaseId": "20261206.2",
+  "runtimeSource": "c5b2e8a",
+  "uploaded": true,
+  "officialCLIUploadSucceeded": true,
+  "packageBytes": 385937,
+  "previewBytes": 385347,
+  "previousPackageBytes": 386060,
+  "deltaBytes": -123,
+  "description": "完善工具使用说明与页面展示。",
+  "trialBadgeIndependentlyObserved": true,
+  "reviewSubmittedByAgent": false,
+  "publicReleased": false,
+  "platformUploadTimeAsiaSingapore": "2026-12-06 14:15:48"
+}
