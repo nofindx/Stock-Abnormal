@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "baseline": "d4dcbba",
+  "metric": "uncompressed local package-source bytes; not official upload bytes",
+  "baselineBytes": 458106,
+  "candidateBytes": 458106,
+  "deltaBytes": 0,
+  "maxGrowthKiB": 0.0,
+  "fileCount": 137,
+  "assetBytes": 74990,
+  "changes": [],
+  "errors": []
+}

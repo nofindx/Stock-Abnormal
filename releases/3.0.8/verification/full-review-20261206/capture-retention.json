@@ -1,0 +1,79 @@
+{
+  "reason": "unchanged runtime; keep new actual save canvases and execution JSON, reuse prior package layout captures without duplicating every screenshot",
+  "keptImages": [
+    "releases/3.0.8/verification/full-review-20261206/native-tool/detail-saved.png",
+    "releases/3.0.8/verification/full-review-20261206/native-quotes/saved-poster.png"
+  ],
+  "capturesNotRetained": [
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-tool/watchlist-title.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-3/native-tool/watchlist-title.png",
+      "captureSha256": "1a0ca6a8fb828a33d47cd2320ac4e349d08cf2930a7675b34cb008242514d40b"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-tool/quotes-global-footer.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-3/native-tool/quotes-global-footer.png",
+      "captureSha256": "9ab8dd0021d390ad3c349cb94447ce4dc182f2799f5e267f1cb5ffa20033f945"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-tool/my-global-footer.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-3/native-tool/my-global-footer.png",
+      "captureSha256": "37a5434a8cb67dddbf2bdb78228018a29f8185540d0152d880991c82eb9f5065"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-tool/monitor.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-3/native-tool/monitor.png",
+      "captureSha256": "c7cbb6eaa514429b009edff504dde455bf93373fe99a3b53cfb075ab2b6f034c"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-tool/measurement.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-3/native-tool/measurement.png",
+      "captureSha256": "cdaee79e604e0b0d236e9fd1df8c2be72ab7f8d47c601fb00e8d8ed9d5270a4f"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-tool/home-tool.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-3/native-tool/home-tool.png",
+      "captureSha256": "51d9e41f38b78929c8153b1b30c16585c7e80fdf7055e18ab6e309db61d04888"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-tool/detail.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-3/native-tool/detail.png",
+      "captureSha256": "55462acc24d48bd4d616f91c103e324d042451da2759aca8359e733d53d07766"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-quotes/home-default.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-2/native-quotes/home-default.png",
+      "captureSha256": "5982b700c8372d4ce66610dd79e28547d6daf12697998cb48549c63779f56ad1"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-quotes/quotes-default.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-2/native-quotes/quotes-default.png",
+      "captureSha256": "ecddc59ad65bd0598f93e5f8e59bd56c3e11aeb1261a1d9d815d734bc5ab6a77"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-quotes/my-default.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-2/native-quotes/my-default.png",
+      "captureSha256": "37a5434a8cb67dddbf2bdb78228018a29f8185540d0152d880991c82eb9f5065"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-quotes/friend-cover.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-2/native-quotes/friend-cover.png",
+      "captureSha256": "bebc70a4dce6beff9645342194feeba6514f7a6344f0dfd8eee7985526e83e2e"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-quotes/quotes-longest.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-2/native-quotes/quotes-longest.png",
+      "captureSha256": "878fd968ad3f1ad8936f0a1423809b62a6cb2693d471935b095f69c19880ba0b"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-quotes/quotes-shortest.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-2/native-quotes/quotes-shortest.png",
+      "captureSha256": "15e1da7afc4e86ee97d61a8a87fb1392bb44cfd62e5f303ee9fc2b4a8009d1bb"
+    },
+    {
+      "newCapture": "releases/3.0.8/verification/full-review-20261206/native-quotes/quotes-ad-preview.png",
+      "priorUploadEvidence": "releases/3.0.8/verification/revision-20261206-2/native-quotes/quotes-ad-preview.png",
+      "captureSha256": "46fee1aa02e695db63dedfea19b88a8e74b7daa2a409cd8815f0abc4c512f9e2"
+    }
+  ]
+}

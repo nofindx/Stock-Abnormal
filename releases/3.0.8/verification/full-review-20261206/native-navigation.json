@@ -1,0 +1,571 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-06T05:01:14.856Z",
+  "release": {
+    "releaseId": "20261206.1",
+    "miniProgramVersion": "3.0.8",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "environment": "WeChat Developer Tools WebView; official singleton show drives real system callbacks, independent visible shell animation; physical gesture not emulated",
+  "realDevice": false,
+  "productionWrites": false,
+  "storageWrites": false,
+  "checks": [
+    {
+      "mode": "button",
+      "path": "home → detail → home",
+      "picked": {
+        "code": "002148.SZ",
+        "navigationFixture": false
+      },
+      "sourceControllerRetained": true,
+      "passed": true
+    },
+    {
+      "mode": "button",
+      "path": "monitor → detail → monitor → home",
+      "picked": {
+        "code": "002148.SZ",
+        "navigationFixture": false
+      },
+      "sourceControllerRetained": true,
+      "passed": true
+    },
+    {
+      "mode": "button",
+      "path": "prediction → detail → prediction → home",
+      "picked": {
+        "code": "688489.SH",
+        "navigationFixture": false
+      },
+      "sourceControllerRetained": true,
+      "passed": true
+    },
+    {
+      "mode": "button",
+      "path": "my → rules → my",
+      "passed": true
+    },
+    {
+      "mode": "button",
+      "path": "my → user → my",
+      "passed": true
+    },
+    {
+      "mode": "button",
+      "path": "my → privacy → my",
+      "passed": true
+    },
+    {
+      "mode": "system",
+      "path": "home → detail → home",
+      "picked": {
+        "code": "002148.SZ",
+        "navigationFixture": false
+      },
+      "sourceControllerRetained": true,
+      "passed": true
+    },
+    {
+      "mode": "system",
+      "path": "monitor → detail → monitor → home",
+      "picked": {
+        "code": "002148.SZ",
+        "navigationFixture": false
+      },
+      "sourceControllerRetained": true,
+      "passed": true
+    },
+    {
+      "mode": "system",
+      "path": "prediction → detail → prediction → home",
+      "picked": {
+        "code": "688489.SH",
+        "navigationFixture": false
+      },
+      "sourceControllerRetained": true,
+      "passed": true
+    },
+    {
+      "mode": "system",
+      "path": "my → rules → my",
+      "passed": true
+    },
+    {
+      "mode": "system",
+      "path": "my → user → my",
+      "passed": true
+    },
+    {
+      "mode": "system",
+      "path": "my → privacy → my",
+      "passed": true
+    },
+    {
+      "path": "home → prediction → detail → user → privacy; mixed one-level returns",
+      "passed": true
+    },
+    {
+      "path": "home → monitor → detail → tab my → tab home",
+      "passed": true
+    },
+    {
+      "path": "home → prediction → detail → tab my → tab home",
+      "passed": true
+    },
+    {
+      "path": "cold shared stock → default detail → pages/stock/index",
+      "passed": true
+    },
+    {
+      "path": "cold shared my → default detail → pages/my/index",
+      "passed": true
+    },
+    {
+      "path": "cold shared rules → default detail → pages/stock/index",
+      "passed": true
+    },
+    {
+      "path": "cold shared detail → default detail → pages/stock/index",
+      "passed": true
+    },
+    {
+      "path": "monitor → detail → native reader/background lifecycle hide/show → same detail → monitor → home",
+      "passed": true,
+      "limitation": "Lifecycle invocation only; actual PDF reading was already user-confirmed"
+    }
+  ],
+  "frames": [
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 244.37400817871094,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/monitor/index",
+      "child": {
+        "left": 265.9228515625,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": {
+        "left": 0,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/monitor/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 283.57501220703125,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/monitor/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 263.7213134765625,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/prediction/index",
+      "child": {
+        "left": 265.7349853515625,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": {
+        "left": 0,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/prediction/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 281.8821716308594,
+        "top": 0,
+        "width": 390.0000305175781,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/prediction/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 265.7349853515625,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/rules/index",
+      "to": "pages/my/index",
+      "child": {
+        "left": 283.85687255859375,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/privacy/index",
+      "to": "pages/my/index",
+      "child": {
+        "left": 283.67169189453125,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/privacy/index",
+      "to": "pages/my/index",
+      "child": {
+        "left": 265.4266357421875,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 218.7173309326172,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/monitor/index",
+      "child": {
+        "left": 218.73062133789062,
+        "top": 0,
+        "width": 389.9999694824219,
+        "height": 844
+      },
+      "parent": {
+        "left": 0,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/monitor/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 246.63331604003906,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/monitor/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 218.62759399414062,
+        "top": 0,
+        "width": 389.9999694824219,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/prediction/index",
+      "child": {
+        "left": 244.21694946289062,
+        "top": 0,
+        "width": 389.9999694824219,
+        "height": 844
+      },
+      "parent": {
+        "left": 0,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/prediction/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 246.11705017089844,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/prediction/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 244.14398193359375,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/rules/index",
+      "to": "pages/my/index",
+      "child": {
+        "left": 218.8103485107422,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/privacy/index",
+      "to": "pages/my/index",
+      "child": {
+        "left": 219.13218688964844,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/privacy/index",
+      "to": "pages/my/index",
+      "child": {
+        "left": 218.56109619140625,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/privacy/index",
+      "to": "pages/privacy/index",
+      "child": {
+        "left": 244.1130828857422,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": {
+        "left": 0,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/privacy/index",
+      "to": "pages/detail/index",
+      "child": {
+        "left": 218.61761474609375,
+        "top": 0,
+        "width": 390.0000305175781,
+        "height": 844
+      },
+      "parent": {
+        "left": 0,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/prediction/index",
+      "child": {
+        "left": 222.1187744140625,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": {
+        "left": 0,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/prediction/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 267.9201965332031,
+        "top": 0,
+        "width": 389.9999694824219,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 244.5616455078125,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/my/index",
+      "child": {
+        "left": 244.27024841308594,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 244.06814575195312,
+        "top": 0,
+        "width": 389.9999694824219,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 218.9331817626953,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": null
+    },
+    {
+      "mode": "system",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/detail/index",
+      "to": "pages/monitor/index",
+      "child": {
+        "left": 218.88671875,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      },
+      "parent": {
+        "left": 0,
+        "top": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "mode": "button",
+      "overlayBackground": "rgba(0, 0, 0, 0)",
+      "from": "pages/monitor/index",
+      "to": "pages/stock/index",
+      "child": {
+        "left": 281.8379821777344,
+        "top": 0,
+        "width": 390.0000305175781,
+        "height": 844
+      },
+      "parent": null
+    }
+  ],
+  "limitation": "Actual iOS/Android finger swipe and render composition require user verification"
+}

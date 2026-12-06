@@ -1,0 +1,41 @@
+{
+  "observedAtUtc": "2026-12-06T05:06:11.520450+00:00",
+  "method": "refreshed native Safari AX; session URLs/tokens/private identity excluded",
+  "trial": {
+    "version": "3.0.8",
+    "uploadTimeAsiaSingapore": "2026-12-06 12:05:32",
+    "description": "完善工具使用说明与页面展示。",
+    "badge": "体验版 扫描访问体验版"
+  },
+  "review": {
+    "version": "3.0.7",
+    "status": "审核中"
+  },
+  "public": {
+    "version": "3.0.1"
+  },
+  "brand": {
+    "name": "源自异动助手",
+    "approved": true,
+    "notificationDate": "2026-12-06",
+    "notification": "你申请的小程序名称源自异动助手已通过审核，可以正常使用。",
+    "filingReminder": "请于尽快更新小程序的备案信息。"
+  },
+  "account": {
+    "name": "源自异动助手",
+    "shortName": "异动助手",
+    "subjectType": "个人",
+    "serviceCategory": "工具 > 信息查询",
+    "verified": true,
+    "filingStatus": "已备案",
+    "privacyGuide": "已更新",
+    "minimumMiniProgramVersion": "3.0.1",
+    "minimumBaseLibrary": "3.17.3"
+  },
+  "filingDetails": {
+    "administratorQrVerificationRequired": true,
+    "currentFiledNameVerified": false,
+    "changedByAgent": false
+  },
+  "actions": "read-only version/account/name-notification review; no new upload, code review, public release, account/filing edits or credential changes"
+}

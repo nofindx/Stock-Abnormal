@@ -1,0 +1,68 @@
+{
+  "observedAtUtc": "2026-12-06T05:08:34.944283+00:00",
+  "functionalAndAlignmentPassed": true,
+  "checks": {
+    "frontend": true,
+    "backend553": true,
+    "runtimeUploadRemote": true,
+    "nineNativeScopes": true,
+    "quoteImages": true,
+    "navigation20Paths": true,
+    "nativeSearch": true,
+    "productionClientConfig": true,
+    "zeroHealthAlerts": true,
+    "apiContract": true,
+    "v2ReadContracts": true,
+    "monitorAndPdf": true,
+    "actualWechatCloud": true,
+    "sourcePackageUnchanged": true,
+    "sevenDocsRevision": true,
+    "allMarkdownLinks": true
+  },
+  "badLinks": [],
+  "newRuntimeCodeIssues": [],
+  "runtimeSource": "d4dcbba08a49dfd2cbcd746e6c8138f27c5d2afc",
+  "version": "3.0.8",
+  "releaseId": "20261206.1",
+  "docRevision": "20261206.7",
+  "trialPackageBytes": 386060,
+  "trialUploadTimeAsiaSingapore": "2026-12-06 12:05:32",
+  "cloudContainer": "flask-9a5y-360",
+  "instances": 1,
+  "old359To356Instances": 0,
+  "nameApproved": true,
+  "postRenameFiledNameVerified": false,
+  "frontendTestFiles": 37,
+  "runtimeSyntaxFiles": 48,
+  "backendTests": {
+    "total": 553,
+    "passed": 552,
+    "skipped": 1
+  },
+  "nativeNavigationPaths": 20,
+  "nativeNavigationFrames": 30,
+  "naturalDayMonitorRows": 37,
+  "realDeviceAcceptance": false,
+  "performanceTargetMet": false,
+  "liveSampleMs": {
+    "stock": 957,
+    "watchlist8": 4413,
+    "prediction": 1066
+  },
+  "remaining": [
+    "latest3.0.8 phone acceptance and platform code review/public release",
+    "post-rename filing name check/admin QR, necessary filing update",
+    "deferred variable refresh latency;8-stock4413ms sample",
+    "deferred suspension reason evidence gaps",
+    "real ads qualification/units/acceptance before activation; quote content/category assessment"
+  ],
+  "notPerformed": [
+    "runtime-code edits",
+    "new upload",
+    "manual backend deployment",
+    "base-data edit or announcement backfill",
+    "container deletion",
+    "new permissions, financial actions, messages or album writes"
+  ],
+  "nativeStockExportLimitation": "in-memory isolated fixture with2099 target date for text/layout; live stock facts validated separately through eight-stock production API"
+}

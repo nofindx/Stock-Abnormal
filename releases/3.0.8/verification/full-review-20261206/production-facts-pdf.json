@@ -1,0 +1,681 @@
+{
+  "observedAtUtc": "2026-12-06T05:04:27.974367+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "all-monitor-natural-day-counts",
+      "passed": true,
+      "items": 37,
+      "businessDate": "2026-12-06"
+    },
+    {
+      "name": "Beiw-period-list",
+      "passed": true,
+      "items": [
+        {
+          "ts_code": "002148.SZ",
+          "name": "北纬科技",
+          "riskTone": "severe-10d",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "days": 2,
+          "eventDirection": "up",
+          "pdfAvailable": true,
+          "monitorKey": "2dd851c107fe2aa120a67eeb"
+        },
+        {
+          "ts_code": "002148.SZ",
+          "name": "北纬科技",
+          "riskTone": "ordinary",
+          "monitorStartDate": "20261125",
+          "monitorEndDate": "20261208",
+          "days": 2,
+          "eventDirection": null,
+          "pdfAvailable": true,
+          "monitorKey": "ecb783bed365c87e81415ce1"
+        }
+      ]
+    },
+    {
+      "name": "official-pdf-proxy",
+      "passed": true,
+      "security": "002148.SZ",
+      "bytes": 194510,
+      "sha256": "9f939b0f0f271da4b6d0c4c2557812ba61bf96af4b9c3f20a5cf3393f1e38d54",
+      "contentType": "application/pdf"
+    },
+    {
+      "name": "eight-stock-detail-and-announcement-count-contract",
+      "passed": true,
+      "details": [
+        {
+          "code": "002148.SZ",
+          "tradeDate": "20261204",
+          "stockState": "normal",
+          "warningTitles": [
+            "3 日偏离",
+            "10 日同向",
+            "10 日偏离",
+            "30 日偏离"
+          ],
+          "sameDirection": {
+            "up": "0",
+            "down": "1",
+            "exact_count": 1,
+            "availability": "available",
+            "target": "阈值 4 次",
+            "pendingEvents": []
+          },
+          "monitoringPeriods": [
+            {
+              "riskTone": "severe-10d",
+              "monitorStartDate": "20261125",
+              "monitorEndDate": "20261208"
+            },
+            {
+              "riskTone": "ordinary",
+              "monitorStartDate": "20261125",
+              "monitorEndDate": "20261208"
+            }
+          ],
+          "nextDayForecast": {
+            "available": true,
+            "baseTradeDate": "20261204",
+            "targetTradeDate": "20261207"
+          }
+        },
+        {
+          "code": "002771.SZ",
+          "tradeDate": "20261204",
+          "stockState": "normal",
+          "warningTitles": [
+            "3 日偏离",
+            "10 日同向",
+            "10 日偏离",
+            "30 日偏离"
+          ],
+          "sameDirection": {
+            "up": "0",
+            "down": "1",
+            "exact_count": 1,
+            "availability": "available",
+            "target": "阈值 4 次",
+            "pendingEvents": []
+          },
+          "monitoringPeriods": [
+            {
+              "riskTone": "ordinary",
+              "monitorStartDate": "20261201",
+              "monitorEndDate": "20261214"
+            }
+          ],
+          "nextDayForecast": {
+            "available": true,
+            "baseTradeDate": "20261204",
+            "targetTradeDate": "20261207"
+          }
+        },
+        {
+          "code": "600825.SH",
+          "tradeDate": "20261204",
+          "stockState": "normal",
+          "warningTitles": [
+            "3 日偏离",
+            "10 日同向",
+            "10 日偏离",
+            "30 日偏离"
+          ],
+          "sameDirection": {
+            "up": "0",
+            "down": "0",
+            "exact_count": 0,
+            "availability": "available",
+            "target": "阈值 4 次",
+            "pendingEvents": []
+          },
+          "monitoringPeriods": [],
+          "nextDayForecast": {
+            "available": true,
+            "baseTradeDate": "20261204",
+            "targetTradeDate": "20261207"
+          }
+        },
+        {
+          "code": "600410.SH",
+          "tradeDate": "20261204",
+          "stockState": "normal",
+          "warningTitles": [
+            "3 日偏离",
+            "10 日同向",
+            "10 日偏离",
+            "30 日偏离"
+          ],
+          "sameDirection": {
+            "up": "2",
+            "down": "0",
+            "exact_count": 2,
+            "availability": "available",
+            "target": "阈值 4 次",
+            "pendingEvents": []
+          },
+          "monitoringPeriods": [],
+          "nextDayForecast": {
+            "available": true,
+            "baseTradeDate": "20261204",
+            "targetTradeDate": "20261207"
+          }
+        },
+        {
+          "code": "000158.SZ",
+          "tradeDate": "20261204",
+          "stockState": "normal",
+          "warningTitles": [
+            "3 日偏离",
+            "10 日同向",
+            "10 日偏离",
+            "30 日偏离"
+          ],
+          "sameDirection": {
+            "up": "3",
+            "down": "0",
+            "exact_count": 3,
+            "availability": "available",
+            "target": "阈值 4 次",
+            "pendingEvents": []
+          },
+          "monitoringPeriods": [],
+          "nextDayForecast": {
+            "available": true,
+            "baseTradeDate": "20261204",
+            "targetTradeDate": "20261207"
+          }
+        },
+        {
+          "code": "002197.SZ",
+          "tradeDate": "20261204",
+          "stockState": "normal",
+          "warningTitles": [
+            "3 日偏离",
+            "10 日同向",
+            "10 日偏离",
+            "30 日偏离"
+          ],
+          "sameDirection": {
+            "up": "2",
+            "down": "0",
+            "exact_count": 2,
+            "availability": "available",
+            "target": "阈值 4 次",
+            "pendingEvents": []
+          },
+          "monitoringPeriods": [],
+          "nextDayForecast": {
+            "available": true,
+            "baseTradeDate": "20261204",
+            "targetTradeDate": "20261207"
+          }
+        },
+        {
+          "code": "002178.SZ",
+          "tradeDate": "20261204",
+          "stockState": "normal",
+          "warningTitles": [
+            "3 日偏离",
+            "10 日同向",
+            "10 日偏离",
+            "30 日偏离"
+          ],
+          "sameDirection": {
+            "up": "0",
+            "down": "0",
+            "exact_count": 0,
+            "availability": "available",
+            "target": "阈值 4 次",
+            "pendingEvents": []
+          },
+          "monitoringPeriods": [],
+          "nextDayForecast": {
+            "available": true,
+            "baseTradeDate": "20261204",
+            "targetTradeDate": "20261207"
+          }
+        },
+        {
+          "code": "300949.SZ",
+          "tradeDate": "20261204",
+          "stockState": "normal",
+          "warningTitles": [
+            "3 日偏离",
+            "10 日同向",
+            "10 日偏离",
+            "30 日偏离"
+          ],
+          "sameDirection": {
+            "up": "0",
+            "down": "0",
+            "exact_count": 0,
+            "availability": "available",
+            "target": "阈值 3 次",
+            "pendingEvents": []
+          },
+          "monitoringPeriods": [],
+          "nextDayForecast": {
+            "available": true,
+            "baseTradeDate": "20261204",
+            "targetTradeDate": "20261207"
+          }
+        }
+      ]
+    }
+  ],
+  "monitorItems": [
+    {
+      "ts_code": "513870.SZ",
+      "name": "纳指ETF富国",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261124",
+      "monitorEndDate": "20261207",
+      "days": 1,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "28bdcd89e3b205eda1199ee3"
+    },
+    {
+      "ts_code": "159941.SZ",
+      "name": "纳指ETF广发",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261124",
+      "monitorEndDate": "20261207",
+      "days": 1,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "0a014ee61d8c0b1f29256cb2"
+    },
+    {
+      "ts_code": "159659.SZ",
+      "name": "纳斯达克100ETF招商",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261124",
+      "monitorEndDate": "20261207",
+      "days": 1,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "4210343b63d315ffb9c8e47a"
+    },
+    {
+      "ts_code": "002148.SZ",
+      "name": "北纬科技",
+      "riskTone": "severe-10d",
+      "monitorStartDate": "20261125",
+      "monitorEndDate": "20261208",
+      "days": 2,
+      "eventDirection": "up",
+      "pdfAvailable": true,
+      "monitorKey": "2dd851c107fe2aa120a67eeb"
+    },
+    {
+      "ts_code": "002148.SZ",
+      "name": "北纬科技",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261125",
+      "monitorEndDate": "20261208",
+      "days": 2,
+      "eventDirection": null,
+      "pdfAvailable": true,
+      "monitorKey": "ecb783bed365c87e81415ce1"
+    },
+    {
+      "ts_code": "513390.SZ",
+      "name": "纳指100ETF博时",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261126",
+      "monitorEndDate": "20261209",
+      "days": 3,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "a2b0d6553cdd9eeaeb862e03"
+    },
+    {
+      "ts_code": "513110.SZ",
+      "name": "纳指ETF华泰柏瑞",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261126",
+      "monitorEndDate": "20261209",
+      "days": 3,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "9fe8b9cba8825d5c91d11fe7"
+    },
+    {
+      "ts_code": "513100.SZ",
+      "name": "纳指ETF国泰",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261126",
+      "monitorEndDate": "20261209",
+      "days": 3,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "df1591acf383d1bf4c041127"
+    },
+    {
+      "ts_code": "111012.SZ",
+      "name": "福新转债",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261126",
+      "monitorEndDate": "20261209",
+      "days": 3,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "813e1a753da52e532ca35feb"
+    },
+    {
+      "ts_code": "002685.SZ",
+      "name": "华东重机",
+      "riskTone": "severe-10d",
+      "monitorStartDate": "20261126",
+      "monitorEndDate": "20261209",
+      "days": 3,
+      "eventDirection": "up",
+      "pdfAvailable": true,
+      "monitorKey": "586ca02b788ba510b94ecfd0"
+    },
+    {
+      "ts_code": "688066.SH",
+      "name": "*ST航图",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261126",
+      "monitorEndDate": "20261209",
+      "days": 3,
+      "eventDirection": null,
+      "pdfAvailable": true,
+      "monitorKey": "7b2b36a89c0ccddd75ba8193"
+    },
+    {
+      "ts_code": "002685.SZ",
+      "name": "华东重机",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261126",
+      "monitorEndDate": "20261209",
+      "days": 3,
+      "eventDirection": null,
+      "pdfAvailable": true,
+      "monitorKey": "2dbb2bc8f9994ac7536cdd35"
+    },
+    {
+      "ts_code": "159696.SZ",
+      "name": "纳指ETF易方达",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261127",
+      "monitorEndDate": "20261210",
+      "days": 4,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "d336664527763d6617d6995d"
+    },
+    {
+      "ts_code": "159501.SZ",
+      "name": "纳指ETF嘉实",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261127",
+      "monitorEndDate": "20261210",
+      "days": 4,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "70794f6abdc081f0669ec66a"
+    },
+    {
+      "ts_code": "300044.SZ",
+      "name": "*ST赛为",
+      "riskTone": "severe-10d",
+      "monitorStartDate": "20261127",
+      "monitorEndDate": "20261210",
+      "days": 4,
+      "eventDirection": "down",
+      "pdfAvailable": true,
+      "monitorKey": "d907ffe2ff77c04970cc8160"
+    },
+    {
+      "ts_code": "301391.SZ",
+      "name": "卡莱特",
+      "riskTone": "severe-10d",
+      "monitorStartDate": "20261130",
+      "monitorEndDate": "20261211",
+      "days": 5,
+      "eventDirection": "up",
+      "pdfAvailable": true,
+      "monitorKey": "c0a8f717201ac25aa1d9ff22"
+    },
+    {
+      "ts_code": "513650.SZ",
+      "name": "标普500ETF南方",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261130",
+      "monitorEndDate": "20261211",
+      "days": 5,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "3a2a7ae4011593b210422579"
+    },
+    {
+      "ts_code": "513500.SZ",
+      "name": "标普500ETF博时",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261130",
+      "monitorEndDate": "20261211",
+      "days": 5,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "a99a6188f0797f2af4f41fad"
+    },
+    {
+      "ts_code": "301391.SZ",
+      "name": "卡莱特",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261130",
+      "monitorEndDate": "20261211",
+      "days": 5,
+      "eventDirection": "",
+      "pdfAvailable": true,
+      "monitorKey": "0127bf13263a975d70adf877"
+    },
+    {
+      "ts_code": "159660.SZ",
+      "name": "纳指ETF汇添富",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261130",
+      "monitorEndDate": "20261211",
+      "days": 5,
+      "eventDirection": null,
+      "pdfAvailable": null,
+      "monitorKey": "e53150c49993e2a110b82aba"
+    },
+    {
+      "ts_code": "002771.SZ",
+      "name": "真视通",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261201",
+      "monitorEndDate": "20261214",
+      "days": 8,
+      "eventDirection": "",
+      "pdfAvailable": true,
+      "monitorKey": "d721f962d32fcda4765b20c0"
+    },
+    {
+      "ts_code": "002242.SZ",
+      "name": "九阳股份",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261201",
+      "monitorEndDate": "20261214",
+      "days": 8,
+      "eventDirection": "",
+      "pdfAvailable": true,
+      "monitorKey": "df8f88b9ef2d6a5b531e8ae2"
+    },
+    {
+      "ts_code": "688066.SH",
+      "name": "*ST航图",
+      "riskTone": "severe-30d",
+      "monitorStartDate": "20261201",
+      "monitorEndDate": "20261214",
+      "days": 8,
+      "eventDirection": "down",
+      "pdfAvailable": true,
+      "monitorKey": "7cb6199774b4a062c390cc73"
+    },
+    {
+      "ts_code": "300044.SZ",
+      "name": "*ST赛为",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261201",
+      "monitorEndDate": "20261214",
+      "days": 8,
+      "eventDirection": null,
+      "pdfAvailable": null,
+      "monitorKey": "23dd2742fba9e0ad020375c3"
+    },
+    {
+      "ts_code": "603272.SH",
+      "name": "*ST联翔",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261202",
+      "monitorEndDate": "20261215",
+      "days": 9,
+      "eventDirection": null,
+      "pdfAvailable": true,
+      "monitorKey": "d05519803ddebd19ea28b318"
+    },
+    {
+      "ts_code": "605255.SH",
+      "name": "天普股份",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261203",
+      "monitorEndDate": "20261216",
+      "days": 10,
+      "eventDirection": null,
+      "pdfAvailable": true,
+      "monitorKey": "b566f25798d91164901943d0"
+    },
+    {
+      "ts_code": "603378.SH",
+      "name": "*ST亚士",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261203",
+      "monitorEndDate": "20261216",
+      "days": 10,
+      "eventDirection": null,
+      "pdfAvailable": true,
+      "monitorKey": "f2d0245efbd8ff442e7e2793"
+    },
+    {
+      "ts_code": "159509.SZ",
+      "name": "纳指科技ETF景顺",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261204",
+      "monitorEndDate": "20261217",
+      "days": 11,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "5d324ff0517d792a26242ffd"
+    },
+    {
+      "ts_code": "603030.SH",
+      "name": "全筑股份",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261204",
+      "monitorEndDate": "20261217",
+      "days": 11,
+      "eventDirection": null,
+      "pdfAvailable": null,
+      "monitorKey": "124756819a0143e15e6470b1"
+    },
+    {
+      "ts_code": "600180.SH",
+      "name": "*ST瑞茂",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261204",
+      "monitorEndDate": "20261217",
+      "days": 11,
+      "eventDirection": null,
+      "pdfAvailable": null,
+      "monitorKey": "5197214915469e153b43e471"
+    },
+    {
+      "ts_code": "920575.BJ",
+      "name": "*ST康乐",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261207",
+      "monitorEndDate": "20261218",
+      "days": 12,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "4abe10794b78f6b499a6aad4"
+    },
+    {
+      "ts_code": "920090.BJ",
+      "name": "*ST同辉",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261207",
+      "monitorEndDate": "20261218",
+      "days": 12,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "186bfef6cc460396b4411a06"
+    },
+    {
+      "ts_code": "920023.BJ",
+      "name": "*ST田野",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261207",
+      "monitorEndDate": "20261218",
+      "days": 12,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "af5454840f834133a7baf2ee"
+    },
+    {
+      "ts_code": "513300.SZ",
+      "name": "纳斯达克ETF华夏",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261207",
+      "monitorEndDate": "20261218",
+      "days": 12,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "825fef984442611d8f1f453e"
+    },
+    {
+      "ts_code": "501225.SZ",
+      "name": "全球芯片LOF",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261207",
+      "monitorEndDate": "20261218",
+      "days": 12,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "f3c1201f0e6588adbbacfc3b"
+    },
+    {
+      "ts_code": "501032.SZ",
+      "name": "财通福盛混合LOF",
+      "riskTone": "ordinary",
+      "monitorStartDate": "20261207",
+      "monitorEndDate": "20261218",
+      "days": 12,
+      "eventDirection": "",
+      "pdfAvailable": null,
+      "monitorKey": "c5032a85b3c98bd74180bcd6"
+    },
+    {
+      "ts_code": "688489.SH",
+      "name": "三未信安",
+      "riskTone": "severe-10d",
+      "monitorStartDate": "20261207",
+      "monitorEndDate": "20261218",
+      "days": 12,
+      "eventDirection": "up",
+      "pdfAvailable": true,
+      "monitorKey": "08f61b3065e34e618a3cbf99"
+    }
+  ],
+  "writes": "ordinary short-lived read contexts and PDF cache only; no fact edits or backfill"
+}
