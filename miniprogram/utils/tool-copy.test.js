@@ -15,7 +15,7 @@ assert.equal(cached.badges[0].label,'安全','display mapping never mutates old 
 const exported = captureStockShare({detail:{...stock,summaryStatus:'安全',displayBadges:cached.badges}})
 assert.equal(exported.status,'无异动');assert.equal(exported.badges[0].label,'无异动')
 const root=path.join(__dirname,'..'),read=name=>fs.readFileSync(path.join(root,name),'utf8')
-assert.equal(TOOL_DISCLAIMER,'本工具依公开规则与数据进行测算，结果不构成投资建议。\n理财有风险，投资需谨慎。')
+assert.equal(TOOL_DISCLAIMER,'本工具依公开规则与数据进行测算，结果不构成投资建议\n股市有风险，投资需谨慎')
 assert.deepEqual(TOOL_DISCLAIMER.split('\n'), [RULE_NOTICE, RISK_NOTICE])
 assert.deepEqual(DISCLAIMER_LINES, [RULE_NOTICE, RISK_NOTICE])
 const component=read('components/disclaimer-bar/index.wxml')

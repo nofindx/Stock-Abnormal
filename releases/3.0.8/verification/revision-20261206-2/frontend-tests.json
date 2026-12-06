@@ -1,5 +1,5 @@
 {
-  "executedAtUtc": "2026-12-06T03:50:43.637435+00:00",
+  "executedAtUtc": "2026-12-06T03:55:36.910825+00:00",
   "release": {
     "releaseId": "20261206.1",
     "miniProgramVersion": "3.0.8",
@@ -17,7 +17,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.026,
+      "durationSeconds": 0.027,
       "output": "mini-program JS-only App startup tests passed (develop/trial/release)\n"
     },
     {
@@ -28,7 +28,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.027,
+      "durationSeconds": 0.022,
       "output": "official ad component tests passed: visibility, one mount, config shutdown, late load/error/config, content\n"
     },
     {
@@ -39,7 +39,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.023,
+      "durationSeconds": 0.021,
       "output": "bottom menu tests passed: new entries, Home reset, duplicate-tap prevention and pending cleanup\n"
     },
     {
@@ -50,7 +50,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.029,
+      "durationSeconds": 0.033,
       "output": "inline ad navigation tests passed: Home-only placement, hidden/returned pending launch, simulation, native video hide and retained grants\n"
     },
     {
@@ -61,7 +61,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.031,
+      "durationSeconds": 0.039,
       "output": "ad page integration tests passed: input/refresh/reset, IPO, next readiness/target, retry, S2 isolation, free defaults\n"
     },
     {
@@ -72,7 +72,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.03,
+      "durationSeconds": 0.043,
       "output": "business boundary tests passed: visible edges, resume, same-stock, availability, races, timer cleanup, Shanghai timezone\n"
     },
     {
@@ -83,7 +83,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.038,
+      "durationSeconds": 0.043,
       "output": "local page cache tests passed: stock reuse/LRU/manual/date/quality; monitor local filters/unified countdown/PDF renewal/date\n"
     },
     {
@@ -94,7 +94,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.033,
+      "durationSeconds": 0.031,
       "output": "monitor display-filter tests passed\nmonitor tab-switch freshness tests passed\n"
     },
     {
@@ -105,7 +105,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.025,
+      "durationSeconds": 0.023,
       "output": "PDF intent tests passed: leave/return/unload, late error, duplicate, new intent and old-finally isolation\n"
     },
     {
@@ -116,7 +116,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.035,
+      "durationSeconds": 0.023,
       "output": "navigation contract tests passed: main roots, uniform secondary motion, exclusive settled views, shared footer/menu, typography and version\n"
     },
     {
@@ -127,7 +127,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.022,
+      "durationSeconds": 0.023,
       "output": "prediction page tests passed\n"
     },
     {
@@ -160,7 +160,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.024,
+      "durationSeconds": 0.023,
       "output": "quotes page tests passed:10 unique cards, reversible local swipes/end notice, pull sync/fallback/single-flight, retained tabs, shared-card/album correctness and stale-intent cancellation\n"
     },
     {
@@ -171,7 +171,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.026,
+      "durationSeconds": 0.025,
       "output": "page refresh lifecycle tests passed\n"
     },
     {
@@ -182,7 +182,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.025,
+      "durationSeconds": 0.024,
       "output": "search input tests passed: Chinese/pinyin/delete/retype, synchronous native return, absent composition values, dismissal/races/selection and simulation keyboard\n"
     },
     {
@@ -193,7 +193,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.037,
+      "durationSeconds": 0.035,
       "output": "stock share tests passed: current stock cover and empty default simulation, native paths, privacy, warm/cold initialization, races, direct saving, permission refusal, cancel, configuration failures and retry\n"
     },
     {
@@ -204,7 +204,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.066,
+      "durationSeconds": 0.067,
       "output": "stock simulation tests passed\n"
     },
     {
@@ -215,7 +215,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.028,
+      "durationSeconds": 0.027,
       "output": "batch watchlist tests passed: one8-stock request, two bridge updates, cache reuse, no S1 flash, final facts/failure, new members, late removal and no single-stock token pollution\n"
     },
     {
@@ -226,7 +226,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.026,
+      "durationSeconds": 0.025,
       "output": "watchlist S1 failure tests passed: safe/trigger/regulation/suspension retain complete coherent card with explicit error\n"
     },
     {
@@ -237,7 +237,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.028,
+      "durationSeconds": 0.026,
       "output": "local watchlist tests passed: cap, menu ordering/removal/detail sync, storage failure, first/manual/boundary/after-close refresh and late quotes\n"
     },
     {
@@ -248,7 +248,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.02,
+      "durationSeconds": 0.019,
       "output": "ad config tests passed: cache, single-flight, backoff, fail-closed known gates, defaults, malformed/version\n"
     },
     {
@@ -259,7 +259,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.277,
+      "durationSeconds": 0.271,
       "output": "API context reuse and expiry recovery tests passed\n"
     },
     {
@@ -270,7 +270,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.024,
+      "durationSeconds": 0.025,
       "output": "launch ad tests passed: off by default, native user close, one cold attempt, startup/no-fill rejection, no retry, stale navigation/background, unsupported\n"
     },
     {
@@ -281,7 +281,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.022,
+      "durationSeconds": 0.023,
       "output": "PDF tests passed: cloud binary, native reader retains file after success, deferred expiry cleanup, error cleanup and local routing\n"
     },
     {
@@ -292,7 +292,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.026,
+      "durationSeconds": 0.025,
       "output": "quote images passed: complete longest sentence/person, clean friend cover, padded branded save, local export and failure cleanup\n"
     },
     {
@@ -314,7 +314,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.143,
+      "durationSeconds": 0.153,
       "output": "quote sync passed: SHA vectors,20 seed, full download,24h/cold reuse, same-version manifest only, manual override, single-flight, integrity and atomic failure, backoff, version rollback refusal\n"
     },
     {
@@ -325,7 +325,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.021,
+      "durationSeconds": 0.023,
       "output": "request route tests passed: explicit loopback isolation; actual App defaults use cloud HTTPS in develop and callContainer in trial\n"
     },
     {
@@ -336,7 +336,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.02,
+      "durationSeconds": 0.022,
       "output": "rewarded access tests passed: full/partial, duplicate, failures, reset/dispose, independent scopes, compatibility\n"
     },
     {
@@ -347,7 +347,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 11.419,
+      "durationSeconds": 11.411,
       "output": "secondary stack tests passed: 300ms push/pop, rapid taps, cancellation, nested/system back, state/lifecycle retention, cleanup and legacy entry\n"
     },
     {
@@ -358,7 +358,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.045,
+      "durationSeconds": 0.039,
       "output": "six real reported stocks passed:奥雅/中京/华胜/常山/荣联 safe,九阳 regulated; detail/watchlist parity and immutable four metrics\nChangshan refreshed3/4 sample passed: no invented count capsule, real candidate/4-of4 preserved, immutable metrics\n"
     },
     {
@@ -369,7 +369,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.024,
+      "durationSeconds": 0.025,
       "output": "navigation tests passed: native tab roots, all detail sources, duplicate prevention, real source retention, footer recovery, protocol return, failures\n"
     },
     {
@@ -380,7 +380,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.023,
+      "durationSeconds": 0.025,
       "output": "current stock save tests passed: 2/10-day inputs, actual layout, footer logo/name, outer padding, exclusions, signatures and failure cleanup\n"
     },
     {
@@ -391,7 +391,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.024,
+      "durationSeconds": 0.022,
       "output": "stock display policy tests passed: ordinary-only safe, severe risk/trigger, facts, suspension/delisting priority, unknown/IPO, quote masking and retained metrics\noverlap matrix tests passed: regulation/trigger/risk coexist, ordinary threshold touch, unknown fallback only, suspension history, IPO and card parity\nlocal acceptance display corrections passed: upward-only, watchlist ignores3d, compact two-line forecasts and immutable four metrics\n"
     },
     {
@@ -402,7 +402,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.022,
+      "durationSeconds": 0.023,
       "output": "tool copy passed: old backend/cache labels, unchanged states, shared disclaimer, exact 3.0.7 UI mapping and export metadata\n"
     },
     {
@@ -425,7 +425,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -437,7 +437,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.018,
       "output": ""
     },
     {
@@ -449,7 +449,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -461,7 +461,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -485,7 +485,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -497,7 +497,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -521,7 +521,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -569,7 +569,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.015,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -581,7 +581,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -605,7 +605,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -617,7 +617,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -629,7 +629,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -641,7 +641,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.018,
       "output": ""
     },
     {
@@ -665,7 +665,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.015,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -677,7 +677,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -689,7 +689,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -701,7 +701,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -713,7 +713,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.018,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -725,7 +725,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -737,7 +737,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -749,7 +749,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.018,
       "output": ""
     },
     {
@@ -785,7 +785,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.018,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -797,7 +797,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.018,
       "output": ""
     },
     {
@@ -833,7 +833,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -845,7 +845,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -857,7 +857,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -869,7 +869,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.017,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {
@@ -881,7 +881,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.018,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -893,7 +893,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -905,7 +905,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.018,
       "output": ""
     },
     {
@@ -941,7 +941,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -953,7 +953,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.016,
+      "durationSeconds": 0.017,
       "output": ""
     },
     {
@@ -965,7 +965,7 @@
       ],
       "exitCode": 0,
       "passed": true,
-      "durationSeconds": 0.019,
+      "durationSeconds": 0.016,
       "output": ""
     },
     {

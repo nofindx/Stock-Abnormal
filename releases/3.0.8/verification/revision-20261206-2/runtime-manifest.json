@@ -109,8 +109,8 @@
     },
     {
       "path": "miniprogram/utils/tool-copy.js",
-      "bytes": 777,
-      "sha256": "f1990a580cc091bc601085b3ad84fb97ed70c59c9a1b7476c63f018ec19399ab"
+      "bytes": 771,
+      "sha256": "f0353f72abc11dbea00429e6629957c176d4142c47c72c615c265f2e5e331f0e"
     },
     {
       "path": "miniprogram/utils/open-pdf.js",

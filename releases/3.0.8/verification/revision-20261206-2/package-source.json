@@ -3,8 +3,8 @@
   "baseline": "e19949e",
   "metric": "uncompressed local package-source bytes; not official upload bytes",
   "baselineBytes": 458062,
-  "candidateBytes": 458028,
-  "deltaBytes": -34,
+  "candidateBytes": 458022,
+  "deltaBytes": -40,
   "maxGrowthKiB": 2.0,
   "fileCount": 137,
   "assetBytes": 74990,
@@ -30,8 +30,8 @@
     {
       "path": "miniprogram/utils/tool-copy.js",
       "beforeBytes": 727,
-      "afterBytes": 777,
-      "deltaBytes": 50
+      "afterBytes": 771,
+      "deltaBytes": 44
     }
   ],
   "errors": []

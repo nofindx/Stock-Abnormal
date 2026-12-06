@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "executedAtUtc": "2026-12-06T03:53:03.401Z",
+  "executedAtUtc": "2026-12-06T03:56:39.785Z",
   "release": {
     "releaseId": "20261206.1",
     "miniProgramVersion": "3.0.8",
@@ -121,7 +121,7 @@
       }
     }
   ],
-  "coverPath": "http://tmp/H5kx4PQBHPtR8b7e3390e4812ac423bcf7387da2b52a.png",
-  "posterPath": "http://tmp/Ny8X7HRUbabd3eddc23fab5ad181284cba263d9f4217.png",
+  "coverPath": "http://tmp/DwS3AI9qtSHd8b7e3390e4812ac423bcf7387da2b52a.png",
+  "posterPath": "http://tmp/Stro7XR13aB45b8b508d4c39fd67194181bcf1f7a31e.png",
   "screenshotDirectory": "releases/3.0.8/verification/revision-20261206-2/native-quotes"
 }
