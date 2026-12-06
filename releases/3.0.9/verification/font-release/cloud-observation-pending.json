@@ -1,0 +1,11 @@
+{
+  "observedVia": "Safari accessibility cloud service",
+  "deploymentInProgress": true,
+  "newContainer": "flask-9a5y-363",
+  "newContainerInstances": 1,
+  "newContainerRemark": "feat: sync quote fonts and full-width banner",
+  "createdTimeAsiaSingapore": "2026-12-06 15:13:21",
+  "servingContainer": "flask-9a5y-362",
+  "old361Instances": 0,
+  "old361Retained": true
+}

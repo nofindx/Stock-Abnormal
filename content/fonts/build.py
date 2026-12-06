@@ -21,8 +21,14 @@ BANNER = '交易唯有自渡，务必坚定信仰'
 
 def build(font_dir):
     library = json.loads((ROOT / 'server/content/quotes/library.json').read_text())
-    content = ''.join(x['text'] for x in library['quotes']) + ''.join(x['name'] for x in library['people'])
-    content += '／ ' + ''.join(map(chr, range(32, 127)))
+    authors = ''.join(x['name'] for x in library['people']) + '／ '
+    content = ''.join(x['text'] for x in library['quotes']) + BANNER + ''.join(map(chr, range(32, 127)))
+    with TTFont(font_dir / 'mashan.ttf') as primary:
+        fallback_codes = set(map(ord, content)) - set(primary.getBestCmap())
+    with TTFont(font_dir / 'wenkai.ttf') as fallback:
+        if fallback_codes - set(fallback.getBestCmap()):
+            raise ValueError('Neither selected font covers all current characters')
+    authors += ''.join(map(chr, sorted(fallback_codes)))
     out = ROOT / 'server/content/quote-fonts'
     out.mkdir(parents=True, exist_ok=True)
     manifest = {'schemaVersion': 1, 'contentVersion': library['contentVersion'], 'fonts': {}}
@@ -34,10 +40,10 @@ def build(font_dir):
         source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
         if source_hash != expected:
             raise ValueError('Unexpected official source font: ' + role)
-        text = BANNER if role == 'banner' else content
+        text = content if role == 'banner' else authors
         face = TTFont(source)
         missing = sorted(set(map(ord, text)) - set(face.getBestCmap()))
-        if missing:
+        if missing and (role != 'banner' or set(missing) != fallback_codes):
             raise ValueError('Current library has unsupported glyphs: ' + repr(missing))
         options = subset.Options()
         options.hinting = False
@@ -65,6 +71,7 @@ def build(font_dir):
             'path': '/api/quotes/fonts/' + digest + '.woff'}
         review.append({'role': role, 'sourceName': original_name, 'sourceSha256': source_hash,
                        'characters': len(set(text)), 'missingGlyphs': missing,
+                       'fallbackCharacters': ''.join(map(chr, missing)),
                        'outputBytes': len(blob), 'outputSha256': digest})
     (out / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     (ROOT / 'content/fonts/build-report.json').write_text(json.dumps(review, ensure_ascii=False, indent=2) + '\n')

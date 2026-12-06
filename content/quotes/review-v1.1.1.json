@@ -1,0 +1,6362 @@
+{
+  "schemaVersion": 1,
+  "baselineVersion": "1.1.0",
+  "contentVersion": "1.1.1",
+  "appVersion": "3.0.9",
+  "reviewedOn": "2026-12-06",
+  "policy": "用户明确删除含槃语录，并将賺改为赚。其他内容沿用1.1.0，不重新裁减。",
+  "baselineSha256": "ff873898d1427225523743c9ffda0a7f144e256d87d2b4e30744b15e81e35889",
+  "sources": [
+    {
+      "id": "reviewed-baseline",
+      "url": "https://github.com/nofindx/Stock-Abnormal/blob/c5b2e8a27e7d63273e3f3f44daff5ff421ad481e/server/content/quotes/library.json",
+      "bodySha256": "ff873898d1427225523743c9ffda0a7f144e256d87d2b4e30744b15e81e35889",
+      "title": "已审校1.1.0底稿；仅按用户指令做简体字规范，不新增引文或出处主张"
+    }
+  ],
+  "rows": [
+    {
+      "id": "0f13cfe356e54570",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "99020f737e709c66",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6436943c2e113abd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a78765cd380e40bf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8b335be785cc34ce",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8470eb3e13f3645b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "881b27966996d797",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e08cb3cbf2e19295",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4d2b7494940e8654",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c00bcf736b804333",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5409e02da5243147",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5ce9c419a8c9f642",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8a33fdc97aaade28",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "78a60c503b10e4c2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "90f301bdb634faf5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ce8fba225fbf450e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8de16d7e92d9525f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4e7108c1a3f046cd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "46208cffd2b5f7b2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "287be1fb3e9c55ac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "685ec8c216583ab7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "86012bdf6a8570e1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5288d41f3c731228",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d0d12c06f1f8609b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ecaeca7df018b92b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a804bc0646f9bcbf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d6073d7e751d6e85",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9b4230c9113aa1e8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1e9c2373faf3f658",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1009c0637d450ca0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aea258c575114fd6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3b0c7a97358b6bca",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "104d6bb0d2c8d23f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e6729389b22be9eb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cce54c5b580faacc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f25e5274c1f081cf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d27117e1980ccdba",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "336f31ea67b5eaf2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "45f81d0ade168df1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ef29a76af2c4fbea",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c52ede6f3a214dfe",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4a28128f8790b5a1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a11dc71f5cf8f31c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aac212c0f1da101a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "14a4f60761da4eac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c32361d053ab1d88",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "881cdc71f55b576f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c7453be3bcdf4eef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fe72919ace408eef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d9fc8372b491c779",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2d7e2c03066f0542",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8774a2df4ae8e24e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a0643208cb9ff5ad",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5cef8e95c02c1946",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5994c0c45aadaca1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "436edf94931984bc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "486f484306e0055e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c06c86d93962e2c6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5b7e86dc8080e024",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7020538ee7906719",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5e95476abb0a1fa4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5c8eca3219843cef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "138d9112dfe37452",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6682e41a962202af",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "919fa2effd626085",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "05805150bb91e520",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5571ed194edd6c17",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "12c40ab18120e634",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bfd88daebb3da5ac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9b039702d51cffe3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "022ea5722661d070",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "68187b780ac3b40c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "60cd2adc4faa8881",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c73cbe7e8d112fb1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "208dcf7189e62600",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5296d34935308834",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "07c950cb5f38ef6c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e46f10a19c1c46f3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "21c4629803dbf3b8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1d78669036b1d11b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "430438d886a471fb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1daeaa3440de0c4e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d91895de28c20b49",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ce3ad8c87f259b24",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "52791ee9a0f9b8db",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d604eba86627713c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ac000c22afe8f1c0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "727976a250716d7e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1d8b88b07200190c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "577f72326783ae17",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9dc8d94139dd04f8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ce3e3f4cb43399d0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "afa6381e03f9e2fc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0687d90288b78a19",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b7575385c9663bb6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7b8593d08568171b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8564bf7df96c9897",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "31fdc0edfef77e85",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2d7858fd605f177b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2c329e686ce3c795",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2bd078f2d167f6a9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b4ddce7a0d77ee93",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "478063e2ebf46fe9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bb5fa9fc206c0da0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "26f814590e6c243e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "25302782624befc0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b8c47ffe20a14dc9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "377271c7d85202ae",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "020e71e05f754cd5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0b6d224b9a5e696d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0f3c0939600cdc63",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8832998939256690",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d14a323b56f9f2f3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "de721d2eecb50f62",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5765124d4f5b5ce6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e4a64def7b43368b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "81f8c666d630993c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "10d202197505d66d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f733a3fac081cb37",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9eb089c8fa0c00ea",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4214381037e32fbd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e6e96f57a4736097",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "835c1155e5b2f94b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "685539f214d21cec",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ccfc872b614d2bff",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "847bf3c532dfe26d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b8300ecfcf3f3dbd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a36ad700c1e71e30",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c276bbeb9bffc77b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e3b1aa841b3f4c69",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "af5b7bf257a70736",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b5dcb42c9deb35b0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aac4860564df696c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "93ede88c38c298c3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c5bc53c4ef92089f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b02d23e383c6fcc9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "76491bf0c7fe36be",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f78f692efd083f3f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9d14b14f0e71c06f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f6fbb2181b501ff8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4c672a3bc4cdd05d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "255f4de7973851c4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d2d4e72817f3740c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7031501f8b8fff26",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "994fe764b06abdfa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d6b9b5c35d0c5cbf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6705a416be9b21b0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a9a6faac086091a4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "86b9bc556fc6e2a4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ef3d5310f71fe49f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d4d3e3fab64b6ec4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bca832940cda5dce",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0c47cc7f6e2ad505",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "41e9d24ec5d090ae",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c0381b50f0dcf1f2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "eead83133a6cdc28",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "20444621ab0ca38f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5e54545fbfcfc986",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "12a88b578f2f2dd6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3616231697c3ff74",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a99d7907021a0ca0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fc8c3fce47b2c409",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "773d8c9be09509d2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1be3151212da6b8a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "97e39c915106dcca",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "22968704231e9a31",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3aba618c3cb33207",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5d947cad099b4fe2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "196c8ecc921916f7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a9df8df3d3a99271",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "de1ffd713fbaf45b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c4b08bd0b55a0056",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c9d6673020d47409",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "02193b3ae5363a9e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d4a77b2d5e2778ef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d3723a790d1dc491",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fefed10c6233d0be",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4000d282ea28d8c7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5c41e6b936c72da3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b615a6e87eff332d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "05d79e3dc7b013e5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e85bc3429c485a87",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "82ba1791a08d57d6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6de67eee6230fa83",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "082107f6f93dc048",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "46ea4edc31e00ea1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c4efde232ef83eab",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0d82c63629a6a5d7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cfc4fb36d32e1bba",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6666d2a43b28b7bf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "273e0435c10d3e55",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9c6e406dfe58dfa7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "121148b1fac874ee",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a23939efd7054491",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c04ba7366d4f7b77",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3a76288942fb32f6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c7ce0b1fb0ab31de",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "78853b37213863c8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6ce6d47b87ce540a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f4262073d964b82d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6932330a1e11b359",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d34b9e3bbb91db99",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9512f4df6304897b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fce45ad86712dba5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1cd43efe93a0a1ca",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "18843088b1dc2ea2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "246bded944674c04",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "495d91aaa9f64228",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "749efe88c85ee767",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "50e2a2b3412f2cbb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "70e96b57f0bca5cf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ac481708e544fdb5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "543f963b65f1fe3d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ce2c9f225dbbc3f6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c4d4207bb00c7dd3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8abff8b740bdfee4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "94d168fed9fdbcfa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6838c8ae0c5fdf29",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "eb68a956ac2732be",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ca2f721ba73b0f47",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "58d0ec471e48e213",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f56e92f9e6daec58",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ab2fe371ed8a33b9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cb3350be3f7cae0f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d1eec2df5751a506",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e0cb64cfd05a572c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a5245757685736cf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3217d7f2aa3693cd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "76fd9dd0d47e329e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ee5aeb70a5a2eeba",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3162b00357808482",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dd1f947fbc0f9d9a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7db039d7d2f92e14",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "719d0a24b27ed886",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "794d54a3ef99bc7a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "016fb2a1a26508a8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0bfc5e24cf7355d0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c8fdb2486a4ff85f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "18b36b5a1e373a60",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6cce276188fa76be",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8b033d27bf716183",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "66685effe6e58e35",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e37e01cdfc3573f0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "973ec76b9d05671b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "636f50cc00c65bbf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "72bec71c87eee3d6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d15875fb4321e332",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "43baf14f8ff528f5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0bafd93bac22be59",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f580fba14769cd9d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fd34c131a3a8526a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "407145195a4cfdc6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1f8877cbf8d8d4e4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "24ac6ca65e982c46",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c6c12df3d696c56f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d65ae47199862ca9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a39f7f87aadc3d05",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "76ed268da564e430",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f8f58b5342559ad4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ebfc836ae9f0f6bc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dbafc427a2373335",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b07a373d6bcd9ba0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f40994a77ff9476c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "78dff01c55ba8da7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fca2e93a04bc22cb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "45920f17db482a67",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f9796bcdfbe9bb49",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1ea0aabe4cf97065",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2d2f78b0c2292d24",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cb3a378cfb579d3b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "39619fa21b2d5f99",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "704c1c7e0fe3ea6f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2e64f1438b1f0514",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b969f95805f3e786",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3d2d0168dac79315",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ea5696cf5b2f8e17",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a8d2c03fbd315e2c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c0f44c5f610eb11d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aec8bb326c85349c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3f27b924aa496240",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "99b398db5a5d6dbd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4a62f6f342b1f08e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1a3bf27af61fb67e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "39de1183323a5223",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ef4246ecdb503121",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "18e380a601d77e22",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b9d9c7fe35bb0630",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fed81939404e121c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "96b062afc918e8bf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fe5e530222da1ded",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "44dd6ea45c340fed",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9fcf0e8312d2225d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2dc7bd43f1f4b676",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "de66546a26e35f92",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "365c4201ae15fea2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0cd384e1103d067d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8d13ace12d604c3b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f2fb39bc93d5fed6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d60324ac03011648",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "77c1feb472a9dee6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ffab92938788f613",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2311e612a26076f5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "484925527e0a7a3c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "79190a2378ff97d0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e5c28d1e11b2742b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9495e4ff033da6d7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "19dd61f2f0e1db5d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5fb238071d9524f1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8a363a3a649fb66f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cff4a2cc6f51033f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "edcaaee5c7e643a3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "99bf675014dcd9d9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2d0432cf2182dea5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a3b40a4434bfff5a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f789067e287ea9a1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aa9d845e995e4305",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "08f694d3a502412e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a0ed69e15bb1c9ea",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b64bca559671bf30",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1ff9cf86ba47a44b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0a00044be3032e36",
+      "decision": "include",
+      "reason": "按用户要求将繁体賺规范为简体赚，其他文字不变。",
+      "replacement": {
+        "author": "炒股养家",
+        "text": "所以资产增长的关键不在某月收益率的高低，更重要是复利，是回撤，控制回撤，即使不赚钱，也要控制风险。",
+        "source": "reviewed-baseline"
+      }
+    },
+    {
+      "id": "1c613bd9adcc1afb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a8c24db1abe11850",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1ae5b3b0dddad4b7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dc5bb96f474ed52a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0459dfe97f180c2c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3ca1b0ac05eff25c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "eb7bd06dad3a556a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fd4a42d6764268bd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "df8a3a01d6394510",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7680980ec292f265",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e8dcf9f7c88b27a6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "89385792c5c55204",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "44072cebc1314633",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d0d9c8dd9a792108",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7f2d7c6e71640cb7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c37751facde120ac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "59bbf949e8700e58",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "828f2a98e08df98a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fe33192701e13f35",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1255d0b4d2489272",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a92ebb08a7af28c8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "060e60150b31ee07",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "22d7e7d1765f878a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "63a71cb01903d675",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6364ea1cc114c4e6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "41fc135f3a9352c5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b76efdbe483d6751",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "05326d4735a4d14c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "099152580a300989",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "438b07ffe132a571",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4d03520083e63a2e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f444c5d48ad23f4b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "46ab5555f1907e56",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "20f1613098d76d6f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8a91cb636fc0ac3e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "db44d6286c6710a0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d97098dcba2b1b5b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "24c32b7dfdbb36b9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "47af8369dc72a415",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "49ade40696fc2b56",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "153e981ab9ed9f38",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b96558af35647cb3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "daec2ab625ad2af7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3515a3e76f756218",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0579f3c84f5edf52",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ffb069e4fb9ecbcd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5f5044343e328c97",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b63d84b557b8df1a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "81233aeebb170b41",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "84a3641d4cd2d81a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "60ef573eeba91363",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "469b243d64eda481",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "71db4754a974211a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7b6c83cc1a22a064",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a111723f3fcc0754",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bbbe97acf61ad450",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "74067cbe53abbf77",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "11d3d7db6ff17afe",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5c0f37388dc8a661",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ad9a75a7c1c7a0cb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1a4637212f633135",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5fd0baf4a94f63f0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6dba24d44673b790",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "579b8b206f031317",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bb47c59d256996e8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1b4bcb237765169c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fdfb65fb54ce07d4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e370477646d0f571",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5a21a9280a9a040d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cbc2f8df0848c8ea",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4d6dae6c573fbacc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f970696c560606ff",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4a8bc2ad590f767f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "42dcbdec814be631",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1f726d452404bf12",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "337f416e5ec3a677",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c6ab821c35177e4a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "34315f2abdf2d65f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "22ec418c16b058e6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f23696c874acf1ab",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "31d5fc990ee0c669",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7765645d448b6323",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "95a5861a4661312f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4046cf13e36c7364",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e4a05ac7c5fa95cd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9e2b39ad4d7cc671",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "664ee80773d63af4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "db95ec8f4b5f6651",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3fe0ea053f5ed716",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d21d1b944eecf282",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d6a4e58cb32b69dc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "059968b1bb83d515",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4af9b9d9114e06f9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "03799e834c36afb3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1327177b995e64e6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "17e15024899fad30",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "572c97a4d85aa176",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "52aaad3b01354fb0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "540f6f05bc6511b0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5f754e834678d521",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "107b52e5f38880df",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "03b8ff9834023aaf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bfeb7d6f0395bf01",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8c6bd64a9ea1fb9f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f886e65598d6d2a8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1b42c09fec836d16",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7919337c1fe96925",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "30d3c4c00965bb8e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3aa224d60e85eb45",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "44debf69bc90bf4a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cd7fd4007ec894fb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "30df6f6af0891414",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2939f7b0ff7555fd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1438f09a41a213ce",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "676966573a8d74c5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "de521c4544f606e8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7f7e0d1e83c79f33",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fe558fd70ccabddd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2de540847b4dab05",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5f0820be9db235ff",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6ee6491d6966ee88",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "13f42f71336c9678",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "19c971d5dc06e0a0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6d13a0e836270e29",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ae12ee901b14e93b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9f654add08eaff03",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "232f748f38fc3d5a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cd8601e27daff709",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d5ccd9f40c7e50af",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e6bedebd16c59e4b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "807c1758ca8482df",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "20cc53a0a1bf7e5c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b5c2b661b34b6f45",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dc75a7c0e3950c22",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "870c64d74bdd5af7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d3a26116942ff395",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2d7ff1678e13b7b8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "eb884d7ccbd2029d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9015eb763506657e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "35803f94dd0d0865",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "79528cc35d12c53e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "da1c932791af97f7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "12463e6566733452",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cca7a57109b5b82c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9a717e944949f8d1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4454e7e6ca8330e7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7f599157e6c5e7fc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "55e9bc634c09b910",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3583443854b2694b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2b27dfe208e32c55",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3859fe5b5ddf23c1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c0087590e56fe151",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b709ccf782dfc7c5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "064a9deb77e1810e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7e9c5657d762d4de",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "41470e3a060e8718",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "852e62ce9041ac71",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "68e9698774921999",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7080539e37cfb730",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8f7e529266da029b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "523b9aac9b72a78f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ec69705968ccd5d1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6c5cb93a3378243b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cb0d8bb4fe5a6803",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a551b2dce2457444",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "49118a947b12068d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0e82e3ba64ebcac1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "549312510e6ee5c9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b5c91d727a8f0213",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8c790799f2c50de8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "26e37d12820077d2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6cda66e56e2f2359",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cecfcf71e9f9d04a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "459507cea03c0e24",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2a8e1ceb76412b00",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1e266c855ad799f1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a810cbda49d69691",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6ce04bee85d1e97c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e20d830975c780d1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f95fd6472a54593d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4bbe7d07ead4cafd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0595b8080efbb732",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "18ab35a13baad711",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3fe0c748dce25429",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dc4d9c9eae5af7b3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fb5b57cd90752a6a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "43c1594decea893f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4d383a7e00909613",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e5ab969ae2e85c69",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c5b4741afa555773",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ce8bc01385f9fb4d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "67ff5accd93c622a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "096d0bcc63c3f39a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "399bf1a210801d30",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6db28940e8f1ceb9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "63bbd4000f54c6ba",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a15ed87f0360a2e2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d4400473fe975a30",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "509b2a17ab75b23f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ae84ed06702a073a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4b20efe6dbf20d34",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "52b7ed3aac13873e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "82e777bd3f173795",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "539cc1fa4f0b4897",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "be4429e424f76d4d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9d8984f09c8e7d2a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bcbc176840f1904f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ddbabaa5149379c1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "200f7ebc3978c821",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "960f1915f0759553",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "516acb3380f02d1f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f38dd243986623f1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "61c907ee677933c1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "96bb044092fef505",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "246175d73212f7f8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cc87d33f539295c5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fd16387f3e51eb75",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "62ea6e5dddca80a4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "05689518f25b4d9f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b4dd8eedffbb29e5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9162f40a9eb6efce",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e03be615add3499e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "53c4fc2032fbcd33",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f8874193a09cdb94",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c7e46f29627cff92",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d37803cbdf756637",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7234c87b378378e7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1f4f1784b71ed4ed",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0e340cc6e8a3dea7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3806fdabb27ce774",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f37e8c05ebc3966b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "461f23b23e3ef842",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "20ce3ecce819e4ce",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7041997306515a6e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2dc64360f620d325",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d0361b559f11899f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1c7251c453652804",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bbf7815d28ef6339",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a37de029cdc1f94f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "730fb88f062c2bb8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3e7bebdb92356c3a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "943531b45b879d2d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1b6efab05ee32f5f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c5fd4431846184ca",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "80bbae3db45c5679",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e8c818172a360225",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "85e59fb31704d8bd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "238658fa7b2d76c9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "efa1bcf7d2beacfe",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b86270999e18f8c6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "71df774bf1806354",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9160cf4a80435f65",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "30248b89d21f2b8f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a82b84a38086b1c1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c1724ca345192652",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9af1e725f622bed9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "93b59bcaa2d2d903",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "315706715d09d8bd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d0e2677fa7759748",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dbfacc6157659310",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f4887b509bc1d87b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "33c3a0d42312afd7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5d5d9cdcf65f17ce",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "85936cd261fe6220",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "50b2220b5a042a42",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "12b0ee8a59935013",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "43f1ee1298173de9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8979666d5411ba95",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "be64a92d65c9d502",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4269a9dd18c05df3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e9eedb22a677a4b2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4f74570254fc6ce0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5d4c33b3e82cb329",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "89fd18a859baa314",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "592be41b579e3942",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bcd468cfb66043d2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b725ee8e6ba5baa1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e7c7d514b85f3436",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ac6fe2e33dad9d93",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "61c6674ec60b86c2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ad24ae9908092219",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bd978060af03b0e5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a900ccd5f344a2ff",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9d26427f2363c77a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2089ee5e89f67303",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "61fd82e552a2b89c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5874d60f9a22f9a8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6da8d980b5ab0755",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "717c53599b712c8f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a11658e52f753f14",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3cddae5522350730",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2c7f993afacceb22",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "250c8432624d71d8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "01e93388f35424a0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "58fbd917fa91a801",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1c77b763c6f67da9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "373105d97aa879a8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fe4c3a319571bb0e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "846b3c614dd8e43d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2df9c2ea6da6af1a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "241ea7f3cab6dfcd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "950be3b2cb3b837e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3672289218f891a3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0105df4b278f3078",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "23f0a6f7d718c219",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "94a8f1d202bb2eb1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3a2124c713e35bb8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "45989fcd15b0161f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2e3f1d80a5fab024",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "51f39433faa473be",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "62f2b702a291962d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dba036f34878f201",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "16713a5d61ebc3be",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f9ce454a853187ab",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cd6515dded4c2a47",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6d5ebf42476049fe",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5149c1a40018a68f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "66d88970728b1f15",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fb74505442841f8d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ec122a2a19e64131",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "10eb69f9602cbf57",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "05ac2f87fc4b1571",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "12bd260a75ff139b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "08bb9cbf6e7ff070",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c2a679f697f6f5e1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cbb33d312ac4dc5c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cd9acd129e6ba3fe",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4dc513ea0d19b425",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1b3deb768c8be008",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "473ef31c4d8380e5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a114e90cfbe00b5e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d3a3085e562a419f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6e84de62190af7c7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b10ea4d8b70ba1f8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cde71bf44c6791f4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "63891cbf50a3f155",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "58729a03b8a95962",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aeb154c097e642d8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4634d48c3a6404c2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f64febfe9c08829c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "13cdf29f47bab8a4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a8a8be9dd16cde09",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "49c1dafe970ff61f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d72a153b658cb7fb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "47f87db96643dd3f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2975a428f2386582",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2904e00de321919d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "035aba01b8074d31",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "50bc9d212649e0fc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f9405238b609b3cd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e77203939c9fa93f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f5997bd8db117cf4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "060eba1a2f8214b4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "db72676232be0516",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fb549cb369b60d9b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0fac7c9d5c042181",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "08b4e1505bd1175d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "74f50e00c4444515",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f312e3f766cf3b85",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "928d36fa08c5cc32",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "47498281a8468675",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "09e11439f07c5719",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d1807dce30ff9a73",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "af2069cff91320fb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ac7d7c8500535e9c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "84366547867d5b86",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2cd696dfb0af2611",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ac0695ecd5b26277",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e1f6c21028250350",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "66ef71b1858d70cf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6f145d4793c987cd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c43d35b7cc18485b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8e7cb9307464dd3f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e2221b7f9e7bd0c3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "34a500fe02d0836f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e768368e0a9beb91",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2431c921dabcfd54",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d67f123bf9c3d7a0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a17c2e27f390ce48",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7f3e45ad002aa152",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5d88c7457b31a2b5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "945b132eec390c51",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "be9cf2073ebe5444",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7131b0644e7d24b9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dbac44a4f770f8aa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cc8df67edfbd07ca",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6a5ca020b2233119",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "05ec62ae8b2185d9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f4ffcf7b6d3ff56a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a372479b843528b9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "97f413885727185a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0cce0d5d5da52a9f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e59ffcb606a8113a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "615d79315c50c803",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "78476b22c3ffff96",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d320f3f762643839",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "36ee7aca75b05331",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2455e994733babc5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e26f8c2346de611c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "01f45eba42cccfff",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0b2d5110d3009d78",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ddd1a0fa6af8d897",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6e2a161fa44907ea",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2612af384eacd348",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "792008b356ab7801",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "318dd6f0ddb75cf0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cfa2e789f22e5ecf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "33d36cbfc157b088",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3264b51b9a5be367",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e5bc6b8e8e51dfd4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d774c87e77364897",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6e15cf0ef4bcdf12",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "75faae7d76c2ed67",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0e8e895a0be50f6b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "004d013caaf23da5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3689da79a026ff0b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d36425f76d0f7f77",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3fdef5b3092d166d",
+      "decision": "exclude",
+      "reason": "用户明确要求删除含槃的该条语录。"
+    },
+    {
+      "id": "4d823f506d23b24c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f0ad41a18d5dd406",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "817bc04d893beedd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "af87cf429a5d3d83",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "19ecb11854b50bcf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8690197fdc680bc8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "49bb79bd25882222",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "45523abd45704ab0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9158882693cfb798",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "21f9f977904cf16f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b0df9b5532385916",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "abcf8246fc5a81f0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2637ef90f7307f59",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "baf1beda09fe81ba",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "44f8c6ffbb722571",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "75bc0ae7e3fb87b7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "71828edf5709ff28",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "edc40b1a21bb86cb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3c5d173d9923fe55",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "91fb4989026e8391",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a8855303d02e3498",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2320a047f8447284",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "02ba0e63914e9c11",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6f46e1a0f584fe43",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "380b226721f9da16",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cdf6e6b06be50f19",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5fdf10a4cff9ee95",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1e72b264e9c753a3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ff611258edfaae91",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bf660c42acb4ff31",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5296e3c2f61b74a5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d9fba27f8f82ece7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b2196db5c720860f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "14dd75f404cb13f2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aeed83aca92472d3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aa88dcdb5821df6a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3e54d3defc6918ee",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4455933dddcdf2d3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ae4524b3ceb8e3b3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "afbbc1da1112b829",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5964eb3bbf97b7dc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1e5c68c2addee1af",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "634702f4b8e59dfe",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ecc65e3a224b7b7f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c1acbf4a8c274953",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d5a0fe0875bd9d12",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4a49d4648071e49e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7d5ca806c80d50ad",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "410edb39eab9ae33",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7879fb6456768881",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9fa74b872501e973",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "abb6e1ccabfd1035",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "baad3625741643aa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7d28a714b8e7eafd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b4ceee2dd05f2491",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "86aff27d11aa2160",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "73281576c5514c5e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b557139e6894de45",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d109a17764aa1133",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8afffcfe59020fb5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "745076bb737e89e8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9028ead989c494bb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cf7c8ec216b1dfae",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "653a1651dc23f807",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e47d42d126ba53b1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ac21a3b50c43f098",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "df8fa497d6c0f5ef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cd65aff9bd7f3cd3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1bf4b36421a8d9e9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0bc4ab9933fa9ecd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "64e2864e762d956b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6fdc6fa20b0c155f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a33b3df53ee158fc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "de3d3bf278812274",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "02ff16050148402c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "661440c708ebf59c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "812db5cea56529a1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3c384556adfb4395",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d8c7f2ea0ed0c5cf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d2a53cafafbb2907",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "221385b986c2f9c6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "604028ca5dbd187b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "504f9140fdf5d19b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2289bb18cf60d41d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "305618cd9bc821a4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cf12f494f9f17083",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ca823157a16300ef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ae4f10edb914fc5c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "237bfe5b81db3fac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "376e4652ffb925de",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "58914565832ba556",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "32c9c6e35a80f408",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a41615fdcb186e56",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "832c16632f7cba97",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d4cd8f458e7bdcd9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cab8ddc9bcaaaa09",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8e5201f9f8841f91",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2eced85b05385140",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3a40dd602b409b40",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a6ef520fc52e8d81",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7773f682beeaef93",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ce315db0f5364ffd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4a2c18eff1381f0b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8053b9ac964fd671",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "556a580e3a102cf8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "95b3c2cc6b2fb7d3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2f218d7536c0297a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c3cf07db2645054d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d78cce104e2b7531",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f9d13399164cef27",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "855dbe023829d927",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f1fee41e450b238f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "796c6d246eebc18e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "761e85e9e92540d3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aaa7b86a47060d49",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e0cd9f1dcdadea16",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "825951b7f1370d73",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6bf4c5010a972577",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1ea97d0f7dc67954",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2f5241a5636fb0d4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4d9a908bc3b53b8c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "743da087a20c6a32",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ed616542dff04acf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b39607ad4eddfa63",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d26510c6925ca31a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "042978ff9635aa1a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6ab08fbb9793264c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "44b11426029b8d4e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e8585d980cea2912",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "75364a1f39ca0146",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "99108e3bc3403856",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "79d49d7337306966",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e9b3ed2fb439df81",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e27d4d175969ba9e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "507d2e69c210d22f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6ebde14c15b0a2e6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0ae98136da5ef586",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3dd44027c3505f28",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "001ee9553f10171a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2b90de186caf2cfe",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a3846e7e20c60d33",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "eaf2c0e9419eabed",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a34aa79d1e4f9932",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "758bda611c353e4d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2c8ee86465e66743",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f96dc3ef04365c9c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b7439ed44d3e6b24",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0b381174e5758321",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2d50db9d1788c45a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a81a2f20e06fdee3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3b472153ede9db5a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cd6878c935ef5395",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7d5a807498bb5ed0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e6204927872cfca9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0c6dfc227905f979",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "313d924a2ec782ca",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "806a5b472a542c12",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "70fe6c827b50c2f7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9fca63d968fcb034",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "85fbc858d8b37b06",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3593bb1ac35d7600",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "680da429d2ed836a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "63c26a383bf1b6b5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ffb3fbc86c08abd3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2ddcab63f04ee939",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d4b21b01f80abeab",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6690bc4733c80afa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7306b8848fb98dc2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "239a6f0fc50cbbc5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e19eac7b2fc1e013",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7c5332877314e148",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "500b5ba2bd09f185",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7daaecd1c2154d8e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a8f4947797b9363e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7d75331d24ed1bda",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0e981620ead0c0aa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bfc272caddcd474e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "36605a3fa6146dec",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4b01c7e17c978330",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4446387cecee71c4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0363cb5520aa6d45",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5909ca57c7e3f59a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "935db766281b1b54",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "de24e0af909f0c4f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "03c6afb808fcea5b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "de626dc54d7fa6f6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5ee0cd4581981d2f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d57800c789eb17fd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c52deba4a8c8a790",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "41bd0034d62cf48d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0b13a0d7c2625d81",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dbcfd03250b88fc0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "17e89e3797efac1a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "986f1b4d1243fb32",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "076c07b82cf34c04",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b25f75b390dc8f36",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b2f26b2cb460173e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "596b22208f4176ec",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5d4cf75377ed00a0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b69f52aebd15f0b5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "703e5e2dc918fa09",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "eb4ad080c024c471",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2076ebdc9d904d72",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3564aed2450a167f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4b64f3c8876a4020",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d83096fbccacc4c5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3e442ad7c7be51b2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "47830c6ed4490d82",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "60f23b86782d01e5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0f88a1bfc84ae8ac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "12e90c8e11d8800f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5a778c7fff40c297",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "15a1352668800c24",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9aac169e01e6b3ef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6dc7ef2e60f27088",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f02c93f65722bcb3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a7e1276510e2ec81",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c1fcc2de7461733d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7c2f46d050ee49cd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4fe9f009090f6344",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "32cdad28df04da8c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f582708a56b55e1d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "291d03804dc50a73",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "06d679028014d0ed",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0e6edf503001477a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c6c6e4f932855d31",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "719ce4ff70a94d14",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d57b5e533fbf4780",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8d589432ad510552",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "79fa28c9d469564a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f4272e4857311e99",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "424ad99dec837a9e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "df22e05fbc1a4f7c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "33b7d9d41ef5990d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "52c40811fc3dff47",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "af3fa30f54fc2139",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a1a2e9397bb4eb7f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0fff4c1589dae3eb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4f1a0ce2a3bf859d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a25118c71fb5fd70",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "24ffa1d1e4890401",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cad9384c05214c42",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "37bf63ff9789b3bc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c9cc2071bb5fa15a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5e9d4e38e301a66a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "309f6f9fb550d11c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1eed9a5103b16e93",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "19fb552051bd04de",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4d847528a6890f29",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b40875e53e07a3a6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a3fe9f240b463c33",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7225330020b70e06",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "301d48a3206f4957",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a5e7a935ba9341ed",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4cf566a9fe34fedd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "004cfce21eccc013",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bd393a59cf627ca9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "34538c0f6321d749",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "77bda2927a7cda23",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6d9bac6ce8137161",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "794c9eacbbf805be",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b730e6ba156ff453",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b20fd25b61b1192c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "daa60d027e177c82",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d5020659e8f4c7ed",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "93517d25de50734d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9784984a8227925a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3450b3ddb89b7c08",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "10f9fff5a3ef14ac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "14519d3c42529ee7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3e0576080b1b3e05",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6e253d9faab2ed2a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c87acb7a1b054450",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "decbb7bef9ae5e6d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7f84a6be7a2035e4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0e0df38dd3059a0a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "246a90af51050870",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bd2363ef925d6e65",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "066c751df272fbdd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c0251b34ed5ac17b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8e064649aaa6f854",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5f291021bd67e61d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fc96ecb3691d27e7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a4a0be0af369e16e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d58507769f90bfe5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2a8803c5f9f4b8ec",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "62107aae739df123",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f1220f365c0b480f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5621acebb2ed70b3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7cf67ff1ab79faec",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5ac9427773e2214c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1a7540df1f769da1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3cad03489571b6e9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b7f478fb5cd802bb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "38d86544b1f43bce",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4b5f8e9d8b0ee42d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6b967fb9f3de5a41",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2ba681af055106ac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "63e8a2fb25f8834e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e7358663f819baf5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a80163a445557de1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5bc9a2872d41b3d6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5ba8fec4b27be613",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5b53a0f1491f046b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3f705ee0da415b01",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "233ad136f79302b8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b2920835113af5e8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "18a50fffe441841b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dcf097265926e060",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5e94774c6a4c9c1e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ed4657a2b3add935",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "49016cb34b7de310",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9e851ab9db1c3bbf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "efe1fa1de720d230",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b4b5cca6ba0d94d9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e7e5426260d146d8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ffdc24c9e292d213",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "178e973033188353",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0cb085314f0505b5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "629e2fb366394fcf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0c294597824fa18f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9ded0ed95761bcee",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6c5728daf70101b6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3eb91c04547b262a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "259e5a1c29b7219c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2b75405b3da66c67",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f026963844e03859",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "af55d4c337b619f4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3609d244585aadc8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "55d2857043168f63",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f6af318d156d450f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f9354c00669ce677",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "269187e474424597",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ba74fd07bd7403ac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6c2f8378ded0659a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c5e7b773d7ca2a00",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6471241a1d740094",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "154967e2dce626aa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ded9296c84fc66df",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "67bfd132f376aa11",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d58f17f01f0f3097",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "56e613e9e083ed03",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1a520007988a0ce0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4f82ea0f84e046e0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ea59435813c3b0bd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d7f57d6e6a1c8e89",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "734fec202e3dd95f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "85fb52e2b220e7b8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "25af7553e43b3591",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a89c53d535393c64",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b22d9db82a32de48",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ee492c09dd0aa506",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2c1b3c0f29c1343c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c8973e3bdec5fee8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1ad7d425dcd0500d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4816ff76a037f752",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bb27c1d8e8551ad3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c1c956ff8e7c768b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "135c1ef42813d90d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "012154ab5c3ef952",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aa2b7117e09da4ef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "08d57940590d79d2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "06e665912dcd963f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "916338fbfaaa0b24",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "34e23d09b251948d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c06ebf7ca61b6e6b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ce7a18a05bb1022f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "08d94fba1677487d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4351ce2c252f6788",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2cc1ec6f73e38abf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bd92fab1b8e33d6d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d3f79da304e7ee6f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9276f8eee6fed742",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7113f8f0bf0c9296",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "24d760afd985e55b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "820cc6525cd0ba66",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "09f314c7503124e7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "30c841e95a455417",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "818b5e82cfd0cc26",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7601be261f7a6381",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "29a3b2847f935cd9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "77300cac2b978023",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bf142f93a2cc3556",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "994e7f60aed06b86",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "00badbdb0b3041f1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "98c7f26984ec0b63",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "96bba5a5fa00c3cd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "612e0fbb7280604c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "edb3b102ee5c5cf1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9461d628e70eb753",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9c24bab12cb514ba",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7864ea0af708d31e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3e5885149d72851e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7616fcb09ce75217",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6d093873973a2324",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "260daccf41e4965d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ac35795306a50964",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0dd817d2176dba35",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "72bff5210aa63844",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fadfbee8a42141b3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9cef86eefcd5a8e6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "36f731ada080a16e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fe11288add2ca636",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0d11d5fd2502ed5c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "34b0a9ea6acbb7a9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e08da17d3042bbb9",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7858515540554ed5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "939a7ad7dbd9b415",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a52cf8c3d2764519",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "91d4d156d1fe4e78",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "43472fc5728deca3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fb3e766dc67d5a12",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e8e58bcd52511ab1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6eb7ecb62da1d216",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e7cd9b067e530c94",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1daafe114430a3ad",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "189bdad7ca7decbc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "66dcc43116319188",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d6eb48f7c594b753",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8d431ebf08ea8a31",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b5bdc99c5229bd08",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8cd2416448b95ebb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bdde4a1b566e6a9f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "59f0571861a844fc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5660bf355da33e30",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e87e067bb2430ec7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "630feee43183eff8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "05d8dd6836812119",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "112612fb4a6d8198",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "55cc62e37f3f7692",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2345bf254587b616",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4f2769c730782f9e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "15c0981b6cdb0200",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "df903dd617c92cb1",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9d04e1011bcfe7fd",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "41526d474ca5e03a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "1f0b30e9dede6cf5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b9814ac83fee12a7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "f0df9fe2bb36757f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c366f95f3febe1ba",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ee5cc9b9fe4893e3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "88ad3c7e9815e311",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "678d05d8305f5aa7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "882e04d9e05cfe68",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7976dd4206136f42",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fc756a13341c4eaa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d319c584b52cce00",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2f1f6ba8afeaa822",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a7016f50bb5fc4fc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0266020c6201edc0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "2bb670bf90b1153e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "96e97e939c6338f7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "42b13e2663b0bc0c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "268109ea6a99b3bb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3e8d18155de30132",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "af11f9dcd1d2aacc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7ce77b5692eb89fb",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "daac309d488a02e6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "78484c91011b4e66",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5ad9b45e43e67673",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c229bf593f598804",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a352dffeb76a413c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "01c3b0127958131e",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b1d8c060ec5ec4aa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c43cf1e0ea000dfa",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9c98b04c533d99a8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c64f1937d9792c44",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "de6787f4cb00aecf",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "eb8a690adde1a865",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6880d56f647ea6b8",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "714154436e707b25",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3781261b761d8739",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "b076f4d751f2e5b4",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7f45ccad7660a97f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8a62fb993c6e9097",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cb730b9af5efecac",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "03de5d8a3babdd5a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "99644fd7f6c53a11",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "aa406b5fcebe7863",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a2c7674efc56b551",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "686298c44f74072a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "065a9c0a3257df3f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c2c72722098c82fc",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "14dbdd0c80da45ce",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "bd5c0516cf540bb6",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7584b3f3f4b2a1c2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "464a89572f2e52e5",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "3503bfe3f8caaaa7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "e2b2a0fa4b34101d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9ff6b3010831db8a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "5fea316a0423602d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "947cf0a064da24ba",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4b9543713113e7d2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4861f1666447db46",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "ac010d853333a763",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0bf7ac3cf6bb2b88",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "9701b433cd7374d7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cd1efae8f9ddc999",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a7cc8983c880b244",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8a68df698c0b0d28",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8ad03baaef53c4ef",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c7845a884a25a552",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0cc66ae75db6f3f2",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "6dfe0d751168539b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "8ad787e8a187a90d",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d3b641810038eaf0",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "d89a2dbe73c32e03",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "660fd8d3014754a7",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "a2988e709ba1dd98",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "66472f4e49df6457",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "13abe537220bca71",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "067136663c1f5a5f",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "12646ca2fb7dfe10",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "c297625fcbad435b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "4204822bec8f310a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "43b0d27d4b2567ad",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "fdf383045b23f398",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "22118f156f11fa7a",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "140f29b817b9854b",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "702a741f191f1e70",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "cd5b367c5e6a9392",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "dbe86c2fa4fafde3",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "0d10f8513748bf62",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    },
+    {
+      "id": "7e060926edcc8f3c",
+      "decision": "include",
+      "reason": "沿用1.1.0已审校内容。"
+    }
+  ],
+  "additions": [],
+  "seedIndices": [
+    7,
+    406,
+    495,
+    511,
+    575,
+    600,
+    643,
+    697,
+    735,
+    749,
+    755,
+    781,
+    782,
+    822,
+    840,
+    855,
+    883,
+    964,
+    1247,
+    1254
+  ]
+}

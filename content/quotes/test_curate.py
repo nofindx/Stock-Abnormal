@@ -15,7 +15,7 @@ class CurationTests(unittest.TestCase):
 
     def test_every_old_row_has_a_decision_and_generated_content_matches(self):
         full, seed = build(self.review, self.base)
-        self.assertEqual(validate(full), (BASE / '../../server/content/quotes/library.json').read_text().strip())
+        self.assertEqual(validate(full), (BASE / 'library-v1.1.0.json').read_text().strip())
         self.assertEqual(full['contentVersion'], '1.1.0')
         self.assertEqual(full['quoteCount'], 1263)
         self.assertLess(full['quoteCount'], self.base['quoteCount'])
@@ -32,6 +32,20 @@ class CurationTests(unittest.TestCase):
         self.review['rows'].append(deepcopy(self.review['rows'][0]))
         with self.assertRaises(ValueError):
             build(self.review, self.base)
+
+    def test_111_user_normalization_and_single_removal_match_active_library(self):
+        baseline = json.loads((BASE / 'library-v1.1.0.json').read_text())
+        review = json.loads((BASE / 'review-v1.1.1.json').read_text())
+        full, seed = build(review, baseline)
+        self.assertEqual(validate(full), (BASE / '../../server/content/quotes/library.json').read_text().strip())
+        self.assertEqual(full['quoteCount'], 1262)
+        self.assertEqual(full['personCount'], 55)
+        self.assertNotIn('槃', validate(full))
+        self.assertNotIn('賺', validate(full))
+        self.assertNotIn('0a00044be3032e36', {q['id'] for q in full['quotes']})
+        self.assertEqual(sum(r['decision'] == 'exclude' for r in review['rows']), 1)
+        self.assertEqual(sum(bool(r.get('replacement')) for r in review['rows']), 1)
+        self.assertTrue(all(q in full['quotes'] for q in seed['quotes']))
 
     def test_new_quotes_require_sources_and_seed_cannot_resurrect_removed_content(self):
         self.review['additions'][0]['source'] = 'not-reviewed'

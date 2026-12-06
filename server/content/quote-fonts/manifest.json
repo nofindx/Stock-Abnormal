@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "1.1.0",
+  "contentVersion": "1.1.1",
   "fonts": {
     "body": {
-      "sha256": "1e22fd3d96841c7cfcc2991de793d97df2eff43a5f2a7cf417a5c5569725752f",
-      "byteLength": 450716,
-      "path": "/api/quotes/fonts/1e22fd3d96841c7cfcc2991de793d97df2eff43a5f2a7cf417a5c5569725752f.woff"
+      "sha256": "35383801bbd3d99923d88ef3d6b294b2e6b3665f571d11ef1a8b6742b3de2805",
+      "byteLength": 44068,
+      "path": "/api/quotes/fonts/35383801bbd3d99923d88ef3d6b294b2e6b3665f571d11ef1a8b6742b3de2805.woff"
     },
     "banner": {
-      "sha256": "728b3606c34a3088e6b7a3b5306432d72b186d6a74f850f645a4f8c705bfa6da",
-      "byteLength": 7212,
-      "path": "/api/quotes/fonts/728b3606c34a3088e6b7a3b5306432d72b186d6a74f850f645a4f8c705bfa6da.woff"
+      "sha256": "15a2d9b588f75d50a524c3301ccb1fcc25f579995b091a403cac709759e52e3d",
+      "byteLength": 737260,
+      "path": "/api/quotes/fonts/15a2d9b588f75d50a524c3301ccb1fcc25f579995b091a403cac709759e52e3d.woff"
     }
   },
   "licenses": {

@@ -15,7 +15,7 @@ def _catalogue():
         raise ValueError('Invalid font manifest')
     for font in value['fonts'].values():
         key = font['sha256']
-        if (not re.fullmatch(r'[a-f0-9]{64}', key) or not 1 <= font['byteLength'] <= 600 * 1024
+        if (not re.fullmatch(r'[a-f0-9]{64}', key) or not 1 <= font['byteLength'] <= 750 * 1024
                 or font['path'] != '/api/quotes/fonts/' + key + '.woff'):
             raise ValueError('Invalid font asset')
     return value

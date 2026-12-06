@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict'), crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path')
-const { createFontClient, validateManifest, validateBytes, CACHE_KEY } = require('./quote-fonts')
+const { createFontClient, validateManifest, validateBytes, fontStorage, CACHE_KEY } = require('./quote-fonts')
 const { sha256Bytes } = require('./sha256')
 const root = path.join(__dirname, '../../server/content/quote-fonts')
 const original = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json')))
@@ -10,6 +10,17 @@ async function run() {
     assert.equal(sha256Bytes(input), crypto.createHash('sha256').update(input).digest('hex'))
   }
   assert.equal(validateManifest(original), original)
+  const stored = new Map(), adapter = fontStorage({
+    getStorageSync: key => stored.get(key),
+    setStorageSync(key, value) {
+      assert(Buffer.byteLength(JSON.stringify(value)) < 1024 * 1024, 'each font cache key remains below WeChat 1 MiB limit')
+      stored.set(key, value)
+    }, removeStorageSync: key => stored.delete(key)
+  })
+  const files = Object.fromEntries(Object.entries(original.fonts).map(([role, info]) => [role, Buffer.from(bytes(info)).toString('base64')]))
+  adapter.set(CACHE_KEY, { manifest: original, files, checkedAt: 1, requestVersion: 'current' })
+  assert.equal(stored.size, 3)
+  assert.deepEqual(adapter.get(CACHE_KEY).files, files)
   for (const mutate of [m => { delete m.licenses }, m => { m.fonts.body.path = 'https://external/font.woff' },
     m => { m.fonts.body.byteLength = 9999999 }, m => { m.fonts.body.sha256 = 'bad' }]) {
     const invalid = JSON.parse(JSON.stringify(original)); mutate(invalid); assert.throws(() => validateManifest(invalid))
@@ -52,10 +63,10 @@ async function run() {
   const beforeRepair = requests.length
   assert((await create().ensure('1.1.0')).ready); assert.equal(requests.length - beforeRepair, 3, 'corrupt cache is repaired completely')
   // A published subset change must register a different family and invalidate covers.
-  const alternate = JSON.parse(JSON.stringify(original)); alternate.fonts.body = alternate.fonts.banner
+  const alternate = JSON.parse(JSON.stringify(original)); alternate.fonts.banner = alternate.fonts.body
   manifest = alternate; clock += 86400000
   const changed = await client.ensure('1.2.0')
-  assert(changed.ready); assert.notEqual(changed.key, ready.key); assert.notEqual(changed.body, ready.body)
+  assert(changed.ready); assert.notEqual(changed.key, ready.key); assert.notEqual(changed.banner, ready.banner)
   console.log('quote fonts passed: binary SHA, OFL, content checks, cloud paths, single flight, verified cold cache, 24h/version checks, offline/native/disk failure, retry and changed-family activation')
 }
 run().catch(error => { console.error(error); process.exitCode = 1 })

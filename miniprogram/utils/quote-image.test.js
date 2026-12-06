@@ -3,7 +3,7 @@ const { createQuotePlan, paintQuote, renderQuoteImage } = require('./quote-image
 const { validateLibrary } = require('./quote-library')
 const { RISK_NOTICE, RULE_NOTICE } = require('./tool-copy')
 const catalogue = () => validateLibrary(require('../../server/content/quotes/library.json'))
-const ctx = { font: '', measureText(text) { const size = Number.parseFloat(this.font) || 38; return { width: [...text].length * size } } }
+const ctx = { font: '', measureText(text) { const size = Number((/(\d+)px/.exec(this.font) || [0, 38])[1]); return { width: [...text].length * size } } }
 const calls = []
 for (const name of ['fillRect','beginPath','moveTo','lineTo','quadraticCurveTo','closePath','fill','stroke','drawImage','fillText','save','restore','clip','translate','scale','ellipse']) ctx[name] = (...args) => calls.push([name, ...args])
 ctx.createRadialGradient = () => ({ addColorStop() {} })
@@ -20,7 +20,10 @@ for (const cover of [false, true]) {
     const bannerChars = '交易唯有自渡，务必坚定信仰'.split('')
     assert.equal(captions.slice(0, bannerChars.length).join(''), bannerChars.join(''))
     const bannerCalls = calls.filter(x => x[0] === 'fillText').slice(0, bannerChars.length)
-    assert(bannerCalls[bannerCalls.length - 1][2] - bannerCalls[0][2] > 400, 'banner text is distributed across the full inner width')
+    assert(bannerCalls[bannerCalls.length - 1][2] - bannerCalls[0][2] > 350, 'banner text is distributed across the central 60 percent')
+    assert(Math.abs(bannerCalls[0][2] - (plan.banner.x + plan.banner.width * .2)) < .01)
+    const last = bannerCalls[bannerCalls.length - 1]
+    assert(Math.abs(last[2] + 29 - (plan.banner.x + plan.banner.width * .8)) < .01, 'canvas uses 20 percent on both sides')
   }
   assert.equal(captions.includes('语录数量 1263'), !cover)
   assert.equal(captions.includes(RISK_NOTICE), false)
