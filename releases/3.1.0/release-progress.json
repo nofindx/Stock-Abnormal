@@ -1,7 +1,7 @@
 {
   "version": "3.1.0",
   "releaseId": "20261206.7",
-  "docRevision": "20261206.18",
+  "docRevision": "20261206.19",
   "contentVersion": "1.1.1",
   "quoteCount": 1262,
   "quotePeople": 55,
@@ -18,14 +18,13 @@
   "ads": "disabled/free; launch disabled",
   "miniProgramUploaded": true,
   "backendDeployed": true,
-  "deviceAccepted": false,
-  "reviewSubmitted": false,
+  "deviceAccepted": true,
+  "reviewSubmitted": true,
   "publicReleased": false,
   "publicVersionObserved": "3.0.7",
   "uploadDescription": "优化文字展示和图片保存体验，清理冗余资源。",
   "pending": [
-    "User latest3.1.0 real-device acceptance of independent saved-image rendering and <=3s refresh target",
-    "User code review and public release after approval"
+    "WeChat code review result; public release after approval"
   ],
   "renamedFilingApprovedByUser": true,
   "githubCredentialFollowupRequired": false,
@@ -58,5 +57,9 @@
   "completedAtUtc": "2026-12-06T12:20:59.792497+00:00",
   "old366StatusSource": "User confirmation on 2026-12-06: 366 的实例没了，我来验收体验版。",
   "old366StatusEvidence": "verification/old366-user-confirmation.json",
-  "deviceAcceptanceStatus": "in-progress-by-user"
+  "deviceAcceptanceStatus": "passed-by-user",
+  "reviewStatus": "submitted-by-user-awaiting-platform-result",
+  "reviewStatusSource": "Direct user confirmation on 2026-12-06: 验收完了，提审了。",
+  "deviceAcceptanceEvidence": "verification/device-acceptance-review-submission.json",
+  "reviewSubmissionEvidence": "verification/device-acceptance-review-submission.json"
 }
