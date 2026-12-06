@@ -1,0 +1,44 @@
+{
+  "version": "3.0.9",
+  "contentVersion": "1.1.0",
+  "baselineCount": 1752,
+  "kept": 1256,
+  "deleted": 496,
+  "added": 7,
+  "quoteCount": 1263,
+  "people": 55,
+  "byteLength": 177379,
+  "sha256": "ff873898d1427225523743c9ffda0a7f144e256d87d2b4e30744b15e81e35889",
+  "deletionReasons": {
+    "prescriptive-or-absolute": 313,
+    "attribution": 25,
+    "context-or-quality": 129,
+    "duplicate": 7,
+    "third-person": 21,
+    "content-error": 1
+  },
+  "newSources": [
+    {
+      "id": "tuixue",
+      "url": "https://m.tgb.cn/Article/1919551/1",
+      "title": "致敬退学炒股 / Qiuwenhao，2018-04-04",
+      "checkedOn": "2026-12-06",
+      "sourceType": "secondary-reprint",
+      "bodySha256": "4c309983fc942e4a65931598984c198c1888fa7522f2c9832a7a66b5eeeb5f6e",
+      "limit": "已阅读公开转载正文；不是作者原帖的逐字确证，不宣称认证原话。"
+    },
+    {
+      "id": "yangjia",
+      "url": "https://m.tgb.cn/a/1zvnXN6Mxez",
+      "title": "炒股养家心法 / 小虎哥呀，2020-10-24",
+      "checkedOn": "2026-12-06",
+      "sourceType": "secondary-reprint",
+      "bodySha256": "6a60e82a1799684edb7d2d0e7280b5e388bae57decc63ad0a6ba16451d5164e0",
+      "limit": "已阅读公开转载正文；不是作者原帖的逐字确证，不宣称认证原话。"
+    }
+  ],
+  "allAttributionsIndependentlyVerified": false,
+  "attributionLimit": "User extract and identified public reprints; original scanned PDFs or all original posts are not available. Not presented as authenticated original statements.",
+  "originalQuoteFilesUnchanged": true,
+  "preliminary146Catalogue": "unpublished draft replaced; not committed/pushed/deployed"
+}

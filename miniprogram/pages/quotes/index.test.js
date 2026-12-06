@@ -32,7 +32,7 @@ const leftAtEdge = p => {
 async function run() {
   const p = page(); await p._syncLibraryTask; await p.ensureQuoteCover()
   assert.equal(menu.selected, 1)
-  assert.equal(p.data.libraryCount, 20); assert.equal(p.data.libraryVersion, '1.0.0')
+  assert.equal(p.data.libraryCount, 20); assert.equal(p.data.libraryVersion, catalogue().version)
   assert.equal(p.data.showQuoteLibraryCount, true)
   assert.equal(p.data.quoteBatch.length, 10); assert.equal(p.data.quoteIndex, 0)
   assert.equal(p.data.quote.id, initialQuote().id)
@@ -57,11 +57,11 @@ async function run() {
   assert.equal(toasts.length, endCount, 'downward refresh gesture is not mistaken for horizontal end swipe')
   p.onHide(); p.onShow(); await p._syncLibraryTask
   assert.equal(p.data.quoteIndex, 9); assert.equal(p.data.quoteBatch, originalBatch, 'tab return retains the batch and position')
-  syncHandler = async () => ({ status: 'updated', library: { version: '1.0.1', total: 1752 } })
+  syncHandler = async () => ({ status: 'updated', library: { version: '1.1.0', total: 1263 } })
   const refreshToastCount = toasts.length
   await p.refreshQuotes()
-  assert.equal(syncCalls.at(-1).force, true); assert.equal(p.data.libraryVersion, '1.0.1')
-  assert.equal(p.data.libraryCount, 1752)
+  assert.equal(syncCalls.at(-1).force, true); assert.equal(p.data.libraryVersion, '1.1.0')
+  assert.equal(p.data.libraryCount, 1263)
   assert.equal(p.data.quoteIndex, 0); assert.equal(p.data.refreshingQuotes, false)
   assert(p.data.quoteBatch.every(q => !originalBatch.some(old => old.id === q.id)))
   assert.equal(toasts.length, refreshToastCount, 'successful pull completes without a toast')
@@ -69,8 +69,8 @@ async function run() {
   syncHandler = async () => { throw Error('offline') }
   await p.refreshQuotes()
   assert.equal(toasts.length, refreshToastCount, 'failed sync still changes the local batch without a toast')
-  assert.equal(p.data.libraryVersion, '1.0.1'); assert.equal(p.data.refreshingQuotes, false)
-  assert.equal(p.data.libraryCount, 1752, 'failed refresh retains the verified count')
+  assert.equal(p.data.libraryVersion, '1.1.0'); assert.equal(p.data.refreshingQuotes, false)
+  assert.equal(p.data.libraryCount, 1263, 'failed refresh retains the verified count')
   assert(p.data.quoteBatch.every(q => !onlineBatch.some(old => old.id === q.id)))
   const toastCount = toasts.length, automaticFailure = page(); await automaticFailure._syncLibraryTask
   assert.equal(toasts.length, toastCount, 'automatic check failure is silent')
@@ -98,11 +98,11 @@ async function run() {
   syncHandler = () => new Promise(resolve => { finishSync = resolve })
   const missing = { id: 'ffffffffffffffff', text: '完整库中的分享句子。', author: '测试人物' }
   const receiver = page({ quote_id: missing.id }); resolvedExtra = missing
-  finishSync({ status: 'updated', library: { version: '1.0.1', total: 1752 } }); await receiver._syncLibraryTask
+  finishSync({ status: 'updated', library: { version: '1.1.0', total: 1263 } }); await receiver._syncLibraryTask
   assert.equal(receiver.data.quote.id, missing.id); assert.equal(receiver.data.quoteBatch[0].id, missing.id)
   resolvedExtra = null
   const canceled = page({ quote_id: missing.id }); change(canceled, 1); const reading = canceled.data.quote
-  resolvedExtra = missing; finishSync({ status: 'updated', library: { version: '1.0.1', total: 1752 } }); await canceled._syncLibraryTask
+  resolvedExtra = missing; finishSync({ status: 'updated', library: { version: '1.1.0', total: 1263 } }); await canceled._syncLibraryTask
   assert.equal(canceled.data.quote.id, reading.id); resolvedExtra = null
   // A hidden old pull must not replace reading or release a new pull's spinner.
   syncHandler = async () => ({ status: 'current', library: catalogue() })

@@ -9,7 +9,7 @@ for (const name of ['fillRect','beginPath','moveTo','lineTo','quadraticCurveTo',
 ctx.createRadialGradient = () => ({ addColorStop() {} })
 const longest = catalogue().authors.flatMap(a => a.quotes).reduce((a,b) => a.text.length > b.text.length ? a : b)
 for (const cover of [false, true]) {
-  const plan = createQuotePlan(longest, ctx, cover, { libraryCount: 1752 })
+  const plan = createQuotePlan(longest, ctx, cover, { libraryCount: 1263 })
   assert.equal(plan.lines.join(''), longest.text, 'no ellipsis or omitted terminal sentence')
   assert(plan.authorTop + plan.authorSize * 1.8 <= plan.paper.y + plan.paper.height)
   calls.length = 0; paintQuote(ctx, plan, { logo: {}, banner: {}, paper: {} })
@@ -17,7 +17,7 @@ for (const cover of [false, true]) {
   assert(captions.includes('／ ' + longest.author))
   assert.equal(captions.includes('源自异动助手'), !cover)
   assert.equal(captions.includes('交易唯有自渡，务必坚定信仰'), !cover)
-  assert.equal(captions.includes('语录数量 1752'), !cover)
+  assert.equal(captions.includes('语录数量 1263'), !cover)
   assert.equal(captions.includes(RISK_NOTICE), !cover)
   assert.equal(captions.includes(RULE_NOTICE), !cover)
   if (!cover) {
@@ -33,10 +33,10 @@ let canvas = { getContext: () => ctx, createImage() { return { set src(value) { 
 const platform = { createSelectorQuery: () => ({ in() { return this }, select() { return this }, fields() { return this }, exec(fn) { fn([{ node: canvas }]) } }),
   canvasToTempFilePath(options) { options.success({ tempFilePath: '/tmp/quote.png' }) } }
 async function run() {
-  assert.equal((await renderQuoteImage({ data: { libraryCount: 1783 } }, longest, false, platform)).path, '/tmp/quote.png')
-  assert(calls.some(call => call[0] === 'fillText' && call[1] === '语录数量 1783'), 'saved footer uses the actual verified local count')
+  assert.equal((await renderQuoteImage({ data: { libraryCount: 183 } }, longest, false, platform)).path, '/tmp/quote.png')
+  assert(calls.some(call => call[0] === 'fillText' && call[1] === '语录数量 183'), 'saved footer uses the actual verified local count')
   for (const asset of ['banner', 'paper']) assert(calls.some(call => call[0] === 'drawImage' && call[1].source === '/assets/quote-landscape/' + asset + '.png'), 'saved image includes the same landscape artwork as the actual page')
-  for (const libraryCount of [undefined, 0, -1, '1752', 1.5, 10001]) assert.throws(() => createQuotePlan(longest, ctx, false, { libraryCount }), /等待语录数量/)
+  for (const libraryCount of [undefined, 0, -1, '1263', 1.5, 10001]) assert.throws(() => createQuotePlan(longest, ctx, false, { libraryCount }), /等待语录数量/)
   assert.equal(canvas.width, 1); assert.equal(canvas.height, 1)
   platform.canvasToTempFilePath = options => options.fail()
   await assert.rejects(renderQuoteImage({}, longest, true, platform), /图片生成失败/)

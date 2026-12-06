@@ -1,0 +1,30 @@
+{
+  "transport": "wx.cloud.callContainer",
+  "realDevice": false,
+  "rows": [
+    {
+      "totalMs": 1407,
+      "s1Ms": 691,
+      "count": 8,
+      "state": "ready"
+    },
+    {
+      "totalMs": 1120,
+      "s1Ms": 469,
+      "count": 8,
+      "state": "ready"
+    },
+    {
+      "totalMs": 583,
+      "s1Ms": 441,
+      "count": 8,
+      "state": "ready"
+    },
+    {
+      "totalMs": 665,
+      "s1Ms": 488,
+      "count": 8,
+      "state": "ready"
+    }
+  ]
+}

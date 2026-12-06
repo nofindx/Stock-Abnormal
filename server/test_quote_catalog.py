@@ -36,7 +36,7 @@ class QuoteCatalogTests(unittest.TestCase):
     def test_seed_ids_match_full_library_and_packet_is_small(self):
         root = Path(__file__).resolve().parents[1]
         full = json.loads(quote_download(quote_manifest()['contentVersion'])['content'])
-        seed = json.loads((root / 'content/quotes/seed-v1.0.0.json').read_text())
+        seed = json.loads((root / ('content/quotes/seed-v' + full['contentVersion'] + '.json')).read_text())
         self.assertEqual(len(seed['quotes']), 20)
         actual = {q['id']: q for q in full['quotes']}
         self.assertTrue(all(actual[q['id']] == q for q in seed['quotes']))

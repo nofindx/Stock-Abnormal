@@ -1739,25 +1739,12 @@ class MarketService:
         当前状态只能由以最新交易日为终点的连续区间决定；回看范围内
         已经结束的历史高点不能继续作为当前异动。单股、预测和模拟共用此口径。
         """
-        if not stock or not index:
+        return cls._select_best_deviation(cls._vector_deviation_values(stock, index, max_window))
+
+    @staticmethod
+    def _select_best_deviation(results):
+        if not results:
             return None, None
-        stock_map = {item.get("date"): float(item.get("return")) for item in stock if item.get("date")}
-        index_map = {item.get("date"): float(item.get("return")) for item in index if item.get("date")}
-        dates = sorted(set(stock_map) & set(index_map))
-        if len(dates) < 1:
-            return None, None
-        # Window sizes count daily return intervals. A 10-day rule can use up
-        # to 10 dated returns; its price baseline is the close before them.
-        upper_limit = max_window
-        dates = dates[-max_window:]
-        upper = min(upper_limit, len(dates))
-        if upper < 1:
-            return None, None
-        results = []
-        for window in range(1, min(upper, len(dates)) + 1):
-            interval = dates[-window:]
-            value = cls._compound(stock_map[day] for day in interval) - cls._compound(index_map[day] for day in interval)
-            results.append((value, window))
         positive = [item for item in results if item[0] > 0]
         if positive:
             return max(positive, key=lambda item: (item[0], -item[1]))
@@ -1766,6 +1753,8 @@ class MarketService:
     @classmethod
     def _vector_deviation_values(cls, stock: List[Dict[str, Any]], index: List[Dict[str, Any]], max_window: int) -> List[tuple[float, int]]:
         """Return every valid subwindow deviation so the single-stock view can expose both tails."""
+        if max_window < 1 or not stock or not index:
+            return []
         stock_map = {item.get("date"): float(item.get("return")) for item in stock if item.get("date")}
         index_map = {item.get("date"): float(item.get("return")) for item in index if item.get("date")}
         dates = sorted(set(stock_map) & set(index_map))[-max_window:]
@@ -2110,8 +2099,11 @@ class MarketService:
             if reset_date:
                 window_stock = [item for item in stock if cls._date_key(item.get("date")) >= reset_date]
                 window_index = [item for item in index if cls._date_key(item.get("date")) >= reset_date]
-            deviations[window], window_lengths[window] = cls._best_vector_deviation(window_stock, window_index, window)
             pairs = cls._vector_deviation_values(window_stock, window_index, window)
+            # Reuse the exact forward-compounded pairs for all three views.
+            # Recomputing them here used half the window work unnecessarily;
+            # multiplication order and the legacy signed/tie choice stay intact.
+            deviations[window], window_lengths[window] = cls._select_best_deviation(pairs)
             up_pair = max(pairs, default=(None, None), key=lambda item: item[0])
             down_pair = min(pairs, default=(None, None), key=lambda item: item[0])
             up_deviations[window], up_window_lengths[window] = up_pair

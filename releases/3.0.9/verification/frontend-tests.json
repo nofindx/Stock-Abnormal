@@ -1,0 +1,1128 @@
+{
+  "executedAtUtc": "2026-12-06T06:12:06.480048+00:00",
+  "release": {
+    "releaseId": "20261206.2",
+    "miniProgramVersion": "3.0.9",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "passed": true,
+  "testFiles": 37,
+  "syntaxFiles": 48,
+  "results": [
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/app.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.023,
+      "output": "mini-program JS-only App startup tests passed (develop/trial/release)\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/components/official-ad/index.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.021,
+      "output": "official ad component tests passed: visibility, one mount, config shutdown, late load/error/config, content\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/custom-tab-bar/index.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.02,
+      "output": "bottom menu tests passed: new entries, Home reset, duplicate-tap prevention and pending cleanup\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/ads-inline-navigation.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.028,
+      "output": "inline ad navigation tests passed: Home-only placement, hidden/returned pending launch, simulation, native video hide and retained grants\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/ads-integration.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.027,
+      "output": "ad page integration tests passed: input/refresh/reset, IPO, next readiness/target, retry, S2 isolation, free defaults\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/business-boundary.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.029,
+      "output": "business boundary tests passed: visible edges, resume, same-stock, availability, races, timer cleanup, Shanghai timezone\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/local-view-cache.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.033,
+      "output": "local page cache tests passed: stock reuse/LRU/manual/date/quality; monitor local filters/unified countdown/PDF renewal/date\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/monitor/index.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.025,
+      "output": "monitor display-filter tests passed\nmonitor tab-switch freshness tests passed\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/monitor/source-intent.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.022,
+      "output": "PDF intent tests passed: leave/return/unload, late error, duplicate, new intent and old-finally isolation\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/navigation-contract.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.023,
+      "output": "navigation contract tests passed: main roots, uniform secondary motion, exclusive settled views, shared footer/menu, typography and version\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/prediction/index.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.021,
+      "output": "prediction page tests passed\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/prediction/prediction.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.02,
+      "output": "prediction first-open tests passed\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/prediction/scope-cache.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.022,
+      "output": "prediction scope cache tests passed: zero-read revisits, per-tab tokens, latest S2, failure warning, late response, boundary, unavailable, unload\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/quotes/index.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.024,
+      "output": "quotes page tests passed:10 unique cards, reversible local swipes/end notice, pull sync/fallback/single-flight, retained tabs, shared-card/album correctness and stale-intent cancellation\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/refresh-lifecycle.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.035,
+      "output": "page refresh lifecycle tests passed\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/stock/search.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.026,
+      "output": "search input tests passed: Chinese/pinyin/delete/retype, synchronous native return, absent composition values, dismissal/races/selection and simulation keyboard\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/stock/share.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.037,
+      "output": "stock share tests passed: current stock cover and empty default simulation, native paths, privacy, warm/cold initialization, races, direct saving, permission refusal, cancel, configuration failures and retry\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/stock/simulation.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.068,
+      "output": "stock simulation tests passed\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/stock/watchlist-batch.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.029,
+      "output": "batch watchlist tests passed: one8-stock request, two bridge updates, cache reuse, no S1 flash, final facts/failure, new members, late removal and no single-stock token pollution\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/stock/watchlist-failure.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.024,
+      "output": "watchlist S1 failure tests passed: safe/trigger/regulation/suspension retain complete coherent card with explicit error\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/pages/stock/watchlist.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.028,
+      "output": "local watchlist tests passed: cap, menu ordering/removal/detail sync, storage failure, first/manual/boundary/after-close refresh and late quotes\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/ads-config.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.02,
+      "output": "ad config tests passed: cache, single-flight, backoff, fail-closed known gates, defaults, malformed/version\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/api.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.273,
+      "output": "API context reuse and expiry recovery tests passed\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/launch-ad.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.023,
+      "output": "launch ad tests passed: off by default, native user close, one cold attempt, startup/no-fill rejection, no retry, stale navigation/background, unsupported\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/open-pdf.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.021,
+      "output": "PDF tests passed: cloud binary, native reader retains file after success, deferred expiry cleanup, error cleanup and local routing\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/quote-image.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.023,
+      "output": "quote images passed: complete longest sentence/person, clean friend cover, padded branded save, local export and failure cleanup\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/quote-library.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.023,
+      "output": "quote catalogue tests passed: current verified library, original import baseline, 20 seeds, full stops, stable IDs, exact attribution and no-repeat selection\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/quote-sync.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.133,
+      "output": "quote sync passed: SHA vectors,20 seed, full download,24h/cold reuse, same-version manifest only, manual override, single-flight, integrity and atomic failure, backoff, version rollback refusal\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/request-local.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.021,
+      "output": "request route tests passed: explicit loopback isolation; actual App defaults use cloud HTTPS in develop and callContainer in trial\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/rewarded-access.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.022,
+      "output": "rewarded access tests passed: full/partial, duplicate, failures, reset/dispose, independent scopes, compatibility\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/secondary-host.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 11.433,
+      "output": "secondary stack tests passed: 300ms push/pop, rapid taps, cancellation, nested/system back, state/lifecycle retention, cleanup and legacy entry\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/status-reported-stocks.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.048,
+      "output": "six real reported stocks passed:奥雅/中京/华胜/常山/荣联 safe,九阳 regulated; detail/watchlist parity and immutable four metrics\nChangshan refreshed3/4 sample passed: no invented count capsule, real candidate/4-of4 preserved, immutable metrics\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/stock-navigation.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.023,
+      "output": "navigation tests passed: native tab roots, all detail sources, duplicate prevention, real source retention, footer recovery, protocol return, failures\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/stock-save.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.023,
+      "output": "current stock save tests passed: 2/10-day inputs, actual layout, footer logo/name, outer padding, exclusions, signatures and failure cleanup\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/stock-status.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.021,
+      "output": "stock display policy tests passed: ordinary-only safe, severe risk/trigger, facts, suspension/delisting priority, unknown/IPO, quote masking and retained metrics\noverlap matrix tests passed: regulation/trigger/risk coexist, ordinary threshold touch, unknown fallback only, suspension history, IPO and card parity\nlocal acceptance display corrections passed: upward-only, watchlist ignores3d, compact two-line forecasts and immutable four metrics\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/tool-copy.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.022,
+      "output": "tool copy passed: old backend/cache labels, unchanged states, shared disclaimer, exact 3.0.7 UI mapping and export metadata\n"
+    },
+    {
+      "kind": "frontend-test",
+      "args": [
+        "node",
+        "miniprogram/utils/watchlist-api.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.021,
+      "output": "watchlist API tests passed: bounded batch S1/S2, scope binding, S1-only boundary, partial failure, immutable membership and347 fallback\n"
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/app.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/components/disclaimer-bar/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/components/inline-monitor/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.018,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/components/inline-prediction/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/components/inline-privacy/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/components/inline-rules/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/components/inline-stock/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/components/official-ad/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/components/page-header/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/custom-tab-bar/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/data/quotes-seed.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/detail/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/monitor/controller.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/monitor/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/my/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/prediction/controller.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/prediction/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/privacy/controller.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/privacy/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/quotes/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/rules/controller.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.019,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/rules/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/stock/controller.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/pages/stock/index.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/release-info.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/ui-config.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.018,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/ads-config.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/api.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/business-boundary.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/document-navigation.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/inline-page-component.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/launch-ad.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.018,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/open-pdf.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/page-layout.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/page-navigation.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/quote-image.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/quote-library.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/request.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/rewarded-access.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/secondary-host.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/sha256.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/share-entry.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.015,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/stock-navigation.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/stock-save.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.018,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/stock-share.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/stock-status.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.018,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/tool-copy.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.017,
+      "output": ""
+    },
+    {
+      "kind": "runtime-syntax",
+      "args": [
+        "node",
+        "--check",
+        "miniprogram/utils/watchlist.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.016,
+      "output": ""
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/app.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/components/disclaimer-bar/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/components/inline-monitor/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/components/inline-prediction/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/components/inline-privacy/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/components/inline-rules/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/components/inline-stock/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/components/official-ad/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/components/page-header/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/custom-tab-bar/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/pages/detail/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/pages/monitor/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/pages/my/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/pages/prediction/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/pages/privacy/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/pages/quotes/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/pages/rules/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/pages/stock/index.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/project.config.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/project.private.config.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/release-info.json",
+      "passed": true
+    },
+    {
+      "kind": "json",
+      "path": "miniprogram/sitemap.json",
+      "passed": true
+    },
+    {
+      "kind": "utc-boundary",
+      "args": [
+        "node",
+        "miniprogram/pages/business-boundary.test.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.026,
+      "output": "business boundary tests passed: visible edges, resume, same-stock, availability, races, timer cleanup, Shanghai timezone\n"
+    },
+    {
+      "kind": "temporal-policy",
+      "args": [
+        "node",
+        "miniprogram/pages/temporal-policy.check.js"
+      ],
+      "exitCode": 0,
+      "passed": true,
+      "durationSeconds": 0.022,
+      "output": "{\n  \"checks\": [\n    {\n      \"id\": \"T8-OPEN-PAGE-0900\",\n      \"status\": \"pass\",\n      \"expected\": \"invalidate old current-day conclusions at business boundary; do not repeat automatic S2\",\n      \"actual\": {\n        \"s1Reads\": 2,\n        \"s2Requests\": 0,\n        \"oldTriggeredCards\": 0\n      }\n    },\n    {\n      \"id\": \"T8-OPEN-MONITOR-MIDNIGHT\",\n      \"status\": \"pass\",\n      \"expected\": \"remove or explicitly invalidate expired facts after business date changes\",\n      \"actual\": {\n        \"reads\": 2,\n        \"expiredCardsRetained\": 0\n      }\n    },\n    {\n      \"id\": \"T3-FAILED-STALE-PAGE\",\n      \"status\": \"pass\",\n      \"expected\": \"page visibly distinguishes failed/stale S2 from a successful refresh\",\n      \"actual\": {\n        \"message\": \"实时行情刷新失败，当前保留上次数据（可能已过期），请手动重试\",\n        \"errorBoundToVisibleTemplate\": true\n      }\n    }\n  ]\n}\n"
+    }
+  ]
+}

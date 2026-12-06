@@ -57,6 +57,15 @@ async function run() {
   }
   offline=true;await assert.rejects(c.sync({force:true}));assert.equal(c.catalogue().version,nextVersion)
   saved.set(CACHE_KEY,{content:'bad',sha256:'bad'});assert.equal(make().catalogue().total,20,'corrupt cache falls back to seed')
+  const obsolete = packet(require('../../content/quotes/library-v1.0.0.json'))
+  saved.set(CACHE_KEY,{content:obsolete.body.content,sha256:obsolete.manifest.sha256,checkedAt:clock})
+  offline=false;published=packet(full)
+  const migrated=make()
+  assert.equal(migrated.catalogue().total,20,'old cached content cannot revive removed quotes over a newer offline seed')
+  assert.equal(migrated.catalogue().version,seed.contentVersion)
+  await migrated.sync({force:true})
+  assert.equal(migrated.catalogue().total,full.quoteCount,'a newer reviewed version may shrink the library after complete validation')
+  assert.equal(migrated.catalogue().version,full.contentVersion)
   console.log('quote sync passed: SHA vectors,20 seed, full download,24h/cold reuse, same-version manifest only, manual override, single-flight, integrity and atomic failure, backoff, version rollback refusal')
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
