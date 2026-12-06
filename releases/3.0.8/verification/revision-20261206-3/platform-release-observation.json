@@ -1,0 +1,18 @@
+{
+  "observedAtUtc": "2026-12-06T04:07:10.876642+00:00",
+  "method": "native Safari AX; session URLs/tokens excluded",
+  "trial": {
+    "version": "3.0.8",
+    "uploadTimeAsiaSingapore": "2026-12-06 12:05:32",
+    "description": "完善工具使用说明与页面展示。",
+    "badge": "体验版 扫描访问体验版"
+  },
+  "review": {
+    "version": "3.0.7",
+    "status": "审核中"
+  },
+  "public": {
+    "version": "3.0.1"
+  },
+  "actions": "refresh only; no review submission/withdrawal/public release"
+}

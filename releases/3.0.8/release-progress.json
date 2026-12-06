@@ -1,8 +1,8 @@
 {
   "version": "3.0.8",
   "releaseId": "20261206.1",
-  "docRevision": "20261206.5",
-  "observedAtUtc": "2026-12-06T03:58:56.290407+00:00",
+  "docRevision": "20261206.6",
+  "observedAtUtc": "2026-12-06T04:07:10.876642+00:00",
   "brandName": "源自异动助手",
   "baselineRuntime": "49fafe4f13825f116cda5f782d849e454e6db266",
   "localAuditPassed": true,
@@ -13,8 +13,8 @@
   "backendSkipped": 1,
   "nativeChecksPassed": true,
   "nativeSearchPassed": true,
-  "previewBytes": 385394,
-  "packageSourceBytes": 458022,
+  "previewBytes": 385470,
+  "packageSourceBytes": 458106,
   "sourceGrowthVs307Bytes": 0,
   "miniProgramUploaded": true,
   "backendDeployed": true,
@@ -38,17 +38,17 @@
     "real ad eligibility/units/device acceptance before activation; remote quote content/category review"
   ],
   "ads": "disabled/free",
-  "runtimeSource": "a5cd5694c199c44ba45e9d734709009e83fb0e44",
+  "runtimeSource": "d4dcbba08a49dfd2cbcd746e6c8138f27c5d2afc",
   "gitPushed": true,
   "gitBranch": "codex/iteration-3.0.8",
   "minimumBaseLibraryConfirmed": true,
   "platformMinimumMiniProgramVersion": "3.0.1",
   "platformMinimumBaseLibraryVersion": "3.17.3",
   "platformVersionSettingsEvidence": "verification/platform-version-settings-20261206.json",
-  "packageBytes": 385984,
+  "packageBytes": 386060,
   "cloudContainer": "flask-9a5y-357",
   "uploadDescription": "完善工具使用说明与页面展示。",
-  "productionBranchSource": "a5cd5694c199c44ba45e9d734709009e83fb0e44",
+  "productionBranchSource": "d4dcbba08a49dfd2cbcd746e6c8138f27c5d2afc",
   "trialConfirmed": true,
   "minimumVersionsIndependentlyVerified": true,
   "productionVerified": true,
@@ -62,16 +62,21 @@
   ],
   "old356InstancesAtSwitch": 1,
   "deliveryAlignmentEvidence": "verification/delivery-alignment.json",
-  "sourceGrowthVsInitial308Bytes": 607,
-  "revisionEvidence": "verification/revision-20261206-2/upload-confirmation.json",
+  "sourceGrowthVsInitial308Bytes": 691,
+  "revisionEvidence": "verification/revision-20261206-3/upload-confirmation.json",
   "backendRuntimeUnchanged": true,
   "backendProductionRuntimeSource": "017db2e7529ae79770fed81fcdb5033c54b39a4b",
-  "latestRevision": "20261206.5",
+  "latestRevision": "20261206.6",
   "globalDisclaimerLines": [
     "本工具依公开规则与数据进行测算，结果不构成投资建议",
     "股市有风险，投资需谨慎"
   ],
   "adDecision": "all disabled/free; launch disabled; current placements and reward session semantics preserved",
   "quoteInstructionKeywordHits": 95,
-  "globalDisclaimerLineCount": 2
+  "globalDisclaimerLineCount": 2,
+  "excludedFooterDisclaimerPages": [
+    "规则说明",
+    "用户协议",
+    "隐私协议"
+  ]
 }
