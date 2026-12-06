@@ -34,6 +34,7 @@
   "previousPackageBytes": 386060,
   "normalContentMaintenanceRequiresMiniProgramUpload": false,
   "ads": "disabled/free",
-  "openOperationalApproval": "delete old361 with 1 instance",
-  "postRenameFilingNameVerified": false
+  "postRenameFilingNameVerified": false,
+  "old361RetainedByUser": true,
+  "old361InstancesAtDecision": 1
 }

@@ -18,4 +18,4 @@
 
 [官方上传](verification/upload-confirmation.json) · [线上配置与内容](verification/production-checks.json) · [S1/S2](verification/production-read-contract.json) · [微信云通道](verification/native-production-cloud.json) · [正常性能](verification/performance-after.json)。
 
-验收后的纯文档与回执同步至开发分支codex/iteration-3.0.9；生产分支保持已发布并验证的运行提交c5b2e8a，避免纯台账再次触发容器构建。190项运行文件与上传包/生产分支一致，不宣称两分支HEAD相同。旧361经刷新确认仍1实例，删除确认待用户答复；不擅自删除不可恢复的云容器。
+验收后的纯文档与回执同步至开发分支codex/iteration-3.0.9；生产分支保持已发布并验证的运行提交c5b2e8a，避免纯台账再次触发容器构建。190项运行文件与上传包/生产分支一致，不宣称两分支HEAD相同。旧361经刷新确认仍1实例；用户明确选择保留，不执行删除，也不继续作为待清理项。
