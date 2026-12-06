@@ -16,16 +16,19 @@ for (const cover of [false, true]) {
   const captions = calls.filter(x => x[0] === 'fillText').map(x => x[1])
   assert(captions.includes('／ ' + longest.author))
   assert.equal(captions.includes('源自异动助手'), !cover)
-  assert.equal(captions.includes('交易唯有自渡，务必坚定信仰'), !cover)
-  assert.equal(captions.includes('语录数量 1263'), !cover)
-  assert.equal(captions.includes(RISK_NOTICE), !cover)
-  assert.equal(captions.includes(RULE_NOTICE), !cover)
   if (!cover) {
-    const first = calls.find(x => x[0] === 'fillText' && x[1] === RULE_NOTICE)
-    const second = calls.find(x => x[0] === 'fillText' && x[1] === RISK_NOTICE)
+    const bannerChars = '交易唯有自渡，务必坚定信仰'.split('')
+    assert.equal(captions.slice(0, bannerChars.length).join(''), bannerChars.join(''))
+    const bannerCalls = calls.filter(x => x[0] === 'fillText').slice(0, bannerChars.length)
+    assert(bannerCalls[bannerCalls.length - 1][2] - bannerCalls[0][2] > 400, 'banner text is distributed across the full inner width')
+  }
+  assert.equal(captions.includes('语录数量 1263'), !cover)
+  assert.equal(captions.includes(RISK_NOTICE), false)
+  assert.equal(captions.includes(RULE_NOTICE), false)
+  if (!cover) {
     const brand = calls.find(x => x[0] === 'fillText' && x[1] === '源自异动助手')
-    assert(first[3] > plan.paper.y + plan.paper.height && second[3] > first[3])
-    assert(brand[3] > second[3] + 15 && brand[3] + 16 < plan.height - 28, 'legal footer and brand have separate rows and outer padding')
+    assert.equal(plan.height, 1084)
+    assert(brand[3] > plan.paper.y + plan.paper.height + 28 && brand[3] + 16 < plan.height - 28, 'brand retains padding below the card and around the exported image')
   }
   assert(!captions.some(x => /语录库|广告|换一句|出处/.test(x)))
 }

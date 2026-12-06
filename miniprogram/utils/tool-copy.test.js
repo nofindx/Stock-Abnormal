@@ -25,7 +25,8 @@ assert(read('components/disclaimer-bar/index.js').includes('lines: DISCLAIMER_LI
 assert(read('components/disclaimer-bar/index.wxss').includes('font-size: 20rpx;'))
 assert(read('components/disclaimer-bar/index.wxss').includes('white-space: nowrap;'))
 assert(!read('pages/stock/index.wxml').includes('guide-disclaimer'))
-assert(read('templates/business-footer.wxml').includes('wx:if="{{!hideToolDisclaimer}}"'), 'only explicitly excluded document pages hide the shared notice')
+assert(read('pages/quotes/index.js').includes('hideToolDisclaimer: true'), 'quotes uses the same explicit footer exclusion as document pages')
+assert(read('templates/business-footer.wxml').includes('wx:if="{{!hideToolDisclaimer}}"'), 'only explicitly excluded pages hide the shared notice')
 assert.equal(require('../pages/rules/controller').createRulesPage().data.hideToolDisclaimer, true)
 const legal = require('../pages/privacy/controller').createPrivacyPage()
 for (const kind of ['user', 'privacy', 'all']) {

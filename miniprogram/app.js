@@ -45,6 +45,10 @@ App({
     }
   },
   onHide() { if (this._launchAd) this._launchAd.background() },
+  loadQuoteFontFace(options) {
+    // Global/native fonts are registered from App, lazily when Quotes needs them.
+    wx.loadFontFace({ ...options, global: true, scopes: ['webview', 'native'], desc: { style: 'normal', weight: '400' } })
+  },
   tryLaunchAd(page) {
     if (!this._launchAd || this._launchFromShare || this._launchEntryPath !== 'pages/stock/index') return
     const navigationVersion = page._launchAdNavigationVersion || 0

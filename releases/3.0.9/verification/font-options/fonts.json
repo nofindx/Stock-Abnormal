@@ -1,0 +1,64 @@
+{
+  "appVersion": "3.0.9",
+  "fontSelectionPending": true,
+  "fonts": [
+    {
+      "key": "wenkai",
+      "label": "01 霞鹜文楷",
+      "family": [
+        "LXGW WenKai",
+        "Regular"
+      ],
+      "sample": "如果你觉得节奏不对，不妨停下脚步，回溯自己的每一笔交易，反思自己每一个操作。",
+      "bodySizePx": 36,
+      "sampleGlyphsMissing": [],
+      "fontBytes": 25928940,
+      "fontSha256": "2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b",
+      "previewType": "actual font raster specimen, not a native phone screenshot",
+      "installedInApp": false,
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/lxgw/LxgwWenKai/main/OFL.txt",
+      "fontSourceUrl": "https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/lxgw-wenkai-v1.530.zip"
+    },
+    {
+      "key": "mashan",
+      "label": "02 马善政楷书",
+      "family": [
+        "Ma Shan Zheng",
+        "Regular"
+      ],
+      "sample": "如果你觉得节奏不对，不妨停下脚步，回溯自己的每一笔交易，反思自己每一个操作。",
+      "bodySizePx": 36,
+      "sampleGlyphsMissing": [],
+      "fontBytes": 5857936,
+      "fontSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+      "previewType": "actual font raster specimen, not a native phone screenshot",
+      "installedInApp": false,
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/OFL.txt",
+      "fontSourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/MaShanZheng-Regular.ttf"
+    },
+    {
+      "key": "smiley",
+      "label": "03 得意黑",
+      "family": [
+        "Smiley Sans",
+        "Oblique"
+      ],
+      "sample": "如果你觉得节奏不对，不妨停下脚步，回溯自己的每一笔交易，反思自己每一个操作。",
+      "bodySizePx": 36,
+      "sampleGlyphsMissing": [],
+      "fontBytes": 2629764,
+      "fontSha256": "b447d7e781f08bc95c4c9f23ba71ed2b8ebb639aa7184485c71c4ca5afcd25c4",
+      "previewType": "actual font raster specimen, not a native phone screenshot",
+      "installedInApp": false,
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/atelier-anchor/smiley-sans/main/LICENSE",
+      "fontSourceUrl": "https://github.com/atelier-anchor/smiley-sans/releases/download/v2.0.1/smiley-sans-v2.0.1.zip"
+    }
+  ],
+  "previewFilesNotInPackage": true,
+  "fullFontFilesNotInRepository": true,
+  "disclaimerRemovedFromQuotePageAndPoster": true,
+  "customShareTitle": ""
+}

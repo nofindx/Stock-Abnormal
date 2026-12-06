@@ -117,7 +117,7 @@ async function run() {
   for (const root of ['quotes','my']) {
    await app.callWxMethod('switchTab',{url:'/pages/'+root+'/index'});await wait(500)
    app.pageMap.clear();page=await app.currentPage()
-   await verifyGlobalFooter(page,root)
+   await verifyGlobalFooter(page,root,root==='quotes')
    await app.screenshot({path:out+'/'+root+'-global-footer.png'})
   }
   for (const [name,kind] of [['Rules','rules'],['UserAgreement','user'],['Privacy','privacy']]) {

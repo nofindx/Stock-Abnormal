@@ -1,0 +1,20 @@
+[
+  {
+    "role": "body",
+    "sourceName": "霞鹜文楷 Regular",
+    "sourceSha256": "2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b",
+    "characters": 1602,
+    "missingGlyphs": [],
+    "outputBytes": 450716,
+    "outputSha256": "1e22fd3d96841c7cfcc2991de793d97df2eff43a5f2a7cf417a5c5569725752f"
+  },
+  {
+    "role": "banner",
+    "sourceName": "马善政楷书 Regular",
+    "sourceSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+    "characters": 13,
+    "missingGlyphs": [],
+    "outputBytes": 7212,
+    "outputSha256": "728b3606c34a3088e6b7a3b5306432d72b186d6a74f850f645a4f8c705bfa6da"
+  }
+]

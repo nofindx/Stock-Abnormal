@@ -95,7 +95,7 @@ async function run() {
     assert.equal(await p.data('quoteIndex'), 0); assert(next.every(q => !batch.some(old => old.id === q.id)))
     await p.callMethod('ensureQuoteCover'); const shared = await p.callMethod('onShareAppMessage')
     assert(shared.path.endsWith(next[0].id))
-    assert.equal(shared.title, '你的朋友分享了一段文字')
+    assert.equal(shared.title, '')
     await app.screenshot({ path: out + '/quotes-default.png' })
     await p.setData({ showQuoteAdPlaceholder: true }); await wait(100)
     const ad = await rect(await p.$('.quotes-ad-frame')), adPaper = await rect(await p.$('.quotes-paper')), adBrand = await rect(await p.$('.business-footer-brand'))

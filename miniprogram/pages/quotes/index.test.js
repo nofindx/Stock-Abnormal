@@ -34,6 +34,7 @@ async function run() {
   assert.equal(menu.selected, 1)
   assert.equal(p.data.libraryCount, 20); assert.equal(p.data.libraryVersion, catalogue().version)
   assert.equal(p.data.showQuoteLibraryCount, true)
+  assert.equal(p.data.hideToolDisclaimer, true)
   assert.equal(p.data.quoteBatch.length, 10); assert.equal(p.data.quoteIndex, 0)
   assert.equal(p.data.quote.id, initialQuote().id)
   assert.equal(new Set(p.data.quoteBatch.map(q => q.id)).size, 10)
@@ -77,10 +78,10 @@ async function run() {
   syncHandler = async () => ({ status: 'current', library: catalogue() })
   await p.ensureQuoteCover(); const sharedQuote = p.data.quote
   let metadata = p.onShareAppMessage()
-  assert.equal(metadata.title, '你的朋友分享了一段文字')
+  assert.equal(metadata.title, '')
   assert(metadata.path.endsWith(sharedQuote.id)); assert.match(metadata.imageUrl, /-cover.png$/)
   const loadedQuote = p.data.quote; p.data.quote = null
-  assert.equal(p.onShareAppMessage().title, '你的朋友分享了一段文字'); p.data.quote = loadedQuote
+  assert.equal(p.onShareAppMessage().title, ''); p.data.quote = loadedQuote
   assert(!JSON.stringify(metadata).includes('source'))
   await p.saveQuoteImage(); assert(saves.at(-1).includes(sharedQuote.id)); assert.match(saves.at(-1), /-save.png$/)
   assert.equal(toasts.at(-1).title, '已保存到相册')

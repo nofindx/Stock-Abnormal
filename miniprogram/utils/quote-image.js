@@ -1,15 +1,14 @@
 // Friend covers remain sentence/person only. Saved posters add the page banner
 // and current branded catalogue count, excluding ads and page controls.
 const { splitLines } = require('./stock-share')
-const { DISCLAIMER_LINES } = require('./tool-copy')
-// Generic platform fonts only; no font file is bundled or downloaded.
-const FONT = 'serif'
+const { ensureQuoteFonts, currentQuoteFonts } = require('./quote-fonts')
 function createQuotePlan(quote, context, cover = false, metadata = {}) {
   if (!quote || !quote.id || !quote.text || !quote.author) throw new Error('请等待语录显示后重试')
   if (!cover && (!Number.isInteger(metadata.libraryCount) || metadata.libraryCount < 1 || metadata.libraryCount > 10000)) throw new Error('请等待语录数量显示后重试')
-  const width = 750, height = cover ? 600 : 1144
+  const width = 750, height = cover ? 600 : 1084
   const fontSize = cover ? 34 : 38, lineHeight = cover ? 59 : 76
-  context.font = `${fontSize}px ${FONT}`
+  const fonts = metadata.fonts || currentQuoteFonts()
+  context.font = `${fontSize}px ${fonts.body}, serif`
   const lines = splitLines(quote.text, cover ? 626 : 602, text => context.measureText(text).width)
   const authorSize = cover ? 28 : 29, gap = cover ? 34 : 56
   const blockHeight = lines.length * lineHeight + gap + authorSize * 1.8
@@ -17,7 +16,7 @@ function createQuotePlan(quote, context, cover = false, metadata = {}) {
   const top = paper.y + Math.max(32, (paper.height - blockHeight) / 2)
   // The source corpus limits display strings to88 chars; never omit a suffix.
   if (top + blockHeight > paper.y + paper.height - 20) throw new Error('语录排版过长，请重试')
-  return { width, height, paper, font: FONT, fontSize, lineHeight, lines, x: cover ? 62 : 74, top,
+  return { width, height, paper, font: fonts.body + ", serif", bannerFont: fonts.banner + ", serif", fontKey: fonts.key, fontSize, lineHeight, lines, x: cover ? 62 : 74, top,
     author: '／ ' + quote.author, authorSize, authorTop: top + lines.length * lineHeight + gap,
     banner: cover ? null : { x: 28, y: 28, width: 694, height: 72, text: '交易唯有自渡，务必坚定信仰' },
     libraryCount: metadata.libraryCount, cover }
@@ -29,6 +28,17 @@ function roundRect(ctx, x, y, width, height, radius) {
   ctx.quadraticCurveTo(x, y + height, x, y + height - radius); ctx.lineTo(x, y + radius)
   ctx.quadraticCurveTo(x, y, x + radius, y); ctx.closePath()
 }
+function drawSpacedText(ctx, text, left, centerY, width) {
+  const chars = Array.from(text)
+  if (!chars.length) return
+  const widths = chars.map(char => ctx.measureText(char).width)
+  const gap = chars.length > 1 ? Math.max(0, (width - widths.reduce((sum, value) => sum + value, 0)) / (chars.length - 1)) : 0
+  let x = left
+  chars.forEach((char, index) => {
+    ctx.fillText(char, x, centerY)
+    x += widths[index] + gap
+  })
+}
 function paintQuote(ctx, plan, artwork = {}) {
   ctx.fillStyle = plan.cover ? '#FFFFFF' : '#F2F3F5'; ctx.fillRect(0, 0, plan.width, plan.height)
   const p = plan.paper
@@ -36,9 +46,9 @@ function paintQuote(ctx, plan, artwork = {}) {
     const b = plan.banner
     ctx.save(); roundRect(ctx, b.x, b.y, b.width, b.height, 11); ctx.clip()
     ctx.drawImage(artwork.banner, b.x, b.y, b.width, b.height)
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#B9342C'; ctx.font = 'italic 800 29px sans-serif'
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#B9342C'; ctx.font = `400 29px ${plan.bannerFont}`
     ctx.shadowColor = 'rgba(255,255,255,.9)'; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 2
-    ctx.fillText(b.text, b.x + b.width / 2, b.y + b.height / 2, b.width - 40); ctx.restore()
+    drawSpacedText(ctx, b.text, b.x + 20, b.y + b.height / 2, b.width - 40); ctx.restore()
     roundRect(ctx, b.x, b.y, b.width, b.height, 11); ctx.strokeStyle = '#E4E4E4'; ctx.lineWidth = 1; ctx.stroke()
     ctx.save(); roundRect(ctx, p.x, p.y, p.width, p.height, 20); ctx.clip()
     ctx.fillStyle = '#FFFFFF'; ctx.fillRect(p.x, p.y, p.width, p.height)
@@ -52,22 +62,22 @@ function paintQuote(ctx, plan, artwork = {}) {
   ctx.font = `${plan.authorSize}px ${plan.font}`; ctx.fillStyle = '#50545B'
   ctx.fillText(plan.author, plan.x, plan.authorTop)
   if (!plan.cover) {
-    ctx.font = '20px sans-serif'; ctx.fillStyle = '#9CA3AF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-    DISCLAIMER_LINES.forEach((line, index) => ctx.fillText(line, plan.width / 2, 1008 + index * 30, plan.width - 56))
     ctx.textAlign = 'left'
     const name = '源自异动助手', version = '语录数量 ' + plan.libraryCount
     ctx.font = '25px sans-serif'; ctx.fillStyle = '#4B5563'
     const nameWidth = ctx.measureText(name).width, versionWidth = ctx.measureText(version).width
     ctx.font = '32px sans-serif'; const dotWidth = ctx.measureText('·').width
-    const left = (plan.width - 42 - nameWidth - 24 - dotWidth - versionWidth) / 2, y = 1073
+    const left = (plan.width - 42 - nameWidth - 24 - dotWidth - versionWidth) / 2, y = 1013
     ctx.drawImage(artwork.logo, left, y - 16, 32, 32)
     ctx.textBaseline = 'middle'; ctx.font = '25px sans-serif'; ctx.fillText(name, left + 42, y)
     ctx.font = '32px sans-serif'; ctx.fillText('·', left + 42 + nameWidth + 12, y)
     ctx.font = '25px sans-serif'; ctx.fillText(version, left + 42 + nameWidth + 24 + dotWidth, y)
   }
 }
-function renderQuoteImage(page, quote, cover = false, platform = wx) {
-  const metadata = { libraryCount: page && page.data && page.data.libraryCount }
+async function renderQuoteImage(page, quote, cover = false, platform = wx) {
+  const fonts = await ensureQuoteFonts(page && page.data && page.data.libraryVersion || '', platform)
+  if (page && typeof page.applyQuoteFonts === 'function') page.applyQuoteFonts(fonts)
+  const metadata = { libraryCount: page && page.data && page.data.libraryCount, fonts }
   return new Promise((resolve, reject) => {
     const selector = cover ? '#quote-cover-canvas' : '#quote-save-canvas'
     try {
@@ -88,11 +98,11 @@ function renderQuoteImage(page, quote, cover = false, platform = wx) {
           paintQuote(context, plan, artwork)
           platform.canvasToTempFilePath({ canvas, x: 0, y: 0, width: plan.width, height: plan.height,
             destWidth: plan.width, destHeight: plan.height, fileType: 'png',
-            success: value => { canvas.width = 1; canvas.height = 1; resolve({ path: value.tempFilePath }) },
+            success: value => { canvas.width = 1; canvas.height = 1; resolve({ path: value.tempFilePath, fontKey: plan.fontKey }) },
             fail: () => { canvas.width = 1; canvas.height = 1; reject(new Error('图片生成失败，请重试')) } }, page)
         } catch (error) { if (canvas) { canvas.width = 1; canvas.height = 1 }; reject(error) }
       })
     } catch (_) { reject(new Error('当前微信版本暂不支持生成图片')) }
   })
 }
-module.exports = { createQuotePlan, paintQuote, renderQuoteImage }
+module.exports = { createQuotePlan, paintQuote, renderQuoteImage, drawSpacedText }

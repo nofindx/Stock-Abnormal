@@ -2,12 +2,13 @@ const { withSecondaryHost } = require('../../utils/secondary-host')
 const { contentStyle } = require('../../utils/page-layout')
 const { catalogue, createQuoteBatch, initialQuote, quoteById, syncLibrary, shouldSyncLibrary } = require('../../utils/quote-library')
 const { renderQuoteImage } = require('../../utils/quote-image')
+const { ensureQuoteFonts, currentQuoteFonts } = require('../../utils/quote-fonts')
 const { saveStockShareImage: saveImageToAlbum } = require('../../utils/stock-share')
 const uiConfig = require('../../ui-config')
 Page(withSecondaryHost({
   // quotes_top is a layout reserve only; enabling requires a compatible config rollout.
-  data: { showBusinessEntries: false, showQuoteLibraryCount: true, quote: null, quoteBatch: [], quoteIndex: 0, libraryCount: 0, libraryVersion: '', savingQuote: false, syncingLibrary: false, refreshingQuotes: false,
-    showQuoteAdPlaceholder: false, quoteAdsEnabled: false, quoteAdVisible: false },
+  data: { showBusinessEntries: false, showQuoteLibraryCount: true, hideToolDisclaimer: true, quoteBannerChars: Array.from('交易唯有自渡，务必坚定信仰'), quote: null, quoteBatch: [], quoteIndex: 0, libraryCount: 0, libraryVersion: '', savingQuote: false, syncingLibrary: false, refreshingQuotes: false,
+    showQuoteAdPlaceholder: false, quoteAdsEnabled: false, quoteAdVisible: false, quoteFontStyle: '' },
   onLoad(options = {}) {
     const library = catalogue()
     this._quotesDisposed = false; this._quoteIntent = 0; this._quoteActivity = 0
@@ -15,9 +16,20 @@ Page(withSecondaryHost({
     this._pendingSharedQuoteId = shared ? '' : options.quote_id || ''
     this.setData({ pageLayoutStyle: contentStyle(), libraryCount: library.total, libraryVersion: library.version,
       showQuoteAdPlaceholder: Boolean(uiConfig.showQuoteAdPlaceholders) })
+    this.prepareQuoteFonts()
     this.resetQuoteBatch(shared || initialQuote())
   },
   onReady() { this.ensureQuoteCover().catch(() => {}) },
+  prepareQuoteFonts() {
+    return ensureQuoteFonts(this.data.libraryVersion).then(fonts => {
+      this.applyQuoteFonts(fonts)
+    })
+  },
+  applyQuoteFonts(fonts) {
+    if (this._quotesDisposed) return
+    this.setData({ quoteFontStyle: `--quote-body-font:${fonts.body};--quote-banner-font:${fonts.banner};` })
+    if (this._quoteCover && this._quoteCover.fontKey !== fonts.key) this._quoteCover = null
+  },
   onShow() {
     this._quotesVisible = true
     const pending = typeof getApp === 'function' && getApp().globalData.pendingQuoteId
@@ -49,6 +61,7 @@ Page(withSecondaryHost({
   updateQuoteLibrary(result) {
     if (this._quotesDisposed || !result) return
     this.setData({ libraryVersion: result.library.version, libraryCount: result.library.total })
+    this.prepareQuoteFonts()
     this.resolveSharedQuote()
   },
   syncQuoteLibrary() {
@@ -109,7 +122,7 @@ Page(withSecondaryHost({
   onQuoteTouchCancel() { this._quoteSwipe = null },
   ensureQuoteCover(quote = this.data.quote) {
     if (!quote || this._quotesDisposed) return Promise.reject(new Error('语录已关闭'))
-    if (this._quoteCover && this._quoteCover.id === quote.id) return Promise.resolve(this._quoteCover)
+    if (this._quoteCover && this._quoteCover.id === quote.id && this._quoteCover.fontKey === currentQuoteFonts().key) return Promise.resolve(this._quoteCover)
     if (this._quoteCoverTask) {
       if (this._quoteCoverTask.id === quote.id) return this._quoteCoverTask.promise
       return this._quoteCoverTask.promise.catch(() => {}).then(() => {
@@ -119,7 +132,7 @@ Page(withSecondaryHost({
     }
     const task = { id: quote.id }
     task.promise = renderQuoteImage(this, quote, true).then(image => {
-      const cover = { id: quote.id, path: image.path }
+      const cover = { id: quote.id, path: image.path, fontKey: image.fontKey || currentQuoteFonts().key }
       if (!this._quotesDisposed && (this.data.quote || {}).id === quote.id) this._quoteCover = cover
       return cover
     }).finally(() => { if (this._quoteCoverTask === task) this._quoteCoverTask = null })
@@ -128,9 +141,10 @@ Page(withSecondaryHost({
   },
   onShareAppMessage() {
     const quote = this.data.quote
-    if (!quote) return { title: '你的朋友分享了一段文字', path: '/pages/quotes/index' }
-    const data = { title: '你的朋友分享了一段文字', path: '/pages/quotes/index?from=quote_share&quote_id=' + quote.id }
-    if (this._quoteCover && this._quoteCover.id === quote.id) return { ...data, imageUrl: this._quoteCover.path }
+    // An empty custom title leaves any native WeChat fallback to the platform.
+    if (!quote) return { title: '', path: '/pages/quotes/index' }
+    const data = { title: '', path: '/pages/quotes/index?from=quote_share&quote_id=' + quote.id }
+    if (this._quoteCover && this._quoteCover.id === quote.id && this._quoteCover.fontKey === currentQuoteFonts().key) return { ...data, imageUrl: this._quoteCover.path }
     return { ...data, promise: this.ensureQuoteCover(quote).then(image => ({ ...data, imageUrl: image.path })).catch(() => data) }
   },
   async saveQuoteImage() {

@@ -19,6 +19,7 @@ async function run() {
     assert.match(await page.data('libraryVersion'), /^\d+\.\d+\.\d+$/)
     assert.equal(await (await page.$('.business-footer-library-count')).text(), '语录数量 ' + await page.data('libraryCount'))
     assert.equal(await page.$('picker'), null)
+    assert.equal(await page.$('.business-footer-disclaimer'), null, 'quotes page has no disclaimer')
     const paper = await rect(await page.$('.quotes-paper')), actions = await rect(await page.$('.quotes-actions'))
     assert.equal(await (await page.$('.quotes-paper')).style('background-color'), 'rgb(255, 255, 255)')
     assert.equal(await (await page.$('.quotes-banner')).style('background-color'), 'rgb(255, 255, 255)')
@@ -41,7 +42,7 @@ async function run() {
     for(let n=0;n<80;n++){cover=await app.evaluate(()=>getCurrentPages().slice(-1)[0]._previewCover || null);if(cover)break;await delay(100)}
     assert(cover && cover.path, JSON.stringify(await app.evaluate(()=>getCurrentPages().slice(-1)[0]._previewCoverError || 'no cover'))) 
     const metadata = await page.callMethod('onShareAppMessage')
-    assert(metadata.path.includes(quote.id)); assert(metadata.imageUrl || metadata.promise)
+    assert.equal(metadata.title, ''); assert(metadata.path.includes(quote.id)); assert(metadata.imageUrl || metadata.promise)
     await app.evaluate(() => {
       const p = getCurrentPages().slice(-1)[0]
       wx.__quotePreviewOriginalSave = wx.saveImageToPhotosAlbum
