@@ -49,6 +49,10 @@
     "Real phone network, rendering, sharing and album authorization still need user acceptance; cold/deployment-transition slow samples remain in historical evidence.",
     "Some suspension reasons lack complete official evidence; neutral fallback remains, not an invented reason or date.",
     "Not all quotations are independently verified against original authors; reviewed source/attribution boundaries remain documented.",
-    "GitHub credential rotation and post-rename filing-name check need user completion; actual ad enablement is intentionally deferred."
-  ]
+    "Actual ad enablement is intentionally deferred. Rename filing and GitHub credential followup were closed by the user; see latestStatusEvidence."
+  ],
+  "latestStatusEvidence": "../user-closeout-20261206.json",
+  "currentPublicVersion": "3.0.7",
+  "latestDeviceFeedbackEvidence": "../font-device-feedback-20261206.json",
+  "latestReadyForFinalDeviceAcceptance": false
 }

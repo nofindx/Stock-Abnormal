@@ -1,0 +1,25 @@
+{
+  "recordedAtUtc": "2026-12-06T09:23:32.960859+00:00",
+  "affectedVersion": "3.0.9",
+  "reportedBy": "user real-device trial feedback",
+  "issues": [
+    "Custom banner/body fonts visibly delay loading",
+    "Saved-image font differs from page font",
+    "Friend-cover whitespace excessive for one short sentence"
+  ],
+  "runtimeCodeChanged": false,
+  "status": "open; solution proposed, not implemented",
+  "currentFontBytes": 456924,
+  "currentFriendCover": {
+    "width": 750,
+    "height": 600,
+    "nativeFrameControlledByWeChat": true
+  },
+  "recommendedPlan": {
+    "banner": "Package a small locally rendered fixed-text asset to retain current Ma Shan Zheng appearance without runtime font loading",
+    "bodyAndAuthor": "Use one explicit system-font policy for page and Canvas; verify actual phone exports",
+    "friendCover": "Content-length-adaptive font size and composition within fixed5:4 native image; cannot force outer chat card height smaller"
+  },
+  "newFontPlanApprovedByUser": false,
+  "deviceReacceptanceRequired": true
+}

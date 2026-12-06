@@ -17,7 +17,7 @@
   "backendDeployed": true,
   "trialConfirmed": true,
   "reviewSubmitted": true,
-  "publicReleased": false,
+  "publicReleased": true,
   "deviceAccepted": true,
   "runtimeSource": "49fafe4f13825f116cda5f782d849e454e6db266",
   "packageBytes": 385613,
@@ -26,7 +26,7 @@
   "cloudTransportVerified": true,
   "docRevision": "20261205.16",
   "healthAlertCount": 0,
-  "publicVersion": "3.0.1",
+  "publicVersion": "3.0.7",
   "previousReview": {
     "version": "3.0.5",
     "status": "rejected",
@@ -34,18 +34,20 @@
   },
   "docsOnlyFollowup": true,
   "pending": [
-    "WeChat review outcome",
-    "public release",
-    "inherited suspension-reason evidence gaps and advertising eligibility; neutral fallback and disabled ads remain"
+    "Advertising enablement is intentionally deferred; inherited suspension evidence uses neutral fallback"
   ],
   "oldContainerCleanupComplete": true,
   "deviceAcceptanceEvidence": "verification/user-acceptance-review-20261205.json",
   "reviewSubmissionEvidence": "verification/user-acceptance-review-20261205.json",
-  "reviewStatus": "in-review",
+  "reviewStatus": "approved-and-released",
   "reviewSubmissionSource": "direct user report, independently confirmed on platform on 2026-12-06",
   "lastAuditDate": "2026-12-06",
-  "platformEvidence": "verification/audit-20261206/platform-observation.json",
+  "platformEvidence": "verification/public-release-20261206.json",
   "old355Instances": 0,
-  "successorLocalVersion": "3.0.8",
-  "successorReason": "User requested brand alignment to 源自异动助手 and assigned version3.0.8; submitted3.0.7 package preserved."
+  "successorLocalVersion": "3.0.9",
+  "successorReason": "User requested brand alignment to 源自异动助手 and assigned version3.0.8; submitted3.0.7 package preserved.",
+  "publicReleaseTimeAsiaSingapore": "2026-12-06 17:12:47",
+  "publicReleaseEvidence": "verification/public-release-20261206.json",
+  "publicReleaseConfirmedByUser": true,
+  "publicReleaseIndependentlyObserved": true
 }
