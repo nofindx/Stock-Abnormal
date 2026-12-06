@@ -21,17 +21,11 @@ BANNER = '交易唯有自渡，务必坚定信仰'
 
 def build(font_dir):
     library = json.loads((ROOT / 'server/content/quotes/library.json').read_text())
-    authors = ''.join(x['name'] for x in library['people']) + '—— '
-    content = ''.join(x['text'] for x in library['quotes']) + BANNER + ''.join(map(chr, range(32, 127)))
-    with TTFont(font_dir / 'mashan.ttf') as primary:
-        fallback_codes = set(map(ord, content)) - set(primary.getBestCmap())
-    with TTFont(font_dir / 'wenkai.ttf') as fallback:
-        if fallback_codes - set(fallback.getBestCmap()):
-            raise ValueError('Neither selected font covers all current characters')
-    authors += ''.join(map(chr, sorted(fallback_codes)))
+    content = ''.join(x['text'] for x in library['quotes']) + ''.join(x['name'] for x in library['people'])
+    content += '—— ' + ''.join(map(chr, range(32, 127)))
     out = ROOT / 'server/content/quote-fonts'
     out.mkdir(parents=True, exist_ok=True)
-    manifest = {'schemaVersion': 1, 'contentVersion': library['contentVersion'], 'fonts': {}}
+    manifest = {'schemaVersion': 1, 'fontSet': 'mashan-banner-wenkai-body-v1', 'contentVersion': library['contentVersion'], 'fonts': {}}
     manifest['licenses'] = {role: (out / filename).read_text()
                             for role, filename in [('body', 'wenkai-OFL.txt'), ('banner', 'mashan-OFL.txt')]}
     review = []
@@ -40,10 +34,10 @@ def build(font_dir):
         source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
         if source_hash != expected:
             raise ValueError('Unexpected official source font: ' + role)
-        text = content if role == 'banner' else authors
+        text = BANNER if role == 'banner' else content
         face = TTFont(source)
         missing = sorted(set(map(ord, text)) - set(face.getBestCmap()))
-        if missing and (role != 'banner' or set(missing) != fallback_codes):
+        if missing:
             raise ValueError('Current library has unsupported glyphs: ' + repr(missing))
         options = subset.Options()
         options.hinting = False

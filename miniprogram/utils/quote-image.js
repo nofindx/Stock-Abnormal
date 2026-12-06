@@ -8,7 +8,7 @@ function createQuotePlan(quote, context, cover = false, metadata = {}) {
   const width = 750, height = cover ? 600 : 1084
   const fontSize = cover ? 34 : 38, lineHeight = cover ? 59 : 76
   const fonts = metadata.fonts || currentQuoteFonts()
-  context.font = `${fontSize}px ${fonts.banner}, ${fonts.body}, serif`
+  context.font = `${fontSize}px ${fonts.body}, serif`
   const lines = splitLines(quote.text, cover ? 626 : 602, text => context.measureText(text).width)
   const authorSize = cover ? 28 : 29, gap = cover ? 34 : 56
   const blockHeight = lines.length * lineHeight + gap + authorSize * 1.8
@@ -16,7 +16,7 @@ function createQuotePlan(quote, context, cover = false, metadata = {}) {
   const top = paper.y + Math.max(32, (paper.height - blockHeight) / 2)
   // The source corpus limits display strings to88 chars; never omit a suffix.
   if (top + blockHeight > paper.y + paper.height - 20) throw new Error('语录排版过长，请重试')
-  return { width, height, paper, font: fonts.banner + ", " + fonts.body + ", serif", authorFont: fonts.body + ", serif", bannerFont: fonts.banner + ", serif", fontKey: fonts.key, fontSize, lineHeight, lines, x: cover ? 62 : 74, top,
+  return { width, height, paper, font: fonts.body + ", serif", authorFont: fonts.body + ", serif", bannerFont: fonts.banner + ", serif", fontKey: fonts.key, fontSize, lineHeight, lines, x: cover ? 62 : 74, top,
     author: '—— ' + quote.author, authorSize, authorX: cover ? 62 : 74, authorTop: top + lines.length * lineHeight + gap,
     banner: cover ? null : { x: 28, y: 28, width: 694, height: 72, text: '交易唯有自渡，务必坚定信仰' },
     libraryCount: metadata.libraryCount, cover }

@@ -11,11 +11,12 @@ ROOT = Path(__file__).with_name('content') / 'quote-fonts'
 @lru_cache(maxsize=1)
 def _catalogue():
     value = json.loads((ROOT / 'manifest.json').read_text())
-    if value.get('schemaVersion') != 1 or set(value.get('fonts', {})) != {'banner', 'body'}:
+    if (value.get('schemaVersion') != 1 or value.get('fontSet') != 'mashan-banner-wenkai-body-v1'
+            or set(value.get('fonts', {})) != {'banner', 'body'}):
         raise ValueError('Invalid font manifest')
     for font in value['fonts'].values():
         key = font['sha256']
-        if (not re.fullmatch(r'[a-f0-9]{64}', key) or not 1 <= font['byteLength'] <= 750 * 1024
+        if (not re.fullmatch(r'[a-f0-9]{64}', key) or not 1 <= font['byteLength'] <= 600 * 1024
                 or font['path'] != '/api/quotes/fonts/' + key + '.woff'):
             raise ValueError('Invalid font asset')
     return value

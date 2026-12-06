@@ -19,9 +19,9 @@ async function run() {
   })
   const files = Object.fromEntries(Object.entries(original.fonts).map(([role, info]) => [role, Buffer.from(bytes(info)).toString('base64')]))
   adapter.set(CACHE_KEY, { manifest: original, files, checkedAt: 1, requestVersion: 'current' })
-  assert.equal(stored.size, 3)
+  assert.equal(stored.size, 1)
   assert.deepEqual(adapter.get(CACHE_KEY).files, files)
-  for (const mutate of [m => { delete m.licenses }, m => { m.fonts.body.path = 'https://external/font.woff' },
+  for (const mutate of [m => { delete m.fontSet }, m => { delete m.licenses }, m => { m.fonts.body.path = 'https://external/font.woff' },
     m => { m.fonts.body.byteLength = 9999999 }, m => { m.fonts.body.sha256 = 'bad' }]) {
     const invalid = JSON.parse(JSON.stringify(original)); mutate(invalid); assert.throws(() => validateManifest(invalid))
   }
@@ -67,11 +67,11 @@ async function run() {
   const beforeRepair = requests.length
   assert((await create().ensure('1.1.0')).ready); assert.equal(requests.length - beforeRepair, 3, 'corrupt cache is repaired completely')
   // A published subset change must register a different family and invalidate covers.
-  const alternate = JSON.parse(JSON.stringify(original)); alternate.fonts.banner = alternate.fonts.body
+  const alternate = JSON.parse(JSON.stringify(original)); alternate.fonts.body = alternate.fonts.banner
   alternate.contentVersion = '1.2.0'
   manifest = alternate; clock += 86400000
   const changed = await client.ensure('1.2.0')
-  assert(changed.ready); assert.notEqual(changed.key, ready.key); assert.notEqual(changed.banner, ready.banner)
+  assert(changed.ready); assert.notEqual(changed.key, ready.key); assert.notEqual(changed.body, ready.body)
   console.log('quote fonts passed: binary SHA, OFL, content checks, cloud paths, single flight, verified cold cache, 24h/version checks, offline/native/disk failure, retry and changed-family activation')
 }
 run().catch(error => { console.error(error); process.exitCode = 1 })

@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "baseline": "c5b2e8a",
+  "metric": "uncompressed local package-source bytes; not official upload bytes",
+  "baselineBytes": 457918,
+  "candidateBytes": 468039,
+  "deltaBytes": 10121,
+  "maxGrowthKiB": 16,
+  "fileCount": 138,
+  "assetBytes": 74990,
+  "changes": [
+    {
+      "path": "miniprogram/app.js",
+      "beforeBytes": 3634,
+      "afterBytes": 3876,
+      "deltaBytes": 242
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.js",
+      "beforeBytes": 8290,
+      "afterBytes": 9202,
+      "deltaBytes": 912
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxml",
+      "beforeBytes": 3590,
+      "afterBytes": 3700,
+      "deltaBytes": 110
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxss",
+      "beforeBytes": 3682,
+      "afterBytes": 3881,
+      "deltaBytes": 199
+    },
+    {
+      "path": "miniprogram/utils/quote-fonts.js",
+      "beforeBytes": 0,
+      "afterBytes": 7915,
+      "deltaBytes": 7915
+    },
+    {
+      "path": "miniprogram/utils/quote-image.js",
+      "beforeBytes": 6869,
+      "afterBytes": 7527,
+      "deltaBytes": 658
+    },
+    {
+      "path": "miniprogram/utils/sha256.js",
+      "beforeBytes": 2618,
+      "afterBytes": 2703,
+      "deltaBytes": 85
+    }
+  ],
+  "errors": []
+}

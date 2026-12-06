@@ -27,7 +27,7 @@ Page(withSecondaryHost({
   },
   applyQuoteFonts(fonts) {
     if (this._quotesDisposed) return
-    this.setData({ quoteFontStyle: `--quote-body-font:${fonts.banner};--quote-author-font:${fonts.body};--quote-banner-font:${fonts.banner};` })
+    this.setData({ quoteFontStyle: `--quote-body-font:${fonts.body};--quote-banner-font:${fonts.banner};` })
     if (this._quoteCover && this._quoteCover.fontKey !== fonts.key) this._quoteCover = null
   },
   onShow() {

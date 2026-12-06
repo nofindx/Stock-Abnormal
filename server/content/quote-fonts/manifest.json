@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
+  "fontSet": "mashan-banner-wenkai-body-v1",
   "contentVersion": "1.1.1",
   "fonts": {
     "body": {
-      "sha256": "d67e19a640042ca48eeecd6a23893d74c0032b794d3d7a8573fa921c279cc641",
-      "byteLength": 44136,
-      "path": "/api/quotes/fonts/d67e19a640042ca48eeecd6a23893d74c0032b794d3d7a8573fa921c279cc641.woff"
+      "sha256": "8e474e2526a9338c7c9be6c52f50ed130a843b26acdb920cad6baf7c3e81e725",
+      "byteLength": 449712,
+      "path": "/api/quotes/fonts/8e474e2526a9338c7c9be6c52f50ed130a843b26acdb920cad6baf7c3e81e725.woff"
     },
     "banner": {
-      "sha256": "15a2d9b588f75d50a524c3301ccb1fcc25f579995b091a403cac709759e52e3d",
-      "byteLength": 737260,
-      "path": "/api/quotes/fonts/15a2d9b588f75d50a524c3301ccb1fcc25f579995b091a403cac709759e52e3d.woff"
+      "sha256": "728b3606c34a3088e6b7a3b5306432d72b186d6a74f850f645a4f8c705bfa6da",
+      "byteLength": 7212,
+      "path": "/api/quotes/fonts/728b3606c34a3088e6b7a3b5306432d72b186d6a74f850f645a4f8c705bfa6da.woff"
     }
   },
   "licenses": {

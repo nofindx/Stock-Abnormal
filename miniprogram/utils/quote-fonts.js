@@ -3,19 +3,19 @@
 const { request, requestBinary } = require('./request')
 const { sha256Bytes } = require('./sha256')
 const { releaseId } = require('../release-info')
-const CACHE_KEY = 'stockQuoteFonts.v2', DAY = 86400000
+const CACHE_KEY = 'stockQuoteFonts.v3', DAY = 86400000
 const FALLBACK = Object.freeze({ body: 'serif', banner: 'serif', key: 'system', ready: false })
 function validateManifest(value) {
-  if (!value || value.schemaVersion !== 1 || !/^\d+\.\d+\.\d+$/.test(value.contentVersion)
+  if (!value || value.schemaVersion !== 1 || value.fontSet !== 'mashan-banner-wenkai-body-v1' || !/^\d+\.\d+\.\d+$/.test(value.contentVersion)
       || !value.fonts || Object.keys(value.fonts).sort().join(',') !== 'banner,body') throw Error('字体信息无效')
   if (!value.licenses || ['body', 'banner'].some(role => typeof value.licenses[role] !== 'string'
       || !value.licenses[role].includes('SIL OPEN FONT LICENSE Version 1.1') || value.licenses[role].length > 12000)) throw Error('字体许可缺失')
   for (const font of Object.values(value.fonts)) {
     if (!font || !/^[a-f0-9]{64}$/.test(font.sha256) || !Number.isInteger(font.byteLength)
-        || font.byteLength < 1 || font.byteLength > 750 * 1024
+        || font.byteLength < 1 || font.byteLength > 600 * 1024
         || font.path !== '/api/quotes/fonts/' + font.sha256 + '.woff') throw Error('字体信息无效')
   }
-  if (Object.values(value.fonts).reduce((n, x) => n + x.byteLength, 0) > 900 * 1024) throw Error('字体信息过大')
+  if (Object.values(value.fonts).reduce((n, x) => n + x.byteLength, 0) > 650 * 1024) throw Error('字体信息过大')
   return value
 }
 function validateBytes(buffer, info) {
@@ -91,28 +91,18 @@ function createFontClient({ storage, fetchManifest, fetchBytes, loadFace, encode
 }
 let client
 function fontStorage(platform) {
-  const assetKey = sha => CACHE_KEY + '.' + sha
   return {
-    get(key) {
-      const saved = platform.getStorageSync(key)
-      if (!saved) return null
-      validateManifest(saved.manifest)
-      return { ...saved, files: Object.fromEntries(['body', 'banner'].map(role =>
-        [role, platform.getStorageSync(assetKey(saved.manifest.fonts[role].sha256))])) }
-    },
+    get: key => platform.getStorageSync(key),
     set(key, value) {
-      const previous = platform.getStorageSync(key)
-      // Each base64 asset stays below WeChat's 1 MiB per-key limit. Commit
-      // the small manifest last so a failed write cannot invalidate old data.
-      for (const role of ['body', 'banner']) platform.setStorageSync(assetKey(value.manifest.fonts[role].sha256), value.files[role])
-      const { files, ...metadata } = value
-      platform.setStorageSync(key, metadata)
+      // The checked 650 KiB binary cap keeps this base64 object below 1 MiB.
+      platform.setStorageSync(key, value)
       if (typeof platform.removeStorageSync === 'function') {
-        const active = Object.values(value.manifest.fonts).map(font => font.sha256)
-        for (const font of Object.values(previous && previous.manifest && previous.manifest.fonts || {})) {
-          if (!active.includes(font.sha256)) try { platform.removeStorageSync(assetKey(font.sha256)) } catch (_) {}
-        }
-        try { platform.removeStorageSync('stockQuoteFonts.v1') } catch (_) {}
+        try {
+          const old = platform.getStorageSync('stockQuoteFonts.v2')
+          for (const font of Object.values(old && old.manifest && old.manifest.fonts || {}))
+            platform.removeStorageSync('stockQuoteFonts.v2.' + font.sha256)
+          platform.removeStorageSync('stockQuoteFonts.v2'); platform.removeStorageSync('stockQuoteFonts.v1')
+        } catch (_) {}
       }
     }
   }

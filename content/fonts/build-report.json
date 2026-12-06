@@ -3,20 +3,20 @@
     "role": "body",
     "sourceName": "霞鹜文楷 Regular",
     "sourceSha256": "2d73eea94ad808999d90c0000c239a84a33b09d4bc6ab6c5b8bbf1eda8a7fc8b",
-    "characters": 165,
+    "characters": 1599,
     "missingGlyphs": [],
     "fallbackCharacters": "",
-    "outputBytes": 44136,
-    "outputSha256": "d67e19a640042ca48eeecd6a23893d74c0032b794d3d7a8573fa921c279cc641"
+    "outputBytes": 449712,
+    "outputSha256": "8e474e2526a9338c7c9be6c52f50ed130a843b26acdb920cad6baf7c3e81e725"
   },
   {
     "role": "banner",
     "sourceName": "马善政楷书 Regular",
     "sourceSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
-    "characters": 1566,
+    "characters": 13,
     "missingGlyphs": [],
     "fallbackCharacters": "",
-    "outputBytes": 737260,
-    "outputSha256": "15a2d9b588f75d50a524c3301ccb1fcc25f579995b091a403cac709759e52e3d"
+    "outputBytes": 7212,
+    "outputSha256": "728b3606c34a3088e6b7a3b5306432d72b186d6a74f850f645a4f8c705bfa6da"
   }
 ]
