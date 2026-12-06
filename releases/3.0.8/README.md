@@ -12,7 +12,7 @@ docs仅留七份现行文档；旧设计稿、截图和两份3.0.1历史设计�
 
 上传说明：“完善工具使用说明与页面展示。”备注如实描述查询、规则对照、模拟、本机自选及公告/语录阅读，不隐瞒业务或承诺审核结果。UI未检出收益保证或信号售卖表述；远程1752条语录中95条命中交易方法类关键词，原内容保留，内容与主体/类目问题仍需平台实质判断，新增声明不保证过审。
 
-本轮证据：[全量前端](verification/revision-20261206/frontend-tests.json) · [后端](verification/revision-20261206/backend-tests.txt) · [原生页面/股票图](verification/revision-20261206/native-tool/tool-native.json) · [语录/页脚/图片](verification/revision-20261206/native-quotes/native-check.json) · [体积](verification/revision-20261206/package-source.json) · [官方预览](verification/revision-20261206/preview.json) · [文案复核](verification/revision-20261206/copy-review.json) · [目录](verification/revision-20261206/directory-cleanup.json) · [生产只读核验](verification/revision-20261206/production-checks.json)。最新上传与体验设置另记，不沿用下方首轮回执。
+本轮证据：[全量前端](verification/revision-20261206/frontend-tests.json) · [后端](verification/revision-20261206/backend-tests.txt) · [原生页面/股票图](verification/revision-20261206/native-tool/tool-native.json) · [语录/页脚/图片](verification/revision-20261206/native-quotes/native-check.json) · [体积](verification/revision-20261206/package-source.json) · [官方预览](verification/revision-20261206/preview.json) · [文案复核](verification/revision-20261206/copy-review.json) · [目录](verification/revision-20261206/directory-cleanup.json) · [生产只读核验](verification/revision-20261206/production-checks.json)。运行源码`e19949e`已推开发/生产分支；官方上传386043字节（比首轮增加472字节），平台确认11:41:40的新备注及体验版标识。[新上传](verification/revision-20261206/upload-confirmation.json) · [新平台观察](verification/revision-20261206/platform-release-observation.json)。三份元数据及190项运行清单匹配；3.0.7仍审核中、公众版3.0.1，新名尚未确认获批。未提交代码审核或公开发布。
 
 ## 首轮交付（历史回执）
 
