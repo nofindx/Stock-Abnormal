@@ -19,7 +19,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlparse
 
 from .quote_catalog import quote_manifest, quote_download, QuoteVersionChanged
-from .quote_fonts import font_manifest, font_asset
 from .client_config import load_client_config, load_launch_ad_config, next_prediction_status
 from .services.market_service import CalculationDataUnavailable, MarketService, SHANGHAI_TZ, PREDICTION_RULE_VERSION
 from .data.publication_store import PublicationStore, PublicationUnavailable
@@ -199,7 +198,7 @@ class ApiHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Vary", "Accept")
-        if urlparse(self.path).path.startswith(("/api/v2/", "/api/ops/")) or urlparse(self.path).path in ("/api/client-config", "/api/launch-ad-config", "/api/predictions/next-status", "/api/quotes/manifest", "/api/quotes/library", "/api/quotes/fonts"):
+        if urlparse(self.path).path.startswith(("/api/v2/", "/api/ops/")) or urlparse(self.path).path in ("/api/client-config", "/api/launch-ad-config", "/api/predictions/next-status", "/api/quotes/manifest", "/api/quotes/library"):
             self.send_header("Cache-Control", "no-store")
         if not urlparse(self.path).path.startswith("/api/ops/"):
             self.send_header("Access-Control-Allow-Origin", "*")
@@ -306,30 +305,6 @@ class ApiHandler(BaseHTTPRequestHandler):
                 except LookupError:
                     raise ApiError(40401, "任务不存在或已被后续任务替代", 404)
                 self._respond({"code": 0, "data": job, "message": "ok"})
-                return
-            if parsed.path == "/api/quotes/fonts" or parsed.path.startswith("/api/quotes/fonts/"):
-                if parsed.query:
-                    raise ApiError(40001, "字体请求参数无效", 400)
-                try:
-                    if parsed.path == "/api/quotes/fonts":
-                        self._respond({"code": 0, "data": font_manifest(), "message": "ok"})
-                    else:
-                        match = re.fullmatch(r"/api/quotes/fonts/([a-f0-9]{64})\.woff", parsed.path)
-                        if not match:
-                            raise ApiError(40401, "字体资源不存在", 404)
-                        body = font_asset(match[1])
-                        self.send_response(200)
-                        self.send_header("Content-Type", "font/woff")
-                        self.send_header("Content-Length", str(len(body)))
-                        self.send_header("Cache-Control", "public, max-age=31536000, immutable")
-                        self.send_header("Access-Control-Allow-Origin", "*")
-                        self.send_header("X-Content-Type-Options", "nosniff")
-                        self.end_headers()
-                        self.wfile.write(body)
-                except KeyError:
-                    raise ApiError(40401, "字体资源不存在", 404)
-                except (OSError, ValueError, TypeError):
-                    raise ApiError(50306, "字体资源暂不可用", 503)
                 return
             if parsed.path in ("/api/quotes/manifest", "/api/quotes/library"):
                 if (parsed.path.endswith("manifest") and parsed.query) or (parsed.path.endswith("library") and (set(query) != {"version"} or len(query["version"]) != 1)):

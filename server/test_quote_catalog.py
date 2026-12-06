@@ -80,3 +80,11 @@ class QuoteCatalogHTTPTests(unittest.TestCase):
                 urlopen(self.base + '/api/quotes/manifest')
             self.assertEqual(e.exception.code, 503)
             self.assertNotIn('private file path', e.exception.read().decode())
+
+    def test_retired_font_endpoints_return_404_without_assets(self):
+        for path in ('/api/quotes/fonts', '/api/quotes/fonts/' + '0' * 64 + '.woff'):
+            with self.assertRaises(HTTPError) as error:
+                urlopen(self.base + path)
+            self.assertEqual(error.exception.code, 404)
+            self.assertNotIn('font/woff', str(error.exception.headers))
+        self.assertFalse((Path(__file__).parent / 'content/quote-fonts').exists())

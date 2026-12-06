@@ -16,8 +16,10 @@ def red_bounds(image):
     return (min(x for x, _ in points), min(y for _, y in points),
             max(x for x, _ in points), max(y for _, y in points)) if points else None
 
-sun = red_bounds(banner)
-assert sun and sun[0] > 1200 and sun[1] < 80, f'sun must be in the upper-right banner sky, got {sun}'
+sun = red_bounds(banner.crop((1200, 0, banner.width, banner.height)))
+assert sun and sun[0] > 0 and sun[1] < 80, f'sun must be in the upper-right banner sky, got {sun}'
+title = red_bounds(banner.crop((0, 0, 1200, banner.height)))
+assert title and 250 < title[0] < title[2] < 1130, 'fixed title stays in the central60 percent'
 assert red_bounds(paper) is None, 'the lower reading card has no sun or red decorative mark'
 for image in (banner, paper):
     colors = image.getcolors(maxcolors=100000)

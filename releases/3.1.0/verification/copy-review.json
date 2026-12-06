@@ -1,0 +1,41 @@
+{
+  "version": "3.1.0",
+  "uploadDescription": "优化文字展示和图片保存体验，清理冗余资源。",
+  "passedForThisChange": true,
+  "newVisibleCopy": [
+    "请等待页面显示后重试",
+    "图片素材读取失败，请重试",
+    "页面已更新，请重试"
+  ],
+  "noNewProductReturnPromises": true,
+  "noNewTradingOrPaymentFlow": true,
+  "permissionsChanged": false,
+  "disclosuresUnchanged": true,
+  "quoteCorpusUnchanged": true,
+  "reviewedQuoteKeywordHits": [
+    {
+      "id": "99b398db5a5d6dbd",
+      "context": "Explicitly denies guaranteed profit; keep original attribution and wording."
+    },
+    {
+      "id": "8053b9ac964fd671",
+      "context": "Warns against trusting inside information; no inside-information service."
+    },
+    {
+      "id": "9ded0ed95761bcee",
+      "context": "Quoted capital-preservation discipline, not a product principal guarantee."
+    },
+    {
+      "id": "59f0571861a844fc",
+      "context": "Explicitly denies a method can guarantee stable long-term profits."
+    }
+  ],
+  "keptLegitimateBusinessTerms": [
+    "股票",
+    "交易所规则",
+    "公开行情",
+    "异动",
+    "股市有风险，投资需谨慎"
+  ],
+  "reviewPolicy": "Review visible meaning and actual behavior, not a blanket keyword ban or reviewer-only hiding. Existing financial subject matter remains truthfully described; platform category review is not guaranteed."
+}

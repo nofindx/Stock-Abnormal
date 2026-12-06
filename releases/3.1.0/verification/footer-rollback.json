@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "version": "3.1.0",
+  "baseline": "c92444d",
+  "fixedFooterChangesWithdrawn": true,
+  "nativeLogoRestored": true,
+  "files": [
+    {
+      "path": "miniprogram/app.wxss",
+      "sha256": "a57d66941ff4b3691da973d1c45fca572c3699a87c509a54e05a628908fceecb",
+      "matches309": true
+    },
+    {
+      "path": "miniprogram/templates/business-footer.wxml",
+      "sha256": "3a74a46375f79c7509778e7055fb4b288c2bce610a601aa8887e2e6ee6c0fc7f",
+      "matches309": true
+    },
+    {
+      "path": "miniprogram/styles/footer-layout.wxss",
+      "sha256": "eaed65fa611ae38d5ede30e94578a6e7f00bddd8c1a8bb86febc86308d893a3c",
+      "matches309": true
+    },
+    {
+      "path": "miniprogram/pages/my/index.js",
+      "sha256": "cf0463f2d5078a502bbd281d3088e46e9a27a24c5998eaa078c593c82592f369",
+      "matches309": true
+    },
+    {
+      "path": "miniprogram/pages/my/index.wxml",
+      "sha256": "963726435d8d68b00d67bb73580c46880540ddb944219875d16dafc972c9a7af",
+      "matches309": true
+    },
+    {
+      "path": "miniprogram/pages/my/index.wxss",
+      "sha256": "512b3de18c6f638058016bc4f6ce10c961afc114091b36597cf08d26b446b5e0",
+      "matches309": true
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxss",
+      "sha256": "89d4c233b799665623aa0e34873d57ad2b4c30b2532c801cc7db5467e8b21560",
+      "matches309": true
+    },
+    {
+      "path": "miniprogram/assets/export-brand.png",
+      "sha256": "43cb42359f0e2650b1f397d200c153c89f3ebd907a3389730f26eb3694f325e0",
+      "matches309": true
+    }
+  ]
+}

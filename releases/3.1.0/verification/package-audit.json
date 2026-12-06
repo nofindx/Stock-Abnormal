@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "baseline": "c92444d",
+  "metric": "uncompressed local package-source bytes; not official upload bytes",
+  "baselineBytes": 467094,
+  "candidateBytes": 471192,
+  "deltaBytes": 4098,
+  "maxGrowthKiB": 16,
+  "fileCount": 137,
+  "assetBytes": 82659,
+  "changes": [
+    {
+      "path": "miniprogram/app.js",
+      "beforeBytes": 3876,
+      "afterBytes": 3634,
+      "deltaBytes": -242
+    },
+    {
+      "path": "miniprogram/assets/quote-landscape/banner.png",
+      "beforeBytes": 1717,
+      "afterBytes": 9569,
+      "deltaBytes": 7852
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.js",
+      "beforeBytes": 9166,
+      "afterBytes": 8330,
+      "deltaBytes": -836
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxml",
+      "beforeBytes": 3700,
+      "afterBytes": 3548,
+      "deltaBytes": -152
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxss",
+      "beforeBytes": 3776,
+      "afterBytes": 3398,
+      "deltaBytes": -378
+    },
+    {
+      "path": "miniprogram/release-info.js",
+      "beforeBytes": 215,
+      "afterBytes": 214,
+      "deltaBytes": -1
+    },
+    {
+      "path": "miniprogram/utils/quote-fonts.js",
+      "beforeBytes": 7333,
+      "afterBytes": 0,
+      "deltaBytes": -7333
+    },
+    {
+      "path": "miniprogram/utils/quote-image.js",
+      "beforeBytes": 7488,
+      "afterBytes": 12676,
+      "deltaBytes": 5188
+    }
+  ],
+  "errors": []
+}

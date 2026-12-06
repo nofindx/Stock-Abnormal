@@ -1,15 +1,15 @@
-// Native local preview only. Album writes are mocked; no production or watchlist writes.
+// Native local preview only. Album writes are mocked; no production/storage writes.
 const assert = require('node:assert/strict'), fs = require('node:fs')
 const auto = require('miniprogram-automator')
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
 async function run() {
   const app = await auto.connect({ wsEndpoint: process.env.STOCK_NATIVE_WS || 'ws://127.0.0.1:9423' })
-  const out = process.argv[2] || '/tmp/stock305-quotes-round2/native'
+  const out = process.argv[2] || '/tmp/stock310-final/native'
   fs.mkdirSync(out, { recursive: true })
   const rect = async element => ({ ...await element.offset(), ...await element.size() })
   let homePage, homeState
   async function openQuotes() {
-    await app.callWxMethod('switchTab', { url: '/pages/quotes/index' }); await delay(500)
+    await app.callWxMethod('reLaunch', { url: '/pages/quotes/index' }); await delay(500)
     app.pageMap.clear(); return app.currentPage()
   }
   try {
@@ -23,7 +23,7 @@ async function run() {
     const paper = await rect(await page.$('.quotes-paper')), actions = await rect(await page.$('.quotes-actions'))
     assert.equal(await (await page.$('.quotes-paper')).style('background-color'), 'rgb(255, 255, 255)')
     assert.equal(await (await page.$('.quotes-banner')).style('background-color'), 'rgb(255, 255, 255)')
-    assert.equal(await (await page.$('.quotes-banner-copy')).style('color'), 'rgb(185, 52, 44)')
+    assert.equal(await page.$('.quotes-banner-copy'), null, 'fixed banner copy is local raster; no font loading')
     assert.equal((await page.$$('.quotes-landscape')).length, 2)
     const brand = await rect(await page.$('.business-footer-brand'))
     assert.equal((await (await page.$('.quotes-ad-frame')).size()).height, 0)
@@ -63,6 +63,12 @@ async function run() {
       const text = await rect(await page.$('.quotes-text')), person = await rect(await page.$('.quotes-author'))
       assert(person.top >= text.top + text.height)
       await app.screenshot({ path: out + '/quotes-' + length + '.png' })
+      await app.evaluate(() => { delete getCurrentPages().slice(-1)[0]._quotePreviewSavedPath; return true })
+      await page.callMethod('saveQuoteImage')
+      let path
+      for(let n=0;n<80;n++){path=await app.evaluate(()=>getCurrentPages().slice(-1)[0]._quotePreviewSavedPath||'');if(path)break;await delay(75)}
+      assert(path,'variant export succeeded')
+      fs.writeFileSync(out+'/'+length+'-saved.png',Buffer.from(await app.evaluate(p=>wx.getFileSystemManager().readFileSync(p,'base64'),path),'base64'))
       variants.push({ length, chars:q.text.length,text,person })
     }
     await page.setData({ quote, quoteBatch, quoteIndex, showQuoteAdPlaceholder:true }); await delay(100)
@@ -96,7 +102,7 @@ async function run() {
     page = await openQuotes(); assert.equal((await page.data('quote')).id, quote.id)
     await app.screenshot({ path: out + '/quotes-default.png' })
     await app.evaluate(() => { if (wx.__quotePreviewOriginalSave) { wx.saveImageToPhotosAlbum = wx.__quotePreviewOriginalSave; delete wx.__quotePreviewOriginalSave }; return true })
-    const result = { passed:true, executedAtUtc:new Date().toISOString(), release:require('../../release-info'), environment:'WeChat Developer Tools native WXML',realDevice:false,productionWrites:false,watchlistStorageWrites:false,fontCacheMayWrite:true,quoteLibraryCacheMayWrite:true,actualAlbumWrites:false,
+    const result = { passed:true, executedAtUtc:new Date().toISOString(), release:require('../../release-info'), environment:'WeChat Developer Tools native WXML',realDevice:false,productionWrites:false,publicQuoteCacheMayUpdate:true,actualAlbumWrites:false,
       libraryCount:await page.data('libraryCount'),libraryVersion:await page.data('libraryVersion'),paper,actions,buttons,brand,myBrand,homeGuide,homeSearch,homeBrand,ad,withAd,brandWithAd,variants,coverPath:cover.path,posterPath:poster,screenshotDirectory:out }
     fs.writeFileSync(out+'/native-check.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result))
   } finally {

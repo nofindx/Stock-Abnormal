@@ -1,9 +1,9 @@
 <page-meta page-style="overflow: hidden;" />
-<view class="quotes-root" style="{{quoteFontStyle}}">
+<view class="quotes-root">
   <page-header title="语录" />
   <scroll-view class="quotes-refresh" scroll-y="{{true}}" show-scrollbar="{{false}}" enhanced="{{true}}" bounces="{{false}}" refresher-enabled="{{!secondaryOpen && !savingQuote}}" refresher-triggered="{{refreshingQuotes}}" refresher-default-style="black" refresher-background="#F2F3F5" bindrefresherrefresh="refreshQuotes">
   <view class="page quotes-page page-footer-layout market-surface market-surface-quotes" style="{{pageLayoutStyle}}">
-    <view class="quotes-banner-wrap"><view class="quotes-banner"><image class="quotes-landscape quotes-banner-landscape" src="/assets/quote-landscape/banner.png" mode="scaleToFill" aria-hidden="true" /><view class="quotes-banner-copy" aria-label="交易唯有自渡，务必坚定信仰"><text wx:for="{{quoteBannerChars}}" wx:key="*this">{{item}}</text></view></view></view>
+    <view class="quotes-banner-wrap"><view class="quotes-banner"><image class="quotes-landscape quotes-banner-landscape" src="/assets/quote-landscape/banner.png" mode="scaleToFill" aria-label="交易唯有自渡，务必坚定信仰" /></view></view>
     <view class="quotes-ad-frame {{quoteAdsEnabled && quoteAdVisible && !secondaryOpen ? 'quotes-ad-frame-visible' : ''}} {{showQuoteAdPlaceholder ? 'quotes-ad-frame-preview' : ''}}" aria-label="语录顶部广告区域">
       <text wx:if="{{showQuoteAdPlaceholder}}" class="quotes-ad-placeholder">广告位</text>
       <official-ad placement="quotes_top" compact="{{true}}" allowed="{{quoteAdsEnabled && !secondaryOpen}}" bind:visibility="onQuoteAdVisibility" />

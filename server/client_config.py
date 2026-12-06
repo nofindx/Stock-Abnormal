@@ -9,7 +9,7 @@ REWARDED_FEATURES = ('simulation_10d', 'prediction_next')
 
 def default_config():
     return {'configVersion': 'ads-v2-4', 'ads': {
-        'enabled': False, 'allowedVersions': ['2.0.0', '2.0.1', '2.0.2', '2.0.3', '2.0.4', '2.0.5', '2.0.6', '2.0.7', '3.0.0', '3.0.1', '3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9'], 'cacheTtlSeconds': 600,
+        'enabled': False, 'allowedVersions': ['2.0.0', '2.0.1', '2.0.2', '2.0.3', '2.0.4', '2.0.5', '2.0.6', '2.0.7', '3.0.0', '3.0.1', '3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9', '3.1.0'], 'cacheTtlSeconds': 600,
         'placements': {key: {'enabled': False, 'type': 'ad-custom', 'unitId': ''} for key in DISPLAY_PLACEMENTS},
         'rewarded': {key: {'enabled': False, 'type': 'rewarded-video', 'unitId': ''} for key in REWARDED_FEATURES}},
         'featureGates': {key: {'mode': 'free'} for key in REWARDED_FEATURES}}
@@ -62,7 +62,7 @@ def load_launch_ad_config(environ=None):
     """Independent startup config keeps existing strict client-config consumers compatible."""
     raw = (os.environ if environ is None else environ).get('CLIENT_LAUNCH_AD_CONFIG_JSON', '')
     if not raw:
-        return {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9']}
+        return {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9', '3.1.0']}
     try:
         value = json.loads(raw)
         if not isinstance(value, dict) or set(value) != {'enabled', 'type', 'unitId', 'allowedVersions'}:

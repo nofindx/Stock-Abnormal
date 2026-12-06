@@ -94,7 +94,11 @@ def build():
         draw.rectangle((x*SCALE, (705-height)*SCALE, (x+5)*SCALE, 705*SCALE), fill='#E6E6E6')
     # Quantize the master once so the two slices share exactly the same colours.
     scene = scene.quantize(colors=96).convert('RGB')
-    finish(scene.crop((0, 0, 694*SCALE, 72*SCALE)), 'banner.png')
+    banner = scene.crop((0, 0, 694*SCALE, 72*SCALE)).convert('RGBA')
+    title = Image.open(Path(__file__).with_name('banner-title.png')).convert('RGBA')
+    if title.size != banner.size:
+        raise ValueError('Unexpected fixed banner artwork size')
+    finish(Image.alpha_composite(banner, title).convert('RGB'), 'banner.png')
     finish(scene.crop((0, 84*SCALE, 694*SCALE, 724*SCALE)), 'paper.png')
 
 

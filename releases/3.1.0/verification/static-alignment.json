@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "release": {
+    "releaseId": "20261206.7",
+    "miniProgramVersion": "3.1.0",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "docRevision": "20261206.17",
+  "commonDocs": 7,
+  "runtimeCustomFontFiles": 0,
+  "fontLoaderRemoved": true,
+  "fontRouteRemoved": true,
+  "fontCacheLogicRemoved": true,
+  "footerMatches309": true,
+  "pageRasterization": false,
+  "contentVersion": "1.1.1",
+  "quoteCount": 1262,
+  "permissionsChanged": false,
+  "dependenciesAdded": false,
+  "brokenLocalDocLinks": []
+}
