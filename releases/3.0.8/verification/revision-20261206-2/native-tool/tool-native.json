@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "version": "3.0.8",
+  "executedAtUtc": "2026-12-06T03:52:13.903Z",
+  "realDevice": false,
+  "storageWrites": false,
+  "actualAlbumWrites": false,
+  "productionWrites": false,
+  "results": [
+    {
+      "page": "Home",
+      "guide": {
+        "left": 14,
+        "top": 156,
+        "width": 362,
+        "height": 332
+      },
+      "notice": {
+        "left": 14,
+        "top": 680,
+        "width": 362,
+        "height": 30
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      },
+      "disclaimerGap": 5,
+      "text": "本工具依公开规则与数据进行测算，结果不构成投资建议。理财有风险，投资需谨慎。"
+    },
+    {
+      "page": "Measurement",
+      "sharedDisclaimer": true,
+      "notice": {
+        "left": 14,
+        "top": 680,
+        "width": 362,
+        "height": 30
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      },
+      "tabs": [
+        "当日测算",
+        "次日测算"
+      ]
+    },
+    {
+      "page": "Monitor",
+      "sharedDisclaimer": true,
+      "notice": {
+        "left": 14,
+        "top": 680,
+        "width": 362,
+        "height": 30
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      }
+    },
+    {
+      "page": "Detail",
+      "badges": [
+        "无异动"
+      ],
+      "explanation": {
+        "context": [],
+        "calculation": [],
+        "data": [],
+        "forecastTitle": "按 20261206 收盘数据测算 20991230",
+        "forecastLine": "",
+        "forecastText": "未发现下一交易日可达到阈值的规则"
+      },
+      "notice": {
+        "left": 14,
+        "top": 872.5,
+        "width": 362,
+        "height": 30
+      },
+      "brand": {
+        "left": 14,
+        "top": 907.5,
+        "width": 362,
+        "height": 33
+      },
+      "savedImage": true
+    },
+    {
+      "page": "quotes",
+      "notice": {
+        "left": 14,
+        "top": 680,
+        "width": 362,
+        "height": 30
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      },
+      "twoLineText": true
+    },
+    {
+      "page": "my",
+      "notice": {
+        "left": 14,
+        "top": 680,
+        "width": 362,
+        "height": 30
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      },
+      "twoLineText": true
+    },
+    {
+      "page": "Rules",
+      "notice": {
+        "left": 11,
+        "top": 699,
+        "width": 368,
+        "height": 30
+      },
+      "brand": {
+        "left": 11,
+        "top": 734,
+        "width": 368,
+        "height": 33
+      },
+      "twoLineText": true
+    },
+    {
+      "page": "UserAgreement",
+      "notice": {
+        "left": 14,
+        "top": 707,
+        "width": 362,
+        "height": 30
+      },
+      "brand": {
+        "left": 14,
+        "top": 742,
+        "width": 362,
+        "height": 33
+      },
+      "twoLineText": true
+    },
+    {
+      "page": "Privacy",
+      "notice": {
+        "left": 14,
+        "top": 680,
+        "width": 362,
+        "height": 30
+      },
+      "brand": {
+        "left": 14,
+        "top": 715,
+        "width": 362,
+        "height": 33
+      },
+      "twoLineText": true
+    }
+  ]
+}

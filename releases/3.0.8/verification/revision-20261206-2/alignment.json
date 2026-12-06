@@ -1,0 +1,39 @@
+{
+  "observedAtUtc": "2026-12-06T03:53:50.363058+00:00",
+  "passed": true,
+  "checks": {
+    "all-markdown-links": true,
+    "three-release-metadata": true,
+    "seven-current-docs": true,
+    "backend-unchanged": true,
+    "current-tests": true,
+    "global-native-pages": true,
+    "quote-native-and-images": true,
+    "production-read-only": true,
+    "package-budget": true,
+    "preview-success": true,
+    "runtime-hashes": true
+  },
+  "badLinks": [],
+  "version": "3.0.8",
+  "release": {
+    "releaseId": "20261206.1",
+    "miniProgramVersion": "3.0.8",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "docRevision": "20261206.5",
+  "runtimeFiles": 190,
+  "backendTests": "unchanged server runtime; previous553 (552 passed/1 skipped) retained, not rerun",
+  "deviceAccepted": false,
+  "ads": "disabled/free; launch disabled",
+  "nativeAttempts": [
+    {
+      "result": "failed during hot reload",
+      "reason": "new WXML with cached component data yielded empty footer; automation helper reinitialized for full compilation"
+    },
+    {
+      "result": "passed after official CLI auto initialization",
+      "evidence": "native-tool/tool-native.json"
+    }
+  ]
+}

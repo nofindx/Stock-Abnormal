@@ -21,8 +21,8 @@ for (const cover of [false, true]) {
   assert.equal(captions.includes(RISK_NOTICE), !cover)
   assert.equal(captions.includes(RULE_NOTICE), !cover)
   if (!cover) {
-    const first = calls.find(x => x[0] === 'fillText' && x[1] === RISK_NOTICE)
-    const second = calls.find(x => x[0] === 'fillText' && x[1] === RULE_NOTICE)
+    const first = calls.find(x => x[0] === 'fillText' && x[1] === RULE_NOTICE)
+    const second = calls.find(x => x[0] === 'fillText' && x[1] === RISK_NOTICE)
     const brand = calls.find(x => x[0] === 'fillText' && x[1] === '源自异动助手')
     assert(first[3] > plan.paper.y + plan.paper.height && second[3] > first[3])
     assert(brand[3] > second[3] + 15 && brand[3] + 16 < plan.height - 28, 'legal footer and brand have separate rows and outer padding')

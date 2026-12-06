@@ -90,6 +90,7 @@ async function run() {
   paintStockSave(ctx, { width: 375, height: 60, records: [notice] })
   const noticeLines = drawn.filter(item => TOOL_DISCLAIMER.split('\n').includes(item.value))
   assert.equal(noticeLines.length, 2, 'both disclaimer lines are exported in full')
+  assert.deepEqual(noticeLines.map(item => item.value), TOOL_DISCLAIMER.split('\n'), 'saved text follows the shared line order')
   assert.deepEqual(noticeLines.map(item => item.y), [17.5, 32.5], 'second line stays inside its native box instead of being clipped')
   assert(drawn.some(item => item.value.endsWith('…')), 'genuinely long names still use ellipsis')
   const arcs = [], corners = []

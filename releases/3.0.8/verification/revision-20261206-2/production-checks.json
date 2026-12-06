@@ -1,0 +1,84 @@
+{
+  "observedAtUtc": "2026-12-06T03:51:08.618970+00:00",
+  "passed": true,
+  "release": {
+    "releaseId": "20261206.1",
+    "miniProgramVersion": "3.0.8",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "checks": [
+    {
+      "name": "health-release-db-redis-gate-publication-v76-v38",
+      "passed": true
+    },
+    {
+      "name": "ads-launch-disabled-free",
+      "passed": true
+    },
+    {
+      "name": "quotes-catalogue-integrity",
+      "passed": true,
+      "schemaVersion": 1,
+      "contentVersion": "1.0.0",
+      "quoteCount": 1752,
+      "personCount": 55,
+      "sha256": "402ad6e98947cd723ea6b46491041f63d67ce4051fc7e82fac390a9a9f392add",
+      "byteLength": 242028
+    },
+    {
+      "name": "quote-version-change",
+      "passed": true
+    },
+    {
+      "name": "invalid-query-rejected",
+      "passed": true
+    },
+    {
+      "name": "maintenance-unauth-denied",
+      "passed": true
+    }
+  ],
+  "requests": [
+    {
+      "path": "/health",
+      "status": 200,
+      "ms": 3313
+    },
+    {
+      "path": "/api/client-config",
+      "status": 200,
+      "ms": 144
+    },
+    {
+      "path": "/api/launch-ad-config",
+      "status": 200,
+      "ms": 143
+    },
+    {
+      "path": "/api/quotes/manifest",
+      "status": 200,
+      "ms": 149
+    },
+    {
+      "path": "/api/quotes/library?version=1.0.0",
+      "status": 200,
+      "ms": 325
+    },
+    {
+      "path": "/api/quotes/library?version=0.0.1",
+      "status": 409,
+      "ms": 129
+    },
+    {
+      "path": "/api/quotes/manifest?unsupported=1",
+      "status": 400,
+      "ms": 135
+    },
+    {
+      "path": "/api/ops/announcements/jobs/00000000000000000000000000000000",
+      "status": 401,
+      "ms": 144
+    }
+  ],
+  "productionWrites": false
+}

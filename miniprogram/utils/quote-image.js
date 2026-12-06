@@ -1,7 +1,7 @@
 // Friend covers remain sentence/person only. Saved posters add the page banner
 // and current branded catalogue count, excluding ads and page controls.
 const { splitLines } = require('./stock-share')
-const { RISK_NOTICE, RULE_NOTICE } = require('./tool-copy')
+const { DISCLAIMER_LINES } = require('./tool-copy')
 // Generic platform fonts only; no font file is bundled or downloaded.
 const FONT = 'serif'
 function createQuotePlan(quote, context, cover = false, metadata = {}) {
@@ -53,8 +53,7 @@ function paintQuote(ctx, plan, artwork = {}) {
   ctx.fillText(plan.author, plan.x, plan.authorTop)
   if (!plan.cover) {
     ctx.font = '20px sans-serif'; ctx.fillStyle = '#9CA3AF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-    ctx.fillText(RISK_NOTICE, plan.width / 2, 1008, plan.width - 56)
-    ctx.fillText(RULE_NOTICE, plan.width / 2, 1038, plan.width - 56)
+    DISCLAIMER_LINES.forEach((line, index) => ctx.fillText(line, plan.width / 2, 1008 + index * 30, plan.width - 56))
     ctx.textAlign = 'left'
     const name = '源自异动助手', version = '语录数量 ' + plan.libraryCount
     ctx.font = '25px sans-serif'; ctx.fillStyle = '#4B5563'
