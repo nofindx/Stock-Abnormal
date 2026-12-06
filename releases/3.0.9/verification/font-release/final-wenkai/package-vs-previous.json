@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "baseline": "883a2ff",
+  "metric": "uncompressed local package-source bytes; not official upload bytes",
+  "baselineBytes": 468039,
+  "candidateBytes": 467094,
+  "deltaBytes": -945,
+  "maxGrowthKiB": 16,
+  "fileCount": 138,
+  "assetBytes": 74807,
+  "changes": [
+    {
+      "path": "miniprogram/assets/quote-landscape/banner.png",
+      "beforeBytes": 1900,
+      "afterBytes": 1717,
+      "deltaBytes": -183
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.js",
+      "beforeBytes": 9202,
+      "afterBytes": 9166,
+      "deltaBytes": -36
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxss",
+      "beforeBytes": 3881,
+      "afterBytes": 3776,
+      "deltaBytes": -105
+    },
+    {
+      "path": "miniprogram/utils/quote-fonts.js",
+      "beforeBytes": 7915,
+      "afterBytes": 7333,
+      "deltaBytes": -582
+    },
+    {
+      "path": "miniprogram/utils/quote-image.js",
+      "beforeBytes": 7527,
+      "afterBytes": 7488,
+      "deltaBytes": -39
+    }
+  ],
+  "errors": []
+}

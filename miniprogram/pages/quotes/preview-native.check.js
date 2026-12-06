@@ -1,4 +1,4 @@
-// Native local preview only. Album writes are mocked; no production/storage writes.
+// Native local preview only. Album writes are mocked; no production or watchlist writes.
 const assert = require('node:assert/strict'), fs = require('node:fs')
 const auto = require('miniprogram-automator')
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms))
@@ -96,7 +96,7 @@ async function run() {
     page = await openQuotes(); assert.equal((await page.data('quote')).id, quote.id)
     await app.screenshot({ path: out + '/quotes-default.png' })
     await app.evaluate(() => { if (wx.__quotePreviewOriginalSave) { wx.saveImageToPhotosAlbum = wx.__quotePreviewOriginalSave; delete wx.__quotePreviewOriginalSave }; return true })
-    const result = { passed:true, executedAtUtc:new Date().toISOString(), release:require('../../release-info'), environment:'WeChat Developer Tools native WXML',realDevice:false,productionWrites:false,storageWrites:false,actualAlbumWrites:false,
+    const result = { passed:true, executedAtUtc:new Date().toISOString(), release:require('../../release-info'), environment:'WeChat Developer Tools native WXML',realDevice:false,productionWrites:false,watchlistStorageWrites:false,fontCacheMayWrite:true,quoteLibraryCacheMayWrite:true,actualAlbumWrites:false,
       libraryCount:await page.data('libraryCount'),libraryVersion:await page.data('libraryVersion'),paper,actions,buttons,brand,myBrand,homeGuide,homeSearch,homeBrand,ad,withAd,brandWithAd,variants,coverPath:cover.path,posterPath:poster,screenshotDirectory:out }
     fs.writeFileSync(out+'/native-check.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result))
   } finally {

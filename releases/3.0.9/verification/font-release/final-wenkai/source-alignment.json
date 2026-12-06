@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "runtimeSource": "c92444d",
+  "release": {
+    "releaseId": "20261206.6",
+    "miniProgramVersion": "3.0.9",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "runtimeFiles": 216,
+  "mismatches": [],
+  "uploadedFromSameWorkspace": true,
+  "frontendAndBackendMetadataEqual": true,
+  "productionFontsMatchLocalManifest": true,
+  "productionHealthMatchesLocalMetadata": true,
+  "nativeCloudBinaryChecksPassed": true
+}
