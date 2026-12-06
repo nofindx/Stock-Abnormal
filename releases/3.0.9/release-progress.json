@@ -1,6 +1,6 @@
 {
   "version": "3.0.9",
-  "releaseId": "20261206.2",
+  "releaseId": "20261206.3",
   "docRevision": "20261206.8",
   "contentVersion": "1.1.0",
   "quoteCount": 1263,
@@ -24,11 +24,11 @@
   "reviewSubmitted": false,
   "publicReleased": false,
   "uploadDescription": "完善工具使用说明与页面展示。",
-  "packageBytes": 385937,
+  "packageBytes": 392613,
   "previewBytes": 385347,
   "previousPackageBytes": 386060,
   "packageDeltaBytes": -123,
-  "runtimeSource": "c5b2e8a",
+  "runtimeSource": "0ee2c47",
   "gitPushed": true,
   "gitBranch": "codex/iteration-3.0.9",
   "productionBranch": "Stock-Abnormal",
@@ -52,14 +52,15 @@
   "quoteContentBytes": 177379,
   "backendContainer": "flask-9a5y-362",
   "pending": [
-    "User real-device acceptance",
     "User code review and public release",
-    "Post-rename filing name check"
+    "Post-rename filing name check",
+    "User cloud production health confirmation",
+    "User real-device font/spacing acceptance"
   ],
   "backendInstances": 1,
-  "backendDeploymentConfirmedByUser": true,
-  "backendDeploymentEvidence": "verification/cloud-observation.json",
-  "platformUploadTimeAsiaSingapore": "2026-12-06 14:15:48",
+  "backendDeploymentConfirmedByUser": false,
+  "backendDeploymentEvidence": "verification/font-release/cloud-observation-pending.json",
+  "platformUploadTimeAsiaSingapore": "2026-12-06 15:10:59",
   "platformVersionEvidence": "verification/platform-observation.json",
   "old361Instances": 1,
   "old360Instances": 0,
@@ -70,7 +71,11 @@
   "old361RetainedByUser": true,
   "localCandidateDocRevision": "20261206.11",
   "localQuotePageRevision": "Ma Shan Zheng banner distributed across full inner width; WenKai text and author; no quote disclaimer; empty custom share title",
-  "localCandidateUploaded": false,
+  "localCandidateUploaded": true,
   "fontPreview": "verification/font-options/comparison.png",
-  "localCandidateReleaseId": "20261206.3"
+  "localCandidateReleaseId": "20261206.3",
+  "fontBanner": "Ma Shan Zheng Regular",
+  "fontBody": "LXGW WenKai Regular",
+  "bannerLayout": "full-inner-width-character-distribution",
+  "fontAssetsServerBytes": 457928
 }

@@ -21,3 +21,6 @@
 [官方上传](verification/upload-confirmation.json) · [线上配置与内容](verification/production-checks.json) · [S1/S2](verification/production-read-contract.json) · [微信云通道](verification/native-production-cloud.json) · [正常性能](verification/performance-after.json)。
 
 验收后的纯文档与回执同步至开发分支codex/iteration-3.0.9；生产分支保持已发布并验证的运行提交c5b2e8a，避免纯台账再次触发容器构建。190项运行文件与上传包/生产分支一致，不宣称两分支HEAD相同。旧361经刷新确认仍1实例；用户明确选择保留，不执行删除，也不继续作为待清理项。
+
+
+本轮字体与横幅调整已上传体验版：版本3.0.9，上传时间2026-12-06 15:10:59（Asia/Singapore），包体392,613字节，备注“完善工具使用说明与页面展示。”；Git提交0ee2c47已同步开发分支和生产分支，云托管流水线正在生成新实例。字体资源路由随后端提交发布后，体验版按需下载字体；真机仍需复核实际字距与分享/保存图片。
