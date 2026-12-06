@@ -1,7 +1,7 @@
 {
   "version": "3.0.9",
   "releaseId": "20261206.6",
-  "docRevision": "20261206.14",
+  "docRevision": "20261206.15",
   "contentVersion": "1.1.1",
   "quoteCount": 1262,
   "quotePeople": 55,
@@ -52,16 +52,17 @@
   "quoteContentBytes": 177268,
   "backendContainer": "flask-9a5y-366",
   "pending": [
-    "User real-device acceptance for latest 3.0.9/20261206.6",
-    "User code review and public release",
-    "Post-rename filing name check",
-    "Real ad qualification/unit/enablement acceptance; ads remain disabled"
+    "User real-device acceptance for latest 3.0.9/20261206.6 uploaded 2026-12-06 15:52:09 Asia/Singapore; includes font/share/save and <=3s target",
+    "User code review and public release for 3.0.9; public version observed 3.0.1, approved 3.0.7 awaiting release",
+    "Post-rename filing name check by administrator; original filing is complete",
+    "User rotation of GitHub access credential previously exposed in verbose network diagnostic tool output; no secret committed",
+    "Real ad qualification/unit/enablement acceptance deferred by product policy; ads remain disabled/free"
   ],
   "backendInstances": 1,
   "backendDeploymentConfirmedByUser": false,
-  "backendDeploymentEvidence": "verification/font-release/final-wenkai/cloud-observation.json",
+  "backendDeploymentEvidence": "verification/final-review/cloud-observation.json",
   "platformUploadTimeAsiaSingapore": "2026-12-06 15:52:09",
-  "platformVersionEvidence": "verification/font-release/final-wenkai/platform-observation.json",
+  "platformVersionEvidence": "verification/final-review/platform-observation.json",
   "old361Instances": 0,
   "old360Instances": 0,
   "old359Instances": 0,
@@ -69,7 +70,7 @@
   "old357Instances": 0,
   "old361DeletionConfirmation": "user explicitly chose retain; do not delete",
   "old361RetainedByUser": true,
-  "localCandidateDocRevision": "20261206.14",
+  "localCandidateDocRevision": "20261206.15",
   "localQuotePageRevision": "WenKai text/author; Ma Shan Zheng banner unchanged at central60%; em dash attribution left aligned; no quote disclaimer; fontSet validated; compact atomic font cache",
   "localCandidateUploaded": true,
   "fontPreview": "verification/font-release/final-wenkai/native-fonts/quotes-final.png",
@@ -81,5 +82,22 @@
   "fontAuthor": "LXGW WenKai Regular",
   "normalizedQuotes": 1,
   "backendDeploymentConfirmedByAgent": true,
-  "latestVerificationDirectory": "verification/font-release/final-wenkai"
+  "latestVerificationDirectory": "verification/final-review",
+  "finalReviewPassed": true,
+  "finalReviewDateAsiaSingapore": "2026-12-06",
+  "finalReviewRuntimeCodeChanged": false,
+  "finalReviewNeedsReupload": false,
+  "finalFontVerificationDirectory": "verification/font-release/final-wenkai",
+  "publicVersionObserved": "3.0.1",
+  "approvedReviewVersionObserved": "3.0.7",
+  "approvedReviewStatus": "approved_awaiting_release",
+  "old365Instances": 0,
+  "old364Instances": 0,
+  "finalPublicApiS1S2Ms": {
+    "stock": 1354,
+    "watchlist8": 1340,
+    "currentMeasurement": 1303,
+    "nextMeasurement": 1205
+  },
+  "githubCredentialRotationConfirmed": false
 }

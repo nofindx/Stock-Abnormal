@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-06T09:12:49.667994+00:00",
+  "docFilesChecked": 12,
+  "commonDocs": 7,
+  "docRevision": "20261206.15",
+  "brokenLinks": [],
+  "runtimeSource": "c92444d",
+  "runtimeFilesMatchedToLocalAndSource": 216,
+  "runtimeMismatches": [],
+  "reviewJsonValid": true,
+  "credentialPatternMatches": 0,
+  "realDeviceStatusStillPending": true,
+  "diffWhitespaceCheckPassed": true
+}

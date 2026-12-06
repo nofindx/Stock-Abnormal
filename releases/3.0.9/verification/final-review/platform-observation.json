@@ -1,0 +1,15 @@
+{
+  "recordedAtUtc": "2026-12-06T09:10:04.595737+00:00",
+  "observedOnAsiaSingapore": "2026-12-06",
+  "observedVia": "Safari accessibility; final version-management read after 17:00 Asia/Singapore",
+  "version": "3.0.9",
+  "uploadTimeAsiaSingapore": "2026-12-06 15:52:09",
+  "trialBadgePresent": true,
+  "description": "完善工具使用说明与页面展示。",
+  "publicVersion": "3.0.1",
+  "reviewVersion": "3.0.7",
+  "reviewStatus": "approved_awaiting_release",
+  "reviewSubmittedByAgent": false,
+  "publicReleasedByAgent": false,
+  "note": "Observed approval of 3.0.7; no evidence of its public release. Latest 3.0.9 remains trial, not submitted for review."
+}

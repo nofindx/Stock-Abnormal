@@ -1,0 +1,21 @@
+{
+  "recordedAtUtc": "2026-12-06T09:10:04.595737+00:00",
+  "observedOnAsiaSingapore": "2026-12-06",
+  "observedVia": "Safari accessibility; refreshed service version list after 17:00 Asia/Singapore",
+  "container": "flask-9a5y-366",
+  "instances": 1,
+  "serving": true,
+  "remark": "fix: finalize WenKai quote typography and reduce font payload",
+  "deploymentTimeAsiaSingapore": "2026-12-06 15:47:24",
+  "runtimeSource": "c92444d",
+  "old365Instances": 0,
+  "old364Instances": 0,
+  "old361Instances": 0,
+  "old360Instances": 0,
+  "old359Instances": 0,
+  "old358Instances": 0,
+  "old357Instances": 0,
+  "old361RetainedByUser": true,
+  "deletedByAgent": [],
+  "note": "Older instances automatically scaled to zero; no deletion or release action in this review."
+}
