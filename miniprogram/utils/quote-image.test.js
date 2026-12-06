@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict')
 const { createQuotePlan, paintQuote, renderQuoteImage } = require('./quote-image')
 const { validateLibrary } = require('./quote-library')
+const { RISK_NOTICE, RULE_NOTICE } = require('./tool-copy')
 const catalogue = () => validateLibrary(require('../../server/content/quotes/library.json'))
 const ctx = { font: '', measureText(text) { const size = Number.parseFloat(this.font) || 38; return { width: [...text].length * size } } }
 const calls = []
@@ -17,6 +18,15 @@ for (const cover of [false, true]) {
   assert.equal(captions.includes('源自异动助手'), !cover)
   assert.equal(captions.includes('交易唯有自渡，务必坚定信仰'), !cover)
   assert.equal(captions.includes('语录数量 1752'), !cover)
+  assert.equal(captions.includes(RISK_NOTICE), !cover)
+  assert.equal(captions.includes(RULE_NOTICE), !cover)
+  if (!cover) {
+    const first = calls.find(x => x[0] === 'fillText' && x[1] === RISK_NOTICE)
+    const second = calls.find(x => x[0] === 'fillText' && x[1] === RULE_NOTICE)
+    const brand = calls.find(x => x[0] === 'fillText' && x[1] === '源自异动助手')
+    assert(first[3] > plan.paper.y + plan.paper.height && second[3] > first[3])
+    assert(brand[3] > second[3] + 15 && brand[3] + 16 < plan.height - 28, 'legal footer and brand have separate rows and outer padding')
+  }
   assert(!captions.some(x => /语录库|广告|换一句|出处/.test(x)))
 }
 let canvas = { getContext: () => ctx, createImage() { return { set src(value) { this.source = value; this.onload() } } } }

@@ -84,6 +84,13 @@ async function run() {
   assert.strictEqual(unit.font, 'bold 10px sans-serif')
   assert.strictEqual(unit.x, 54.8, 'unit retains its page position')
   assert.strictEqual(unit.color, '#185A96')
+  const { TOOL_DISCLAIMER } = require('./tool-copy')
+  const notice = { ...textRecord(TOOL_DISCLAIMER, { x: 0, y: 10, width: 347, height: 30,
+    'font-size': '10px', 'line-height': '15px', 'white-space': 'nowrap', 'text-align': 'center' }) }
+  paintStockSave(ctx, { width: 375, height: 60, records: [notice] })
+  const noticeLines = drawn.filter(item => TOOL_DISCLAIMER.split('\n').includes(item.value))
+  assert.equal(noticeLines.length, 2, 'both disclaimer lines are exported in full')
+  assert.deepEqual(noticeLines.map(item => item.y), [17.5, 32.5], 'second line stays inside its native box instead of being clipped')
   assert(drawn.some(item => item.value.endsWith('…')), 'genuinely long names still use ellipsis')
   const arcs = [], corners = []
   const ringContext = { ...ctx, arc(...args) { arcs.push(args) }, quadraticCurveTo(...args) { corners.push(args) } }

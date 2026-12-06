@@ -11,6 +11,8 @@ UI
 /archive
 /releases
 /.local
+/Operations
+/content
 __pycache__
 *.py[cod]
 *.log

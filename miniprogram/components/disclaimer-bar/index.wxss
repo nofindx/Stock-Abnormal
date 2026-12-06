@@ -1,2 +1,3 @@
 :host { display: block; width: 100%; }
 .disclaimer-bar { width: 100%; color: #9CA3AF; font-size: 20rpx; font-weight: 400; line-height: 30rpx; white-space: nowrap; text-align: center; }
+.disclaimer-line { display: block; }

@@ -1,5 +1,7 @@
 # 本地密钥和运行环境
 /.local/
+# 独立运营工作区含平台密钥、token缓存及私有报表，不进入源码仓库。
+/Operations/
 key/
 .env
 __pycache__/

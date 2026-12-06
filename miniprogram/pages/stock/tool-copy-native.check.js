@@ -16,7 +16,7 @@ async function run() {
   await wait(200)
   assert.equal(await (await page.$('.business-footer-title')).text(),'源自异动助手')
   const homeDisclaimer=await page.$('.business-footer-disclaimer')
-  assert.equal(await homeDisclaimer.text(),TOOL_DISCLAIMER)
+  assert.equal((await homeDisclaimer.text()).replace(/\s/g,''),TOOL_DISCLAIMER.replace(/\s/g,''))
   assert((await homeDisclaimer.wxml()).includes('components/disclaimer-bar/index'), 'shared global component is rendered inside its host')
   const guide=await rect(await page.$('.guide-card')),notice=await rect(homeDisclaimer)
   const homeBrand=await rect(await page.$('.business-footer-row'))
@@ -31,7 +31,7 @@ async function run() {
   assert(prediction)
   assert.deepEqual(await Promise.all((await prediction.$$('.segment')).map(e=>e.text())),['当日测算','次日测算'])
   assert.equal(await prediction.$('.tool-calculation-basis'),null)
-  assert.equal(await (await prediction.$('.business-footer-disclaimer')).text(),TOOL_DISCLAIMER)
+  assert.equal((await (await prediction.$('.business-footer-disclaimer')).text()).replace(/\s/g,''),TOOL_DISCLAIMER.replace(/\s/g,''))
   const predictionNotice=await rect(await prediction.$('.business-footer-disclaimer')),predictionBrand=await rect(await prediction.$('.business-footer-row'))
   assert(Math.abs(predictionBrand.top-predictionNotice.top-predictionNotice.height-disclaimerGap)<1)
   await app.screenshot({path:out+'/measurement.png'})
@@ -39,7 +39,7 @@ async function run() {
   await page.callMethod('closeSecondary');await wait(400)
   await app.evaluate(()=>getCurrentPages().slice(-1)[0].openBusinessPage('pages/monitor/index'))
   await wait(800);app.pageMap.clear();page=await app.currentPage();const monitor=await page.$('#'+await page.data('secondaryTopId'))
-  assert.equal(await (await monitor.$('.business-footer-disclaimer')).text(),TOOL_DISCLAIMER)
+  assert.equal((await (await monitor.$('.business-footer-disclaimer')).text()).replace(/\s/g,''),TOOL_DISCLAIMER.replace(/\s/g,''))
   const monitorNotice=await rect(await monitor.$('.business-footer-disclaimer')),monitorBrand=await rect(await monitor.$('.business-footer-row'))
   assert(Math.abs(monitorBrand.top-monitorNotice.top-monitorNotice.height-disclaimerGap)<1)
   await app.screenshot({path:out+'/monitor.png'})
@@ -74,7 +74,7 @@ async function run() {
    const screen=await page.$('.secondary-screen-active');if(screen)console.log('active WXML',(await screen.wxml()).slice(0,1500))
    throw Error('Native detail component not selectable')
   }
-  assert.equal(await (await detail.$('.business-footer-disclaimer')).text(),TOOL_DISCLAIMER)
+  assert.equal((await (await detail.$('.business-footer-disclaimer')).text()).replace(/\s/g,''),TOOL_DISCLAIMER.replace(/\s/g,''))
   const exportNotice=await detail.$('.stock-disclaimer-export')
   assert.equal(await exportNotice.attribute('data-export-text'),TOOL_DISCLAIMER)
   const end=await rect(exportNotice),brand=await rect(await detail.$('.business-footer-row'))
@@ -96,9 +96,31 @@ async function run() {
   await page.setData({watchlistItems:[{...fixture,metrics:[],badges:[{key:'safe',state:'safe',label:'无异动',tone:'safe'}],change:'+1.00%',changeClass:'up'}]})
   assert.equal(await (await page.$('.stock-navigation-title')).text(),'自选')
   assert.equal(await (await page.$('.watchlist-title text')).text(),'自选')
-  assert.equal(await (await page.$('.business-footer-disclaimer')).text(),TOOL_DISCLAIMER)
+  assert.equal((await (await page.$('.business-footer-disclaimer')).text()).replace(/\s/g,''),TOOL_DISCLAIMER.replace(/\s/g,''))
   await app.screenshot({path:out+'/watchlist-title.png'})
   await page.setData({watchlistItems:original.watchlistItems})
+  const verifyGlobalFooter = async (scope, name) => {
+   const footer = await scope.$('.business-footer-disclaimer')
+   assert(footer, name+' has the shared disclaimer')
+   assert.equal((await footer.text()).replace(/\s/g,''),TOOL_DISCLAIMER.replace(/\s/g,''))
+   const box=await rect(footer),row=await rect(await scope.$('.business-footer-row'))
+   assert(box.height>=29 && row.top>=box.top+box.height, name+' has room for both legal lines above its brand')
+   results.push({page:name,notice:box,brand:row,twoLineText:true})
+  }
+  for (const root of ['quotes','my']) {
+   await app.callWxMethod('switchTab',{url:'/pages/'+root+'/index'});await wait(500)
+   app.pageMap.clear();page=await app.currentPage()
+   await verifyGlobalFooter(page,root)
+   await app.screenshot({path:out+'/'+root+'-global-footer.png'})
+  }
+  for (const [name,kind] of [['Rules','rules'],['UserAgreement','user'],['Privacy','privacy']]) {
+   await page.callMethod('openDocument',kind);await wait(600)
+   app.pageMap.clear();page=await app.currentPage()
+   const scope=await page.$('#'+await page.data('secondaryTopId'))
+   assert(scope,name+' is opened in the actual secondary host')
+   await verifyGlobalFooter(scope,name)
+   await page.callMethod('closeSecondary');await wait(400)
+  }
   fs.writeFileSync(out+'/tool-native.json',JSON.stringify({passed:true,version:require('../../release-info').miniProgramVersion,executedAtUtc:new Date().toISOString(),realDevice:false,storageWrites:false,actualAlbumWrites:false,productionWrites:false,results},null,2)+'\n')
   console.log('native tool copy/disclaimer checks passed')
  } finally {

@@ -1,0 +1,23 @@
+{
+  "observedAtUtc": "2026-12-06T03:41:13.450519+00:00",
+  "passed": true,
+  "checks": {
+    "three-release-metadata": true,
+    "seven-current-docs": true,
+    "markdown-links": true,
+    "server-runtime-unchanged": true,
+    "operations-not-tracked": true,
+    "operations-ignored": true,
+    "operations-docker-excluded": true,
+    "all-pages-common-footer": true
+  },
+  "badLinks": [],
+  "runtimeFiles": 190,
+  "version": "3.0.8",
+  "releaseId": "20261206.1",
+  "docRevision": "20261206.4",
+  "description": "完善工具使用说明与页面展示。",
+  "backendDeploymentRequired": false,
+  "deviceAccepted": false,
+  "ads": "disabled/free; existing reward session semantics retained; launch disabled"
+}

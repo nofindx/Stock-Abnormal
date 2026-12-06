@@ -1,12 +1,13 @@
 // Friend covers remain sentence/person only. Saved posters add the page banner
 // and current branded catalogue count, excluding ads and page controls.
 const { splitLines } = require('./stock-share')
+const { RISK_NOTICE, RULE_NOTICE } = require('./tool-copy')
 // Generic platform fonts only; no font file is bundled or downloaded.
 const FONT = 'serif'
 function createQuotePlan(quote, context, cover = false, metadata = {}) {
   if (!quote || !quote.id || !quote.text || !quote.author) throw new Error('请等待语录显示后重试')
   if (!cover && (!Number.isInteger(metadata.libraryCount) || metadata.libraryCount < 1 || metadata.libraryCount > 10000)) throw new Error('请等待语录数量显示后重试')
-  const width = 750, height = cover ? 600 : 1084
+  const width = 750, height = cover ? 600 : 1144
   const fontSize = cover ? 34 : 38, lineHeight = cover ? 59 : 76
   context.font = `${fontSize}px ${FONT}`
   const lines = splitLines(quote.text, cover ? 626 : 602, text => context.measureText(text).width)
@@ -51,11 +52,15 @@ function paintQuote(ctx, plan, artwork = {}) {
   ctx.font = `${plan.authorSize}px ${plan.font}`; ctx.fillStyle = '#50545B'
   ctx.fillText(plan.author, plan.x, plan.authorTop)
   if (!plan.cover) {
+    ctx.font = '20px sans-serif'; ctx.fillStyle = '#9CA3AF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    ctx.fillText(RISK_NOTICE, plan.width / 2, 1008, plan.width - 56)
+    ctx.fillText(RULE_NOTICE, plan.width / 2, 1038, plan.width - 56)
+    ctx.textAlign = 'left'
     const name = '源自异动助手', version = '语录数量 ' + plan.libraryCount
     ctx.font = '25px sans-serif'; ctx.fillStyle = '#4B5563'
     const nameWidth = ctx.measureText(name).width, versionWidth = ctx.measureText(version).width
     ctx.font = '32px sans-serif'; const dotWidth = ctx.measureText('·').width
-    const left = (plan.width - 42 - nameWidth - 24 - dotWidth - versionWidth) / 2, y = 1013
+    const left = (plan.width - 42 - nameWidth - 24 - dotWidth - versionWidth) / 2, y = 1073
     ctx.drawImage(artwork.logo, left, y - 16, 32, 32)
     ctx.textBaseline = 'middle'; ctx.font = '25px sans-serif'; ctx.fillText(name, left + 42, y)
     ctx.font = '32px sans-serif'; ctx.fillText('·', left + 42 + nameWidth + 12, y)

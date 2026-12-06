@@ -18,7 +18,7 @@
 - [前端23文件](verification/final-frontend-tests.txt)、[后端502项](verification/final-backend-tests.txt)、[编译与语法](verification/final-compile.json)、[UTC边界](verification/final-temporal.txt)、[低配本地模拟](verification/final-low-resource.json)。后端1项为既定取消演练跳过；模拟源耗时不是云端/真机性能验收。
 - [完整导航及布局](verification/final-navigation-native.json)、[中文/删除/重输搜索](verification/final-search-native.json)、[真实画布、分享根路径和容器返回](verification/final-sharing-native.json)。画布测试模拟相册API，不申请权限或实际写相册，真实发送由用户操作。
 - [Git只读](verification/final-git-state.json)、[生产只读](verification/final-production-readonly.json)：候选未提交/推送，云端仍2.0.7；v36待部署重解析。开发者工具实际基础库3.17.3。
-- [逐项归口说明](../../docs/3.0.1-自选股效果稿检查记录.md)、[正式上线清单](../../docs/05-正式上线清单.md)。
+- [逐项归口说明](../../archive/design/3.0.1/3.0.1-自选股效果稿检查记录.md)、[正式上线清单](../../docs/05-正式上线清单.md)。
 
 ## 历史过程证据
 

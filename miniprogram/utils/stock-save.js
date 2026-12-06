@@ -175,7 +175,7 @@ function paintText(ctx, n) {
     }
   }
   ctx.save(); ctx.beginPath(); ctx.rect(n.x, n.y, n.width, n.height); ctx.clip()
-  const top = n.y + insetTop + (nowrap ? height / 2 : lineHeight / 2)
+  const top = n.y + insetTop + (nowrap ? (height - (lines.length - 1) * lineHeight) / 2 : lineHeight / 2)
   lines.forEach((line, i) => {
     // Single-line text without ellipsis uses its native box as the maximum
     // width. This keeps titles/values intact without drawing over their unit

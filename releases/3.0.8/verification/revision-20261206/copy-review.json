@@ -1,0 +1,64 @@
+{
+  "scope": "client UI + compatibility adapters + server-delivered quote corpus; keywords are review clues, not automatic compliance verdicts",
+  "clientFiles": 91,
+  "findings": {
+    "returnPromise": [],
+    "legacyDisplayTerms": [
+      {
+        "path": "miniprogram/utils/tool-copy.js",
+        "line": 7,
+        "text": "return String(value == null ? '' : value).replace(/异动预测/g, '规则测算').replace(/预测/g, '测算')"
+      },
+      {
+        "path": "miniprogram/utils/tool-copy.js",
+        "line": 10,
+        "text": "return ['安全', '状态安全', '暂无异动风险'].includes(value) ? SAFE_LABEL : value"
+      },
+      {
+        "path": "miniprogram/pages/rules/index.wxml",
+        "line": 24,
+        "text": "<view class=\"rules-copy\">测算说明：当日采用最近可用行情或已确认数据；次日基于收盘数据及计算假设，单股模拟使用本机输入。只展示计算结果，不预测股票走势。</view>"
+      }
+    ]
+  },
+  "quoteCount": 1752,
+  "quotesWithTradingInstructionTerms": 95,
+  "quoteExamples": [
+    {
+      "id": "d0d12c06f1f8609b",
+      "text": "耐心持有现金，买入机会，卖出风险。"
+    },
+    {
+      "id": "a804bc0646f9bcbf",
+      "text": "买入倾向的推理，大多来自赚钱效应，卖出倾向的推理，大多来自亏钱效应。"
+    },
+    {
+      "id": "a11dc71f5cf8f31c",
+      "text": "好的操作，应该是最简单的，只有买入或者卖出。"
+    },
+    {
+      "id": "145c1f810a03aeec",
+      "text": "既然准备赚大钱，何必着急卖出。"
+    },
+    {
+      "id": "0ac91e5d5939eb7f",
+      "text": "永不止盈、永不止损、看好买入，不看好卖出。"
+    },
+    {
+      "id": "60cd2adc4faa8881",
+      "text": "满仓意味着被动，因为你的路子，除了上涨，无路可走。"
+    },
+    {
+      "id": "22fa267a4828881a",
+      "text": "看好买入，不看好卖出，绝非一句空话，而是一个短线交易者该有的操作体系。"
+    },
+    {
+      "id": "c9d6673020d47409",
+      "text": "卖出没有对错之分，不要因为一只个股的卖错而怀疑自己的体系。"
+    }
+  ],
+  "decision": "Current tool UI has no detected return guarantee or trade signal sales claim. Legacy terms remain only in compatibility mappings and explicit negation. Attributed quotations include trading-method language; preserve corpus per user scope, record substantive category/content review risk; do not disguise or dynamically hide it for review.",
+  "uploadDescription": "完善工具使用说明与页面展示。",
+  "reviewNote": "本程序依据公开信息与规则进行查询、对照和模拟计算，提供本机自选、公告及语录阅读。无需登录，无交易下单、支付或会员功能，当前广告关闭。新增统一风险提示并完善页面说明。",
+  "platformApprovalGuaranteed": false
+}

@@ -1,1 +1,1 @@
-<view class="disclaimer-bar" aria-role="note">{{text}}</view>
+<view class="disclaimer-bar" aria-role="note"><text class="disclaimer-line">{{riskNotice}}</text><text class="disclaimer-line">{{ruleNotice}}</text></view>
