@@ -20,7 +20,7 @@
 .quotes-text, .quotes-author { display: block; font-family: var(--quote-body-font, serif), var(--quote-author-font, serif), serif; font-weight: 400; }
 .quotes-author { font-family: var(--quote-author-font, serif), serif; }
 .quotes-text { color: #202124; font-size: 36rpx; line-height: 1.85; letter-spacing: 2rpx; text-align: left; overflow-wrap: break-word; }
-.quotes-author { margin-top: 36rpx; color: #50545B; font-size: 29rpx; line-height: 1.8; letter-spacing: 1rpx; }
+.quotes-author { margin-top: 36rpx; color: #50545B; font-size: 29rpx; line-height: 1.8; letter-spacing: 1rpx; text-align: left; }
 .quotes-actions { display: flex; flex: 0 0 auto; width: 100%; gap: 20rpx; margin-top: 28rpx; margin-bottom: 24rpx; }
 .quotes-actions .quote-action { box-sizing: border-box; display: flex; flex: 1; width: 0; min-width: 0; height: 76rpx; align-items: center; justify-content: center; gap: 12rpx; margin: 0; padding: 0 12rpx; border-radius: 20rpx; font-size: 28rpx; font-weight: 500; line-height: 40rpx; white-space: nowrap; }
 .quote-action::after { border: 0; }

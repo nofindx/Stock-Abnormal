@@ -9,12 +9,14 @@ for (const name of ['fillRect','beginPath','moveTo','lineTo','quadraticCurveTo',
 ctx.createRadialGradient = () => ({ addColorStop() {} })
 const longest = catalogue().authors.flatMap(a => a.quotes).reduce((a,b) => a.text.length > b.text.length ? a : b)
 for (const cover of [false, true]) {
-  const plan = createQuotePlan(longest, ctx, cover, { libraryCount: 1263 })
+  const plan = createQuotePlan(longest, ctx, cover, { libraryCount: catalogue().total })
   assert.equal(plan.lines.join(''), longest.text, 'no ellipsis or omitted terminal sentence')
   assert(plan.authorTop + plan.authorSize * 1.8 <= plan.paper.y + plan.paper.height)
   calls.length = 0; paintQuote(ctx, plan, { logo: {}, banner: {}, paper: {} })
   const captions = calls.filter(x => x[0] === 'fillText').map(x => x[1])
-  assert(captions.includes('／ ' + longest.author))
+  assert(captions.includes('—— ' + longest.author))
+  assert.equal(calls.find(x => x[0] === 'fillText' && x[1] === '—— ' + longest.author)[2], plan.authorX)
+  assert.equal(plan.authorX, plan.x, 'author aligns to the left of the body content area')
   assert.equal(captions.includes('源自异动助手'), !cover)
   if (!cover) {
     const bannerChars = '交易唯有自渡，务必坚定信仰'.split('')
@@ -25,7 +27,7 @@ for (const cover of [false, true]) {
     const last = bannerCalls[bannerCalls.length - 1]
     assert(Math.abs(last[2] + 29 - (plan.banner.x + plan.banner.width * .8)) < .01, 'canvas uses 20 percent on both sides')
   }
-  assert.equal(captions.includes('语录数量 1263'), !cover)
+  assert.equal(captions.includes('语录数量 ' + catalogue().total), !cover)
   assert.equal(captions.includes(RISK_NOTICE), false)
   assert.equal(captions.includes(RULE_NOTICE), false)
   if (!cover) {

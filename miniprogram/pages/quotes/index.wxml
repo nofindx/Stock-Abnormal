@@ -16,7 +16,7 @@
           <scroll-view class="quotes-reader" scroll-y="{{true}}" show-scrollbar="{{false}}" enhanced="{{true}}" bounces="{{false}}">
             <view class="quotes-reading">
               <text class="quotes-text" user-select="{{true}}">{{sentence.text}}</text>
-              <text class="quotes-author">／ {{sentence.author}}</text>
+              <text class="quotes-author">—— {{sentence.author}}</text>
             </view>
           </scroll-view>
         </swiper-item>

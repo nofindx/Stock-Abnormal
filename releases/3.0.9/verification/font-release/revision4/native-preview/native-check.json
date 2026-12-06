@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "executedAtUtc": "2026-12-06T07:38:18.734Z",
+  "release": {
+    "releaseId": "20261206.4",
+    "miniProgramVersion": "3.0.9",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "environment": "WeChat Developer Tools native WXML",
+  "realDevice": false,
+  "productionWrites": false,
+  "storageWrites": false,
+  "actualAlbumWrites": false,
+  "libraryCount": 1262,
+  "libraryVersion": "1.1.1",
+  "paper": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 332
+  },
+  "actions": {
+    "left": 14,
+    "top": 502,
+    "width": 362,
+    "height": 39
+  },
+  "buttons": [
+    {
+      "left": 14,
+      "top": 502,
+      "width": 176,
+      "height": 39
+    },
+    {
+      "left": 200,
+      "top": 502,
+      "width": 176,
+      "height": 39
+    }
+  ],
+  "brand": {
+    "left": 93.265625,
+    "top": 722.5,
+    "width": 99,
+    "height": 18
+  },
+  "myBrand": {
+    "left": 103.0546875,
+    "top": 722.5,
+    "width": 99,
+    "height": 18
+  },
+  "homeGuide": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 332
+  },
+  "homeSearch": {
+    "left": 14,
+    "top": 113,
+    "width": 362,
+    "height": 37
+  },
+  "homeBrand": {
+    "left": 77.0625,
+    "top": 722.5,
+    "width": 99,
+    "height": 18
+  },
+  "ad": {
+    "left": 14,
+    "top": 156,
+    "width": 362,
+    "height": 74
+  },
+  "withAd": {
+    "left": 14,
+    "top": 236,
+    "width": 362,
+    "height": 332
+  },
+  "brandWithAd": {
+    "left": 93.265625,
+    "top": 722.5,
+    "width": 99,
+    "height": 18
+  },
+  "variants": [
+    {
+      "length": "longest",
+      "chars": 84,
+      "text": {
+        "left": 37,
+        "top": 219.609375,
+        "width": 316,
+        "height": 199.78125
+      },
+      "person": {
+        "left": 37,
+        "top": 437.390625,
+        "width": 316,
+        "height": 27
+      }
+    },
+    {
+      "length": "shortest",
+      "chars": 5,
+      "text": {
+        "left": 37,
+        "top": 302.8515625,
+        "width": 316,
+        "height": 33.296875
+      },
+      "person": {
+        "left": 37,
+        "top": 354.1484375,
+        "width": 316,
+        "height": 27
+      }
+    }
+  ],
+  "coverPath": "http://tmp/KZQ7kl97bLy1e2adb8a4e3b05c14e6544605ac8623a0.png",
+  "posterPath": "http://tmp/qKxYkHXlzoqY037154e25ab964da370e88b7e6dbccbd.png",
+  "screenshotDirectory": "releases/3.0.9/verification/font-release/revision4/native-preview"
+}

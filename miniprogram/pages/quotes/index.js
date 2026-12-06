@@ -32,6 +32,7 @@ Page(withSecondaryHost({
   },
   onShow() {
     this._quotesVisible = true
+    this.prepareQuoteFonts()
     const pending = typeof getApp === 'function' && getApp().globalData.pendingQuoteId
     if (pending) {
       getApp().globalData.pendingQuoteId = ''

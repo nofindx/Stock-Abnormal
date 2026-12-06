@@ -3,9 +3,9 @@
   "contentVersion": "1.1.1",
   "fonts": {
     "body": {
-      "sha256": "35383801bbd3d99923d88ef3d6b294b2e6b3665f571d11ef1a8b6742b3de2805",
-      "byteLength": 44068,
-      "path": "/api/quotes/fonts/35383801bbd3d99923d88ef3d6b294b2e6b3665f571d11ef1a8b6742b3de2805.woff"
+      "sha256": "d67e19a640042ca48eeecd6a23893d74c0032b794d3d7a8573fa921c279cc641",
+      "byteLength": 44136,
+      "path": "/api/quotes/fonts/d67e19a640042ca48eeecd6a23893d74c0032b794d3d7a8573fa921c279cc641.woff"
     },
     "banner": {
       "sha256": "15a2d9b588f75d50a524c3301ccb1fcc25f579995b091a403cac709759e52e3d",

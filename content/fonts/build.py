@@ -21,7 +21,7 @@ BANNER = '交易唯有自渡，务必坚定信仰'
 
 def build(font_dir):
     library = json.loads((ROOT / 'server/content/quotes/library.json').read_text())
-    authors = ''.join(x['name'] for x in library['people']) + '／ '
+    authors = ''.join(x['name'] for x in library['people']) + '—— '
     content = ''.join(x['text'] for x in library['quotes']) + BANNER + ''.join(map(chr, range(32, 127)))
     with TTFont(font_dir / 'mashan.ttf') as primary:
         fallback_codes = set(map(ord, content)) - set(primary.getBestCmap())

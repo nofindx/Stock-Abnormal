@@ -46,8 +46,12 @@ async function run() {
   assert(ready.ready); assert.notEqual(ready.banner, ready.body); assert.equal(requests.length, 3); assert.equal(loads.length, 2)
   await client.ensure('1.1.0'); assert.equal(requests.length, 3); assert.equal(loads.length, 2)
   await create().ensure('1.1.0'); assert.equal(requests.length, 3, 'cold cached startup never downloads')
+  const future = create()
+  assert.equal((await future.ensure('9.0.0')).ready, false, 'old server/cache font metadata cannot cover a newer content seed')
+  requests.length = 3
   clock += 86400000
   await client.ensure('1.1.0'); assert.equal(requests.length, 4, '24h only checks manifest when hashes match')
+  manifest = { ...original, contentVersion: '1.2.0' }
   await client.ensure('1.2.0'); assert.equal(requests.length, 5, 'content version prompts check without duplicating same fonts')
   offline = true; clock += 86400000
   assert((await client.ensure('1.2.0')).ready, 'last known good font survives network failure')
@@ -64,6 +68,7 @@ async function run() {
   assert((await create().ensure('1.1.0')).ready); assert.equal(requests.length - beforeRepair, 3, 'corrupt cache is repaired completely')
   // A published subset change must register a different family and invalidate covers.
   const alternate = JSON.parse(JSON.stringify(original)); alternate.fonts.banner = alternate.fonts.body
+  alternate.contentVersion = '1.2.0'
   manifest = alternate; clock += 86400000
   const changed = await client.ensure('1.2.0')
   assert(changed.ready); assert.notEqual(changed.key, ready.key); assert.notEqual(changed.banner, ready.banner)

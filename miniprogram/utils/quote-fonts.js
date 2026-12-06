@@ -27,6 +27,13 @@ function validateBytes(buffer, info) {
 function createFontClient({ storage, fetchManifest, fetchBytes, loadFace, encode, decode, now = Date.now }) {
   let state = FALLBACK, inflight = null, memory = null, failedUntil = 0
   const loaded = new Map()
+  function covers(manifest, requestVersion) {
+    const expected = String(requestVersion).split('@')[0]
+    if (!/^\d+\.\d+\.\d+$/.test(expected)) return true
+    const actual = manifest.contentVersion.split('.').map(Number), minimum = expected.split('.').map(Number)
+    for (let i = 0; i < 3; i++) if (actual[i] !== minimum[i]) return actual[i] > minimum[i]
+    return true
+  }
   async function activate(manifest, files) {
     const next = { ready: true, key: Object.values(manifest.fonts).map(x => x.sha256).join(':') }
     for (const role of ['banner', 'body']) {
@@ -43,7 +50,7 @@ function createFontClient({ storage, fetchManifest, fetchBytes, loadFace, encode
   }
   function ensure(contentVersion = '') {
     if (inflight) return inflight
-    if (memory && state.ready && memory.requestVersion === contentVersion
+    if (memory && state.ready && covers(memory.manifest, contentVersion) && memory.requestVersion === contentVersion
         && now() >= memory.checkedAt && now() - memory.checkedAt < DAY) return Promise.resolve(state)
     if (now() < failedUntil) return Promise.resolve(state)
     inflight = Promise.resolve().then(async () => {
@@ -58,7 +65,7 @@ function createFontClient({ storage, fetchManifest, fetchBytes, loadFace, encode
           }
         } catch (_) { saved = null }
       }
-      if (saved) {
+      if (saved && covers(saved.manifest, contentVersion)) {
         try {
           await activate(saved.manifest, saved.files)
           memory = saved
@@ -66,6 +73,7 @@ function createFontClient({ storage, fetchManifest, fetchBytes, loadFace, encode
         } catch (_) { /* A native font failure does not block readable content. */ }
       }
       const manifest = validateManifest(await fetchManifest()), files = {}
+      if (!covers(manifest, contentVersion)) throw Error('字体版本尚未同步')
       await Promise.all(['banner', 'body'].map(async role => {
         const info = manifest.fonts[role]
         if (saved && saved.manifest.fonts[role].sha256 === info.sha256) files[role] = saved.files[role]

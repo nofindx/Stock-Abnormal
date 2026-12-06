@@ -17,7 +17,7 @@ function createQuotePlan(quote, context, cover = false, metadata = {}) {
   // The source corpus limits display strings to88 chars; never omit a suffix.
   if (top + blockHeight > paper.y + paper.height - 20) throw new Error('语录排版过长，请重试')
   return { width, height, paper, font: fonts.banner + ", " + fonts.body + ", serif", authorFont: fonts.body + ", serif", bannerFont: fonts.banner + ", serif", fontKey: fonts.key, fontSize, lineHeight, lines, x: cover ? 62 : 74, top,
-    author: '／ ' + quote.author, authorSize, authorTop: top + lines.length * lineHeight + gap,
+    author: '—— ' + quote.author, authorSize, authorX: cover ? 62 : 74, authorTop: top + lines.length * lineHeight + gap,
     banner: cover ? null : { x: 28, y: 28, width: 694, height: 72, text: '交易唯有自渡，务必坚定信仰' },
     libraryCount: metadata.libraryCount, cover }
 }
@@ -59,8 +59,8 @@ function paintQuote(ctx, plan, artwork = {}) {
   ctx.textBaseline = 'top'; ctx.textAlign = 'left'
   ctx.font = `${plan.fontSize}px ${plan.font}`; ctx.fillStyle = '#202124'
   plan.lines.forEach((line, index) => ctx.fillText(line, plan.x, plan.top + index * plan.lineHeight))
-  ctx.font = `${plan.authorSize}px ${plan.authorFont}`; ctx.fillStyle = '#50545B'
-  ctx.fillText(plan.author, plan.x, plan.authorTop)
+  ctx.font = `${plan.authorSize}px ${plan.authorFont}`; ctx.fillStyle = '#50545B'; ctx.textAlign = 'left'
+  ctx.fillText(plan.author, plan.authorX, plan.authorTop)
   if (!plan.cover) {
     ctx.textAlign = 'left'
     const name = '源自异动助手', version = '语录数量 ' + plan.libraryCount
