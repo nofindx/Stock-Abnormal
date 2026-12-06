@@ -1,0 +1,12 @@
+{
+  "recordedAtUtc": "2026-12-06T12:38:14.482138+00:00",
+  "source": "direct user confirmation",
+  "userMessage": "366 的实例没了，我来验收体验版。",
+  "container": "flask-9a5y-366",
+  "reportedInstances": 0,
+  "previousObservation": "cloud-rollout-final.json retains earlier 1-instance observation at its original timestamp",
+  "agentDeletedContainer": false,
+  "deviceAcceptanceStatus": "in-progress-by-user",
+  "deviceAccepted": false,
+  "version": "3.1.0"
+}

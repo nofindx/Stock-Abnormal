@@ -15,3 +15,5 @@
 用户取消的底部改造已全部撤回：共享页脚、样式、My页面、首页间距与原256px Logo逐文件和3.0.9运行源c92444d一致，证据见[底部回退](verification/footer-rollback.json)。页面文字为原生text，不再位图化；最终原生证据见[目录](verification/native-final/)。本轮只交付体验版及后端，尚未提交3.1.0审核或公众发布；正式版仍3.0.7。下一步用户真机核验字体、滑动、分享、保存图片与刷新，再决定提审。发布后的文档和回执只推开发分支，避免触发无必要的生产构建。
 
 [上传回执](verification/upload-confirmation.json) · [平台体验版](verification/platform-observation.json) · [后端发布](verification/cloud-rollout-final.json) · [生产复验](verification/production-review.json) · [微信云通道](verification/native-production-cloud.json) · [上传源码一致性](verification/source-upload-alignment.json)。
+
+2026-12-06用户补充确认：旧366实例已无，移除该资源待办；用户开始验收3.1.0体验版，真机结果仍待反馈。此前发布回执保留当时1实例的历史观察，不覆盖原证据。见[用户确认](verification/old366-user-confirmation.json)。

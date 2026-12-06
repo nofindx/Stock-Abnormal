@@ -25,8 +25,7 @@
   "uploadDescription": "优化文字展示和图片保存体验，清理冗余资源。",
   "pending": [
     "User latest3.1.0 real-device acceptance of independent saved-image rendering and <=3s refresh target",
-    "User code review and public release after approval",
-    "Old366 observed with 1 instance after rollout; no deletion authorized/performed, keep resource observation separate from deployment success"
+    "User code review and public release after approval"
   ],
   "renamedFilingApprovedByUser": true,
   "githubCredentialFollowupRequired": false,
@@ -54,7 +53,10 @@
   "productionEvidence": "verification/production-review.json",
   "wechatCloudEvidence": "verification/native-production-cloud.json",
   "oldContainersDeleted": false,
-  "old366ObservedInstances": 1,
+  "old366ObservedInstances": 0,
   "retained361ObservedInstances": 0,
-  "completedAtUtc": "2026-12-06T12:20:59.792497+00:00"
+  "completedAtUtc": "2026-12-06T12:20:59.792497+00:00",
+  "old366StatusSource": "User confirmation on 2026-12-06: 366 的实例没了，我来验收体验版。",
+  "old366StatusEvidence": "verification/old366-user-confirmation.json",
+  "deviceAcceptanceStatus": "in-progress-by-user"
 }
