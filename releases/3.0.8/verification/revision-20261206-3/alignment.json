@@ -1,0 +1,27 @@
+{
+  "observedAtUtc": "2026-12-06T04:05:24.670477+00:00",
+  "passed": true,
+  "checks": {
+    "runtimeHashes": true,
+    "metadata": true,
+    "sevenDocs": true,
+    "frontend": true,
+    "native": true,
+    "threeExcludedPages": true,
+    "backendUnchanged": true,
+    "preview": true
+  },
+  "version": "3.0.8",
+  "releaseId": "20261206.1",
+  "docRevision": "20261206.6",
+  "frontendTestFiles": 37,
+  "runtimeSyntaxFiles": 48,
+  "runtimeFiles": 190,
+  "backendTestEvidence": "../revision-20261206/backend-tests.txt (552 passed/1 skipped; unchanged backend not rerun)",
+  "quoteImageEvidence": "../revision-20261206-2/native-quotes/native-check.json (unchanged quote renderer/assets)",
+  "copyReviewEvidence": "../revision-20261206-2/copy-review.json (no content changes)",
+  "productionEvidence": "../revision-20261206-2/production-checks.json (no backend/config changes)",
+  "backendDeploymentRequired": false,
+  "ads": "disabled/free; launch disabled",
+  "deviceAccepted": false
+}

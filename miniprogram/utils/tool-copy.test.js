@@ -25,9 +25,18 @@ assert(read('components/disclaimer-bar/index.js').includes('lines: DISCLAIMER_LI
 assert(read('components/disclaimer-bar/index.wxss').includes('font-size: 20rpx;'))
 assert(read('components/disclaimer-bar/index.wxss').includes('white-space: nowrap;'))
 assert(!read('pages/stock/index.wxml').includes('guide-disclaimer'))
-assert(!read('templates/business-footer.wxml').includes('wx:if="{{showToolDisclaimer}}"'), 'all pages use the same always-visible legal footer')
+assert(read('templates/business-footer.wxml').includes('wx:if="{{!hideToolDisclaimer}}"'), 'only explicitly excluded document pages hide the shared notice')
+assert.equal(require('../pages/rules/controller').createRulesPage().data.hideToolDisclaimer, true)
+const legal = require('../pages/privacy/controller').createPrivacyPage()
+for (const kind of ['user', 'privacy', 'all']) {
+  legal.setData = value => Object.assign(legal.data, value)
+  legal._inlineComponent = true
+  legal.onLoad({kind})
+  assert.equal(legal.data.hideToolDisclaimer, true, `${kind} document has no extra footer disclaimer`)
+}
+assert(read('pages/privacy/index.wxml').includes('本工具仅供信息参考，不构成投资建议'), 'agreement text is preserved')
 for (const page of ['stock','prediction','monitor','quotes','my','rules','privacy']) {
-  assert(read(`pages/${page}/index.wxml`).includes('business-footer.wxml'), `${page} includes the global disclaimer`)
+  assert(read(`pages/${page}/index.wxml`).includes('business-footer.wxml'), `${page} retains its shared brand footer`)
 }
 for(const name of ['prediction','monitor'])assert(read(`pages/${name}/controller.js`).includes('showToolDisclaimer: true'))
 assert(read('pages/stock/controller.js').includes('showToolDisclaimer: true'))

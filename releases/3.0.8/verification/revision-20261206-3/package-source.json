@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "baseline": "a5cd569",
+  "metric": "uncompressed local package-source bytes; not official upload bytes",
+  "baselineBytes": 458022,
+  "candidateBytes": 458106,
+  "deltaBytes": 84,
+  "maxGrowthKiB": 1.0,
+  "fileCount": 137,
+  "assetBytes": 74990,
+  "changes": [
+    {
+      "path": "miniprogram/pages/privacy/controller.js",
+      "beforeBytes": 481,
+      "afterBytes": 507,
+      "deltaBytes": 26
+    },
+    {
+      "path": "miniprogram/pages/rules/controller.js",
+      "beforeBytes": 118,
+      "afterBytes": 144,
+      "deltaBytes": 26
+    },
+    {
+      "path": "miniprogram/templates/business-footer.wxml",
+      "beforeBytes": 2154,
+      "afterBytes": 2186,
+      "deltaBytes": 32
+    }
+  ],
+  "errors": []
+}

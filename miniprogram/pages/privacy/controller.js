@@ -1,5 +1,5 @@
 function createPrivacyPage() { return {
-  data: { documentMode: 'all', showBusinessEntries: false },
+  data: { documentMode: 'all', showBusinessEntries: false, hideToolDisclaimer: true },
   onLoad(options = {}) {
     const documentMode = ['privacy', 'user'].includes(options.kind) ? options.kind : 'all'
     this.setData({ documentMode })

@@ -99,8 +99,15 @@ async function run() {
   assert.equal((await (await page.$('.business-footer-disclaimer')).text()).replace(/\s/g,''),TOOL_DISCLAIMER.replace(/\s/g,''))
   await app.screenshot({path:out+'/watchlist-title.png'})
   await page.setData({watchlistItems:original.watchlistItems})
-  const verifyGlobalFooter = async (scope, name) => {
+  const verifyGlobalFooter = async (scope, name, hidden = false) => {
    const footer = await scope.$('.business-footer-disclaimer')
+   if (hidden) {
+    assert.equal(footer,null,name+' excludes the additional two-line footer disclaimer')
+    const row=await rect(await scope.$('.business-footer-row'))
+    assert(row.width>0 && row.height>0,name+' retains its brand footer')
+    results.push({page:name,disclaimerHidden:true,brand:row})
+    return
+   }
    assert(footer, name+' has the shared disclaimer')
    assert.equal((await footer.text()).replace(/\s/g,''),TOOL_DISCLAIMER.replace(/\s/g,''))
    const box=await rect(footer),row=await rect(await scope.$('.business-footer-row'))
@@ -118,7 +125,7 @@ async function run() {
    app.pageMap.clear();page=await app.currentPage()
    const scope=await page.$('#'+await page.data('secondaryTopId'))
    assert(scope,name+' is opened in the actual secondary host')
-   await verifyGlobalFooter(scope,name)
+   await verifyGlobalFooter(scope,name,true)
    await page.callMethod('closeSecondary');await wait(400)
   }
   fs.writeFileSync(out+'/tool-native.json',JSON.stringify({passed:true,version:require('../../release-info').miniProgramVersion,executedAtUtc:new Date().toISOString(),realDevice:false,storageWrites:false,actualAlbumWrites:false,productionWrites:false,results},null,2)+'\n')
