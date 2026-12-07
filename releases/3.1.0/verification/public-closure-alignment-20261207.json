@@ -1,0 +1,19 @@
+{
+  "recordedAtUtc": "2026-12-07T03:07:30.034559+00:00",
+  "passed": true,
+  "version": "3.1.0",
+  "releaseId": "20261206.7",
+  "docRevision": "20261207.1",
+  "currentDocs": 7,
+  "researchDocs": 1,
+  "localLinksValid": true,
+  "publicReleaseConfirmed": true,
+  "pendingReleaseItems": [],
+  "frozenTagUnchanged": true,
+  "runtimeFilesUnchanged": 201,
+  "runtimeChangesForPaymentResearch": false,
+  "paymentRegistrationOrConfigChanges": false,
+  "noReuploadOrRedeploy": true,
+  "publicPlatformEvidence": "public-release-20261207.json",
+  "backendReadOnlyEvidence": "public-production-20261207.json"
+}

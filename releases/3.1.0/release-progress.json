@@ -1,7 +1,7 @@
 {
   "version": "3.1.0",
   "releaseId": "20261206.7",
-  "docRevision": "20261206.20",
+  "docRevision": "20261207.1",
   "contentVersion": "1.1.1",
   "quoteCount": 1262,
   "quotePeople": 55,
@@ -20,12 +20,10 @@
   "backendDeployed": true,
   "deviceAccepted": true,
   "reviewSubmitted": true,
-  "publicReleased": false,
-  "publicVersionObserved": "3.0.7",
+  "publicReleased": true,
+  "publicVersionObserved": "3.1.0",
   "uploadDescription": "优化文字展示和图片保存体验，清理冗余资源。",
-  "pending": [
-    "WeChat review approval, then formal public release and recorded platform publication confirmation"
-  ],
+  "pending": [],
   "renamedFilingApprovedByUser": true,
   "githubCredentialFollowupRequired": false,
   "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
@@ -58,8 +56,8 @@
   "old366StatusSource": "Independent cloud service history observation confirms 0 instances",
   "old366StatusEvidence": "verification/freeze-review/platform-status.json",
   "deviceAcceptanceStatus": "passed-by-user",
-  "reviewStatus": "审核中",
-  "reviewStatusSource": "Independent Safari accessibility platform observation; submitted 2026-12-06 20:53:07 Asia/Singapore",
+  "reviewStatus": "已发布",
+  "reviewStatusSource": "User confirmation and independent Safari accessibility version management: online3.1.0 at2026-12-07 10:46:34; no pending review version",
   "deviceAcceptanceEvidence": "verification/device-acceptance-review-submission.json",
   "reviewSubmissionEvidence": "verification/device-acceptance-review-submission.json",
   "frozen": true,
@@ -68,8 +66,14 @@
   "freezeReviewPassed": true,
   "freezeReviewEvidence": "verification/freeze-review/freeze-check.json",
   "reviewSubmittedAtAsiaSingapore": "2026-12-06 20:53:07",
-  "currentPlatformEvidence": "verification/freeze-review/platform-status.json",
+  "currentPlatformEvidence": "verification/public-release-20261207.json",
   "publicReleaseRequested": true,
-  "publicReleaseBlockedBy": "WeChat code review is still in progress; release action unavailable",
-  "runtimeChangesDuringFreeze": false
+  "publicReleaseBlockedBy": null,
+  "runtimeChangesDuringFreeze": false,
+  "publicPublishedAtAsiaSingapore": "2026-12-07 10:46:34",
+  "publicReleaseEvidence": "verification/public-release-20261207.json",
+  "archiveStatus": "public-release-closed",
+  "publicProductionReadOnlyRecheckPassed": true,
+  "publicProductionEvidence": "verification/public-production-20261207.json",
+  "runtimeChangedAfterFreeze": false
 }
