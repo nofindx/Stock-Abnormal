@@ -20,7 +20,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms)), rootDir=require('node:path').r
   assert(parseFloat(await count.style('margin-left'))>4);assert.equal(await d.$('.monitoring-summary .status-section-title'),null)
   checks.push({countdownText:await line.text(),spacing:[await count.style('margin-left'),await count.style('margin-right')]})
   await app.screenshot({path:shots+'/regulated-countdown.png'})
-  const report=JSON.parse(fs.readFileSync(rootDir+'/releases/3.0.3/verification/suspension-quanzhu-official-20261202.json','utf8'))
+  const report=JSON.parse(fs.readFileSync(rootDir+'/tools/fixtures/suspension-quanzhu-official-20261202.json','utf8'))
   const context=await app.evaluate(info=>{const r=getCurrentPages().slice(-1)[0],p=r._secondaryControllers.get(r.data.secondaryTopId),raw=p.stockReadResult;const value={...raw,stockState:{...raw.stockState,tradingState:'suspended',suspension:info}};p.renderStockDetail(value,{items:[]},p.data.selected,p.detailRequestId);return p.data.detail.explanation.context},report.results[0].display)
   assert.deepEqual(context,['自 2026-12-01 开始停牌','停牌原因：公司将就股票交易波动情况进行停牌核查']);checks.push({suspension:context,officialEvidenceLocal:true});await app.screenshot({path:shots+'/official-suspension.png'})
   await back()

@@ -1,6 +1,0 @@
-{
-  "listSucceeded": false,
-  "reason": "CloudBase CLI has no valid identity and attempted an authorization flow; the lookup was stopped without signing in.",
-  "exactOldContainerNotIdentified": true,
-  "noContainerDeletionPerformed": true
-}

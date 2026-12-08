@@ -12,6 +12,7 @@ UI
 /releases
 /.local
 /Operations
+/运营
 /content
 __pycache__
 *.py[cod]

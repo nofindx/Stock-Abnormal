@@ -1,7 +1,0 @@
-{
-  "executedAtUtc": "2026-12-03T09:19:19.291136+00:00",
-  "passed": true,
-  "command": "python server/tools/api_contract_check.py --base-url <production> --require-data",
-  "output": "API contract checks passed\n",
-  "realDevice": false
-}

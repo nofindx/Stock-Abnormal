@@ -2,6 +2,7 @@
 /.local/
 # 独立运营工作区含平台密钥、token缓存及私有报表，不进入源码仓库。
 /Operations/
+/运营/
 key/
 .env
 __pycache__/
