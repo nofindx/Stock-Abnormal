@@ -2,7 +2,7 @@
   "version": "3.1.1",
   "releaseId": "20261213.1",
   "baseline": "dee4b0c",
-  "environment": "local candidate workspace",
+  "environment": "local candidate workspace, WeChat cloud production read-only checks, WeChat MP experience upload",
   "checks": {
     "backend": {
       "command": "python3 -m unittest discover -s server -t .",
@@ -44,7 +44,7 @@
       "candidateBytes": 472538,
       "deltaBytes": 1346,
       "budgetBytes": 16384,
-      "officialUploadBytes": null
+      "officialUploadBytes": 398389
     },
     "losslessPngOptimization": {
       "assetsChecked": 13,
@@ -63,11 +63,35 @@
       "tenAndThirtyDayHistoryPreserved": true,
       "productionReprocessed": false
     },
-    "wechatDeveloperToolsFullBuild": "pending",
-    "nativeVisualAcceptance": "pending",
+    "productionZhaofengDetail": {
+      "serviceVersion": "flask-9a5y-372",
+      "release": "20261213.1 / 3.1.1",
+      "monitorRuleVersion": "20261213-product-policy-v39",
+      "confirmedUpEvents": 2,
+      "pendingEvents": 0,
+      "ordinaryResetDate": "2026-12-10",
+      "threeDayWindowReset": true,
+      "tenAndThirtyDayHistoryPreserved": true,
+      "warnings": ["3日 +6.67% (1 common day)", "10日同向 +2; threshold 3", "10日 +55.86%", "30日 +81.76%"],
+      "allFourItemsBelowThreshold": true
+    },
+    "productionClientConfig": {
+      "httpStatus": 200,
+      "configVersion": "ads-v2-5",
+      "allowedVersions": ["3.1.0", "3.1.1"],
+      "displayPlacementCount": 5,
+      "rewardedSlotCount": 2,
+      "featureModes": {"simulation_10d": "rewarded", "prediction_next": "rewarded"}
+    },
+    "productionLaunchAdConfig": {
+      "httpStatus": 200,
+      "enabled": false
+    },
+    "wechatDeveloperToolsFullBuild": "passed as part of WeChat Developer Tools CLI upload; official uploaded package is 398389 bytes",
+    "nativeVisualAcceptance": "experience version selected; user real-device acceptance pending",
     "realDeviceAcceptance": "pending",
-    "backendProductionDeployment": "pending",
-    "miniProgramUpload": "pending",
+    "backendProductionDeployment": "flask-9a5y-372 from c4b458b; /health reports 3.1.1; /api/monitor reports parser v39; /api/client-config HTTP 200 ads-v2-5 with 5 placements and 2 rewarded slots",
+    "miniProgramUpload": "uploaded 2026-12-13 13:04:37 Asia/Shanghai; experience version selected; 398389 bytes",
     "reviewSubmission": "pending"
   }
 }

@@ -16,7 +16,7 @@
   "layoutCheckPassed": true,
   "changedWxmlCompiled": true,
   "changedWxssSyntaxChecked": true,
-  "fullDeveloperToolsBuild": "pending",
+  "fullDeveloperToolsBuild": "passed as part of WeChat Developer Tools CLI upload",
   "localVerificationEvidence": "verification/local-verification.json",
   "copyReviewEvidence": "verification/copy-review.json",
   "packageAudit": {
@@ -26,7 +26,7 @@
     "deltaBytes": 1346,
     "growthBudgetBytes": 16384,
     "officialPreviewBytes": null,
-    "officialUploadBytes": null,
+    "officialUploadBytes": 398389,
     "evidence": "verification/package-audit.json"
   },
   "losslessPngOptimization": {
@@ -50,17 +50,49 @@
     "sameDirectionUpCount": 2,
     "threeDayBaselineReset": true,
     "tenAndThirtyDayHistoryPreserved": true,
-    "productionReprocessed": false
+    "productionReprocessed": true
   },
-  "nativePreview": "pending",
+  "nativePreview": "experience version selected in WeChat MP console; QR generated",
   "deviceAccepted": false,
-  "miniProgramUploaded": false,
-  "backendDeployed": false,
+  "miniProgramUploaded": true,
+  "miniProgramUpload": {
+    "version": "3.1.1",
+    "uploadedAt": "2026-12-13 13:04:37 Asia/Shanghai",
+    "packageBytes": 398389,
+    "experienceVersionSelected": true,
+    "experienceEntryPage": "pages/stock/index",
+    "reviewSubmitted": false
+  },
+  "backendDeployed": true,
+  "productionDeployment": {
+    "service": "flask-9a5y",
+    "containerVersion": "flask-9a5y-372",
+    "sourceCommit": "c4b458b",
+    "environment": "prod-d1g25zvvkd79d524b",
+    "runtimeRelease": "20261213.1 / miniProgramVersion 3.1.1",
+    "monitorRuleVersion": "20261213-product-policy-v39",
+    "clientConfigVersion": "ads-v2-5",
+    "displayPlacements": 5,
+    "rewardedSlots": 2,
+    "startupInterstitialEnabled": false,
+    "productionReprocessed": true
+  },
+  "productionStockAcceptance": {
+    "stock": "兆丰股份 / 300695.SZ",
+    "detailEndpoint": "GET /api/v2/context?page=stock&role=current&security_id=300695.SZ&include_s1=1 followed by authorized S1 data verification",
+    "confirmedUpEvents": 2,
+    "pendingEvents": 0,
+    "ordinaryResetDate": "2026-12-10",
+    "threeDayWindowReset": true,
+    "tenAndThirtyDayHistoryPreserved": true,
+    "warnings": ["3日 +6.67% (1 common day)", "10日同向 +2; threshold 3", "10日 +55.86%", "30日 +81.76%"],
+    "allFourItemsBelowThreshold": true
+  },
   "productionDeploymentCheck": {
-    "configDeployment": "flask-9a5y-370 completed; production CLIENT_ADS_CONFIG_JSON now uses ads-v2-5 with 5 display placements and 2 rewarded slots",
-    "runtimeDeployment": "flask-9a5y-371 completed but runtime still reports release 20261206.7 / miniProgramVersion 3.1.0 / monitor rule v38",
-    "clientConfigEndpoint": "50305 after the v3.1.0 runtime rejected the five-placement configuration",
-    "nextAction": "trigger a fresh production pipeline from the latest Stock-Abnormal commit, then verify /health and /api/client-config before mini-program upload"
+    "configDeployment": "GET /api/client-config verified ads-v2-5; 3.1.0 and 3.1.1 allowed; 5 enabled display placements and 2 rewarded slots; existing rewarded gates retained",
+    "runtimeDeployment": "flask-9a5y-372 completed from latest Stock-Abnormal branch; /health reports release 20261213.1 / 3.1.1 and monitor endpoint reports parser v39",
+    "clientConfigEndpoint": "HTTP 200, code 0; returned five placements",
+    "nextAction": "user real-device acceptance; do not submit code review until acceptance"
   },
   "reviewSubmitted": false,
   "publicReleased": false,
@@ -68,10 +100,8 @@
   "gitCommit": "1446462",
   "remoteBranch": "codex/iteration-3.1.1",
   "pending": [
-    "WeChat Developer Tools compile and native preview",
-    "experience build and user real-device acceptance",
-    "backend deployment and production read-only recheck",
-    "code review submission and release receipts"
+    "user real-device acceptance of the 3.1.1 experience version",
+    "after acceptance, submit code review and record platform result"
   ],
   "reviewDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。"
 }

@@ -4,6 +4,8 @@
   "metric": "uncompressed local package-source bytes; not official upload bytes",
   "baselineBytes": 471192,
   "candidateBytes": 472538,
+  "officialUploadBytes": 398389,
+  "officialUploadVersion": "3.1.1 experience",
   "deltaBytes": 1346,
   "maxGrowthKiB": 16,
   "fileCount": 137,
