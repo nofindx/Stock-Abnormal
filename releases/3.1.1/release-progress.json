@@ -56,6 +56,12 @@
   "deviceAccepted": false,
   "miniProgramUploaded": false,
   "backendDeployed": false,
+  "productionDeploymentCheck": {
+    "configDeployment": "flask-9a5y-370 completed; production CLIENT_ADS_CONFIG_JSON now uses ads-v2-5 with 5 display placements and 2 rewarded slots",
+    "runtimeDeployment": "flask-9a5y-371 completed but runtime still reports release 20261206.7 / miniProgramVersion 3.1.0 / monitor rule v38",
+    "clientConfigEndpoint": "50305 after the v3.1.0 runtime rejected the five-placement configuration",
+    "nextAction": "trigger a fresh production pipeline from the latest Stock-Abnormal commit, then verify /health and /api/client-config before mini-program upload"
+  },
   "reviewSubmitted": false,
   "publicReleased": false,
   "gitPushed": true,
