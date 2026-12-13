@@ -1,5 +1,5 @@
 <view class="legal-page page-footer-layout" style="{{pageLayoutStyle}}">
-  <view class="legal-updated">更新日期：2026-12-04</view>
+  <view class="legal-updated">更新日期：2026-12-13</view>
   <view wx:if="{{documentMode !== 'privacy'}}" class="legal-section">
     <view class="legal-heading">服务说明</view>
     <view class="legal-copy">本程序是公开信息与规则计算工具，提供本机自选、股票搜索、单股计算、重点监控、规则测算、语录阅读及主动分享、保存结果图片功能，帮助你按照交易所公开规则和公开数据查看股票异动情况。本工具不要求登录，不提供账户、站内社交或支付功能。</view>
@@ -28,7 +28,7 @@
   </view>
   <view wx:if="{{documentMode !== 'privacy'}}" class="legal-section">
     <view class="legal-heading">广告说明</view>
-    <view class="legal-copy">本小程序涉及服务器租用，会持续产生费用。广告功能为预留功能，用于展示微信官方广告；部分功能也会通过激励视频来解锁，是否观看由用户决定；整体小程序会尽量考虑用户体验。</view>
+    <view class="legal-copy">本小程序涉及服务器租用，会持续产生费用。小程序可能展示微信官方广告；部分功能可由用户自主选择观看激励视频解锁。广告展示受平台服务状态和服务配置影响，页面设计会尽量考虑用户体验。</view>
   </view>
   <view wx:if="{{documentMode !== 'privacy'}}" class="legal-section">
     <view class="legal-heading">协议变更与生效</view>

@@ -1,6 +1,24 @@
 const assert = require('assert')
+const fs = require('fs')
+const path = require('path')
 global.Page = () => {}
-const { normalizeItems, refreshFailureMessage, predictionBoundaryKey } = require('./index')
+const { normalizeItems, nextDayButtonState, refreshFailureMessage, predictionBoundaryKey } = require('./index')
+
+assert.deepStrictEqual(nextDayButtonState({ nextDayAvailable: false, nextDayReason: '交易时间内暂不开放次日测算', nextRewarded: true }),
+  { nextDayTabLabel: '次日测算（交易中）', nextDayTabDisabled: true })
+assert.deepStrictEqual(nextDayButtonState({ nextDayAvailable: false, nextDayReason: '等待当日初态数据', nextRewarded: true }),
+  { nextDayTabLabel: '次日测算', nextDayTabDisabled: true })
+assert.deepStrictEqual(nextDayButtonState({ nextDayAvailable: true, nextRewarded: true }),
+  { nextDayTabLabel: '次日测算（待解锁）', nextDayTabDisabled: false })
+assert.deepStrictEqual(nextDayButtonState({ nextDayAvailable: true, dataUnavailable: true, nextRewarded: true }),
+  { nextDayTabLabel: '次日测算', nextDayTabDisabled: true })
+assert.deepStrictEqual(nextDayButtonState({ nextDayAvailable: true, nextRewarded: true, nextUnlocked: true }),
+  { nextDayTabLabel: '次日测算', nextDayTabDisabled: false })
+
+const predictionMarkup = fs.readFileSync(path.join(__dirname, 'index.wxml'), 'utf8')
+assert(predictionMarkup.indexOf('class="prediction-controls"') < predictionMarkup.indexOf('placement="prediction_footer"'))
+assert(predictionMarkup.indexOf('placement="prediction_footer"') < predictionMarkup.indexOf('class="snapshot-row prediction-snapshot-row"'))
+assert(!predictionMarkup.includes('完整观看视频，解锁本次页面的次日测算'))
 
 const triggered = normalizeItems([{
   ts_code: '301313.SZ',

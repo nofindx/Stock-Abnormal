@@ -958,7 +958,7 @@ class MonitorWindowTests(unittest.TestCase):
         self.assertEqual(OfficialMonitorService._severe_event_direction("严重异常波动，未披露方向"), "")
 
     def test_monitor_rule_version_requires_refresh_after_official_notice_identity_fix(self):
-        self.assertEqual("20261203-product-policy-v38", MONITOR_RULE_VERSION)
+        self.assertEqual("20261213-product-policy-v39", MONITOR_RULE_VERSION)
 
     def test_zts_risk_period_starts_on_announcement_date(self):
         dates = [
@@ -1324,6 +1324,107 @@ class MonitorWindowTests(unittest.TestCase):
         self.assertTrue(evidence["countsForSameDirection"])
         self.assertEqual(evidence["windowDays"], 2)
         self.assertEqual(self.service._event_end_date("2026-10-22", body), "2026-10-21")
+
+    def test_maifeng_notice_with_chinese二个_confirms_two_day_reset(self):
+        body = (
+            "连续二个交易日（2026年12月8日、2026年12月9日）收盘价格涨幅偏离值累计超过30%，"
+            "连续2个交易日累计偏离35.38%。"
+        )
+        evidence = self.service._ordinary_reset_evidence(
+            "股票交易异常波动公告", body, "300695",
+            "issuer-disclosure", "https://static.cninfo.com.cn/finalpage/2026-12-09/1225717497.PDF",
+        )
+        self.assertEqual(evidence["code"], "official_ordinary_abnormality_body")
+        self.assertEqual(evidence["windowDays"], 2)
+        self.assertTrue(evidence["countsForSameDirection"])
+        self.assertEqual(self.service._ordinary_event_direction(body), "up")
+        event_end_date = self.service._event_end_date("2026-12-09", body)
+        self.assertEqual(event_end_date, "2026-12-09")
+        reset_dates = self.service._monitor_period_dates(
+            event_end_date, "issuer-disclosure", "ordinary", "300695", event_end_date=event_end_date,
+        )
+        self.assertEqual(reset_dates[0], "2026-12-10")
+
+    def test_maifeng_official_pdf_body_reaches_confirmed_ledger_and_metrics(self):
+        from server.core.abnormal_rules import BOARD_RULES, Board
+        from server.resets.decisions import build_reset_context
+        from server.services.market_service import MarketService
+
+        body = (
+            "1、浙江兆丰机电股份有限公司（以下简称“公司”或“本公司”）股票（证券简称：兆丰股份；证券代码：300695）"
+            "交易连续二个交易日（2026 年 12 月 8 日、2026 年 12 月 9 日）收盘价格涨幅偏离值累计超过 30%，"
+            "连续 2 个交易日累计偏离 35.38%。根据《深圳证券交易所交易规则》相关规定，属于股票交易异常波动的情况。"
+        )
+        source_url = "https://static.cninfo.com.cn/finalpage/2026-12-09/1225717497.PDF"
+        previous_fact = {
+            "sourceId": "cninfo-maifeng-2026-12-01", "symbol": "300695", "name": "兆丰股份",
+            "title": "关于股票交易异常波动的公告", "source": "巨潮资讯",
+            "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225701237.PDF",
+            "contentHash": "a" * 64, "confirmationStatus": "official-ordinary-abnormality-body-confirmed",
+            "riskTone": "ordinary-abnormality", "sourceType": "issuer-disclosure",
+            "announcementDate": "2026-12-01", "eventDate": "2026-12-01", "eventDirection": "up",
+            "countsForSameDirection": True, "ruleResetDate": "20261202", "ruleResetConfirmed": True,
+            "resetEvidence": {"code": "official_ordinary_abnormality_body", "sourceType": "issuer-disclosure",
+                "sourceUrl": "https://static.cninfo.com.cn/finalpage/2026-12-01/1225701237.PDF",
+                "bodyHash": "b" * 64, "verifiedRiskTone": "ordinary-abnormality", "windowDays": 3,
+                "countsForSameDirection": True},
+        }
+        self.service.repository.publish({
+            "snapshotId": "maifeng-prior", "snapshotDate": "2026-12-10", "updatedAt": "2026-12-10 19:00",
+            "startedAt": "2026-12-10 18:59", "items": [],
+            "dataQuality": {"announcementStatus": "source-specific"},
+            "resetFacts": [previous_fact], "unresolvedFacts": [],
+        }, [previous_fact], "maifeng-prior")
+
+        announcements = Mock()
+        announcements.query_broker_risk_alerts.return_value = {"available": False, "items": []}
+        announcements.query_zts_risk_alerts.return_value = {"available": False, "items": []}
+        announcements.query_market.return_value = {"available": True, "partial": False, "items": [{
+            "title": "关于股票交易异常波动的公告", "date": "2026-12-09", "stockCode": "300695",
+            "stockName": "兆丰股份", "url": source_url, "source": "巨潮资讯",
+        }]}
+        announcements.extract_pdf_text.return_value = body
+        self.service.announcements = announcements
+        self.service._clock = lambda: datetime(2026, 12, 10, 20, tzinfo=SHANGHAI_TZ)
+        trade_dates = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04",
+            "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10",
+            "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"]
+        self.service._trade_dates = lambda _source_date, _days: trade_dates
+
+        refreshed = self.service.refresh()
+        self.assertTrue(refreshed["started"])
+        snapshot = self.service.repository.active_snapshot()
+        self.assertEqual(snapshot["unresolvedFacts"], [])
+        self.assertEqual(snapshot["dataQuality"]["issuerBodyVerification"]["status"], "verified")
+        current_fact = next(fact for fact in snapshot["resetFacts"] if fact["sourceUrl"] == source_url)
+        self.assertTrue(current_fact["ruleResetConfirmed"])
+        self.assertEqual(current_fact["confirmationStatus"], "official-ordinary-abnormality-body-confirmed")
+        self.assertEqual(current_fact["eventDate"], "2026-12-09")
+        self.assertEqual(current_fact["eventDirection"], "up")
+        self.assertEqual(current_fact["resetEvidence"]["windowDays"], 2)
+        self.assertEqual(current_fact["ruleResetDate"], "20261210")
+
+        ledger = self.service.repository.fact_ledger
+        facts = ledger.rebuild(symbol="300695", since="2026-12-01")
+        self.assertEqual(len(facts), 2)
+        ledger.upsert([current_fact])
+        self.assertEqual(len(ledger.rebuild(symbol="300695", since="2026-12-01")), 2, "same official URL is idempotent")
+        context = build_reset_context(ledger.rebuild(symbol="300695", since="2026-12-01"))
+        self.assertEqual(context.ordinary_reset_dates, ["20261202", "20261210"])
+        self.assertEqual([(event["endDate"], event["windowDays"], event["direction"]) for event in context.ordinary_events],
+            [("2026-12-01", 3, "up"), ("2026-12-09", 2, "up")])
+
+        stock = [{"date": day, "return": 1.0} for day in trade_dates[:8]]
+        index = [{"date": day, "return": 0.0} for day in trade_dates[:8]]
+        metrics = MarketService._vector_metrics(stock, index, BOARD_RULES[Board.CHINEXT],
+            ordinary_reset_dates=context.ordinary_reset_dates, ordinary_events=context.ordinary_events)
+        self.assertEqual((metrics["up"], metrics["down"]), (2, 0))
+        self.assertEqual(len(metrics["same_direction_events"]), 2)
+        self.assertEqual(metrics["unresolved_same_direction_events"], [])
+        self.assertEqual(metrics["window_lengths"][3], 0)
+        self.assertEqual(metrics["deviations"][3], 0.0)
+        self.assertIsNotNone(metrics["deviations"][10], "ordinary notice reset must leave the 10-day deviation history intact")
+        self.assertIsNotNone(metrics["deviations"][30], "ordinary notice reset must leave the 30-day deviation history intact")
 
     def test_explicit_notice_window_end_takes_priority_over_disclosure_date(self):
         samples = (

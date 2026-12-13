@@ -13,7 +13,7 @@ from server.client_config import default_config, load_client_config, load_launch
 class ClientConfigTests(unittest.TestCase):
     def test_launch_ad_defaults_off_and_does_not_expand_existing_strict_config(self):
         value = load_launch_ad_config({})
-        self.assertEqual(value, {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9', '3.1.0']})
+        self.assertEqual(value, {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9', '3.1.0', '3.1.1']})
         self.assertEqual(set(default_config()), {'configVersion', 'ads', 'featureGates'})
 
     def test_launch_ad_accepts_own_unit_and_rejects_invalid_values_without_echo(self):
@@ -27,10 +27,28 @@ class ClientConfigTests(unittest.TestCase):
 
     def test_defaults_are_disabled_and_free(self):
         value = load_client_config({})
+        self.assertEqual(value['configVersion'], 'ads-v2-5')
         self.assertFalse(value['ads']['enabled'])
-        self.assertEqual(len(value['ads']['placements']), 4)
+        self.assertEqual(len(value['ads']['placements']), 5)
+        self.assertIn('quotes_top', value['ads']['placements'])
+        self.assertIn('3.1.0', value['ads']['allowedVersions'])
+        self.assertIn('3.1.1', value['ads']['allowedVersions'])
         self.assertTrue(all(not v['enabled'] for v in value['ads']['placements'].values()))
         self.assertTrue(all(v['mode'] == 'free' for v in value['featureGates'].values()))
+
+    def test_legacy_four_placement_environment_remains_compatible(self):
+        value = default_config()
+        value['configVersion'] = 'ads-v2-4'
+        value['ads']['placements'].pop('quotes_top')
+        loaded = load_client_config({'CLIENT_ADS_CONFIG_JSON': json.dumps(value)})
+        self.assertEqual(set(loaded['ads']['placements']), {'home_history_below', 'prediction_footer', 'stock_simulation_above', 'monitor_footer'})
+
+    def test_quote_native_slot_can_be_configured_independently(self):
+        value = default_config()
+        value['ads']['enabled'] = True
+        value['ads']['placements']['quotes_top'] = {'enabled': True, 'type': 'ad-custom', 'unitId': 'adunit-quoteTest'}
+        loaded = load_client_config({'CLIENT_ADS_CONFIG_JSON': json.dumps(value)})
+        self.assertEqual(loaded['ads']['placements']['quotes_top']['unitId'], 'adunit-quoteTest')
 
     def test_valid_rewarded_configuration(self):
         value = default_config()
@@ -110,6 +128,9 @@ class ClientConfigHTTPTests(unittest.TestCase):
                 self.assertEqual(response.headers.get('Cache-Control'), 'no-store')
                 body = json.load(response)
             self.assertEqual(body['code'], 0)
+            self.assertEqual(body['data']['configVersion'], 'ads-v2-5')
+            self.assertIn('quotes_top', body['data']['ads']['placements'])
+            self.assertFalse(body['data']['ads']['placements']['quotes_top']['enabled'])
             self.assertEqual(service.mock_calls, [])
 
     def test_launch_ad_configuration_is_independent_read_only_and_defaults_off(self):

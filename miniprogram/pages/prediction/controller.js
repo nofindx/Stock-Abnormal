@@ -43,6 +43,16 @@ function refreshFailureMessage(result = {}) {
   return measurementText(result.error)
 }
 
+function nextDayButtonState(state = {}) {
+  const available = state.nextDayAvailable === true && state.dataUnavailable !== true
+  const reason = measurementText(state.nextDayReason || '')
+  const tradingBlocked = !available && /交易时间内暂不开放次日(?:预测|测算)/.test(reason)
+  const label = state.nextUnlocking ? '解锁中…' : tradingBlocked ? '次日测算（交易中）'
+    : available && state.nextRewarded === true && state.nextUnlocked !== true ? '次日测算（待解锁）'
+      : '次日测算'
+  return { nextDayTabLabel: label, nextDayTabDisabled: !available || state.nextUnlocking === true }
+}
+
 function preserveItemOrder(currentItems, nextItems) {
   const nextByKey = new Map(nextItems.map(item => [item.predictionKey, item]))
   const ordered = currentItems.map(item => nextByKey.get(item.predictionKey)).filter(Boolean)
@@ -55,14 +65,18 @@ const predictionMemory = { boundary: '', views: {} }
 function createPredictionPage() {
   const { getPredictions, getNextPredictionStatus, refreshPredictions } = require('../../utils/api')
   return {
-  data: { showBusinessEntries: false, showToolDisclaimer: true, toolDisclaimer: TOOL_DISCLAIMER, scope: 'today', items: [], refreshing: false, loading: false, error: '', quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, nextDayAvailable: true, nextDayReason: '', nextDayNoticeVisible: false, nextRewarded: false, nextUnlocked: false, nextUnlocking: false },
+  data: { showBusinessEntries: false, showToolDisclaimer: true, toolDisclaimer: TOOL_DISCLAIMER, scope: 'today', items: [], refreshing: false, loading: false, error: '', quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, nextDayAvailable: false, nextDayReason: '', nextRewarded: false, nextUnlocked: false, nextUnlocking: false, nextDayTabLabel: '次日测算', nextDayTabDisabled: true },
+  setNextDayState(patch, callback) {
+    const next = { ...this.data, ...patch }
+    this.setData({ ...patch, ...nextDayButtonState(next) }, callback)
+  },
   onLoad() {
     this._predictionDisposed = false
     this._nextAccess = createRewardedAccess()
     const currentBoundary = predictionBoundaryKey()
     if (predictionMemory.boundary !== currentBoundary) { predictionMemory.boundary = currentBoundary; predictionMemory.views = {} }
     this._scopeViews = { ...predictionMemory.views }
-    adsConfig.policy('prediction_next').then(policy => { if (!this._predictionDisposed) this.setData({ nextRewarded: policy.mode === 'rewarded' }) })
+    adsConfig.policy('prediction_next').then(policy => { if (!this._predictionDisposed) this.setNextDayState({ nextRewarded: policy.mode === 'rewarded' }) })
     // Recreated secondary pages reuse the same-phase view. Only a genuinely
     // first visit performs automatic S2; later quote updates are manual.
     this._predictionBoundaryKey = predictionBoundaryKey()
@@ -85,7 +99,7 @@ function createPredictionPage() {
       predictionMemory.boundary = boundary; predictionMemory.views = {}
       // Business-boundary changes replace S1 only. S2 remains first-open/manual.
       this.readResult = null
-      this.setData({ items: [], quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, refreshing: false })
+      this.setNextDayState({ items: [], quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, refreshing: false, nextDayAvailable: false, nextDayReason: '', nextUnlocked: false })
       return this.loadData()
     }
   },
@@ -96,16 +110,9 @@ function createPredictionPage() {
       return Promise.resolve(this.checkTimeBoundary()).then(() => this.switchScope(event))
     }
     if (scope === 'today') this._nextIntent = (this._nextIntent || 0) + 1
-    if (scope === 'next_day' && !this.data.nextDayAvailable) {
+    if (scope === 'next_day' && (!this.data.nextDayAvailable || this.data.dataUnavailable)) {
       const reason = measurementText(this.data.nextDayReason || '收盘数据准备后开放')
-      if (reason === '交易时间内暂不开放次日测算') {
-        if (this.nextDayNoticeTimer) clearTimeout(this.nextDayNoticeTimer)
-        this.setData({ nextDayNoticeVisible: true })
-        this.nextDayNoticeTimer = setTimeout(() => {
-          this.nextDayNoticeTimer = null
-          this.setData({ nextDayNoticeVisible: false })
-        }, 1800)
-      } else {
+      if (!/交易时间内暂不开放次日(?:预测|测算)/.test(reason)) {
         wx.showToast({ title: reason, icon: 'none' })
       }
       return
@@ -132,7 +139,7 @@ function createPredictionPage() {
     const cached = this.cachedScope(scope)
     if (cached) {
       this.readResult = cached.result
-      this.setData({ ...cached.view, scope, loading: false, refreshing: false })
+      this.setNextDayState({ ...cached.view, scope, loading: false, refreshing: false })
       getApp().globalData.lastPredictionRefresh = cached.result.quoteUpdatedAt || null
       return Promise.resolve(cached.result)
     }
@@ -148,17 +155,17 @@ function createPredictionPage() {
     const current = () => !this._predictionDisposed && intent === this._nextIntent && boundary === predictionBoundaryKey()
       && (!this._inlineComponent || this.properties.active && activityVersion === this._inlineActivityVersion)
     if (!this._nextAccess) this._nextAccess = createRewardedAccess()
-    this.setData({ nextUnlocking: true })
+    this.setNextDayState({ nextUnlocking: true })
     try {
       const policy = await adsConfig.policy('prediction_next')
       if (!current()) return
-      this.setData({ nextRewarded: policy.mode === 'rewarded' })
+      this.setNextDayState({ nextRewarded: policy.mode === 'rewarded' })
       // Free configuration preserves the existing API path and legacy compatibility.
       if (policy.mode === 'free') return this.enterPredictionScope('next_day')
       const cached = this.cachedScope('next_day')
       if (cached && this._nextAccess.has('prediction_next', cached.result.targetTradeDate)) {
         this._nextTarget = cached.result.targetTradeDate
-        this.setData({ nextUnlocked: true })
+        this.setNextDayState({ nextUnlocked: true })
         return this.enterPredictionScope('next_day')
       }
       const status = await getNextPredictionStatus()
@@ -167,13 +174,13 @@ function createPredictionPage() {
         if (this._scopeViews) delete this._scopeViews.next_day
         delete predictionMemory.views.next_day
         this._nextAccess.reset()
-        this.setData({ nextUnlocked: false })
+        this.setNextDayState({ nextUnlocked: false })
         wx.showToast({ title: measurementText(status.reason || '次日测算数据暂不可用'), icon: 'none' }); return
       }
       const target = status.targetTradeDate
       if (this._nextTarget && this._nextTarget !== target) {
         this._nextAccess.reset()
-        this.setData({ nextUnlocked: false })
+        this.setNextDayState({ nextUnlocked: false })
       }
       this._nextTarget = target
       const allowed = await this._nextAccess.request('prediction_next', target, current)
@@ -184,15 +191,15 @@ function createPredictionPage() {
         if (this._scopeViews) delete this._scopeViews.next_day
         delete predictionMemory.views.next_day
         this._nextAccess.reset()
-        this.setData({ nextUnlocked: false })
+        this.setNextDayState({ nextUnlocked: false })
         wx.showToast({ title: '测算日期或状态已更新，请重新进入', icon: 'none' }); return
       }
-      this.setData({ nextUnlocked: true })
+      this.setNextDayState({ nextUnlocked: true })
       return this.enterPredictionScope('next_day')
     } catch (_) {
       if (current()) wx.showToast({ title: '次日状态读取失败，请稍后重试', icon: 'none' })
     } finally {
-      if (!this._predictionDisposed) this.setData({ nextUnlocking: false })
+      if (!this._predictionDisposed) this.setNextDayState({ nextUnlocking: false })
     }
   },
   returnToTodayIfClosed(result, scope) {
@@ -201,8 +208,7 @@ function createPredictionPage() {
     if (this._scopeViews) delete this._scopeViews.next_day
     delete predictionMemory.views.next_day
     if (this._nextAccess) this._nextAccess.reset()
-    this.setData({ nextUnlocked: false })
-    this.setData({ scope: 'today', items: [], quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, refreshing: false, nextDayAvailable: false, nextDayReason: measurementText(result.nextDayReason) })
+    this.setNextDayState({ scope: 'today', items: [], quoteUpdatedAt: '', dataQuality: {}, dataUnavailable: false, refreshing: false, nextUnlocked: false, nextDayAvailable: false, nextDayReason: measurementText(result.nextDayReason) })
     return true
   },
   loadData() {
@@ -216,18 +222,18 @@ function createPredictionPage() {
       if (this.returnToTodayIfClosed(result, scope)) return this.loadData()
       if (scope === 'next_day' && this.data.nextRewarded && result.targetTradeDate !== this._nextTarget) {
         if (this._nextAccess) this._nextAccess.reset()
-        this.setData({ scope: 'today', items: [], loading: false, nextUnlocked: false })
+        this.setNextDayState({ scope: 'today', items: [], loading: false, nextUnlocked: false, nextDayAvailable: false, nextDayReason: '' })
         return this.loadData()
       }
       this.readResult = result
       const quoteUpdatedAt = formatUpdatedAt(result.quoteUpdatedAt)
-      this.setData({ items: normalizeItems(result.items, this.data.scope), quoteUpdatedAt, dataQuality: result.dataQuality || {}, dataUnavailable: Boolean(result.dataUnavailable), loading: false, refreshing: false, error: refreshFailureMessage(result), nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: measurementText(result.nextDayReason) })
+      this.setNextDayState({ items: normalizeItems(result.items, this.data.scope), quoteUpdatedAt, dataQuality: result.dataQuality || {}, dataUnavailable: Boolean(result.dataUnavailable), loading: false, refreshing: false, error: refreshFailureMessage(result), nextDayAvailable: result.nextDayAvailable === true, nextDayReason: measurementText(result.nextDayReason) })
       getApp().globalData.lastPredictionRefresh = result.quoteUpdatedAt || null
       this.saveScopeView(scope)
       return result
     }).catch(() => {
       if (requestId !== this.readRequestId || scope !== this.data.scope) return
-      this.setData({ loading: false, error: '测算数据暂时不可用，请稍后重试' })
+      this.setNextDayState({ loading: false, error: '测算数据暂时不可用，请稍后重试', nextDayAvailable: false, nextDayReason: '次日测算数据暂不可用' })
     })
   },
   refresh(options = {}) {
@@ -244,10 +250,10 @@ function createPredictionPage() {
       if (scope === 'next_day' && (result.nextDayAvailable === false ||
           this.data.nextRewarded && result.targetTradeDate !== this._nextTarget)) return
       this.readResult = result
-      this.setData({ items: preserveItemOrder(this.data.items, normalizeItems(result.items, scope)),
+      this.setNextDayState({ items: preserveItemOrder(this.data.items, normalizeItems(result.items, scope)),
         quoteUpdatedAt: formatUpdatedAt(result.quoteUpdatedAt), dataQuality: result.dataQuality || {},
         dataUnavailable: Boolean(result.dataUnavailable), error: refreshFailureMessage(result),
-        nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: measurementText(result.nextDayReason) })
+        nextDayAvailable: result.nextDayAvailable === true, nextDayReason: measurementText(result.nextDayReason) })
       getApp().globalData.lastPredictionRefresh = result.quoteUpdatedAt || null
       this.saveScopeView(scope)
     }
@@ -257,13 +263,13 @@ function createPredictionPage() {
       if (this.returnToTodayIfClosed(result, scope)) return this.loadData()
       if (scope === 'next_day' && this.data.nextRewarded && result.targetTradeDate !== this._nextTarget) {
         if (this._nextAccess) this._nextAccess.reset()
-        this.setData({ scope: 'today', items: [], refreshing: false, nextUnlocked: false })
+        this.setNextDayState({ scope: 'today', items: [], refreshing: false, nextUnlocked: false, nextDayAvailable: false, nextDayReason: '' })
         return this.loadData()
       }
       this.readResult = result
       const items = preserveItemOrder(this.data.items, normalizeItems(result.items, this.data.scope))
       const quoteUpdatedAt = formatUpdatedAt(result.quoteUpdatedAt)
-      this.setData({ refreshing: false, items, quoteUpdatedAt, dataQuality: result.dataQuality || {}, dataUnavailable: Boolean(result.dataUnavailable), error: refreshFailureMessage(result), nextDayAvailable: result.nextDayAvailable !== false, nextDayReason: measurementText(result.nextDayReason) })
+      this.setNextDayState({ refreshing: false, items, quoteUpdatedAt, dataQuality: result.dataQuality || {}, dataUnavailable: Boolean(result.dataUnavailable), error: refreshFailureMessage(result), nextDayAvailable: result.nextDayAvailable === true, nextDayReason: measurementText(result.nextDayReason) })
       getApp().globalData.lastPredictionRefresh = result.quoteUpdatedAt || null
       this.saveScopeView(scope)
       return result
@@ -291,8 +297,7 @@ function createPredictionPage() {
     if (this._nextAccess) this._nextAccess.dispose()
     stopBoundaryWatch(this)
     this.readRequestId = (this.readRequestId || 0) + 1
-    if (this.nextDayNoticeTimer) clearTimeout(this.nextDayNoticeTimer)
   },
 } }
 
-module.exports = { createPredictionPage, isIntradayRefreshResult, normalizeItems, predictionBoundaryKey, refreshFailureMessage }
+module.exports = { createPredictionPage, isIntradayRefreshResult, nextDayButtonState, normalizeItems, predictionBoundaryKey, refreshFailureMessage }

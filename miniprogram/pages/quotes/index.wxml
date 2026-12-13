@@ -22,6 +22,7 @@
         </swiper-item>
       </swiper>
     </view>
+    <view class="quotes-refresh-hint">可以下拉刷新更新当前语录库哦</view>
     <view class="quotes-actions">
       <button size="mini" class="quote-action quote-action-primary" open-type="share" disabled="{{savingQuote || refreshingQuotes}}" hover-class="quote-action-primary-pressed" aria-label="将当前语录发给微信朋友或群"><image class="quote-action-icon" src="/assets/weui-share/friend.svg" mode="aspectFit" aria-hidden="true" /><text>发给朋友</text></button>
       <button size="mini" class="quote-action quote-action-secondary" bindtap="saveQuoteImage" disabled="{{savingQuote || refreshingQuotes}}" hover-class="quote-action-pressed" aria-label="将当前语录图片保存到相册"><image class="quote-action-icon" src="/assets/weui-share/save.svg" mode="aspectFit" aria-hidden="true" /><text>{{savingQuote ? '保存中…' : '保存图片'}}</text></button>

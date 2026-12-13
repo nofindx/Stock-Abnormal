@@ -1,0 +1,69 @@
+{
+  "version": "3.1.1",
+  "releaseId": "20261213.1",
+  "docRevision": "20261213.1",
+  "contentVersion": "1.1.1",
+  "baseVersion": "3.1.0",
+  "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
+  "branch": "codex/iteration-3.1.1",
+  "frontendTestFiles": 37,
+  "frontendPassed": 37,
+  "backendTests": 559,
+  "backendPassed": 552,
+  "backendSkipped": 7,
+  "quoteContentTests": 9,
+  "localTestsPassed": true,
+  "layoutCheckPassed": true,
+  "changedWxmlCompiled": true,
+  "changedWxssSyntaxChecked": true,
+  "fullDeveloperToolsBuild": "pending",
+  "localVerificationEvidence": "verification/local-verification.json",
+  "copyReviewEvidence": "verification/copy-review.json",
+  "packageAudit": {
+    "passed": true,
+    "baselineBytes": 471192,
+    "candidateBytes": 472538,
+    "deltaBytes": 1346,
+    "growthBudgetBytes": 16384,
+    "officialPreviewBytes": null,
+    "officialUploadBytes": null,
+    "evidence": "verification/package-audit.json"
+  },
+  "losslessPngOptimization": {
+    "assetsChecked": 13,
+    "savedBytes": 0,
+    "assetsModified": false,
+    "pixelExact": true
+  },
+  "candidateChanges": [
+    "official announcement 二个 / 二個 normalization and event-date parsing",
+    "five display placements and two rewarded-video slots",
+    "monitor and measurement ad positions moved without changing component size",
+    "simulation and next-day measurement prompt and button states",
+    "quote ad below banner and quote refresh hint below card"
+  ],
+  "monitorRegression": {
+    "officialPdf": "https://static.cninfo.com.cn/finalpage/2026-12-09/1225717497.PDF",
+    "bodyConfirmed": true,
+    "unresolvedFacts": 0,
+    "ordinaryResetDate": "2026-12-10",
+    "sameDirectionUpCount": 2,
+    "threeDayBaselineReset": true,
+    "tenAndThirtyDayHistoryPreserved": true,
+    "productionReprocessed": false
+  },
+  "nativePreview": "pending",
+  "deviceAccepted": false,
+  "miniProgramUploaded": false,
+  "backendDeployed": false,
+  "reviewSubmitted": false,
+  "publicReleased": false,
+  "gitPushed": false,
+  "pending": [
+    "WeChat Developer Tools compile and native preview",
+    "experience build and user real-device acceptance",
+    "backend deployment and production read-only recheck",
+    "code review submission and release receipts"
+  ],
+  "reviewDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。"
+}

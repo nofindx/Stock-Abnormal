@@ -1,0 +1,22 @@
+{
+  "version": "3.1.1",
+  "reviewedScope": "new submission description and user-facing copy changed by this candidate",
+  "projectUpdateDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。",
+  "findings": {
+    "describesImplementedToolChanges": true,
+    "claimsReviewApproval": false,
+    "promisesReturnsOrAccuracy": false,
+    "promotesStockSelectionOrTradingSignals": false,
+    "promotesAccountOpeningOrCommissions": false,
+    "claimsAdvertisingIsOnlyReserved": false,
+    "advertisingDisclosureMatchesCandidateConfiguration": true
+  },
+  "reviewedNewUiCopy": [
+    "观看完整视频，解锁该页面完整功能",
+    "次日测算（交易中）",
+    "次日测算（待解锁）",
+    "可以下拉刷新更新当前语录库哦",
+    "小程序可能展示微信官方广告；部分功能可由用户自主选择观看激励视频解锁。广告展示受平台服务状态和服务配置影响，页面设计会尽量考虑用户体验。"
+  ],
+  "note": "This wording review covers the new submission description and changed copy; it does not replace platform review or approval of the mini-program business category."
+}

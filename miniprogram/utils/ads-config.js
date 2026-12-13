@@ -1,7 +1,8 @@
 // Advertising config only. No authorization token, persistence, market reads or retry timer.
 const { request } = require('./request')
 const release = require('../release-info')
-const placements = ['home_history_below', 'prediction_footer', 'stock_simulation_above', 'monitor_footer']
+const placements = ['home_history_below', 'prediction_footer', 'stock_simulation_above', 'monitor_footer', 'quotes_top']
+const legacyPlacements = placements.filter(key => key !== 'quotes_top')
 const features = ['simulation_10d', 'prediction_next']
 
 function validate(value) {
@@ -9,16 +10,21 @@ function validate(value) {
     Object.keys(object).length === keys.length && keys.every(key => Object.prototype.hasOwnProperty.call(object, key))
   const ads = value && value.ads
   const gates = value && value.featureGates
+  const placementKeys = ads && ads.placements && Object.keys(ads.placements)
+  const validPlacementKeys = placementKeys &&
+    (keysEqual(ads.placements, placements) || keysEqual(ads.placements, legacyPlacements))
   if (!keysEqual(value, ['configVersion', 'ads', 'featureGates']) ||
       typeof value.configVersion !== 'string' || !/^[A-Za-z0-9._-]{1,80}$/.test(value.configVersion) ||
       !keysEqual(ads, ['enabled', 'allowedVersions', 'cacheTtlSeconds', 'placements', 'rewarded']) || !gates ||
+      !validPlacementKeys ||
       typeof ads.enabled !== 'boolean' || ads.cacheTtlSeconds !== 600 ||
       !Array.isArray(ads.allowedVersions) || !ads.allowedVersions.length || ads.allowedVersions.length > 20 ||
       !ads.allowedVersions.every(v => typeof v === 'string' && /^\d+\.\d+\.\d+$/.test(v))) throw new Error('Invalid ad config')
   for (const [group, keys, type] of [['placements', placements, 'ad-custom'], ['rewarded', features, 'rewarded-video']]) {
-    if (!ads[group] || Object.keys(ads[group]).length !== keys.length) throw new Error('Invalid ad slots')
+    if (!ads[group] || (group === 'placements' ? !validPlacementKeys : Object.keys(ads[group]).length !== keys.length)) throw new Error('Invalid ad slots')
     for (const key of keys) {
       const slot = ads[group][key]
+      if (group === 'placements' && key === 'quotes_top' && !slot) continue
       if (!keysEqual(slot, ['enabled', 'type', 'unitId']) || typeof slot.enabled !== 'boolean' || slot.type !== type || typeof slot.unitId !== 'string' ||
           (slot.unitId && !/^adunit-[A-Za-z0-9]{1,64}$/.test(slot.unitId)) || (slot.enabled && !slot.unitId)) throw new Error('Invalid ad slot')
     }

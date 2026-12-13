@@ -1,0 +1,73 @@
+{
+  "version": "3.1.1",
+  "releaseId": "20261213.1",
+  "baseline": "dee4b0c",
+  "environment": "local candidate workspace",
+  "checks": {
+    "backend": {
+      "command": "python3 -m unittest discover -s server -t .",
+      "tests": 559,
+      "skipped": 7,
+      "passed": true
+    },
+    "frontend": {
+      "runner": "Node.js",
+      "testFiles": 37,
+      "passed": true
+    },
+    "quoteContent": {
+      "runner": "bundled Python 3.11",
+      "tests": 9,
+      "passed": true
+    },
+    "projectLayout": true,
+    "gitDiffCheck": true,
+    "changedWxml": {
+      "compiler": "WeChat Developer Tools wcc",
+      "files": [
+        "miniprogram/pages/stock/index.wxml",
+        "miniprogram/pages/monitor/index.wxml",
+        "miniprogram/pages/prediction/index.wxml",
+        "miniprogram/pages/quotes/index.wxml",
+        "miniprogram/pages/privacy/index.wxml"
+      ],
+      "passed": true
+    },
+    "changedWxss": {
+      "compiler": "WeChat Developer Tools wcsc",
+      "passed": true,
+      "note": "Changed style rules passed syntax check after excluding existing @import lines; full Developer Tools project build remains pending."
+    },
+    "packageSourceAudit": {
+      "passed": true,
+      "baselineBytes": 471192,
+      "candidateBytes": 472538,
+      "deltaBytes": 1346,
+      "budgetBytes": 16384,
+      "officialUploadBytes": null
+    },
+    "losslessPngOptimization": {
+      "assetsChecked": 13,
+      "savedBytes": 0,
+      "allDecodedPixelsIdentical": true,
+      "assetsModified": false,
+      "temporaryCompressorOnly": true
+    },
+    "officialPdfReplay": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-12-09/1225717497.PDF",
+      "bodyConfirmed": true,
+      "unresolvedFacts": 0,
+      "sameDirectionUpCount": 2,
+      "ordinaryResetDate": "2026-12-10",
+      "threeDayBaselineReset": true,
+      "tenAndThirtyDayHistoryPreserved": true,
+      "productionReprocessed": false
+    },
+    "wechatDeveloperToolsFullBuild": "pending",
+    "nativeVisualAcceptance": "pending",
+    "realDeviceAcceptance": "pending",
+    "backendProductionDeployment": "pending",
+    "miniProgramUpload": "pending",
+    "reviewSubmission": "pending"
+  }
+}

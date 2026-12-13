@@ -50,7 +50,26 @@ async function run(){
     assert.strictEqual((text.match(/<official-ad /g)||[]).length,1)
     assert(text.indexOf('<official-ad ')<text.indexOf('templates/business-footer.wxml'))
   }
+  const quoteMarkup=markup('quotes')
+  assert.strictEqual((quoteMarkup.match(/<official-ad /g)||[]).length,1,'quote page reuses the shared official ad component')
+  assert(quoteMarkup.includes('placement="quotes_top"'))
+  assert(quoteMarkup.includes('allowed="{{quoteAdsEnabled && !secondaryOpen}}"'))
+  assert(quoteMarkup.indexOf('class="quotes-banner-wrap"') < quoteMarkup.indexOf('placement="quotes_top"'))
+  assert(quoteMarkup.indexOf('placement="quotes_top"') < quoteMarkup.indexOf('class="quotes-paper"'))
+  assert(quoteMarkup.indexOf('class="quotes-paper"') < quoteMarkup.indexOf('可以下拉刷新更新当前语录库哦'))
+  assert(quoteMarkup.indexOf('可以下拉刷新更新当前语录库哦') < quoteMarkup.indexOf('class="quotes-actions"'))
+  const monitorMarkup=markup('monitor')
+  assert(monitorMarkup.indexOf('class="filter-row"') < monitorMarkup.indexOf('placement="monitor_footer"'))
+  assert(monitorMarkup.indexOf('placement="monitor_footer"') < monitorMarkup.indexOf('class="snapshot-row"'))
+  const predictionMarkup=markup('prediction')
+  assert(predictionMarkup.indexOf('class="prediction-controls"') < predictionMarkup.indexOf('placement="prediction_footer"'))
+  assert(predictionMarkup.indexOf('placement="prediction_footer"') < predictionMarkup.indexOf('class="snapshot-row prediction-snapshot-row"'))
+  assert(predictionMarkup.includes('次日测算（交易中）') === false, 'state-specific tab text is derived by the controller')
+  assert(!predictionMarkup.includes('完整观看视频，解锁本次页面的次日测算'))
+  assert(markup('stock').includes('观看完整视频，解锁该页面完整功能'))
   assert(!markup('privacy').includes('<official-ad'))
+  assert(markup('privacy').includes('小程序可能展示微信官方广告；部分功能可由用户自主选择观看激励视频解锁。'))
+  assert(!markup('privacy').includes('广告功能为预留功能'))
   assert(!markup('rules').includes('<official-ad'))
   client.policy=async()=>({mode:'rewarded',ready:true,unitId:'adunit-test'})
   api.getStockDetail=async()=>detail()
@@ -104,6 +123,16 @@ async function run(){
   const prediction=page('./prediction/index')
   await prediction.onLoad()
   let count=advertisements.length
+  prediction.data.nextDayAvailable=false
+  prediction.data.nextDayReason='等待当日初态数据'
+  const statusesBeforeNoInitialData=statusCalls
+  await prediction.switchScope({currentTarget:{dataset:{scope:'next_day'}}})
+  assert.strictEqual(advertisements.length,count,'missing initial data does not request the rewarded video')
+  assert.strictEqual(statusCalls,statusesBeforeNoInitialData,'missing initial data is gated before reward/status reads')
+  assert.strictEqual(prediction.data.scope,'today')
+  assert.strictEqual(prediction.data.nextUnlocking,false)
+  prediction.data.nextDayAvailable=true
+  prediction.data.nextDayReason=''
   available=false
   await prediction.switchScope({currentTarget:{dataset:{scope:'next_day'}}})
   assert.strictEqual(advertisements.length,count,'not ready cannot show video')

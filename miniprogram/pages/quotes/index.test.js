@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict')
 const images = require('../../utils/quote-image'), share = require('../../utils/stock-share')
+const { client: adsClient } = require('../../utils/ads-config')
 const lib = require('../../utils/quote-library')
 const { catalogue, initialQuote } = lib
 const originalQuoteById = lib.quoteById
@@ -9,6 +10,8 @@ let syncCalls = [], syncHandler = async () => ({ status: 'current', library: cat
 lib.syncLibrary = options => { syncCalls.push(options); return syncHandler(options) }
 lib.shouldSyncLibrary = () => true
 let definition, menu = {}, app = { globalData: {} }, renders = [], saves = [], toasts = [], deferredSave, failSave = false
+let quoteAdSlot = null, quoteAdCalls = 0
+adsClient.placement = async key => { quoteAdCalls++; assert.equal(key, 'quotes_top'); return quoteAdSlot }
 images.renderQuoteImage = async (page, quote, cover) => {
   renders.push({ id: quote.id, cover })
   if (!cover && deferredSave) return new Promise(resolve => { deferredSave.resolve = resolve })
@@ -31,6 +34,7 @@ const leftAtEdge = p => {
 }
 async function run() {
   const p = page(); await p._syncLibraryTask; await p.ensureQuoteCover()
+  await p._quoteAdPolicyTask
   assert.equal(menu.selected, 1)
   assert.equal(p.data.libraryCount, 20); assert.equal(p.data.libraryVersion, catalogue().version)
   assert.equal(p.data.showQuoteLibraryCount, true)
@@ -40,9 +44,24 @@ async function run() {
   assert.equal(new Set(p.data.quoteBatch.map(q => q.id)).size, 10)
   assert.equal(p.data.quoteAdsEnabled, false); assert.equal(p.data.showQuoteAdPlaceholder, false)
   p.onQuoteAdVisibility({ detail: { visible: true } }); assert.equal(p.data.quoteAdVisible, false)
-  p.setData({ quoteAdsEnabled: true }); p.onQuoteAdVisibility({ detail: { visible: true } }); assert.equal(p.data.quoteAdVisible, true)
+  quoteAdSlot = { unitId: 'adunit-quoteTest' }
+  await p.refreshQuoteAdPolicy()
+  assert.equal(p.data.quoteAdsEnabled, true, 'quotes top ad is enabled only by its server placement config')
+  p.onQuoteAdVisibility({ detail: { visible: true } }); assert.equal(p.data.quoteAdVisible, true)
   p.onQuoteAdVisibility({ detail: { visible: false } }); assert.equal(p.data.quoteAdVisible, false)
-  p.setData({ quoteAdsEnabled: false })
+  quoteAdSlot = null
+  await p.refreshQuoteAdPolicy()
+  assert.equal(p.data.quoteAdsEnabled, false, 'missing/disabled server placement hides the quote ad')
+  adsClient.placement = async () => { throw Error('configuration unavailable') }
+  await p.refreshQuoteAdPolicy()
+  assert.equal(p.data.quoteAdsEnabled, false, 'configuration failure keeps the quote ad hidden')
+  const callsBeforeLateConfig = quoteAdCalls
+  let finishAdPolicy
+  adsClient.placement = () => new Promise(resolve => { finishAdPolicy = resolve })
+  const hiddenAdPage = page(); await Promise.resolve(); hiddenAdPage.onHide(); finishAdPolicy({ unitId: 'adunit-old' }); await hiddenAdPage._quoteAdPolicyTask
+  assert.equal(hiddenAdPage.data.quoteAdsEnabled, false, 'late ad config cannot enable a hidden page')
+  adsClient.placement = async () => null
+  assert(quoteAdCalls >= callsBeforeLateConfig)
   const first = p.data.quote, originalBatch = p.data.quoteBatch
   const beforeSwipe = syncCalls.length
   change(p, 1); assert.equal(p.data.quote.id, originalBatch[1].id)

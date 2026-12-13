@@ -3,13 +3,14 @@ import json
 import os
 import re
 
-DISPLAY_PLACEMENTS = ('home_history_below', 'prediction_footer', 'stock_simulation_above', 'monitor_footer')
+DISPLAY_PLACEMENTS = ('home_history_below', 'prediction_footer', 'stock_simulation_above', 'monitor_footer', 'quotes_top')
+LEGACY_DISPLAY_PLACEMENTS = DISPLAY_PLACEMENTS[:-1]
 REWARDED_FEATURES = ('simulation_10d', 'prediction_next')
 
 
 def default_config():
-    return {'configVersion': 'ads-v2-4', 'ads': {
-        'enabled': False, 'allowedVersions': ['2.0.0', '2.0.1', '2.0.2', '2.0.3', '2.0.4', '2.0.5', '2.0.6', '2.0.7', '3.0.0', '3.0.1', '3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9', '3.1.0'], 'cacheTtlSeconds': 600,
+    return {'configVersion': 'ads-v2-5', 'ads': {
+        'enabled': False, 'allowedVersions': ['2.0.0', '2.0.1', '2.0.2', '2.0.3', '2.0.4', '2.0.5', '2.0.6', '2.0.7', '3.0.0', '3.0.1', '3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9', '3.1.0', '3.1.1'], 'cacheTtlSeconds': 600,
         'placements': {key: {'enabled': False, 'type': 'ad-custom', 'unitId': ''} for key in DISPLAY_PLACEMENTS},
         'rewarded': {key: {'enabled': False, 'type': 'rewarded-video', 'unitId': ''} for key in REWARDED_FEATURES}},
         'featureGates': {key: {'mode': 'free'} for key in REWARDED_FEATURES}}
@@ -29,8 +30,15 @@ def validate_config(value):
         require(type(ads['cacheTtlSeconds']) is int and ads['cacheTtlSeconds'] == 600)
         require(isinstance(ads['allowedVersions'], list) and 1 <= len(ads['allowedVersions']) <= 20)
         require(all(isinstance(v, str) and re.fullmatch(r'\d+\.\d+\.\d+', v) for v in ads['allowedVersions']))
+        require(isinstance(ads.get('placements'), dict))
+        placement_keys = set(ads['placements'])
+        require(placement_keys == set(DISPLAY_PLACEMENTS) or placement_keys == set(LEGACY_DISPLAY_PLACEMENTS))
         for group, keys, kind in [('placements', DISPLAY_PLACEMENTS, 'ad-custom'), ('rewarded', REWARDED_FEATURES, 'rewarded-video')]:
-            require(isinstance(ads[group], dict) and set(ads[group]) == set(keys))
+            require(isinstance(ads[group], dict))
+            if group == 'placements':
+                require(set(ads[group]) == set(DISPLAY_PLACEMENTS) or set(ads[group]) == set(LEGACY_DISPLAY_PLACEMENTS))
+            else:
+                require(set(ads[group]) == set(keys))
             for slot in ads[group].values():
                 require(isinstance(slot, dict) and set(slot) == {'enabled', 'type', 'unitId'})
                 require(type(slot['enabled']) is bool and slot['type'] == kind)
@@ -62,7 +70,7 @@ def load_launch_ad_config(environ=None):
     """Independent startup config keeps existing strict client-config consumers compatible."""
     raw = (os.environ if environ is None else environ).get('CLIENT_LAUNCH_AD_CONFIG_JSON', '')
     if not raw:
-        return {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9', '3.1.0']}
+        return {'enabled': False, 'type': 'interstitial', 'unitId': '', 'allowedVersions': ['3.0.2', '3.0.3', '3.0.4', '3.0.5', '3.0.6', '3.0.7', '3.0.8', '3.0.9', '3.1.0', '3.1.1']}
     try:
         value = json.loads(raw)
         if not isinstance(value, dict) or set(value) != {'enabled', 'type', 'unitId', 'allowedVersions'}:

@@ -51,7 +51,7 @@ MONITOR_PERIOD_TRADING_DAYS = {
 MONITOR_WINDOW_TRADING_DAYS = MONITOR_PERIOD_TRADING_DAYS
 # 公告分类口径变化时，启动任务主动重采一次当前快照；避免必须等到次日
 # 00:00 才让修复后的北交所严重异动进入重点监控。
-MONITOR_RULE_VERSION = "20261203-product-policy-v38"
+MONITOR_RULE_VERSION = "20261213-product-policy-v39"
 
 # 只有官方披露平台上的发行人/交易所事实，才有资格改变行情累计基线。
 # 可读正文优先；普通异动正文短时不可读时，官方标题只能作为待行情核验
@@ -613,6 +613,7 @@ class OfficialMonitorService:
             }
         normalized = text.replace("三个", "3个").replace("三個", "3个")
         normalized = normalized.replace("两个", "2个").replace("兩個", "2个").replace("两個", "2个")
+        normalized = normalized.replace("二个", "2个").replace("二個", "2个")
         normalized = normalized.replace("五个", "5个").replace("五個", "5个")
         normalized = normalized.replace("累积换手率", "累计换手率")
         # 正式公告有时会在连续两日已经达到主板普通阈值时披露
@@ -837,7 +838,7 @@ class OfficialMonitorService:
         if not body or not announcement_date:
             return ""
         text = re.sub(r"\s+", "", str(body)).replace("／", "/")
-        for word, number in (("三十个", "30个"), ("三个", "3个"), ("两个", "2个"), ("十个", "10个")):
+        for word, number in (("三十个", "30个"), ("三个", "3个"), ("两个", "2个"), ("二个", "2个"), ("二個", "2个"), ("十个", "10个")):
             text = text.replace(word, number)
 
         def parse_fragment(fragment: str) -> str:

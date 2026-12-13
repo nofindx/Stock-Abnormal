@@ -185,7 +185,7 @@ async function run() {
     assert(!agreementViews[0].headings.some(text => agreementViews[1].headings.includes(text)))
     assert(!agreementViews[0].copy.some(text => agreementViews[1].copy.includes(text)))
     assert.equal(agreementViews[1].headings.at(-2), '广告说明')
-    assert(agreementViews[1].copy.includes('本小程序涉及服务器租用，会持续产生费用。广告功能为预留功能，用于展示微信官方广告；部分功能也会通过激励视频来解锁，是否观看由用户决定；整体小程序会尽量考虑用户体验。'))
+    assert(agreementViews[1].copy.includes('本小程序涉及服务器租用，会持续产生费用。小程序可能展示微信官方广告；部分功能可由用户自主选择观看激励视频解锁。广告展示受平台服务状态和服务配置影响，页面设计会尽量考虑用户体验。'))
     await openMenu(0)
     record('MENU/MY: 首页/我的两个主页面，规则为我的首项二级入口；仅首页业务入口；同大四图标、双协议去重、版本/反馈正常；协议返回无叠层')
     await app.callWxMethod('setStorageSync', 'stockWatchlist', fixtures)

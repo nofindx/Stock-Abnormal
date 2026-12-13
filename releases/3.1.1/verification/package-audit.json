@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "baseline": "dee4b0c",
+  "metric": "uncompressed local package-source bytes; not official upload bytes",
+  "baselineBytes": 471192,
+  "candidateBytes": 472538,
+  "deltaBytes": 1346,
+  "maxGrowthKiB": 16,
+  "fileCount": 137,
+  "assetBytes": 82659,
+  "changes": [
+    {
+      "path": "miniprogram/pages/prediction/controller.js",
+      "beforeBytes": 17165,
+      "afterBytes": 18014,
+      "deltaBytes": 849
+    },
+    {
+      "path": "miniprogram/pages/prediction/index.wxml",
+      "beforeBytes": 4183,
+      "afterBytes": 3830,
+      "deltaBytes": -353
+    },
+    {
+      "path": "miniprogram/pages/prediction/index.wxss",
+      "beforeBytes": 10150,
+      "afterBytes": 9748,
+      "deltaBytes": -402
+    },
+    {
+      "path": "miniprogram/pages/privacy/index.wxml",
+      "beforeBytes": 3852,
+      "afterBytes": 3870,
+      "deltaBytes": 18
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.js",
+      "beforeBytes": 8330,
+      "afterBytes": 9093,
+      "deltaBytes": 763
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxml",
+      "beforeBytes": 3548,
+      "afterBytes": 3636,
+      "deltaBytes": 88
+    },
+    {
+      "path": "miniprogram/pages/quotes/index.wxss",
+      "beforeBytes": 3398,
+      "afterBytes": 3532,
+      "deltaBytes": 134
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxml",
+      "beforeBytes": 23222,
+      "afterBytes": 22996,
+      "deltaBytes": -226
+    },
+    {
+      "path": "miniprogram/release-info.js",
+      "beforeBytes": 214,
+      "afterBytes": 235,
+      "deltaBytes": 21
+    },
+    {
+      "path": "miniprogram/utils/ads-config.js",
+      "beforeBytes": 3971,
+      "afterBytes": 4425,
+      "deltaBytes": 454
+    }
+  ],
+  "errors": []
+}

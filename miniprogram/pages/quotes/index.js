@@ -3,9 +3,9 @@ const { contentStyle } = require('../../utils/page-layout')
 const { catalogue, createQuoteBatch, initialQuote, quoteById, syncLibrary, shouldSyncLibrary } = require('../../utils/quote-library')
 const { renderQuoteImage } = require('../../utils/quote-image')
 const { saveStockShareImage: saveImageToAlbum } = require('../../utils/stock-share')
+const { client: adsClient } = require('../../utils/ads-config')
 const uiConfig = require('../../ui-config')
 Page(withSecondaryHost({
-  // quotes_top is a layout reserve only; enabling requires a compatible config rollout.
   data: { showBusinessEntries: false, showQuoteLibraryCount: true, hideToolDisclaimer: true, quote: null, quoteBatch: [], quoteIndex: 0, libraryCount: 0, libraryVersion: '', savingQuote: false, syncingLibrary: false, refreshingQuotes: false,
     showQuoteAdPlaceholder: false, quoteAdsEnabled: false, quoteAdVisible: false },
   onLoad(options = {}) {
@@ -20,6 +20,7 @@ Page(withSecondaryHost({
   onReady() { this.ensureQuoteCover().catch(() => {}) },
   onShow() {
     this._quotesVisible = true
+    this.refreshQuoteAdPolicy()
     const pending = typeof getApp === 'function' && getApp().globalData.pendingQuoteId
     if (pending) {
       getApp().globalData.pendingQuoteId = ''
@@ -34,6 +35,20 @@ Page(withSecondaryHost({
   onResize() { this.setData({ pageLayoutStyle: contentStyle() }) },
   onQuoteAdVisibility(event) {
     this.setData({ quoteAdVisible: Boolean(this.data.quoteAdsEnabled && event && event.detail && event.detail.visible) })
+  },
+  refreshQuoteAdPolicy() {
+    const generation = this._quoteAdPolicyGeneration = (this._quoteAdPolicyGeneration || 0) + 1
+    const task = adsClient.placement('quotes_top').then(slot => {
+      if (this._quotesDisposed || !this._quotesVisible || generation !== this._quoteAdPolicyGeneration) return
+      const enabled = Boolean(slot && slot.unitId)
+      this.setData({ quoteAdsEnabled: enabled, quoteAdVisible: enabled && this.data.quoteAdVisible })
+    }).catch(() => {
+      if (!this._quotesDisposed && this._quotesVisible && generation === this._quoteAdPolicyGeneration) {
+        this.setData({ quoteAdsEnabled: false, quoteAdVisible: false })
+      }
+    })
+    this._quoteAdPolicyTask = task
+    return task
   },
   resetQuoteBatch(first = null) {
     const quoteBatch = createQuoteBatch({ first, excludeIds: this.data.quoteBatch.map(row => row.id) })
@@ -148,7 +163,7 @@ Page(withSecondaryHost({
     finally { if (!this._quotesDisposed) this.setData({ savingQuote: false }) }
   },
   onHide() {
-    this._quotesVisible = false; this._quoteIntent++; this._quoteActivity++
+    this._quotesVisible = false; this._quoteIntent++; this._quoteActivity++; this._quoteAdPolicyGeneration++
     this._refreshQuotesTask = null; this._quoteSwipe = null
     this.setData({ refreshingQuotes: false })
   },

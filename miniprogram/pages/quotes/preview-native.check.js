@@ -20,14 +20,15 @@ async function run() {
     assert.equal(await (await page.$('.business-footer-library-count')).text(), '语录数量 ' + await page.data('libraryCount'))
     assert.equal(await page.$('picker'), null)
     assert.equal(await page.$('.business-footer-disclaimer'), null, 'quotes page has no disclaimer')
-    const paper = await rect(await page.$('.quotes-paper')), actions = await rect(await page.$('.quotes-actions'))
+    const paper = await rect(await page.$('.quotes-paper')), hint = await rect(await page.$('.quotes-refresh-hint')), actions = await rect(await page.$('.quotes-actions'))
     assert.equal(await (await page.$('.quotes-paper')).style('background-color'), 'rgb(255, 255, 255)')
     assert.equal(await (await page.$('.quotes-banner')).style('background-color'), 'rgb(255, 255, 255)')
     assert.equal(await page.$('.quotes-banner-copy'), null, 'fixed banner copy is local raster; no font loading')
     assert.equal((await page.$$('.quotes-landscape')).length, 2)
     const brand = await rect(await page.$('.business-footer-brand'))
     assert.equal((await (await page.$('.quotes-ad-frame')).size()).height, 0)
-    assert(actions.top >= paper.top + paper.height)
+    assert(hint.top >= paper.top + paper.height && hint.height > 0, 'refresh hint sits immediately below the quote card')
+    assert(actions.top >= hint.top + hint.height, 'share/save actions follow the refresh hint')
     assert(Math.abs(actions.width - paper.width) < 1)
     const buttonNodes = await page.$$('.quote-action'), buttons = []
     for (const element of buttonNodes) buttons.push(await rect(element))
@@ -103,7 +104,7 @@ async function run() {
     await app.screenshot({ path: out + '/quotes-default.png' })
     await app.evaluate(() => { if (wx.__quotePreviewOriginalSave) { wx.saveImageToPhotosAlbum = wx.__quotePreviewOriginalSave; delete wx.__quotePreviewOriginalSave }; return true })
     const result = { passed:true, executedAtUtc:new Date().toISOString(), release:require('../../release-info'), environment:'WeChat Developer Tools native WXML',realDevice:false,productionWrites:false,publicQuoteCacheMayUpdate:true,actualAlbumWrites:false,
-      libraryCount:await page.data('libraryCount'),libraryVersion:await page.data('libraryVersion'),paper,actions,buttons,brand,myBrand,homeGuide,homeSearch,homeBrand,ad,withAd,brandWithAd,variants,coverPath:cover.path,posterPath:poster,screenshotDirectory:out }
+      libraryCount:await page.data('libraryCount'),libraryVersion:await page.data('libraryVersion'),paper,hint,actions,buttons,brand,myBrand,homeGuide,homeSearch,homeBrand,ad,withAd,brandWithAd,variants,coverPath:cover.path,posterPath:poster,screenshotDirectory:out }
     fs.writeFileSync(out+'/native-check.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result))
   } finally {
     if (homeState && homePage) await homePage.setData(homeState).catch(() => {})
