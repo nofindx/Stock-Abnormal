@@ -1,0 +1,191 @@
+{
+  "version": "3.1.1",
+  "releaseId": "20261213.3",
+  "checkedAt": "2026-12-13T18:56:12.481624+08:00",
+  "sourceCommit": "fe92a4b",
+  "containerVersion": "flask-9a5y-373",
+  "clientConfigByVersion": {
+    "3.1.0": {
+      "configVersion": "ads-v2-5",
+      "ads": {
+        "enabled": true,
+        "allowedVersions": [
+          "3.1.0",
+          "3.1.1"
+        ],
+        "cacheTtlSeconds": 600,
+        "placements": {
+          "home_history_below": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-e391b6e458187130"
+          },
+          "prediction_footer": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-f7c61cace740e0d1"
+          },
+          "stock_simulation_above": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-7d2c9e6f1311fdc3"
+          },
+          "monitor_footer": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-0dddaf5ac358b8bd"
+          }
+        },
+        "rewarded": {
+          "simulation_10d": {
+            "enabled": true,
+            "type": "rewarded-video",
+            "unitId": "adunit-0258016734319fd5"
+          },
+          "prediction_next": {
+            "enabled": true,
+            "type": "rewarded-video",
+            "unitId": "adunit-1643cca6c5d18ef2"
+          }
+        }
+      },
+      "featureGates": {
+        "simulation_10d": {
+          "mode": "rewarded"
+        },
+        "prediction_next": {
+          "mode": "rewarded"
+        }
+      }
+    },
+    "3.1.1": {
+      "configVersion": "ads-v2-5",
+      "ads": {
+        "enabled": true,
+        "allowedVersions": [
+          "3.1.0",
+          "3.1.1"
+        ],
+        "cacheTtlSeconds": 600,
+        "placements": {
+          "home_history_below": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-e391b6e458187130"
+          },
+          "prediction_footer": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-f7c61cace740e0d1"
+          },
+          "stock_simulation_above": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-7d2c9e6f1311fdc3"
+          },
+          "monitor_footer": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-0dddaf5ac358b8bd"
+          },
+          "quotes_top": {
+            "enabled": true,
+            "type": "ad-custom",
+            "unitId": "adunit-6e6bf8613a0b5a6a"
+          }
+        },
+        "rewarded": {
+          "simulation_10d": {
+            "enabled": true,
+            "type": "rewarded-video",
+            "unitId": "adunit-0258016734319fd5"
+          },
+          "prediction_next": {
+            "enabled": true,
+            "type": "rewarded-video",
+            "unitId": "adunit-1643cca6c5d18ef2"
+          }
+        }
+      },
+      "featureGates": {
+        "simulation_10d": {
+          "mode": "rewarded"
+        },
+        "prediction_next": {
+          "mode": "rewarded"
+        }
+      }
+    }
+  },
+  "launchAdConfig": {
+    "enabled": false,
+    "type": "interstitial",
+    "unitId": "",
+    "allowedVersions": [
+      "3.0.2",
+      "3.0.3",
+      "3.0.4",
+      "3.0.5",
+      "3.0.6",
+      "3.0.7",
+      "3.0.8",
+      "3.0.9",
+      "3.1.0",
+      "3.1.1"
+    ]
+  },
+  "quoteManifest": {
+    "schemaVersion": 1,
+    "contentVersion": "1.1.1",
+    "quoteCount": 1262,
+    "personCount": 55,
+    "sha256": "ffe1fe65cc6e8bc2409ca6120f610f01ceabc4dccc9a725ed5d8602b139a9220",
+    "byteLength": 177268
+  },
+  "passed": true,
+  "realDeviceAdDeliveryVerified": false,
+  "healthSummary": {
+    "release": {
+      "releaseId": "20261213.3",
+      "miniProgramVersion": "3.1.1",
+      "quoteRefreshPolicy": "latest-available-all-hours"
+    },
+    "service": "ok",
+    "redisEnabled": true,
+    "redisPing": true,
+    "sourcePolicyGate": {
+      "gateId": "G26",
+      "status": "pass",
+      "count": 3,
+      "errors": [],
+      "reason": "启用来源/交易阶段的版本与配置哈希须匹配",
+      "quotePairing": {
+        "maxSkewSeconds": 60,
+        "timezone": "Asia/Shanghai",
+        "requireSameSource": true,
+        "maxQuoteAgeSeconds": null
+      },
+      "retiredTimingKeys": [
+        "freshness_seconds",
+        "stale_seconds",
+        "max_quote_skew_seconds"
+      ]
+    },
+    "announcementBackfill": {
+      "supported": true,
+      "configured": true
+    },
+    "alerts": [],
+    "contractChecksPassed": true
+  },
+  "platformDeployment": {
+    "containerVersion": "flask-9a5y-373",
+    "status": "online; pipeline deployment succeeded",
+    "createdAt": "2026-12-13 18:51:51 +08:00",
+    "activeInstances": 1,
+    "sourceBranch": "Stock-Abnormal",
+    "sourceCommit": "fe92a4b0bbfa284ffb6238bbd09b48a0ad197a80",
+    "previous369InstancesAtObservation": 1,
+    "oldVersionsDeleted": false
+  }
+}

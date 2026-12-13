@@ -89,6 +89,9 @@
     }
   ],
   "errors": [],
-  "officialUploadBytes": null,
-  "officialUploadVersion": null
+  "officialUploadBytes": 398722,
+  "officialUploadVersion": "3.1.1 / 20261213.3",
+  "officialUploadBaselineVersion": "3.1.0",
+  "officialUploadBaselineBytes": 397734,
+  "officialUploadDeltaBytes": 988
 }

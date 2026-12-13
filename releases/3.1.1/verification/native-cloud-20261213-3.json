@@ -1,0 +1,47 @@
+{
+  "runtime": {
+    "releaseId": "20261213.3",
+    "miniProgramVersion": "3.1.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "serviceRelease": {
+    "releaseId": "20261213.3",
+    "miniProgramVersion": "3.1.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "configs": {
+    "3.1.0": {
+      "configVersion": "ads-v2-5",
+      "allowedVersions": [
+        "3.1.0",
+        "3.1.1"
+      ],
+      "placements": [
+        "home_history_below",
+        "prediction_footer",
+        "stock_simulation_above",
+        "monitor_footer"
+      ],
+      "enabled": true,
+      "rewardedCount": 2
+    },
+    "3.1.1": {
+      "configVersion": "ads-v2-5",
+      "allowedVersions": [
+        "3.1.0",
+        "3.1.1"
+      ],
+      "placements": [
+        "home_history_below",
+        "prediction_footer",
+        "stock_simulation_above",
+        "monitor_footer",
+        "quotes_top"
+      ],
+      "enabled": true,
+      "rewardedCount": 2
+    }
+  },
+  "passed": true,
+  "source": "WeChat Developer Tools wx.cloud.callContainer; not device ad filling"
+}

@@ -4,7 +4,7 @@
   "docRevision": "20261213.3",
   "contentVersion": "1.1.1",
   "baseVersion": "3.1.0",
-  "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
+  "runtimeSource": "fe92a4b0bbfa284ffb6238bbd09b48a0ad197a80",
   "branch": "codex/iteration-3.1.1",
   "frontendTestFiles": 37,
   "frontendPassed": 37,
@@ -16,7 +16,7 @@
   "layoutCheckPassed": true,
   "changedWxmlCompiled": true,
   "changedWxssSyntaxChecked": true,
-  "fullDeveloperToolsBuild": "pending for revised source release 20261213.3",
+  "fullDeveloperToolsBuild": "passed: full project upload 2026-12-13 18:51:16; runtime metadata and native detail checked",
   "localVerificationEvidence": "verification/local-verification.json",
   "copyReviewEvidence": "verification/copy-review.json",
   "packageAudit": {
@@ -26,7 +26,7 @@
     "deltaBytes": 2923,
     "growthBudgetBytes": 16384,
     "officialPreviewBytes": null,
-    "officialUploadBytes": null,
+    "officialUploadBytes": 398722,
     "evidence": "verification/package-audit.json"
   },
   "losslessPngOptimization": {
@@ -57,17 +57,21 @@
     "tenAndThirtyDayHistoryPreserved": true,
     "productionReprocessed": true
   },
-  "nativePreview": "previous 20261213.1 experience build exists; revised 20261213.3 not uploaded",
+  "nativePreview": "native Home and detail checked in Developer Tools; independent preview QR command failed with output path error code 17; upload succeeded and selected as experience",
   "deviceAccepted": false,
-  "miniProgramUploaded": false,
+  "miniProgramUploaded": true,
   "miniProgramUpload": {
-    "status": "previous build 20261213.1 uploaded on 2026-12-13; superseded by revision 20261213.3",
-    "packageBytes": 398389,
-    "currentRevisionUploaded": false
+    "status": "uploaded and selected as experience",
+    "packageBytes": 398722,
+    "currentRevisionUploaded": true,
+    "uploadedAt": "2026-12-13 18:51:16 +08:00",
+    "evidence": "verification/upload-20261213-3.json",
+    "platformEvidence": "verification/platform-experience-20261213-3.json",
+    "sourceEvidence": "verification/upload-source-20261213-3.json"
   },
-  "backendDeployed": false,
+  "backendDeployed": true,
   "productionDeployment": {
-    "status": "pending",
+    "status": "online and verified",
     "requiredClientConfigVersion": "ads-v2-5",
     "requiredAllowedVersions": [
       "3.1.0",
@@ -75,7 +79,11 @@
     ],
     "displayPlacements": 5,
     "rewardedSlots": 2,
-    "startupInterstitialEnabled": false
+    "startupInterstitialEnabled": false,
+    "containerVersion": "flask-9a5y-373",
+    "sourceCommit": "fe92a4b0bbfa284ffb6238bbd09b48a0ad197a80",
+    "evidence": "verification/production-20261213-3.json",
+    "nativeCloudEvidence": "verification/native-cloud-20261213-3.json"
   },
   "productionStockAcceptance": {
     "stock": "兆丰股份 / 300695.SZ",
@@ -92,23 +100,22 @@
       "30日 +81.76%"
     ],
     "allFourItemsBelowThreshold": true,
-    "basisReleaseId": "20261213.1; previous runtime flask-9a5y-372 before user rollback"
+    "basisReleaseId": "20261213.3 / flask-9a5y-373; authorized S1 rechecked after deployment",
+    "evidence": "verification/zhaofeng-20261213-3.json"
   },
   "productionDeploymentCheck": {
-    "nextAction": "authorize CloudBase CLI / console access, update CLIENT_ADS_CONFIG_JSON to ads-v2-5 with 3.1.0+3.1.1 and quotes_top, deploy compatible backend, verify both version projections, then upload/select revised 3.1.1 experience build",
-    "currentCandidateBackend": "not deployed",
-    "currentCandidateMiniProgram": "not uploaded"
+    "nextAction": "user real-device acceptance of revised experience package, then submit review",
+    "currentCandidateBackend": "flask-9a5y-373 / 20261213.3; online",
+    "currentCandidateMiniProgram": "3.1.1 / 20261213.3 experience selected; uploaded 2026-12-13 18:51:16 +08:00"
   },
   "reviewSubmitted": false,
   "publicReleased": false,
   "gitPushed": true,
-  "gitCommit": "5be6faf",
+  "gitCommit": "fe92a4b",
   "remoteBranch": "codex/iteration-3.1.1",
   "pending": [
-    "CloudBase CLI authorization to manage production release and CLIENT_ADS_CONFIG_JSON",
-    "publish compatible backend and ads-v2-5 config with allowedVersions 3.1.0 and 3.1.1",
-    "upload and select revised 3.1.1 experience build 20261213.3",
-    "user real-device acceptance; submit code review only after acceptance"
+    "user real-device verification: repeat video, cross-slot video, error fallback and five display positions",
+    "submit code review after user acceptance; public release after approval"
   ],
   "reviewDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。",
   "previousExperienceBuild": {
@@ -136,5 +143,15 @@
     "status": "previously published; user rolled back to flask-9a5y-369"
   },
   "rewardedRepeatPlaybackEvidence": "verification/rewarded-repeat-playback.json",
-  "previousCandidateGitCommit": "18ee25a"
+  "previousCandidateGitCommit": "18ee25a",
+  "baseRuntimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
+  "productionBranch": "Stock-Abnormal",
+  "previousCandidateCodeCommit": "5be6faf",
+  "sourceAlignment": {
+    "localRuntimeMatchesUploadedSource": true,
+    "localRuntimeMatchesProductionCommit": true,
+    "productionCommit": "fe92a4b0bbfa284ffb6238bbd09b48a0ad197a80",
+    "evidenceOnlyCommitsDeliveredOnCandidateBranch": true,
+    "frozen310Unchanged": true
+  }
 }

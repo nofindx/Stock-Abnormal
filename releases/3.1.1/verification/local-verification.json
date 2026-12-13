@@ -2,7 +2,7 @@
   "version": "3.1.1",
   "releaseId": "20261213.3",
   "baseline": "dee4b0c",
-  "environment": "local 3.1.1 candidate; current production rolled back to 3.1.0; prior production/upload observations explicitly historical",
+  "environment": "local 3.1.1 / 20261213.3; production flask-9a5y-373 and native Developer Tools; current experience uploaded",
   "checks": {
     "backend": {
       "command": "/tmp/stock-311-ad-regression-venv/bin/python -m unittest discover -s server -t .",
@@ -48,7 +48,7 @@
       "candidateBytes": 474115,
       "deltaBytes": 2923,
       "budgetBytes": 16384,
-      "officialUploadBytes": null
+      "officialUploadBytes": 398722
     },
     "losslessPngOptimization": {
       "assetsChecked": 13,
@@ -68,8 +68,8 @@
       "productionReprocessed": false
     },
     "productionZhaofengDetail": {
-      "serviceVersion": "flask-9a5y-372",
-      "release": "20261213.1 / 3.1.1",
+      "serviceVersion": "flask-9a5y-373",
+      "release": "20261213.3 / 3.1.1",
       "monitorRuleVersion": "20261213-product-policy-v39",
       "confirmedUpEvents": 2,
       "pendingEvents": 0,
@@ -83,34 +83,39 @@
         "30日 +81.76%"
       ],
       "allFourItemsBelowThreshold": true,
-      "basisReleaseId": "20261213.1; previously live before user rollback to flask-9a5y-369"
+      "basisReleaseId": "20261213.3; authorized S1 current deployment",
+      "evidence": "zhaofeng-20261213-3.json"
     },
     "productionClientConfig": {
       "httpStatus": 200,
-      "configVersion": "ads-v2-5 (previous runtime; not current)",
+      "configVersion": "ads-v2-5",
       "allowedVersions": [
         "3.1.0",
         "3.1.1"
       ],
-      "displayPlacementCount": 5,
+      "displayPlacementCounts": {
+        "3.1.0": 4,
+        "3.1.1": 5
+      },
       "rewardedSlotCount": 2,
       "featureModes": {
         "simulation_10d": "rewarded",
         "prediction_next": "rewarded"
       },
-      "status": "historical read-only observation from prior 20261213.1 runtime before rollback; current API is ads-v2-4 allowing 3.1.0 only"
+      "status": "current revised backend; verified HTTPS and wx.cloud.callContainer",
+      "evidence": "production-20261213-3.json"
     },
     "productionLaunchAdConfig": {
       "httpStatus": 200,
       "enabled": false,
-      "status": "historical observation from prior runtime before user rollback; current config should be rechecked after deployment"
+      "status": "current backend verified"
     },
-    "wechatDeveloperToolsFullBuild": "pending for revised source release 20261213.3",
-    "nativeVisualAcceptance": "previous release 20261213.1 was selected as experience; revised 20261213.3 not yet uploaded",
+    "wechatDeveloperToolsFullBuild": "passed by current official upload, 398722 bytes",
+    "nativeVisualAcceptance": "Home and detail native screenshot checked; no real-device or actual ad-delivery claim",
     "realDeviceAcceptance": "pending for revised experience upload",
-    "backendProductionDeployment": "pending for revised release; current production rollback is flask-9a5y-369 / 3.1.0",
-    "miniProgramUpload": "previous release 20261213.1 uploaded (398389 bytes); revised release 20261213.3 pending",
-    "reviewSubmission": "pending",
+    "backendProductionDeployment": "passed: flask-9a5y-373 / 3.1.1 / 20261213.3",
+    "miniProgramUpload": "passed: current release uploaded at 2026-12-13 18:51:16 +08:00 and retained experience selection",
+    "reviewSubmission": "not submitted; awaiting real-device acceptance",
     "rewardedRepeatPlayback": {
       "passed": true,
       "evidence": "rewarded-repeat-playback.json",
@@ -120,6 +125,23 @@
         "miniprogram/pages/ads-inline-navigation.test.js"
       ],
       "realDeviceVerified": false
+    },
+    "productionHealthAlerts": {
+      "passed": true,
+      "alertCount": 0,
+      "evidence": "production-20261213-3.json"
+    },
+    "productionApiContract": {
+      "passed": true,
+      "requireData": true
+    },
+    "nativeCloudChannel": {
+      "passed": true,
+      "evidence": "native-cloud-20261213-3.json"
+    },
+    "independentQrPreview": {
+      "passed": false,
+      "reason": "CLI QR output path error code 17; official upload succeeded; separate preview package size not obtained"
     }
   }
 }

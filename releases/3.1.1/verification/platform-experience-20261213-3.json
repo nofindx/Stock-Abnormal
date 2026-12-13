@@ -1,0 +1,12 @@
+{
+  "version": "3.1.1",
+  "releaseId": "20261213.3",
+  "uploadedAt": "2026-12-13 18:51:16 +08:00",
+  "experienceSelected": true,
+  "selectionMethod": "Latest upload automatically retained experience selection; independently confirmed experience label in current version management DOM.",
+  "packageBytes": 398722,
+  "sourceCommit": "fe92a4b",
+  "publicVersion": "3.1.0",
+  "reviewSubmitted": false,
+  "projectDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。"
+}

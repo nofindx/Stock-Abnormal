@@ -1,0 +1,66 @@
+{
+  "version": "3.1.1",
+  "releaseId": "20261213.3",
+  "containerVersion": "flask-9a5y-373",
+  "security": "300695.SZ",
+  "tradeDate": "20261211",
+  "sameDirectionUpCount": 2,
+  "pendingEvents": 0,
+  "ordinaryResetDate": "20261210",
+  "ordinaryResetWindow": 3,
+  "ruleFacts": {
+    "status": "available",
+    "available": true,
+    "message": "发行人公告覆盖完整",
+    "pendingCount": 0,
+    "snapshotUpdatedAt": "2026-12-13 13:54"
+  },
+  "warnings": [
+    {
+      "title": "3 日偏离",
+      "value": "+6.67%",
+      "up": null,
+      "down": null,
+      "upThreshold": 30.0,
+      "downThreshold": -30.0,
+      "upTriggered": false,
+      "downTriggered": false,
+      "actualWindow": 1
+    },
+    {
+      "title": "10 日同向",
+      "value": "",
+      "up": "2",
+      "down": "0",
+      "upThreshold": 3,
+      "downThreshold": -3,
+      "upTriggered": null,
+      "downTriggered": null,
+      "actualWindow": null
+    },
+    {
+      "title": "10 日偏离",
+      "value": "+55.86%",
+      "up": null,
+      "down": null,
+      "upThreshold": 100.0,
+      "downThreshold": -50.0,
+      "upTriggered": false,
+      "downTriggered": false,
+      "actualWindow": 10
+    },
+    {
+      "title": "30 日偏离",
+      "value": "+81.76%",
+      "up": null,
+      "down": null,
+      "upThreshold": 200.0,
+      "downThreshold": -70.0,
+      "upTriggered": false,
+      "downTriggered": false,
+      "actualWindow": 27
+    }
+  ],
+  "passed": true,
+  "source": "authorized context/S1 public API; read token omitted"
+}

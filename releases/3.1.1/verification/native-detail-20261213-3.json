@@ -1,0 +1,8 @@
+{
+  "route": "pages/stock/index",
+  "detailReady": true,
+  "error": "",
+  "visibleDays": 2,
+  "simulationRewarded": true,
+  "stock": "300695.SZ"
+}

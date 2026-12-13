@@ -73,8 +73,12 @@
   },
   "productionOrDeviceVerified": false,
   "pending": [
-    "Upload revised 20261213.3 experience package after compatible backend/config delivery.",
-    "Real-device sequential playback, correct slot, partial close/retry and platform failure fallback."
+    "User real-device sequential playback, correct slot, partial close/retry and platform failure fallback."
   ],
-  "limitation": "The singleton lifecycle defect is reproducible in an API-faithful fixture. The original device error was not captured, so this evidence does not establish that every earlier failure had the same cause."
+  "limitation": "The singleton lifecycle defect is reproducible in an API-faithful fixture. The original device error was not captured, so this evidence does not establish that every earlier failure had the same cause.",
+  "candidateDelivery": {
+    "experienceUploaded": true,
+    "containerVersion": "flask-9a5y-373",
+    "realDevicePlaybackVerified": false
+  }
 }
