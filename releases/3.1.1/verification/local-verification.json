@@ -152,5 +152,8 @@
     "miniProgramReuploadForGatePatch": false
   },
   "docRevision": "20261213.4",
-  "productionSourceCommit": "740982a927a97c139720cbc9c35fdd6b391d5bc2"
+  "productionSourceCommit": "740982a927a97c139720cbc9c35fdd6b391d5bc2",
+  "reviewSubmission": "user confirmed 3.1.1 submitted for code review; platform decision pending",
+  "deviceAcceptance": "not separately confirmed in the conversation; the app submission has been confirmed",
+  "publicRelease": "pending review approval and user publish action"
 }

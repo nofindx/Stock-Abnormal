@@ -60,7 +60,7 @@
     "productionReprocessed": true
   },
   "nativePreview": "native Home and detail checked in Developer Tools; independent preview QR command failed with output path error code 17; upload succeeded and selected as experience",
-  "deviceAccepted": false,
+  "deviceAccepted": null,
   "miniProgramUploaded": true,
   "miniProgramUpload": {
     "status": "uploaded and selected as experience",
@@ -111,14 +111,14 @@
     "currentCandidateBackend": "version gate projection from 740982a verified live",
     "currentCandidateMiniProgram": "3.1.1 / 20261213.3 experience selected; unchanged"
   },
-  "reviewSubmitted": false,
+  "reviewSubmitted": true,
   "publicReleased": false,
   "gitPushed": true,
   "gitCommit": "740982a927a97c139720cbc9c35fdd6b391d5bc2",
   "remoteBranch": "codex/iteration-3.1.1",
   "pending": [
-    "user real-device verification: 3.1.1 rewarded video replays, error fallback and five display positions",
-    "submit code review after user acceptance; public release after approval"
+    "wait for platform review result; if approved, publish 3.1.1 and run post-release smoke checks",
+    "after public release, check 3.1.0 template/free and 3.1.1 template/rewarded behavior on production"
   ],
   "reviewDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。",
   "previousExperienceBuild": {
@@ -165,5 +165,8 @@
     "evidence": "verification/client-version-ad-gates-20261213-4.json",
     "miniProgramUploadRequired": false
   },
-  "productionBranchCommit": "740982a927a97c139720cbc9c35fdd6b391d5bc2"
+  "productionBranchCommit": "740982a927a97c139720cbc9c35fdd6b391d5bc2",
+  "reviewStatus": "user confirmed submitted; platform review result pending",
+  "reviewSubmissionTime": null,
+  "deviceAcceptanceStatus": "not separately recorded in this conversation; user has submitted the package for review"
 }

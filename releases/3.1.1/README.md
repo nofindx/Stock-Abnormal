@@ -13,9 +13,9 @@
 | 源码／上传包体 | 源码474,115字节，较冻结源增加2,923字节；官方上传398,722字节；[审计记录](verification/package-audit.json) |
 | 微信体验版 | 3.1.1／20261213.3，2026-12-13 18:51:16上传并已选为体验版；[平台回执](verification/platform-experience-20261213-3.json) |
 | 后端生产 | 生产分支源`740982a`的版本门槛补丁已由接口核验生效：3.1.0四模板位+free、3.1.1五广告位+rewarded；[门槛回执](verification/client-version-ad-gates-20261213-4.json) |
-| 真机验收 | 待用户核验最新20261213.3体验包；自动回归和原生工具不替代真实素材连续播放 |
+| 真机验收 | 体验版已供验收；用户已确认提交审核，未单独提供逐项真机结果记录 |
 | Git提交／推送 | 客户端上传源fe92a4b；生产门槛源`740982a`已推送Stock-Abnormal，完成线上策略调整 |
-| 提审 | 未提交；待用户验收后再提交 |
+| 提审 | 用户已确认提交，审核结果待平台返回 |
 
 ## 提审项目备注
 
@@ -23,7 +23,7 @@
 
 此备注只用于说明版本更新，不替代对小程序实际功能、主体及类目的如实申报。
 
-本次二次播放问题、官方API约定、修复前失败及修复后回归见[专项复核](verification/rewarded-repeat-playback.json)。本地回归、公告回放、线上接口、上传和包体审计记录见[验证结果](verification/local-verification.json)、[提审文案复核](verification/copy-review.json)及[包体审计](verification/package-audit.json)。尚待用户真机验收；未提交代码审核或正式发布。
+本次二次播放问题、官方API约定、修复前失败及修复后回归见[专项复核](verification/rewarded-repeat-playback.json)。本地回归、公告回放、线上接口、上传和包体审计记录见[验证结果](verification/local-verification.json)、[提审文案复核](verification/copy-review.json)及[包体审计](verification/package-audit.json)。用户已确认提交代码审核；结果待平台返回。通过后需由用户执行正式发布，再复验公众版广告门槛。
 
 原生微信云通道、单股详情和行内模拟提示已核验，见[云调用](verification/native-cloud-20261213-3.json)及[详情](verification/native-detail-20261213-3.json)。兆丰当前同向+2、无待核验、3日12月10日重置已重新核对，见[个股复验](verification/zhaofeng-20261213-3.json)。
 
