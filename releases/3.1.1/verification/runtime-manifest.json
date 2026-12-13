@@ -4,8 +4,8 @@
     "miniProgramVersion": "3.1.1",
     "quoteRefreshPolicy": "latest-available-all-hours"
   },
-  "state": "experience delivery candidate, not frozen or publicly released",
-  "sourceCommit": "fe92a4b0bbfa284ffb6238bbd09b48a0ad197a80",
+  "state": "production policy patch source; client upload remains 3.1.1/20261213.3",
+  "sourceCommit": "740982a927a97c139720cbc9c35fdd6b391d5bc2",
   "files": [
     {
       "path": "Dockerfile",
@@ -724,8 +724,8 @@
     },
     {
       "path": "server/client_config.py",
-      "bytes": 6937,
-      "sha256": "c0ff4bbb32a0efa7262e6d19ab5273edbe0fee5cae54ec73918d1d32d137ae3c"
+      "bytes": 7293,
+      "sha256": "4fc4cda579e2f293f90434a62db2c2e80ff4a1befc8dca456a3a0501f0fca1dd"
     },
     {
       "path": "server/content/quotes/library.json",

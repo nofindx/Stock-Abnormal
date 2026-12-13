@@ -97,17 +97,20 @@
         "3.1.0": 4,
         "3.1.1": 5
       },
-      "rewardedSlotCount": 2,
-      "featureModes": {
-        "simulation_10d": "rewarded",
-        "prediction_next": "rewarded"
+      "featureGates": {
+        "3.1.0": {
+          "simulation_10d": "free",
+          "prediction_next": "free"
+        },
+        "3.1.1": {
+          "simulation_10d": "rewarded",
+          "prediction_next": "rewarded"
+        }
       },
-      "status": "Previously verified ads-v2-5; version-gating patch is locally tested and awaits deployment",
-      "evidence": "production-20261213-3.json",
-      "versionGatePatch": {
-        "3.1.0": "4 placements; free gates",
-        "3.1.1": "5 placements; rewarded gates"
-      }
+      "startupInterstitialEnabled": false,
+      "status": "production version-gating patch from 740982a verified through live API",
+      "evidence": "client-version-ad-gates-20261213-4.json",
+      "containerVersion": "not independently captured"
     },
     "productionLaunchAdConfig": {
       "httpStatus": 200,
@@ -132,8 +135,7 @@
     },
     "productionHealthAlerts": {
       "passed": true,
-      "alertCount": 0,
-      "evidence": "production-20261213-3.json"
+      "alertCount": 0
     },
     "productionApiContract": {
       "passed": true,
@@ -146,7 +148,9 @@
     "independentQrPreview": {
       "passed": false,
       "reason": "CLI QR output path error code 17; official upload succeeded; separate preview package size not obtained"
-    }
+    },
+    "miniProgramReuploadForGatePatch": false
   },
-  "docRevision": "20261213.4"
+  "docRevision": "20261213.4",
+  "productionSourceCommit": "740982a927a97c139720cbc9c35fdd6b391d5bc2"
 }

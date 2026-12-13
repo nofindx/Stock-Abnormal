@@ -1,0 +1,65 @@
+{
+  "version": "3.1.1",
+  "clientReleaseId": "20261213.3",
+  "docRevision": "20261213.4",
+  "checkedAt": "2026-12-13T21:36:24+08:00",
+  "productionBranchCommit": "740982a927a97c139720cbc9c35fdd6b391d5bc2",
+  "serviceReleaseMetadata": {
+    "releaseId": "20261213.3",
+    "miniProgramVersion": "3.1.1",
+    "quoteRefreshPolicy": "latest-available-all-hours"
+  },
+  "configVersion": "ads-v2-5",
+  "allowedVersions": [
+    "3.1.0",
+    "3.1.1"
+  ],
+  "versions": {
+    "3.1.0": {
+      "placementKeys": [
+        "home_history_below",
+        "prediction_footer",
+        "stock_simulation_above",
+        "monitor_footer"
+      ],
+      "templateAdsEnabled": true,
+      "featureGates": {
+        "simulation_10d": {
+          "mode": "free"
+        },
+        "prediction_next": {
+          "mode": "free"
+        }
+      },
+      "rewardedSlotsEnabled": true
+    },
+    "3.1.1": {
+      "placementKeys": [
+        "home_history_below",
+        "prediction_footer",
+        "stock_simulation_above",
+        "monitor_footer",
+        "quotes_top"
+      ],
+      "templateAdsEnabled": true,
+      "featureGates": {
+        "simulation_10d": {
+          "mode": "rewarded"
+        },
+        "prediction_next": {
+          "mode": "rewarded"
+        }
+      },
+      "rewardedSlotsEnabled": true
+    }
+  },
+  "startupInterstitialEnabled": false,
+  "healthAlerts": [],
+  "redisEnabled": true,
+  "redisPing": true,
+  "healthAlertCheck": "passed; alertCount=0",
+  "apiContractCheck": "passed with --require-data",
+  "miniProgramReuploadRequired": false,
+  "realDeviceAcceptancePending": true,
+  "containerId": "not observed; rollout confirmed by live API behavior"
+}
