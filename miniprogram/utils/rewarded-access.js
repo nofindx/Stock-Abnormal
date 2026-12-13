@@ -19,10 +19,6 @@ function createRewardedAccess({ config = client, platform = () => wx, consentTim
   const grants = new Set()
   let epoch = 0, disposed = false, busy = null, cancelPending = null
   const grantKey = (feature, key) => JSON.stringify([feature, key])
-  const toast = text => {
-    const api = platform()
-    if (api.showToast) api.showToast({ title: text, icon: 'none' })
-  }
   function request(feature, key, isCurrent = () => true) {
     if (disposed || !key) return Promise.resolve(false)
     if (grants.has(grantKey(feature, key))) return Promise.resolve(true)
@@ -41,7 +37,7 @@ function createRewardedAccess({ config = client, platform = () => wx, consentTim
       const api = platform()
       // Ad delivery is optional. An unavailable slot, unsupported SDK or
       // failed ad setup must never block the underlying calculation.
-      if (!policy.ready || !policy.unitId || !api.createRewardedVideoAd || !supported(api, [2, 6, 0])) return grant()
+      if (!policy.ready || !policy.unitId || !api.createRewardedVideoAd || !supported(api, [2, 8, 0])) return grant()
       let consentUiFailed = false
       const consent = await new Promise(resolve => {
         let settled = false, consentTimer = null
@@ -70,8 +66,8 @@ function createRewardedAccess({ config = client, platform = () => wx, consentTim
       if (policy.mode === 'free') return true
       if (!policy.ready || !policy.unitId) return grant()
       return new Promise(resolve => {
-        let ad, settled = false, failOpenTimer = null
-        const finish = (earned, message) => {
+        let ad, settled = false, failOpenTimer = null, recovery = null, shown = false
+        const finish = earned => {
           if (settled) return
           settled = true
           if (failOpenTimer) clearTimeout(failOpenTimer)
@@ -84,28 +80,47 @@ function createRewardedAccess({ config = client, platform = () => wx, consentTim
           cancelPending = null
           const accepted = earned && valid()
           if (accepted) grants.add(grantKey(feature, key))
-          if (message && valid()) toast(message)
           resolve(Boolean(accepted))
         }
         const close = result => finish(Boolean(result && result.isEnded === true))
-        const error = () => finish(true)
+        const unavailable = () => finish(true)
+        const didShow = () => {
+          if (settled) return
+          shown = true
+          // Bound loading, not the length of a successfully displayed video.
+          if (failOpenTimer) clearTimeout(failOpenTimer)
+        }
+        const show = () => {
+          if (settled) return
+          if (!valid()) return finish(false)
+          return ad.show()
+        }
+        const recover = () => {
+          if (settled || recovery) return recovery
+          // onError and a rejected show Promise can report the same failure.
+          // Coalesce them into one load/show retry for this user action.
+          recovery = Promise.resolve().then(() => {
+            if (settled) return
+            if (!valid()) return finish(false)
+            if (!ad.load) throw new Error('Ad unavailable')
+            return ad.load()
+          }).then(show).then(didShow).catch(unavailable)
+          return recovery
+        }
+        const error = () => shown ? unavailable() : recover()
         cancelPending = () => finish(false)
         try {
-          const options = { adUnitId: policy.unitId }
+          // Inline secondary views share one native page. The default native
+          // singleton can refer to the previously destroyed slot, even across
+          // units. Each explicit attempt must own its own native instance.
+          const options = { adUnitId: policy.unitId, multiton: true }
           if (supported(api, [3, 7, 7])) options.disableFallbackSharePage = true
           ad = api.createRewardedVideoAd(options)
+          failOpenTimer = setTimeout(unavailable, adWatchdogMs)
           ad.onClose(close)
           ad.onError(error)
-          failOpenTimer = setTimeout(error, adWatchdogMs)
-          // Only one bounded reload following this explicit user action.
-          Promise.resolve(ad.show()).catch(() => {
-            if (!valid() || settled || !ad.load) throw new Error('Ad unavailable')
-            return Promise.resolve(ad.load()).then(() => {
-              if (!valid() || settled) throw new Error('Ad expired')
-              return ad.show()
-            })
-          }).catch(error)
-        } catch (_) { error() }
+          Promise.resolve().then(show).then(() => { if (!recovery) didShow() }, recover)
+        } catch (_) { unavailable() }
       })
     })().catch(() => grant())
     const pending = { feature, key, promise: null }

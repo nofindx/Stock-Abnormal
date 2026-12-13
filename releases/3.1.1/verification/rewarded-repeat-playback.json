@@ -1,0 +1,80 @@
+{
+  "version": "3.1.1",
+  "releaseId": "20261213.3",
+  "date": "2026-12-13",
+  "scope": "local native-API simulation and page integration; not real-device ad delivery",
+  "officialReferences": [
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/api/ad/wx.createRewardedVideoAd.html",
+      "verifiedContract": "default page-local singleton; multiton defaults to false; multiton supported since SDK 2.8.0"
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/ad/rewarded-video-ad.html",
+      "verifiedContract": "show may reject and emit onError; load/show can retry; detach event listeners; ad delivery subject to platform limits"
+    }
+  ],
+  "foundIssues": [
+    "Default singleton destroyed after playback could be returned again on a later same-page or cross-slot create call.",
+    "Initial onError could settle the request before the rejected show Promise reached its load/show retry.",
+    "The load watchdog also covered successful playback and could destroy a legitimate longer video."
+  ],
+  "beforeFix": {
+    "test": "repeatPlaybackRegression: simulation_10d -> simulation_10d",
+    "expectedNativePresentations": 2,
+    "observedNativePresentations": 1,
+    "failedAsExpected": true
+  },
+  "afterFix": {
+    "frontendTestFiles": 37,
+    "frontendPassed": 37,
+    "repeatSequences": [
+      [
+        "simulation_10d",
+        "simulation_10d"
+      ],
+      [
+        "prediction_next",
+        "simulation_10d"
+      ],
+      [
+        "simulation_10d",
+        "prediction_next"
+      ],
+      [
+        "prediction_next",
+        "prediction_next"
+      ]
+    ],
+    "nativePageSingletonEmulated": true,
+    "crossSlotAccessControllersIndependent": true,
+    "bothAttemptsActuallyPresentedInFixture": true,
+    "correctUnitPerAttempt": true,
+    "callbacksDetachedAndInstancesDestroyed": true,
+    "onErrorAndShowRejectionCoalescedIntoOneLoad": true,
+    "successfulDisplayNotDestroyedByLoadingTimeout": true,
+    "partialCloseCanRetry": true,
+    "existingGrantDoesNotReplay": true,
+    "systemFailuresStillFailOpen": true,
+    "pageIntegrationSequence": [
+      "prediction_next",
+      "simulation_10d",
+      "simulation_10d in reset session"
+    ],
+    "testEntrypoints": [
+      "miniprogram/utils/rewarded-access.test.js",
+      "miniprogram/pages/ads-integration.test.js",
+      "miniprogram/pages/ads-inline-navigation.test.js"
+    ]
+  },
+  "sourceSha256": {
+    "miniprogram/utils/rewarded-access.js": "fd497884415ff3bb072e4ce69bffa6a53e0e920a1c7b22dfa9fff2edd0f40cdc",
+    "miniprogram/utils/rewarded-access.test.js": "291d5b7d62a47f1f356ba237df75385ecb39c3dbb74467d6f85734c32d79dd4e",
+    "miniprogram/pages/ads-integration.test.js": "5644c44af9cb4bb880779ac8e0093aae7175cccc8c39bc23875dd4579a781513"
+  },
+  "productionOrDeviceVerified": false,
+  "pending": [
+    "Upload revised 20261213.3 experience package after compatible backend/config delivery.",
+    "Real-device sequential playback, correct slot, partial close/retry and platform failure fallback."
+  ],
+  "limitation": "The singleton lifecycle defect is reproducible in an API-faithful fixture. The original device error was not captured, so this evidence does not establish that every earlier failure had the same cause."
+}

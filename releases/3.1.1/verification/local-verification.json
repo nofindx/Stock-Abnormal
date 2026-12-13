@@ -1,19 +1,23 @@
 {
   "version": "3.1.1",
-  "releaseId": "20261213.2",
+  "releaseId": "20261213.3",
   "baseline": "dee4b0c",
-  "environment": "local candidate workspace, WeChat cloud production read-only checks, WeChat MP experience upload",
+  "environment": "local 3.1.1 candidate; current production rolled back to 3.1.0; prior production/upload observations explicitly historical",
   "checks": {
     "backend": {
-      "command": "python3 -m unittest discover -s server -t .",
+      "command": "/tmp/stock-311-ad-regression-venv/bin/python -m unittest discover -s server -t .",
       "tests": 561,
-      "skipped": 7,
-      "passed": true
+      "skipped": 1,
+      "passed": true,
+      "revision": "20261213.3",
+      "durationSeconds": 18.726,
+      "note": "Fresh isolated Python 3.11 environment includes requirements and fakeredis Lua support; six previously skipped optional checks now execute."
     },
     "frontend": {
       "runner": "Node.js",
       "testFiles": 37,
-      "passed": true
+      "passed": true,
+      "revision": "20261213.3"
     },
     "quoteContent": {
       "runner": "bundled Python 3.11",
@@ -41,8 +45,8 @@
     "packageSourceAudit": {
       "passed": true,
       "baselineBytes": 471192,
-      "candidateBytes": 473339,
-      "deltaBytes": 2147,
+      "candidateBytes": 474115,
+      "deltaBytes": 2923,
       "budgetBytes": 16384,
       "officialUploadBytes": null
     },
@@ -101,11 +105,21 @@
       "enabled": false,
       "status": "historical observation from prior runtime before user rollback; current config should be rechecked after deployment"
     },
-    "wechatDeveloperToolsFullBuild": "pending for revised source release 20261213.2",
-    "nativeVisualAcceptance": "previous release 20261213.1 was selected as experience; revised 20261213.2 not yet uploaded",
+    "wechatDeveloperToolsFullBuild": "pending for revised source release 20261213.3",
+    "nativeVisualAcceptance": "previous release 20261213.1 was selected as experience; revised 20261213.3 not yet uploaded",
     "realDeviceAcceptance": "pending for revised experience upload",
     "backendProductionDeployment": "pending for revised release; current production rollback is flask-9a5y-369 / 3.1.0",
-    "miniProgramUpload": "previous release 20261213.1 uploaded (398389 bytes); revised release 20261213.2 pending",
-    "reviewSubmission": "pending"
+    "miniProgramUpload": "previous release 20261213.1 uploaded (398389 bytes); revised release 20261213.3 pending",
+    "reviewSubmission": "pending",
+    "rewardedRepeatPlayback": {
+      "passed": true,
+      "evidence": "rewarded-repeat-playback.json",
+      "testFiles": [
+        "miniprogram/utils/rewarded-access.test.js",
+        "miniprogram/pages/ads-integration.test.js",
+        "miniprogram/pages/ads-inline-navigation.test.js"
+      ],
+      "realDeviceVerified": false
+    }
   }
 }

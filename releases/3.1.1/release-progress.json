@@ -1,7 +1,7 @@
 {
   "version": "3.1.1",
-  "releaseId": "20261213.2",
-  "docRevision": "20261213.2",
+  "releaseId": "20261213.3",
+  "docRevision": "20261213.3",
   "contentVersion": "1.1.1",
   "baseVersion": "3.1.0",
   "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
@@ -9,21 +9,21 @@
   "frontendTestFiles": 37,
   "frontendPassed": 37,
   "backendTests": 561,
-  "backendPassed": 554,
-  "backendSkipped": 7,
+  "backendPassed": 560,
+  "backendSkipped": 1,
   "quoteContentTests": 9,
   "localTestsPassed": true,
   "layoutCheckPassed": true,
   "changedWxmlCompiled": true,
   "changedWxssSyntaxChecked": true,
-  "fullDeveloperToolsBuild": "pending for revised source release 20261213.2",
+  "fullDeveloperToolsBuild": "pending for revised source release 20261213.3",
   "localVerificationEvidence": "verification/local-verification.json",
   "copyReviewEvidence": "verification/copy-review.json",
   "packageAudit": {
     "passed": true,
     "baselineBytes": 471192,
-    "candidateBytes": 473339,
-    "deltaBytes": 2147,
+    "candidateBytes": 474115,
+    "deltaBytes": 2923,
     "growthBudgetBytes": 16384,
     "officialPreviewBytes": null,
     "officialUploadBytes": null,
@@ -43,7 +43,9 @@
     "quote ad below banner and quote refresh hint below card",
     "ads displayed inline after the simulation heading",
     "rewarded video system/configuration failures fail open to the underlying feature",
-    "version-specific ad-config projection keeps 3.1.0 on four slots and 3.1.1 on five slots"
+    "version-specific ad-config projection keeps 3.1.0 on four slots and 3.1.1 on five slots",
+    "isolated multiton video instances fix repeated and cross-entry playback",
+    "coalesce onError and show rejection into one load/show retry; stop load watchdog after successful display"
   ],
   "monitorRegression": {
     "officialPdf": "https://static.cninfo.com.cn/finalpage/2026-12-09/1225717497.PDF",
@@ -55,11 +57,11 @@
     "tenAndThirtyDayHistoryPreserved": true,
     "productionReprocessed": true
   },
-  "nativePreview": "previous 20261213.1 experience build exists; revised 20261213.2 not uploaded",
+  "nativePreview": "previous 20261213.1 experience build exists; revised 20261213.3 not uploaded",
   "deviceAccepted": false,
   "miniProgramUploaded": false,
   "miniProgramUpload": {
-    "status": "previous build 20261213.1 uploaded on 2026-12-13; superseded by revision 20261213.2",
+    "status": "previous build 20261213.1 uploaded on 2026-12-13; superseded by revision 20261213.3",
     "packageBytes": 398389,
     "currentRevisionUploaded": false
   },
@@ -99,13 +101,13 @@
   },
   "reviewSubmitted": false,
   "publicReleased": false,
-  "gitPushed": true,
-  "gitCommit": "18ee25a",
+  "gitPushed": false,
+  "gitCommit": null,
   "remoteBranch": "codex/iteration-3.1.1",
   "pending": [
     "CloudBase CLI authorization to manage production release and CLIENT_ADS_CONFIG_JSON",
     "publish compatible backend and ads-v2-5 config with allowedVersions 3.1.0 and 3.1.1",
-    "upload and select revised 3.1.1 experience build 20261213.2",
+    "upload and select revised 3.1.1 experience build 20261213.3",
     "user real-device acceptance; submit code review only after acceptance"
   ],
   "reviewDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。",
@@ -132,5 +134,7 @@
     "sourceReleaseId": "20261213.1",
     "clientConfigVersion": "ads-v2-5",
     "status": "previously published; user rolled back to flask-9a5y-369"
-  }
+  },
+  "rewardedRepeatPlaybackEvidence": "verification/rewarded-repeat-playback.json",
+  "previousCandidateGitCommit": "18ee25a"
 }

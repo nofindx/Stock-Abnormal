@@ -3,10 +3,8 @@
   "baseline": "dee4b0c",
   "metric": "uncompressed local package-source bytes; not official upload bytes",
   "baselineBytes": 471192,
-  "candidateBytes": 473339,
-  "officialUploadBytes": null,
-  "officialUploadVersion": null,
-  "deltaBytes": 2147,
+  "candidateBytes": 474115,
+  "deltaBytes": 2923,
   "maxGrowthKiB": 16,
   "fileCount": 137,
   "assetBytes": 82659,
@@ -86,9 +84,11 @@
     {
       "path": "miniprogram/utils/rewarded-access.js",
       "beforeBytes": 4903,
-      "afterBytes": 5549,
-      "deltaBytes": 646
+      "afterBytes": 6325,
+      "deltaBytes": 1422
     }
   ],
-  "errors": []
+  "errors": [],
+  "officialUploadBytes": null,
+  "officialUploadVersion": null
 }

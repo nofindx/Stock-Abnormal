@@ -7,14 +7,17 @@ let definition
 global.Page=v=>{definition=v}
 const app={globalData:{}}
 global.getApp=()=>app
-let advertisements=[], notices=[]
+let advertisements=[], notices=[], nativeSingleton
 global.wx={
   getStorageSync:()=>[],setStorageSync(){},removeStorageSync(){},
   showToast:v=>notices.push(v.title),getAppBaseInfo:()=>({SDKVersion:'3.8.8'}),
   showModal:v=>v.success({confirm:true}),
-  createRewardedVideoAd:()=>{
-    const ad={close:null,onClose(fn){this.close=fn},offClose(){},onError(){},offError(){},destroy(){},
-      show(){return Promise.resolve()},load(){return Promise.resolve()}}
+  createRewardedVideoAd:options=>{
+    if(!options.multiton && nativeSingleton)return nativeSingleton
+    const ad={unitId:options.adUnitId,destroyed:false,close:null,onClose(fn){this.close=fn},offClose(){},onError(){},offError(){},destroy(){this.destroyed=true},
+      show(){return this.destroyed?Promise.reject(Error('destroyed singleton')):Promise.resolve()},
+      load(){return this.destroyed?Promise.reject(Error('destroyed singleton')):Promise.resolve()}}
+    if(!options.multiton)nativeSingleton=ad
     advertisements.push(ad);return ad
   }
 }
@@ -204,6 +207,30 @@ async function run(){
   assert.strictEqual(noAdPrediction.data.scope,'next_day','unavailable video cannot block a ready next-day list')
   assert.strictEqual(advertisements.length,beforeNextAdFailure,'unavailable next-day video is not created')
   noAdPrediction.onUnload()
+  // Both inline views occupy the same native page: playing next-day first
+  // must not poison later 10-day attempts or reuse the other slot's unit.
+  client.policy=async feature=>({mode:'rewarded',ready:true,unitId:`adunit-${feature}`})
+  const replayPrediction=page('./prediction/index')
+  await replayPrediction.onLoad()
+  const beforeReplays=advertisements.length
+  p=replayPrediction.switchScope({currentTarget:{dataset:{scope:'next_day'}}});await tick()
+  assert.equal(advertisements.length,beforeReplays+1)
+  assert.equal(advertisements[beforeReplays].unitId,'adunit-prediction_next')
+  advertisements[beforeReplays].close({isEnded:true});await p
+  replayPrediction.onUnload()
+  const replayStock=page('./stock/index')
+  replayStock.onLoad({});replayStock.detailRequestId=1
+  replayStock.renderStockDetail(detail(),{items:[]},{ts_code:'000001.SZ'},1)
+  for(let attempt=0;attempt<2;attempt++){
+    if(attempt)replayStock.resetSimulationInputs()
+    p=replayStock.expandSimulation();await tick()
+    const index=beforeReplays+1+attempt
+    assert.equal(advertisements.length,index+1,'a new user attempt owns a new native instance')
+    assert.equal(advertisements[index].unitId,'adunit-simulation_10d')
+    advertisements[index].close({isEnded:true});await p
+    assert.equal(replayStock.data.visibleDays,10)
+  }
+  replayStock.onUnload()
   console.log('ad page integration tests passed: input/refresh/reset, IPO, next readiness/target, retry, S2 isolation, free defaults')
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
