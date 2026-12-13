@@ -6,7 +6,7 @@
   "checks": {
     "backend": {
       "command": "/tmp/stock-311-ad-regression-venv/bin/python -m unittest discover -s server -t .",
-      "tests": 561,
+      "tests": 562,
       "skipped": 1,
       "passed": true,
       "revision": "20261213.3",
@@ -102,8 +102,12 @@
         "simulation_10d": "rewarded",
         "prediction_next": "rewarded"
       },
-      "status": "current revised backend; verified HTTPS and wx.cloud.callContainer",
-      "evidence": "production-20261213-3.json"
+      "status": "Previously verified ads-v2-5; version-gating patch is locally tested and awaits deployment",
+      "evidence": "production-20261213-3.json",
+      "versionGatePatch": {
+        "3.1.0": "4 placements; free gates",
+        "3.1.1": "5 placements; rewarded gates"
+      }
     },
     "productionLaunchAdConfig": {
       "httpStatus": 200,
@@ -143,5 +147,6 @@
       "passed": false,
       "reason": "CLI QR output path error code 17; official upload succeeded; separate preview package size not obtained"
     }
-  }
+  },
+  "docRevision": "20261213.4"
 }

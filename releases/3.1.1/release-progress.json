@@ -1,15 +1,15 @@
 {
   "version": "3.1.1",
   "releaseId": "20261213.3",
-  "docRevision": "20261213.3",
+  "docRevision": "20261213.4",
   "contentVersion": "1.1.1",
   "baseVersion": "3.1.0",
   "runtimeSource": "fe92a4b0bbfa284ffb6238bbd09b48a0ad197a80",
   "branch": "codex/iteration-3.1.1",
   "frontendTestFiles": 37,
   "frontendPassed": 37,
-  "backendTests": 561,
-  "backendPassed": 560,
+  "backendTests": 562,
+  "backendPassed": 561,
   "backendSkipped": 1,
   "quoteContentTests": 9,
   "localTestsPassed": true,
@@ -45,7 +45,8 @@
     "rewarded video system/configuration failures fail open to the underlying feature",
     "version-specific ad-config projection keeps 3.1.0 on four slots and 3.1.1 on five slots",
     "isolated multiton video instances fix repeated and cross-entry playback",
-    "coalesce onError and show rejection into one load/show retry; stop load watchdog after successful display"
+    "coalesce onError and show rejection into one load/show retry; stop load watchdog after successful display",
+    "project 3.1.0 video feature gates to free while preserving four template ads; retain configured rewarded gates for 3.1.1"
   ],
   "monitorRegression": {
     "officialPdf": "https://static.cninfo.com.cn/finalpage/2026-12-09/1225717497.PDF",
@@ -114,6 +115,7 @@
   "gitCommit": "fe92a4b",
   "remoteBranch": "codex/iteration-3.1.1",
   "pending": [
+    "deploy 3.1.0 free / 3.1.1 rewarded gate projection on production branch and verify both client-config responses",
     "user real-device verification: repeat video, cross-slot video, error fallback and five display positions",
     "submit code review after user acceptance; public release after approval"
   ],
@@ -155,5 +157,13 @@
     "frozen310Unchanged": true
   },
   "runtimeManifest": "verification/runtime-manifest.json",
-  "runtimeManifestState": "experience candidate; public freeze not performed"
+  "runtimeManifestState": "experience candidate; public freeze not performed",
+  "versionGatingPatch": {
+    "status": "implemented and locally verified; production deployment pending",
+    "behavior": {
+      "3.1.0": "four enabled template placements; both measurement gates free",
+      "3.1.1": "five configured placements; configured rewarded gates retained"
+    },
+    "test": "server/test_client_config.py"
+  }
 }

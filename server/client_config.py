@@ -67,11 +67,13 @@ def load_client_config(environ=None):
 
 
 def client_config_for_version(version, environ=None):
-    """Serve the original four-slot schema to 3.1.0 and older clients.
+    """Project placement schema and video gates for the requesting client.
 
     3.1.1 added the quote-page slot. Older clients validate the placement keys
     strictly, so they must keep receiving the four slots they understand while
-    sharing the same cloud configuration and rewarded-video settings.
+    sharing the same cloud display-ad configuration. 3.1.0's rewarded-video
+    player cannot reliably replay, so it receives free access to both features;
+    3.1.1 and later clients retain their configured video gates.
     """
     config = load_client_config(environ)
     try:
@@ -79,10 +81,14 @@ def client_config_for_version(version, environ=None):
         current_schema = len(parts) == 3 and parts >= (3, 1, 1)
     except (TypeError, ValueError):
         current_schema = False
+    result = config
+    if not current_schema:
+        result = {**result, 'featureGates': {feature: {'mode': 'free'} for feature in REWARDED_FEATURES}}
     if current_schema or set(config['ads']['placements']) == set(LEGACY_DISPLAY_PLACEMENTS):
-        return config
+        return result
     return {
         **config,
+        'featureGates': result['featureGates'],
         'ads': {
             **config['ads'],
             'placements': {key: config['ads']['placements'][key] for key in LEGACY_DISPLAY_PLACEMENTS},

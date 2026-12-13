@@ -54,6 +54,9 @@ class ClientConfigTests(unittest.TestCase):
         value = default_config()
         value['ads']['enabled'] = True
         value['ads']['allowedVersions'] = ['3.1.0', '3.1.1']
+        for feature, slot in value['ads']['rewarded'].items():
+            slot.update(enabled=True, unitId='adunit-test001')
+            value['featureGates'][feature]['mode'] = 'rewarded'
         value['ads']['placements']['quotes_top'] = {
             'enabled': True, 'type': 'ad-custom', 'unitId': 'adunit-quoteTest',
         }
@@ -64,11 +67,33 @@ class ClientConfigTests(unittest.TestCase):
         })
         self.assertEqual(legacy['ads']['allowedVersions'], ['3.1.0', '3.1.1'])
         self.assertEqual(legacy['ads']['rewarded'], value['ads']['rewarded'])
+        self.assertEqual(legacy['featureGates'], {
+            'simulation_10d': {'mode': 'free'}, 'prediction_next': {'mode': 'free'},
+        })
         current = client_config_for_version('3.1.1', env)
         self.assertIn('quotes_top', current['ads']['placements'])
         self.assertTrue(current['ads']['placements']['quotes_top']['enabled'])
+        self.assertEqual(current['featureGates'], value['featureGates'])
         self.assertEqual(set(client_config_for_version('', env)['ads']['placements']), set(legacy['ads']['placements']))
+        self.assertEqual(client_config_for_version('', env)['featureGates'], legacy['featureGates'])
+        self.assertEqual(client_config_for_version('3.0.9', env)['featureGates'], legacy['featureGates'])
         self.assertIn('quotes_top', client_config_for_version('3.1.2', env)['ads']['placements'])
+
+    def test_310_video_features_are_free_without_disabling_template_ads(self):
+        value = default_config()
+        value['ads']['enabled'] = True
+        value['ads']['allowedVersions'] = ['3.1.0', '3.1.1']
+        for key, slot in value['ads']['placements'].items():
+            slot.update(enabled=True, unitId='adunit-test001')
+        for feature, slot in value['ads']['rewarded'].items():
+            slot.update(enabled=True, unitId='adunit-test001')
+            value['featureGates'][feature]['mode'] = 'rewarded'
+        legacy = client_config_for_version('3.1.0', {'CLIENT_ADS_CONFIG_JSON': json.dumps(value)})
+        self.assertTrue(legacy['ads']['enabled'])
+        self.assertTrue(all(slot['enabled'] for slot in legacy['ads']['placements'].values()))
+        self.assertEqual(len(legacy['ads']['placements']), 4)
+        self.assertTrue(all(slot['enabled'] for slot in legacy['ads']['rewarded'].values()))
+        self.assertTrue(all(gate['mode'] == 'free' for gate in legacy['featureGates'].values()))
 
     def test_valid_rewarded_configuration(self):
         value = default_config()
@@ -159,6 +184,11 @@ class ClientConfigHTTPTests(unittest.TestCase):
         value = default_config()
         value['ads']['enabled'] = True
         value['ads']['allowedVersions'] = ['3.1.0', '3.1.1']
+        for slot in value['ads']['placements'].values():
+            slot.update(enabled=True, unitId='adunit-test001')
+        for feature, slot in value['ads']['rewarded'].items():
+            slot.update(enabled=True, unitId='adunit-test001')
+            value['featureGates'][feature]['mode'] = 'rewarded'
         value['ads']['placements']['quotes_top'] = {
             'enabled': True, 'type': 'ad-custom', 'unitId': 'adunit-quoteTest',
         }
@@ -172,6 +202,14 @@ class ClientConfigHTTPTests(unittest.TestCase):
         self.assertEqual(len(new_client['ads']['placements']), 5)
         self.assertEqual(old_client['ads']['allowedVersions'], ['3.1.0', '3.1.1'])
         self.assertEqual(new_client['ads']['allowedVersions'], ['3.1.0', '3.1.1'])
+        self.assertTrue(old_client['ads']['enabled'])
+        self.assertEqual(set(old_client['ads']['placements']), {
+            'home_history_below', 'prediction_footer', 'stock_simulation_above', 'monitor_footer',
+        })
+        self.assertTrue(all(slot['enabled'] for slot in old_client['ads']['placements'].values()))
+        self.assertTrue(all(gate['mode'] == 'free' for gate in old_client['featureGates'].values()))
+        self.assertTrue(all(gate['mode'] == 'rewarded' for gate in new_client['featureGates'].values()))
+        self.assertTrue(all(slot['enabled'] for slot in new_client['ads']['rewarded'].values()))
 
     def test_launch_ad_configuration_is_independent_read_only_and_defaults_off(self):
         with patch('server.app.SERVICE', new=Mock()) as service, patch.dict('os.environ', {'CLIENT_LAUNCH_AD_CONFIG_JSON': ''}):
