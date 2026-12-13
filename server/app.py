@@ -19,7 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlparse
 
 from .quote_catalog import quote_manifest, quote_download, QuoteVersionChanged
-from .client_config import load_client_config, load_launch_ad_config, next_prediction_status
+from .client_config import client_config_for_version, load_launch_ad_config, next_prediction_status
 from .services.market_service import CalculationDataUnavailable, MarketService, SHANGHAI_TZ, PREDICTION_RULE_VERSION
 from .data.publication_store import PublicationStore, PublicationUnavailable
 from .services.read_publications import ReadPublications, watchlist_codes
@@ -327,7 +327,7 @@ class ApiHandler(BaseHTTPRequestHandler):
                 return
             if parsed.path == "/api/client-config":
                 try:
-                    data = load_client_config()
+                    data = client_config_for_version(query.get("version", [""])[0])
                 except ValueError:
                     self._respond({"code": 50305, "data": None, "message": "广告配置暂不可用"}, status=503)
                     return

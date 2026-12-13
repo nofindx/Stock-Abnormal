@@ -80,6 +80,6 @@ function createConfigClient({ fetcher, version, now = Date.now }) {
 
 const client = createConfigClient({
   version: release.miniProgramVersion,
-  fetcher: () => request({ url: '/api/client-config', timeout: 4000, retry: 0 }).then(result => result.data)
+  fetcher: () => request({ url: '/api/client-config', data: { version: release.miniProgramVersion }, timeout: 4000, retry: 0 }).then(result => result.data)
 })
 module.exports = { client, createConfigClient, validate }

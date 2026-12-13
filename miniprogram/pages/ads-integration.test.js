@@ -67,6 +67,8 @@ async function run(){
   assert(predictionMarkup.includes('次日测算（交易中）') === false, 'state-specific tab text is derived by the controller')
   assert(!predictionMarkup.includes('完整观看视频，解锁本次页面的次日测算'))
   assert(markup('stock').includes('观看完整视频，解锁该页面完整功能'))
+  assert(stockMarkup.indexOf('class="simulation-title') < stockMarkup.indexOf('class="simulation-note simulation-inline-note'))
+  assert(stockMarkup.indexOf('class="simulation-note simulation-inline-note') < stockMarkup.indexOf('class="days-picker'))
   assert(!markup('privacy').includes('<official-ad'))
   assert(markup('privacy').includes('小程序可能展示微信官方广告；部分功能可由用户自主选择观看激励视频解锁。'))
   assert(!markup('privacy').includes('广告功能为预留功能'))
@@ -113,7 +115,18 @@ async function run(){
   assert.strictEqual(stock.data.visibleDays,2,'new baseline resets')
   stock.onUnload()
 
+  client.policy=async()=>({mode:'rewarded',ready:false})
+  const beforeSimulationAdFailure=advertisements.length
+  const noAdStock=page('./stock/index')
+  noAdStock.onLoad({});noAdStock.detailRequestId=1
+  noAdStock.renderStockDetail(detail(),{items:[]},{ts_code:'000001.SZ'},1)
+  await noAdStock.expandSimulation()
+  assert.strictEqual(noAdStock.data.visibleDays,10,'unavailable video cannot block 10-day simulation')
+  assert.strictEqual(advertisements.length,beforeSimulationAdFailure,'unavailable video is not created')
+  noAdStock.onUnload()
+
   let reads=0,quotes=0,statusCalls=0,available=true,target='20261113',fail=false
+  client.policy=async()=>({mode:'rewarded',ready:true,unitId:'adunit-test'})
   api.getPredictions=async scope=>{
     reads++;if(fail&&scope==='next_day')throw Error('read failed')
     return {items:[],nextDayAvailable:true,targetTradeDate:scope==='next_day'?target:'20261112'}
@@ -182,6 +195,15 @@ async function run(){
   assert.strictEqual(advertisements.length,beforeFree,'free mode never creates video')
   assert.strictEqual(statusCalls,beforeStatus,'free mode keeps the legacy list read path')
   freePrediction.onUnload()
+  client.policy=async()=>({mode:'rewarded',ready:false})
+  const beforeNextAdFailure=advertisements.length
+  available=true
+  const noAdPrediction=page('./prediction/index')
+  await noAdPrediction.onLoad()
+  await noAdPrediction.switchScope({currentTarget:{dataset:{scope:'next_day'}}})
+  assert.strictEqual(noAdPrediction.data.scope,'next_day','unavailable video cannot block a ready next-day list')
+  assert.strictEqual(advertisements.length,beforeNextAdFailure,'unavailable next-day video is not created')
+  noAdPrediction.onUnload()
   console.log('ad page integration tests passed: input/refresh/reset, IPO, next readiness/target, retry, S2 isolation, free defaults')
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

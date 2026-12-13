@@ -1,32 +1,32 @@
 {
   "version": "3.1.1",
-  "releaseId": "20261213.1",
-  "docRevision": "20261213.1",
+  "releaseId": "20261213.2",
+  "docRevision": "20261213.2",
   "contentVersion": "1.1.1",
   "baseVersion": "3.1.0",
   "runtimeSource": "dee4b0c60e1fd093eadf3bb6c901cbd75c772b89",
   "branch": "codex/iteration-3.1.1",
   "frontendTestFiles": 37,
   "frontendPassed": 37,
-  "backendTests": 559,
-  "backendPassed": 552,
+  "backendTests": 561,
+  "backendPassed": 554,
   "backendSkipped": 7,
   "quoteContentTests": 9,
   "localTestsPassed": true,
   "layoutCheckPassed": true,
   "changedWxmlCompiled": true,
   "changedWxssSyntaxChecked": true,
-  "fullDeveloperToolsBuild": "passed as part of WeChat Developer Tools CLI upload",
+  "fullDeveloperToolsBuild": "pending for revised source release 20261213.2",
   "localVerificationEvidence": "verification/local-verification.json",
   "copyReviewEvidence": "verification/copy-review.json",
   "packageAudit": {
     "passed": true,
     "baselineBytes": 471192,
-    "candidateBytes": 472538,
-    "deltaBytes": 1346,
+    "candidateBytes": 473339,
+    "deltaBytes": 2147,
     "growthBudgetBytes": 16384,
     "officialPreviewBytes": null,
-    "officialUploadBytes": 398389,
+    "officialUploadBytes": null,
     "evidence": "verification/package-audit.json"
   },
   "losslessPngOptimization": {
@@ -40,7 +40,10 @@
     "five display placements and two rewarded-video slots",
     "monitor and measurement ad positions moved without changing component size",
     "simulation and next-day measurement prompt and button states",
-    "quote ad below banner and quote refresh hint below card"
+    "quote ad below banner and quote refresh hint below card",
+    "ads displayed inline after the simulation heading",
+    "rewarded video system/configuration failures fail open to the underlying feature",
+    "version-specific ad-config projection keeps 3.1.0 on four slots and 3.1.1 on five slots"
   ],
   "monitorRegression": {
     "officialPdf": "https://static.cninfo.com.cn/finalpage/2026-12-09/1225717497.PDF",
@@ -52,30 +55,25 @@
     "tenAndThirtyDayHistoryPreserved": true,
     "productionReprocessed": true
   },
-  "nativePreview": "experience version selected in WeChat MP console; QR generated",
+  "nativePreview": "previous 20261213.1 experience build exists; revised 20261213.2 not uploaded",
   "deviceAccepted": false,
-  "miniProgramUploaded": true,
+  "miniProgramUploaded": false,
   "miniProgramUpload": {
-    "version": "3.1.1",
-    "uploadedAt": "2026-12-13 13:04:37 Asia/Shanghai",
+    "status": "previous build 20261213.1 uploaded on 2026-12-13; superseded by revision 20261213.2",
     "packageBytes": 398389,
-    "experienceVersionSelected": true,
-    "experienceEntryPage": "pages/stock/index",
-    "reviewSubmitted": false
+    "currentRevisionUploaded": false
   },
-  "backendDeployed": true,
+  "backendDeployed": false,
   "productionDeployment": {
-    "service": "flask-9a5y",
-    "containerVersion": "flask-9a5y-372",
-    "sourceCommit": "c4b458b",
-    "environment": "prod-d1g25zvvkd79d524b",
-    "runtimeRelease": "20261213.1 / miniProgramVersion 3.1.1",
-    "monitorRuleVersion": "20261213-product-policy-v39",
-    "clientConfigVersion": "ads-v2-5",
+    "status": "pending",
+    "requiredClientConfigVersion": "ads-v2-5",
+    "requiredAllowedVersions": [
+      "3.1.0",
+      "3.1.1"
+    ],
     "displayPlacements": 5,
     "rewardedSlots": 2,
-    "startupInterstitialEnabled": false,
-    "productionReprocessed": true
+    "startupInterstitialEnabled": false
   },
   "productionStockAcceptance": {
     "stock": "兆丰股份 / 300695.SZ",
@@ -85,23 +83,54 @@
     "ordinaryResetDate": "2026-12-10",
     "threeDayWindowReset": true,
     "tenAndThirtyDayHistoryPreserved": true,
-    "warnings": ["3日 +6.67% (1 common day)", "10日同向 +2; threshold 3", "10日 +55.86%", "30日 +81.76%"],
-    "allFourItemsBelowThreshold": true
+    "warnings": [
+      "3日 +6.67% (1 common day)",
+      "10日同向 +2; threshold 3",
+      "10日 +55.86%",
+      "30日 +81.76%"
+    ],
+    "allFourItemsBelowThreshold": true,
+    "basisReleaseId": "20261213.1; previous runtime flask-9a5y-372 before user rollback"
   },
   "productionDeploymentCheck": {
-    "configDeployment": "GET /api/client-config verified ads-v2-5; 3.1.0 and 3.1.1 allowed; 5 enabled display placements and 2 rewarded slots; existing rewarded gates retained",
-    "runtimeDeployment": "flask-9a5y-372 completed from latest Stock-Abnormal branch; /health reports release 20261213.1 / 3.1.1 and monitor endpoint reports parser v39",
-    "clientConfigEndpoint": "HTTP 200, code 0; returned five placements",
-    "nextAction": "user real-device acceptance; do not submit code review until acceptance"
+    "nextAction": "authorize CloudBase CLI / console access, update CLIENT_ADS_CONFIG_JSON to ads-v2-5 with 3.1.0+3.1.1 and quotes_top, deploy compatible backend, verify both version projections, then upload/select revised 3.1.1 experience build",
+    "currentCandidateBackend": "not deployed",
+    "currentCandidateMiniProgram": "not uploaded"
   },
   "reviewSubmitted": false,
   "publicReleased": false,
-  "gitPushed": true,
-  "gitCommit": "1446462",
+  "gitPushed": false,
+  "gitCommit": "pending",
   "remoteBranch": "codex/iteration-3.1.1",
   "pending": [
-    "user real-device acceptance of the 3.1.1 experience version",
-    "after acceptance, submit code review and record platform result"
+    "CloudBase CLI authorization to manage production release and CLIENT_ADS_CONFIG_JSON",
+    "publish compatible backend and ads-v2-5 config with allowedVersions 3.1.0 and 3.1.1",
+    "upload and select revised 3.1.1 experience build 20261213.2",
+    "user real-device acceptance; submit code review only after acceptance"
   ],
-  "reviewDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。"
+  "reviewDescription": "工具类页面体验优化：调整页面展示布局，完善公开信息解析与测算状态提示，并优化广告展示管理。",
+  "previousExperienceBuild": {
+    "version": "3.1.1",
+    "releaseId": "20261213.1",
+    "packageBytes": 398389,
+    "status": "user requested new candidate fixes before performing device acceptance"
+  },
+  "currentProductionBeforeCandidate": {
+    "containerVersion": "flask-9a5y-369",
+    "release": "3.1.0 / 20261206.7",
+    "clientConfigVersion": "ads-v2-4",
+    "allowedVersions": [
+      "3.1.0"
+    ],
+    "displayPlacements": 4,
+    "rewardedSlots": 2,
+    "source": "current read-only production API; user confirmed rollback to 369",
+    "observedAt": "2026-12-13"
+  },
+  "previousBackendBuild": {
+    "containerVersion": "flask-9a5y-372",
+    "sourceReleaseId": "20261213.1",
+    "clientConfigVersion": "ads-v2-5",
+    "status": "previously published; user rolled back to flask-9a5y-369"
+  }
 }

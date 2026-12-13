@@ -1,5 +1,5 @@
 const assert = require('assert')
-const { createConfigClient, validate } = require('./ads-config')
+const { client: productionClient, createConfigClient, validate } = require('./ads-config')
 const releaseVersion = require('../release-info').miniProgramVersion
 function config() {
   return { configVersion: 'test', ads: { enabled: false, allowedVersions: [...new Set(['2.0.0', releaseVersion])], cacheTtlSeconds: 600,
@@ -52,7 +52,15 @@ async function run() {
   value.ads.enabled = true
   value.ads.placements.quotes_top = { enabled: true, type: 'ad-custom', unitId: 'adunit-quoteTest' }
   assert.strictEqual(validate(value).ads.placements.quotes_top.unitId, 'adunit-quoteTest')
-  console.log('ad config tests passed: cache, single-flight, backoff, fail-closed known gates, defaults, malformed/version')
+  let requestedPath = ''
+  global.getApp = () => ({ globalData: {} })
+  global.wx = { cloud: { callContainer(options) {
+    requestedPath = options.path
+    options.success({ statusCode: 200, data: { code: 0, data: config() } })
+  } } }
+  await productionClient.get()
+  assert.strictEqual(requestedPath, `/api/client-config?version=${releaseVersion}`, 'client requests its compatible ad schema')
+  console.log('ad config tests passed: cache, single-flight, backoff, schema compatibility, fail-open access, defaults, malformed/version')
 }
 if (require.main === module) run().catch(e=>{console.error(e);process.exitCode=1})
 module.exports = { config }

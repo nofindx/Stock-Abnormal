@@ -76,7 +76,7 @@ function createPredictionPage() {
     const currentBoundary = predictionBoundaryKey()
     if (predictionMemory.boundary !== currentBoundary) { predictionMemory.boundary = currentBoundary; predictionMemory.views = {} }
     this._scopeViews = { ...predictionMemory.views }
-    adsConfig.policy('prediction_next').then(policy => { if (!this._predictionDisposed) this.setNextDayState({ nextRewarded: policy.mode === 'rewarded' }) })
+    adsConfig.policy('prediction_next').then(policy => { if (!this._predictionDisposed) this.setNextDayState({ nextRewarded: policy.mode === 'rewarded' && policy.ready }) })
     // Recreated secondary pages reuse the same-phase view. Only a genuinely
     // first visit performs automatic S2; later quote updates are manual.
     this._predictionBoundaryKey = predictionBoundaryKey()
@@ -159,7 +159,7 @@ function createPredictionPage() {
     try {
       const policy = await adsConfig.policy('prediction_next')
       if (!current()) return
-      this.setNextDayState({ nextRewarded: policy.mode === 'rewarded' })
+      this.setNextDayState({ nextRewarded: policy.mode === 'rewarded' && policy.ready })
       // Free configuration preserves the existing API path and legacy compatibility.
       if (policy.mode === 'free') return this.enterPredictionScope('next_day')
       const cached = this.cachedScope('next_day')

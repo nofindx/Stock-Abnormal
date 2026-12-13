@@ -3,10 +3,10 @@
   "baseline": "dee4b0c",
   "metric": "uncompressed local package-source bytes; not official upload bytes",
   "baselineBytes": 471192,
-  "candidateBytes": 472538,
-  "officialUploadBytes": 398389,
-  "officialUploadVersion": "3.1.1 experience",
-  "deltaBytes": 1346,
+  "candidateBytes": 473339,
+  "officialUploadBytes": null,
+  "officialUploadVersion": null,
+  "deltaBytes": 2147,
   "maxGrowthKiB": 16,
   "fileCount": 137,
   "assetBytes": 82659,
@@ -14,8 +14,8 @@
     {
       "path": "miniprogram/pages/prediction/controller.js",
       "beforeBytes": 17165,
-      "afterBytes": 18014,
-      "deltaBytes": 849
+      "afterBytes": 18046,
+      "deltaBytes": 881
     },
     {
       "path": "miniprogram/pages/prediction/index.wxml",
@@ -54,10 +54,22 @@
       "deltaBytes": 134
     },
     {
+      "path": "miniprogram/pages/stock/controller.js",
+      "beforeBytes": 80554,
+      "afterBytes": 80570,
+      "deltaBytes": 16
+    },
+    {
       "path": "miniprogram/pages/stock/index.wxml",
       "beforeBytes": 23222,
-      "afterBytes": 22996,
-      "deltaBytes": -226
+      "afterBytes": 23012,
+      "deltaBytes": -210
+    },
+    {
+      "path": "miniprogram/pages/stock/index.wxss",
+      "beforeBytes": 33469,
+      "afterBytes": 33513,
+      "deltaBytes": 44
     },
     {
       "path": "miniprogram/release-info.js",
@@ -68,8 +80,14 @@
     {
       "path": "miniprogram/utils/ads-config.js",
       "beforeBytes": 3971,
-      "afterBytes": 4425,
-      "deltaBytes": 454
+      "afterBytes": 4472,
+      "deltaBytes": 501
+    },
+    {
+      "path": "miniprogram/utils/rewarded-access.js",
+      "beforeBytes": 4903,
+      "afterBytes": 5549,
+      "deltaBytes": 646
     }
   ],
   "errors": []

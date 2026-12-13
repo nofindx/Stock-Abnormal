@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-from server.client_config import default_config, load_client_config, load_launch_ad_config, next_prediction_status, validate_config
+from server.client_config import client_config_for_version, default_config, load_client_config, load_launch_ad_config, next_prediction_status, validate_config
 
 
 class ClientConfigTests(unittest.TestCase):
@@ -49,6 +49,26 @@ class ClientConfigTests(unittest.TestCase):
         value['ads']['placements']['quotes_top'] = {'enabled': True, 'type': 'ad-custom', 'unitId': 'adunit-quoteTest'}
         loaded = load_client_config({'CLIENT_ADS_CONFIG_JSON': json.dumps(value)})
         self.assertEqual(loaded['ads']['placements']['quotes_top']['unitId'], 'adunit-quoteTest')
+
+    def test_client_config_projects_five_slots_for_new_clients_and_four_for_legacy(self):
+        value = default_config()
+        value['ads']['enabled'] = True
+        value['ads']['allowedVersions'] = ['3.1.0', '3.1.1']
+        value['ads']['placements']['quotes_top'] = {
+            'enabled': True, 'type': 'ad-custom', 'unitId': 'adunit-quoteTest',
+        }
+        env = {'CLIENT_ADS_CONFIG_JSON': json.dumps(value)}
+        legacy = client_config_for_version('3.1.0', env)
+        self.assertEqual(set(legacy['ads']['placements']), {
+            'home_history_below', 'prediction_footer', 'stock_simulation_above', 'monitor_footer',
+        })
+        self.assertEqual(legacy['ads']['allowedVersions'], ['3.1.0', '3.1.1'])
+        self.assertEqual(legacy['ads']['rewarded'], value['ads']['rewarded'])
+        current = client_config_for_version('3.1.1', env)
+        self.assertIn('quotes_top', current['ads']['placements'])
+        self.assertTrue(current['ads']['placements']['quotes_top']['enabled'])
+        self.assertEqual(set(client_config_for_version('', env)['ads']['placements']), set(legacy['ads']['placements']))
+        self.assertIn('quotes_top', client_config_for_version('3.1.2', env)['ads']['placements'])
 
     def test_valid_rewarded_configuration(self):
         value = default_config()
@@ -129,9 +149,29 @@ class ClientConfigHTTPTests(unittest.TestCase):
                 body = json.load(response)
             self.assertEqual(body['code'], 0)
             self.assertEqual(body['data']['configVersion'], 'ads-v2-5')
-            self.assertIn('quotes_top', body['data']['ads']['placements'])
-            self.assertFalse(body['data']['ads']['placements']['quotes_top']['enabled'])
+            self.assertNotIn('quotes_top', body['data']['ads']['placements'])
+            with urlopen(self.base + '/api/client-config?version=3.1.1', timeout=3) as response:
+                current = json.load(response)
+            self.assertIn('quotes_top', current['data']['ads']['placements'])
             self.assertEqual(service.mock_calls, [])
+
+    def test_configuration_http_preserves_both_client_generations(self):
+        value = default_config()
+        value['ads']['enabled'] = True
+        value['ads']['allowedVersions'] = ['3.1.0', '3.1.1']
+        value['ads']['placements']['quotes_top'] = {
+            'enabled': True, 'type': 'ad-custom', 'unitId': 'adunit-quoteTest',
+        }
+        with patch.dict('os.environ', {'CLIENT_ADS_CONFIG_JSON': json.dumps(value)}):
+            with urlopen(self.base + '/api/client-config?version=3.1.0', timeout=3) as response:
+                old_client = json.load(response)['data']
+            with urlopen(self.base + '/api/client-config?version=3.1.1', timeout=3) as response:
+                new_client = json.load(response)['data']
+        self.assertEqual(len(old_client['ads']['placements']), 4)
+        self.assertNotIn('quotes_top', old_client['ads']['placements'])
+        self.assertEqual(len(new_client['ads']['placements']), 5)
+        self.assertEqual(old_client['ads']['allowedVersions'], ['3.1.0', '3.1.1'])
+        self.assertEqual(new_client['ads']['allowedVersions'], ['3.1.0', '3.1.1'])
 
     def test_launch_ad_configuration_is_independent_read_only_and_defaults_off(self):
         with patch('server.app.SERVICE', new=Mock()) as service, patch.dict('os.environ', {'CLIENT_LAUNCH_AD_CONFIG_JSON': ''}):

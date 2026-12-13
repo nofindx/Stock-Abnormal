@@ -1,12 +1,12 @@
 {
   "version": "3.1.1",
-  "releaseId": "20261213.1",
+  "releaseId": "20261213.2",
   "baseline": "dee4b0c",
   "environment": "local candidate workspace, WeChat cloud production read-only checks, WeChat MP experience upload",
   "checks": {
     "backend": {
       "command": "python3 -m unittest discover -s server -t .",
-      "tests": 559,
+      "tests": 561,
       "skipped": 7,
       "passed": true
     },
@@ -41,10 +41,10 @@
     "packageSourceAudit": {
       "passed": true,
       "baselineBytes": 471192,
-      "candidateBytes": 472538,
-      "deltaBytes": 1346,
+      "candidateBytes": 473339,
+      "deltaBytes": 2147,
       "budgetBytes": 16384,
-      "officialUploadBytes": 398389
+      "officialUploadBytes": null
     },
     "losslessPngOptimization": {
       "assetsChecked": 13,
@@ -72,26 +72,40 @@
       "ordinaryResetDate": "2026-12-10",
       "threeDayWindowReset": true,
       "tenAndThirtyDayHistoryPreserved": true,
-      "warnings": ["3日 +6.67% (1 common day)", "10日同向 +2; threshold 3", "10日 +55.86%", "30日 +81.76%"],
-      "allFourItemsBelowThreshold": true
+      "warnings": [
+        "3日 +6.67% (1 common day)",
+        "10日同向 +2; threshold 3",
+        "10日 +55.86%",
+        "30日 +81.76%"
+      ],
+      "allFourItemsBelowThreshold": true,
+      "basisReleaseId": "20261213.1; previously live before user rollback to flask-9a5y-369"
     },
     "productionClientConfig": {
       "httpStatus": 200,
-      "configVersion": "ads-v2-5",
-      "allowedVersions": ["3.1.0", "3.1.1"],
+      "configVersion": "ads-v2-5 (previous runtime; not current)",
+      "allowedVersions": [
+        "3.1.0",
+        "3.1.1"
+      ],
       "displayPlacementCount": 5,
       "rewardedSlotCount": 2,
-      "featureModes": {"simulation_10d": "rewarded", "prediction_next": "rewarded"}
+      "featureModes": {
+        "simulation_10d": "rewarded",
+        "prediction_next": "rewarded"
+      },
+      "status": "historical read-only observation from prior 20261213.1 runtime before rollback; current API is ads-v2-4 allowing 3.1.0 only"
     },
     "productionLaunchAdConfig": {
       "httpStatus": 200,
-      "enabled": false
+      "enabled": false,
+      "status": "historical observation from prior runtime before user rollback; current config should be rechecked after deployment"
     },
-    "wechatDeveloperToolsFullBuild": "passed as part of WeChat Developer Tools CLI upload; official uploaded package is 398389 bytes",
-    "nativeVisualAcceptance": "experience version selected; user real-device acceptance pending",
-    "realDeviceAcceptance": "pending",
-    "backendProductionDeployment": "flask-9a5y-372 from c4b458b; /health reports 3.1.1; /api/monitor reports parser v39; /api/client-config HTTP 200 ads-v2-5 with 5 placements and 2 rewarded slots",
-    "miniProgramUpload": "uploaded 2026-12-13 13:04:37 Asia/Shanghai; experience version selected; 398389 bytes",
+    "wechatDeveloperToolsFullBuild": "pending for revised source release 20261213.2",
+    "nativeVisualAcceptance": "previous release 20261213.1 was selected as experience; revised 20261213.2 not yet uploaded",
+    "realDeviceAcceptance": "pending for revised experience upload",
+    "backendProductionDeployment": "pending for revised release; current production rollback is flask-9a5y-369 / 3.1.0",
+    "miniProgramUpload": "previous release 20261213.1 uploaded (398389 bytes); revised release 20261213.2 pending",
     "reviewSubmission": "pending"
   }
 }

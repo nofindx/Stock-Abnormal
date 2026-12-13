@@ -15,7 +15,7 @@ function supported(platform, minimum) {
   return true
 }
 
-function createRewardedAccess({ config = client, platform = () => wx } = {}) {
+function createRewardedAccess({ config = client, platform = () => wx, consentTimeoutMs = 12000, adWatchdogMs = 45000 } = {}) {
   const grants = new Set()
   let epoch = 0, disposed = false, busy = null, cancelPending = null
   const grantKey = (feature, key) => JSON.stringify([feature, key])
@@ -29,34 +29,52 @@ function createRewardedAccess({ config = client, platform = () => wx } = {}) {
     if (busy) return busy.feature === feature && busy.key === key ? busy.promise : Promise.resolve(false)
     const attemptEpoch = epoch
     const valid = () => !disposed && epoch === attemptEpoch && isCurrent()
+    const grant = () => {
+      if (!valid()) return false
+      grants.add(grantKey(feature, key))
+      return true
+    }
     const task = (async () => {
       let policy = await config.policy(feature)
       if (!valid()) return false
       if (policy.mode === 'free') return true
       const api = platform()
-      if (!policy.ready || !policy.unitId || !api.createRewardedVideoAd || !supported(api, [2, 6, 0])) {
-        toast('广告暂不可用，请稍后重试'); return false
-      }
+      // Ad delivery is optional. An unavailable slot, unsupported SDK or
+      // failed ad setup must never block the underlying calculation.
+      if (!policy.ready || !policy.unitId || !api.createRewardedVideoAd || !supported(api, [2, 6, 0])) return grant()
+      let consentUiFailed = false
       const consent = await new Promise(resolve => {
-        cancelPending = () => resolve(false)
-        if (!api.showModal) return resolve(false)
+        let settled = false, consentTimer = null
+        const settle = (confirmed, failOpen) => {
+          if (settled) return
+          settled = true
+          if (consentTimer) clearTimeout(consentTimer)
+          cancelPending = null
+          consentUiFailed = failOpen
+          resolve(confirmed)
+        }
+        cancelPending = () => settle(false, false)
+        if (!api.showModal) return settle(false, true)
+        consentTimer = setTimeout(() => settle(false, true), consentTimeoutMs)
         api.showModal({ title: '观看视频解锁',
           content: feature === 'simulation_10d' ? '完整观看视频，解锁本次页面的10日计算' : '完整观看视频，解锁本次页面的次日测算（可能暂无候选）',
           confirmText: '观看视频', cancelText: '暂不观看',
-          success: result => resolve(result.confirm === true), fail: () => resolve(false) })
+          success: result => settle(result.confirm === true, false), fail: () => settle(false, true) })
       })
       cancelPending = null
-      if (!consent || !valid()) return false
+      if (!consent) return consentUiFailed ? grant() : false
+      if (!valid()) return false
       // A confirmation may remain open beyond the configuration TTL.
       policy = await config.policy(feature)
       if (!valid()) return false
       if (policy.mode === 'free') return true
-      if (!policy.ready || !policy.unitId) { toast('广告暂不可用，请稍后重试'); return false }
+      if (!policy.ready || !policy.unitId) return grant()
       return new Promise(resolve => {
-        let ad, settled = false
+        let ad, settled = false, failOpenTimer = null
         const finish = (earned, message) => {
           if (settled) return
           settled = true
+          if (failOpenTimer) clearTimeout(failOpenTimer)
           if (ad) {
             for (const cleanup of [() => ad.offClose && ad.offClose(close),
               () => ad.offError && ad.offError(error), () => ad.destroy && ad.destroy()]) {
@@ -69,9 +87,8 @@ function createRewardedAccess({ config = client, platform = () => wx } = {}) {
           if (message && valid()) toast(message)
           resolve(Boolean(accepted))
         }
-        const close = result => finish(Boolean(result && result.isEnded === true),
-          result && result.isEnded === true ? '' : '尚未完整观看，未解锁')
-        const error = () => finish(false, '广告暂不可用，请稍后重试')
+        const close = result => finish(Boolean(result && result.isEnded === true))
+        const error = () => finish(true)
         cancelPending = () => finish(false)
         try {
           const options = { adUnitId: policy.unitId }
@@ -79,6 +96,7 @@ function createRewardedAccess({ config = client, platform = () => wx } = {}) {
           ad = api.createRewardedVideoAd(options)
           ad.onClose(close)
           ad.onError(error)
+          failOpenTimer = setTimeout(error, adWatchdogMs)
           // Only one bounded reload following this explicit user action.
           Promise.resolve(ad.show()).catch(() => {
             if (!valid() || settled || !ad.load) throw new Error('Ad unavailable')
@@ -89,7 +107,7 @@ function createRewardedAccess({ config = client, platform = () => wx } = {}) {
           }).catch(error)
         } catch (_) { error() }
       })
-    })().catch(() => { if (valid()) toast('广告暂不可用，请稍后重试'); return false })
+    })().catch(() => grant())
     const pending = { feature, key, promise: null }
     pending.promise = task.finally(() => { if (busy === pending) busy = null })
     busy = pending

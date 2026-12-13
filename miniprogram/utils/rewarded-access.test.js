@@ -21,8 +21,13 @@ function setup(options = {}) {
     }
   }
   const controller = createRewardedAccess({
-    config:{policy: async () => options.policy || {mode:'rewarded',ready:true,unitId:'adunit-test'}},
-    platform:()=>api
+    config:{policy: async () => {
+      if(options.policyError) throw Error('config unavailable')
+      return options.policy || {mode:'rewarded',ready:true,unitId:'adunit-test'}
+    }},
+    platform:()=>api,
+    consentTimeoutMs: options.consentTimeoutMs === undefined ? 12000 : options.consentTimeoutMs,
+    adWatchdogMs: options.adWatchdogMs === undefined ? 45000 : options.adWatchdogMs
   })
   return {controller,ads,messages,api,modals:()=>modals}
 }
@@ -60,18 +65,42 @@ async function run() {
   assert.strictEqual(await cancel.controller.request('simulation_10d','key'),false)
   assert.strictEqual(cancel.ads.length,0)
   const failure=setup({showFail:true,loadFail:true})
-  assert.strictEqual(await failure.controller.request('simulation_10d','key'),false)
+  assert.strictEqual(await failure.controller.request('simulation_10d','key'),true,'show/load failures fail open to the calculation')
   assert.strictEqual(failure.ads.length,1)
   assert.strictEqual(failure.ads[0].showCount,1)
   const missing=setup({policy:{mode:'rewarded',ready:false}})
-  assert.strictEqual(await missing.controller.request('simulation_10d','key'),false)
+  assert.strictEqual(await missing.controller.request('simulation_10d','key'),true,'missing or unavailable ad config fails open')
   assert.strictEqual(missing.ads.length,0)
+  const configFailure=setup({policyError:true})
+  assert.strictEqual(await configFailure.controller.request('simulation_10d','key'),true,'configuration failures fail open')
+  const missingApi=setup()
+  missingApi.api.createRewardedVideoAd=undefined
+  assert.strictEqual(await missingApi.controller.request('prediction_next','20261113'),true,'missing video API fails open')
   const free=setup({policy:{mode:'free',ready:false}})
   assert.strictEqual(await free.controller.request('simulation_10d','key'),true)
   assert.strictEqual(free.ads.length,0)
   const unsupported=setup()
   unsupported.api.getAppBaseInfo=()=>({SDKVersion:'2.5.0'})
-  assert.strictEqual(await unsupported.controller.request('simulation_10d','key'),false)
+  assert.strictEqual(await unsupported.controller.request('simulation_10d','key'),true,'unsupported video APIs fail open')
+  assert.strictEqual(unsupported.ads.length,0)
+  const playbackError=setup()
+  const failedPlayback=playbackError.controller.request('prediction_next','20261113');await tick()
+  playbackError.ads[0].errors[0]({errMsg:'ad service unavailable'})
+  assert.strictEqual(await failedPlayback,true,'video playback errors fail open')
+  assert.strictEqual(playbackError.controller.has('prediction_next','20261113'),true)
+  const modalFailure=setup()
+  modalFailure.api.showModal=options=>options.fail(Error('modal failed'))
+  assert.strictEqual(await modalFailure.controller.request('simulation_10d','key'),true,'a platform modal failure fails open')
+  const modalTimeout=setup({consentTimeoutMs:0})
+  modalTimeout.api.showModal=()=>{}
+  assert.strictEqual(await modalTimeout.controller.request('simulation_10d','key'),true,'a stuck platform modal fails open after its bound')
+  const adTimeout=setup({adWatchdogMs:0})
+  adTimeout.ads.length=0
+  adTimeout.api.createRewardedVideoAd=()=>{
+    const ad={errors:[],onClose(){},offClose(){},onError(fn){this.errors.push(fn)},offError(){},destroy(){},show(){return new Promise(()=>{})}}
+    adTimeout.ads.push(ad);return ad
+  }
+  assert.strictEqual(await adTimeout.controller.request('prediction_next','20261113'),true,'a stuck video playback fails open after its bound')
   const stale=setup();let current=true
   const sp=stale.controller.request('simulation_10d','key',()=>current)
   await tick();current=false;stale.ads[0].close({isEnded:true})

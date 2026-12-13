@@ -729,7 +729,7 @@ function createStockPage({ nativeDetail = false } = {}) {
       this.ensureStockCacheScope()
       this.syncWatchlist()
       this._simulationAccess = createRewardedAccess()
-      adsConfig.policy('simulation_10d').then(policy => { if (!this._stockDisposed) this.setData({ simulationRewarded: policy.mode === 'rewarded' }) })
+      adsConfig.policy('simulation_10d').then(policy => { if (!this._stockDisposed) this.setData({ simulationRewarded: policy.mode === 'rewarded' && policy.ready }) })
       if (typeof wx.showShareMenu === 'function') wx.showShareMenu({ menus: ['shareAppMessage', 'shareTimeline'], fail() {} })
       this.syncNavigationBar()
       const shared = parseShareEntry(options)

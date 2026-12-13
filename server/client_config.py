@@ -66,6 +66,30 @@ def load_client_config(environ=None):
     return validate_config(value)
 
 
+def client_config_for_version(version, environ=None):
+    """Serve the original four-slot schema to 3.1.0 and older clients.
+
+    3.1.1 added the quote-page slot. Older clients validate the placement keys
+    strictly, so they must keep receiving the four slots they understand while
+    sharing the same cloud configuration and rewarded-video settings.
+    """
+    config = load_client_config(environ)
+    try:
+        parts = tuple(int(part) for part in str(version or '').split('.'))
+        current_schema = len(parts) == 3 and parts >= (3, 1, 1)
+    except (TypeError, ValueError):
+        current_schema = False
+    if current_schema or set(config['ads']['placements']) == set(LEGACY_DISPLAY_PLACEMENTS):
+        return config
+    return {
+        **config,
+        'ads': {
+            **config['ads'],
+            'placements': {key: config['ads']['placements'][key] for key in LEGACY_DISPLAY_PLACEMENTS},
+        },
+    }
+
+
 def load_launch_ad_config(environ=None):
     """Independent startup config keeps existing strict client-config consumers compatible."""
     raw = (os.environ if environ is None else environ).get('CLIENT_LAUNCH_AD_CONFIG_JSON', '')
