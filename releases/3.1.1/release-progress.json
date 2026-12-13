@@ -153,5 +153,7 @@
     "productionCommit": "fe92a4b0bbfa284ffb6238bbd09b48a0ad197a80",
     "evidenceOnlyCommitsDeliveredOnCandidateBranch": true,
     "frozen310Unchanged": true
-  }
+  },
+  "runtimeManifest": "verification/runtime-manifest.json",
+  "runtimeManifestState": "experience candidate; public freeze not performed"
 }
